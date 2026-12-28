@@ -1,0 +1,577 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {
+  loadCommonsense,emptyReasonState,applyReasonScope,applyReasonAssert,
+  applyReasonKb,solveReasonQuery,renderReasoning
+} from '../../wireVMTools/misc/reasoning/index.mjs'
+import {
+  talkMenu,talkStateWires,smallTalkModule,reasonRels,reasonModalities,
+  reasonWeights,reasonScopes,reasonKbDomains,reasonOps,reasonOutputs,
+  reasonMenuOps,talkCallWires,talkTarget
+} from '../../models/textVSA/smalltalk.mjs'
+import {installCircuits} from '../../models/common/circuit-policy.mjs'
+import {emptyWorld} from '../../wireVMTools/profiling/facts.mjs'
+import {wire,atom,str,ref} from '../../wireVMTools/common/wires.mjs'
+
+const root=resolve(import.meta.dirname,'../..')
+const labels=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
+const axes=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json'),'utf8'))
+const cs=await loadCommonsense(readFileSync(resolve(root,'models/textVSA/weights/commonsense.json.gz')))
+
+function assertChain(state,items){
+  let rs=state
+  for(const [i,item] of items.entries()){
+    if(item.scope){
+      rs=applyReasonScope(rs,item.scope)
+    }else{
+      rs=applyReasonAssert(rs,item,{cs,turn:i+1}).reason
+    }
+  }
+  return rs
+}
+
+test('commonsense graph loads with sourced triples and expected size',()=>{
+  assert.ok(cs.size>=35000&&cs.size<=65000,`expected 35k-65k triples, got ${cs.size}`)
+  assert.ok(cs.sources.includes('commonsense-core'))
+  assert.ok(cs.sources.includes('pubchem-elements'))
+  assert.ok(cs.sources.includes('wordnet-3.1'))
+  assert.ok(cs.sources.includes('conceptnet-5.7'))
+  assert.ok(cs.sources.includes('sop-commons'))
+  assert.ok(cs.areDisjoint('animal','plant'))
+  assert.ok(cs.prerequisitesOf('fly').some(r=>r.object==='wings'))
+})
+
+test('talkMenu matches exact 5-op reasoning contract with limit=12 and optional slots',async()=>{
+  const cfg=await talkMenu(labels,axes)
+  assert.equal(cfg.limit,12)
+  for(const op of reasonMenuOps)assert.ok(cfg.ops.includes(op),'missing '+op)
+  assert.equal(reasonRels.length,20)
+  assert.equal(reasonModalities.length,9)
+  assert.equal(reasonWeights.length,7)
+  assert.equal(reasonScopes.length,6)
+  assert.equal(reasonKbDomains.length,5)
+  assert.equal(reasonOps.length,7)
+  assert.equal(reasonOutputs.length,4)
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-assert')],['rel','polarity','weight','subject','object'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-scope')],['mode','agent','anchor'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-kb')],['domain','subject','rel'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-query')],['op','rel','subject','object'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-render')],['format','verdict','focus'])
+  assert.deepEqual(cfg.optional['tool.reason-scope'],['agent','anchor'])
+  assert.deepEqual(cfg.optional['tool.reason-query'],['object'])
+  assert.deepEqual(cfg.optional['tool.reason-render'],['focus'])
+  const sw=talkStateWires({world:{...emptyWorld(),reason:emptyReasonState()},index:0,talk:{}},'nothing',labels)
+  const ctx=sw.find(w=>w.type==='talk.state')
+  assert.ok(ctx.slots.some(s=>s[0]==='mentionsBoardNode'&&s[2]==='no'))
+  assert.ok(ctx.slots.some(s=>s[0]==='premiseCount'&&s[2]==='0'))
+  // Ensure tool.reason-query emits verdict.<k> wire
+  const qWires=talkCallWires(2,{type:'tool.reason-query',args:{op:'rop.check',rel:'rel.capable_of',subject:'literal.pig',object:'literal.fly'}})
+  assert.ok(qWires.some(w=>w.id==='verdict.2'&&w.type==='reason.verdict'))
+})
+
+test('1. cold zero-premise: "Can Pigs fly ?" -> No (pig -> mammal -> cannot fly, requires wings)',()=>{
+  const res=solveReasonQuery(emptyReasonState(),{
+    op:'rop.check',rel:'rel.capable_of',subject:'Pigs',object:'fly'
+  },{cs})
+  assert.equal(res.verdict,'no')
+  assert.ok(res.steps.some(s=>s.includes('pig')&&s.includes('mammal')),JSON.stringify(res))
+  assert.ok(res.prerequisites.some(p=>p.includes('wings')),JSON.stringify(res))
+  const out=renderReasoning(res,'rout.explain')
+  assert.match(out.text,/^No — pig is a mammal, but mammal cannot fly\.$/i)
+})
+
+test('1b. counterfactual session override: "Suppose pigs have wings and anything with wings can fly"',()=>{
+  const rs=assertChain(emptyReasonState(),[
+    {rel:'rel.has_part',polarity:'mod.pos',weight:'wt.all',subject:'pigs',object:'wings'},
+    {rel:'rel.implies',polarity:'mod.can',weight:'wt.all',subject:'wings',object:'fly'}
+  ])
+  const res=solveReasonQuery(rs,{op:'rop.check',rel:'rel.capable_of',subject:'pig',object:'fly'},{cs})
+  assert.equal(res.verdict,'yes')
+  assert.equal(res.counterfactual,true)
+  const out=renderReasoning(res,'rout.explain')
+  assert.match(out.text,/^Yes, in your scenario — /i)
+})
+
+test('2. Socrates syllogism with plural lemmatization: "Socrate is a man. All Mans are mortals. Is Socrate a mortal?"',()=>{
+  const rs=assertChain(emptyReasonState(),[
+    {rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Socrate',object:'man'},
+    {rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'Mans',object:'mortals'}
+  ])
+  const res=solveReasonQuery(rs,{op:'rop.check',rel:'rel.has_prop',subject:'Socrate',object:'mortal'},{cs})
+  assert.equal(res.verdict,'yes')
+  assert.ok(res.steps.some(s=>s.includes('socrate')&&s.includes('man')))
+  assert.ok(res.steps.some(s=>s.includes('man')&&s.includes('mortal')))
+})
+
+test('3. PubChem exception overrides metal default: "Is mercury solid?" -> No',()=>{
+  const res=solveReasonQuery(emptyReasonState(),{
+    op:'rop.check',rel:'rel.has_prop',subject:'mercury',object:'solid'
+  },{cs})
+  assert.equal(res.verdict,'no')
+  const out=renderReasoning(res,'rout.explain')
+  assert.match(out.text,/^No — mercury is liquid, unlike most metals\.$/i)
+  assert.ok(!out.text.includes('\n'))
+  // Bat overrides mammal default cannot fly; penguin overrides bird default can fly
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.capable_of',subject:'bat',object:'fly'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.capable_of',subject:'penguin',object:'fly'},{cs}).verdict,'no')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.capable_of',subject:'whale',object:'breathe_underwater'},{cs}).verdict,'no')
+})
+
+test('4. disjointness propagation: "Can a terrier photosynthesize?" -> No',()=>{
+  const res=solveReasonQuery(emptyReasonState(),{
+    op:'rop.check',rel:'rel.capable_of',subject:'terrier',object:'photosynthesize'
+  },{cs})
+  assert.equal(res.verdict,'no')
+  assert.ok(res.steps.some(s=>s.includes('terrier')&&s.includes('dog')),JSON.stringify(res))
+  assert.ok(res.steps.some(s=>s.includes('animal')),JSON.stringify(res))
+})
+
+test('5. intelligent abductive Unknown: "Can Zorgons fly?" cites wings prerequisite',()=>{
+  const res=solveReasonQuery(emptyReasonState(),{
+    op:'rop.check',rel:'rel.capable_of',subject:'Zorgons',object:'fly'
+  },{cs})
+  assert.equal(res.verdict,'unknown')
+  assert.equal(res.knownEntity,false)
+  assert.ok(res.prerequisites.some(p=>p.includes('wings')))
+  const out=renderReasoning(res,'rout.explain')
+  assert.equal(out.text,'I don’t know.')
+})
+
+test('6. Sally-Anne epistemic false belief test',()=>{
+  const rs=assertChain(emptyReasonState(),[
+    {scope:{mode:'scope.world',anchor:'1'}},
+    {rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'marble',object:'basket'},
+    {scope:{mode:'scope.world',anchor:'2'}},
+    {rel:'rel.sees',polarity:'mod.neg',weight:'wt.all',subject:'Sally',object:'marble'},
+    {scope:{mode:'scope.world',anchor:'3'}},
+    {rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'marble',object:'box'}
+  ])
+  const res=solveReasonQuery(rs,{op:'rop.belief',rel:'rel.at_loc',subject:'Sally',object:'marble'},{cs})
+  assert.equal(res.believedLocation,'basket')
+  assert.equal(res.worldLocation,'box')
+  assert.equal(res.falseBelief,true)
+  const out=renderReasoning(res,'rout.explain')
+  assert.match(out.text,/Sally believes marble is at basket/i)
+  assert.match(out.text,/actually in box/i)
+})
+
+test('7. deontic conflict detection (contractor vs admin)',()=>{
+  const rs=assertChain(emptyReasonState(),[
+    {rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'alice',object:'contractor'},
+    {rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'alice',object:'admin'},
+    {rel:'rel.capable_of',polarity:'mod.must_not',weight:'wt.all',subject:'contractor',object:'delete_logs'},
+    {rel:'rel.capable_of',polarity:'mod.may',weight:'wt.all',subject:'admin',object:'delete_logs'}
+  ])
+  const res=solveReasonQuery(rs,{op:'rop.deontic',rel:'rel.capable_of',subject:'alice',object:'delete_logs'},{cs})
+  assert.equal(res.verdict,'conflict')
+  const out=renderReasoning(res,'rout.explain')
+  assert.match(out.text,/Those rules conflict/i)
+})
+
+test('8. temporal cycle contradiction + bAbI fluent persistence',()=>{
+  const cyclic=assertChain(emptyReasonState(),[
+    {rel:'rel.before',polarity:'mod.pos',weight:'wt.all',subject:'alpha',object:'beta'},
+    {rel:'rel.before',polarity:'mod.pos',weight:'wt.all',subject:'beta',object:'gamma'},
+    {rel:'rel.before',polarity:'mod.pos',weight:'wt.all',subject:'gamma',object:'alpha'}
+  ])
+  const cycRes=solveReasonQuery(cyclic,{op:'rop.temporal',rel:'rel.before',subject:'alpha',object:'gamma'},{cs})
+  assert.equal(cycRes.verdict,'contradiction')
+  assert.ok(Array.isArray(cycRes.cycle)&&cycRes.cycle.length>=3)
+
+  const babi=assertChain(emptyReasonState(),[
+    {scope:{mode:'scope.temporal',anchor:'1'}},
+    {rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'Mary',object:'hallway'},
+    {scope:{mode:'scope.temporal',anchor:'2'}},
+    {rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'Mary',object:'kitchen'}
+  ])
+  const fluRes=solveReasonQuery(babi,{op:'rop.temporal',rel:'rel.at_loc',subject:'Mary',object:'kitchen'},{cs})
+  assert.equal(fluRes.verdict,'yes')
+  assert.equal(fluRes.location,'kitchen')
+  const fluOld=solveReasonQuery(babi,{op:'rop.temporal',rel:'rel.at_loc',subject:'Mary',object:'hallway'},{cs})
+  assert.equal(fluOld.verdict,'no')
+})
+
+test('9. probabilistic chain product, Fréchet bounds & Bayes base-rate trap',()=>{
+  const chain=assertChain(emptyReasonState(),[
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.most',subject:'rain',object:'wet_road'},
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.likely',subject:'wet_road',object:'slip'}
+  ])
+  const pRes=solveReasonQuery(chain,{op:'rop.prob',rel:'rel.causes',subject:'rain',object:'slip'},{cs})
+  // 0.85 * 0.70 = 0.595
+  assert.equal(pRes.probability,0.595)
+  assert.equal(pRes.verdict,'yes')
+
+  // Convergent two paths -> Noisy-OR + Fréchet bounds
+  const conv=assertChain(emptyReasonState(),[
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.most',subject:'heat',object:'fire'},
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.even',subject:'heat',object:'spark'},
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.likely',subject:'spark',object:'fire'}
+  ])
+  const cRes=solveReasonQuery(conv,{op:'rop.prob',rel:'rel.causes',subject:'heat',object:'fire'},{cs})
+  assert.equal(cRes.pathCount,2)
+  assert.ok(cRes.frechetBounds)
+  assert.ok(cRes.probability>0.85)
+
+  // Bayes base-rate trap: P(disease | positive) without prior P(disease)
+  const bayes=assertChain(emptyReasonState(),[
+    {rel:'rel.causes',polarity:'mod.pos',weight:'wt.most',subject:'disease',object:'positive_test'}
+  ])
+  const bRes=solveReasonQuery(bayes,{op:'rop.prob',rel:'rel.causes',subject:'positive_test',object:'disease'},{cs})
+  assert.equal(bRes.verdict,'unknown')
+  assert.equal(bRes.missingBaseRate,true)
+  assert.match(renderReasoning(bRes,'rout.explain').text,/I don’t know — there is no base rate/i)
+})
+
+test('10. mixed reasoning + drawing turn: parts 1-3 closed by smallTalk, part 4 handed to drawing engine',async()=>{
+  const cfg=await talkMenu(labels,axes)
+  const mkReading=(words)=>{
+    const rows=words.map((w,i)=>wire('n'+i,'syntax.nominal',str('head',w)))
+    rows.sourceOrder=words.map((w,i)=>({value:w,wires:['n'+i],boundary:i===0}))
+    return rows
+  }
+  const parts=[
+    mkReading(['Socrate','is','a','man']),
+    mkReading(['All','Mans','are','mortals']),
+    mkReading(['Is','Socrate','a','mortal']),
+    mkReading(['Add','a','blue','box','for','Socrate'])
+  ]
+  const complete=[...parts]
+  complete.sourceOrder=parts.flatMap(p=>p.sourceOrder)
+
+  const planByIndex=[
+    [{type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'lit.s',object:'lit.m'}}],
+    [{type:'tool.reason-assert',args:{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'lit.ms',object:'lit.mt'}}],
+    [
+      {type:'tool.reason-query',args:{op:'rop.check',rel:'rel.has_prop',subject:'lit.s',object:'lit.mt'}},
+      {type:'tool.reason-render',args:{format:'rout.explain',verdict:'verdict.1'}}
+    ],
+    [] // drawing part: pass to drawing engine!
+  ]
+  const wiresByIndex=[
+    [wire('lit.s','vm.value',str('text','Socrate')),wire('lit.m','vm.value',str('text','man'))],
+    [wire('lit.ms','vm.value',str('text','Mans')),wire('lit.mt','vm.value',str('text','mortals'))],
+    [wire('lit.s','vm.value',str('text','Socrate')),wire('lit.mt','vm.value',str('text','mortal'))],
+    []
+  ]
+  let callIdx=0
+  const mod=smallTalkModule({
+    config:cfg,
+    commonsense:cs,
+    predictReading:()=>{
+      const i=callIdx++
+      return {calls:planByIndex[i]??[],wires:wiresByIndex[i]??[],margins:{act:1,topic:1,about:1}}
+    }
+  })
+
+  const drawCalls=[]
+  const fakePolicy={
+    async run(runtime,state,reading){
+      const txt=(reading[0]?.sourceOrder??[]).map(x=>x.value).join(' ')
+      if(txt.startsWith('Add a blue box')){
+        drawCalls.push(txt)
+        return {
+          session:{...state,index:state.index+2},
+          decisions:1,
+          calls:[{type:'tool.draw-node',args:{label:'Socrate'}}],
+          receipts:[],
+          observations:[],
+          changed:true,
+          response:'Added a blue box for Socrate.',
+          presentation:{text:'Added a blue box for Socrate.',sources:['drawing'],citations:[],knowledge:false}
+        }
+      }
+      // Delegated non-drawing part: textVSA returns empty acknowledgement (nothing && !protectedReply).
+      return {
+        session:{...state,index:state.index+2},
+        decisions:1,
+        calls:[],
+        receipts:[],
+        observations:[],
+        changed:false,
+        response:'Noted.',
+        presentation:{text:'Noted.',sources:['textVSA'],citations:[],knowledge:false}
+      }
+    }
+  }
+  installCircuits(fakePolicy,()=>({parts:parts.map(p=>[p]),original:parts.map(()=>({joins:[]}))}))
+  const runtime={host:{smallTalk:true},smallTalk:mod}
+  const initial={world:emptyWorld(),scene:{objects:[]},index:0,back:[],forward:[],mentions:[],talk:{}}
+  const res=await fakePolicy.run(runtime,initial,complete,'Socrate is a man. All Mans are mortals. Is Socrate a mortal? Add a blue box for Socrate.')
+
+  assert.equal(drawCalls.length,1)
+  assert.equal(drawCalls[0],'Add a blue box for Socrate')
+  assert.equal(res.circuits.length,4)
+  assert.equal(res.circuits[0].origin,'smallTalk')
+  assert.equal(res.circuits[1].origin,'smallTalk')
+  assert.equal(res.circuits[2].origin,'smallTalk')
+  assert.match(res.circuits[2].response,/^Yes — socrate is a man, and man is mortal\.$/i)
+  assert.equal(res.changed,true)
+  assert.equal(res.circuits[3].response,'Added a blue box for Socrate.')
+  assert.equal(res.session.world.reason.premises.length,2)
+})
+
+test('11. board-collision guard: mentionsBoardNode="yes" -> pass',async()=>{
+  const cfg=await talkMenu(labels,axes)
+  let predicted=false
+  const mod=smallTalkModule({
+    config:cfg,
+    commonsense:cs,
+    predictReading:()=>{predicted=true;return {calls:[{type:'tool.reason-query',args:{op:'rop.check',rel:'rel.is_a',subject:'lit.a',object:'lit.b'}}],wires:[],margins:{act:1,topic:1,about:1}}}
+  })
+  const rows=[wire('n0','syntax.nominal',str('head','AuthService'))]
+  rows.sourceOrder=[{value:'AuthService',wires:['n0'],boundary:true}]
+  const decision=await mod.start({
+    reading:[rows],
+    chunks:[],
+    world:emptyWorld(),
+    scene:{objects:[{id:'o1',label:'AuthService'}]},
+    talk:{},
+    index:0
+  })
+  assert.equal(decision.action,'pass')
+  assert.equal(predicted,false)
+})
+
+test('12. premiseKeys dedup guard + proof_graph guard',()=>{
+  let rs=emptyReasonState()
+  const a1=applyReasonAssert(rs,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Socrate',object:'man'},{cs})
+  const a2=applyReasonAssert(a1.reason,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'socrate',object:'man'},{cs})
+  assert.equal(a1.added,true)
+  assert.equal(a2.added,false)
+  assert.equal(a2.duplicate,true)
+  assert.equal(a2.reason.premises.length,1)
+
+  const res=solveReasonQuery(a2.reason,{op:'rop.check',rel:'rel.is_a',subject:'Socrate',object:'man'},{cs})
+  const blocked=renderReasoning(res,'rout.proof_graph',{mentionsBoardNode:'yes',sceneEmpty:false})
+  assert.equal(blocked.drawCalls.length,0)
+  const blockedNonEmpty=renderReasoning(res,'rout.proof_graph',{mentionsBoardNode:'no',sceneEmpty:false})
+  assert.equal(blockedNonEmpty.drawCalls.length,0)
+  const allowed=renderReasoning(res,'rout.proof_graph',{mentionsBoardNode:'no',sceneEmpty:true})
+  assert.ok(allowed.drawCalls.some(c=>c.type==='tool.draw-node'))
+  assert.ok(allowed.drawCalls.some(c=>c.type==='tool.draw-arrow'))
+})
+
+test('13. unified smallTalk: party.assistant frame-set, frame-lookup, 2-call frame-confirm short-circuit, and knowledgeFocus anaphora',async()=>{
+  const {openModel}=await import('../../models/common/release.mjs')
+  const {withAcknowledgement}=await import('../../wireVMTools/misc/acknowledgement.mjs')
+  const {execution,encoder}=await import('../../tools/simulation/execution.mjs')
+  const {policy}=await import('../../tools/simulation/arms.mjs')
+  const {policyConfig}=await import('../../models/profiling/interview/policy-config.mjs')
+  const {initial,start}=await import('../../wireVMTools/diagram/scene.mjs')
+  const {unpack}=await import('../../models/common/archive.mjs')
+  const {dialogStart,dialogReply}=await import('../../wireVMTools/common/dialog.mjs')
+  const {talkStateWires}=await import('../../models/textVSA/smalltalk.mjs')
+
+  const cfg=await talkMenu(labels,axes)
+  assert.ok(cfg.public.some(w=>w.id==='party.assistant'&&w.type==='dialog.subject'))
+  const kfState=talkStateWires({world:emptyWorld(),index:2,talk:{},knowledgeFocus:{term:'paris',source:'knowledge.places'}},'nothing',labels).find(w=>w.type==='talk.state')
+  assert.ok(kfState.slots.some(s=>s[0]==='hasKnowledgeFocus'&&s[2]==='yes'))
+  const noKfState=talkStateWires({world:emptyWorld(),index:0,talk:{}},'nothing',labels).find(w=>w.type==='talk.state')
+  assert.ok(noKfState.slots.some(s=>s[0]==='hasKnowledgeFocus'&&s[2]==='no'))
+
+  const archive=await unpack(Uint8Array.from(readFileSync(resolve(root,'models/textVSA/weights/starts162.zip'))).buffer)
+  const shown=archive.get('manifest.json').simulation.shown
+  const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
+  try{
+    const run=execution(20,shown)
+    Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,composeKnowledge:true,syntacticChunker:true,smallTalk:true},run.host,{extensions:true,setTargets:run.setTargets})
+    const active=await policy(runtime,'frozen',[...policyConfig.bank])
+    encoder(run,active.lib.config)
+
+    const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+    const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+    const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+    const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+    const mkReading=msg=>{
+      const r=messageReading(msg,chunker.read(msg))
+      for(const row of r)row.fromChunker=true
+      return r
+    }
+    const litWire=(id,text)=>wire(id,'vm.value',str('text',text),ref('source','user'))
+    let stepCalls=[],stepWires=[]
+    const mod=smallTalkModule({config:cfg,commonsense:cs,predictReading:()=>({calls:stepCalls,wires:stepWires,margins:{act:1,topic:1,about:1}})})
+    const rt={...active,dialog:[mod]}
+    let s=start(initial([]))
+
+    // Confirm dialogStart passes everything to textVSA first (Owner 14:59 architecture)
+    let rStart=await dialogStart(rt,s,mkReading('What is your name?'))
+    assert.equal(rStart.closed,false)
+
+    // Helper representing a delegated part after textVSA ran and returned nothing/ack (advancing index like textVSA does)
+    const delegate=async (state,msg)=>{
+      const rd=mkReading(msg)
+      const base={session:{...state,index:state.index+2},calls:[],receipts:[],observations:[],changed:false,response:'Noted.'}
+      return await dialogReply(rt,state,rd,base,{calls:[],receipts:[],observations:[],events:[]},'Noted.')
+    }
+
+    // Unnamed assistant
+    stepCalls=[{type:'tool.frame-lookup',args:{subject:'party.assistant',field:'field.name'}}];stepWires=[]
+    let r=await delegate(s,'What is your name?')
+    assert.equal(r.response,'I don’t have a name yet — you can give me one.')
+    s=r.session
+
+    // Set assistant name to MaxBot
+    stepWires=[litWire('literal.MaxBot','MaxBot')]
+    stepCalls=[{type:'tool.frame-set',args:{subject:'party.assistant',field:'field.name',value:'literal.MaxBot'}}]
+    r=await delegate(s,'From now I will call you MaxBot.')
+    assert.equal(r.response,'My name is MaxBot.')
+    s=r.session
+
+    // Set user name to Max (via ordinary VM tool as textVSA does)
+    const {request}=await import('../../wireVMTools/common/inference.mjs')
+    const rMax=mkReading('I am Max.')
+    const txMax=request(active,s,rMax)
+    await txMax.step({type:'tool.frame-set',args:{subject:'party.user',field:'field.name',act:'act.write',value:txMax.inputWires.find(w=>w.type==='vm.value'&&w.slots.find(sl=>sl[0]==='text')?.[2]==='Max').id}})
+    s=txMax.finish().session
+
+    // Recall assistant name
+    stepCalls=[{type:'tool.frame-lookup',args:{subject:'party.assistant',field:'field.name'}}];stepWires=[]
+    r=await delegate(s,'What is your name?')
+    assert.equal(r.response,'MaxBot.')
+    s=r.session
+
+    // 2-call frame-confirm short-circuit -> "No."
+    stepWires=[litWire('literal.Max','Max')]
+    stepCalls=[
+      {type:'tool.frame-confirm',args:{subject:'party.user',field:'field.name',value:'literal.Max'}},
+      {type:'tool.frame-confirm',args:{subject:'party.assistant',field:'field.name',value:'literal.Max'}}
+    ]
+    r=await delegate(s,'We are both named Max?')
+    assert.equal(r.response,'No.')
+    s=r.session
+
+    // Real tool.knowledge-find + tool.knowledge-get (NO tryKnowledgeLookup bypass!)
+    // (a) Forward: "What is the capital of France?" (kb.capital, direction.out)
+    const rFr=mkReading('What is the capital of France?')
+    const txFr=request(active,s,rFr)
+    const frLit=txFr.inputWires.find(w=>w.type==='vm.value'&&w.slots.find(sl=>sl[0]==='text')?.[2]==='France')
+    stepWires=[frLit]
+    stepCalls=[
+      {type:'tool.knowledge-find',args:{query:frLit.id,source:'knowledge.places'}},
+      {type:'tool.knowledge-get',args:{batch:'batch.t1',field:'kb.capital',direction:'direction.out'}}
+    ]
+    r=await delegate(s,'What is the capital of France?')
+    assert.match(r.response,/Paris/i)
+    assert.equal(r.calls.some(c=>c.type==='tool.knowledge-find'),true)
+    assert.equal(r.calls.some(c=>c.type==='tool.knowledge-get'),true)
+    s=r.session
+
+    // (b) Reverse + board-collision resilience (Astra Point 6: node named "Paris" on board must NOT block geography question!)
+    const sParis={...s,scene:{...s.scene,objects:[{id:'obj1',label:'Paris'}]}}
+    const rPa=mkReading('Paris is the capital of which country?')
+    const txPa=request(active,sParis,rPa)
+    const paLit=txPa.inputWires.find(w=>w.type==='vm.value'&&w.slots.find(sl=>sl[0]==='text')?.[2]==='Paris')
+    stepWires=[paLit]
+    stepCalls=[
+      {type:'tool.knowledge-find',args:{query:paLit.id,source:'knowledge.places'}},
+      {type:'tool.knowledge-get',args:{batch:'batch.t1',field:'kb.capital',direction:'direction.in'}}
+    ]
+    r=await delegate(sParis,'Paris is the capital of which country?')
+    assert.match(r.response,/France/i)
+
+    // (c) Astra Point 1: askedTurn off-by-2 (askedTurn=2, textVSA delegates so session.index=4, turnIndex=2)
+    const askedWires=talkStateWires({world:emptyWorld(),index:4,turnIndex:2,talk:{lastMove:'ask',lastField:'city',askedQuestion:true,askedTurn:2}},'nothing',labels)
+    assert.ok(askedWires.find(w=>w.type==='talk.state').slots.some(sl=>sl[0]==='askedField'&&sl[2]==='field.city'))
+    const askedWiresNoTi=talkStateWires({world:emptyWorld(),index:4,talk:{lastMove:'ask',lastField:'city',askedQuestion:true,askedTurn:2}},'nothing',labels)
+    assert.ok(askedWiresNoTi.find(w=>w.type==='talk.state').slots.some(sl=>sl[0]==='askedField'&&sl[2]==='field.city'))
+
+    // (d) Opus Point 4: wrapReasoningModule passes to smallTalk when opMargin < sure
+    const {wrapReasoningModule}=await import('../../models/textVSA/smalltalk.mjs')
+    const unsureMod=wrapReasoningModule({async reply(){return {action:'reply',calls:[{type:'tool.reason-assert',args:{}}],margins:{op:0.05}}}},{sure:0.12})
+    assert.equal((await unsureMod.reply({})).action,'pass')
+    const sureMod=wrapReasoningModule({async reply(){return {action:'reply',calls:[{type:'tool.reason-assert',args:{}}],margins:{op:0.20}}}},{sure:0.12})
+    assert.equal((await sureMod.reply({})).action,'reply')
+    assert.equal((await sureMod.reply({})).calls[0].origin,'reasoning')
+
+    // (e) Astra Point 2: two consecutive distinct frame-set facts in one turn are BOTH saved without duplicate history IDs
+    const rAna=mkReading('I am Ana. I live in Porto.')
+    const anaLit=litWire('literal.Ana','Ana')
+    const portoLit=litWire('literal.Porto','Porto')
+    stepWires=[anaLit,portoLit]
+    stepCalls=[
+      {type:'tool.frame-set',args:{subject:'party.user',field:'field.name',value:'literal.Ana'}},
+      {type:'tool.frame-set',args:{subject:'party.user',field:'field.city',value:'literal.Porto'}},
+      {type:'tool.dialog-say',args:{act:'act.greeting',topic:'topic.other',tone:'tone.neutral',move:'move.none',kind:'kind.none'}}
+    ]
+    const rTwo=await dialogReply(rt,sParis,rAna,{session:{...sParis,index:sParis.index+2},calls:[],receipts:[],observations:[],changed:false,response:'Noted.'},{calls:[],receipts:[],observations:[],events:[]},'Noted.')
+    const {view:wView}=await import('../../wireVMTools/profiling/facts.mjs')
+    const fMap=wView(rTwo.session.world).facts
+    assert.equal(fMap.get(JSON.stringify(['user','name']))?.value,'Ana')
+    assert.equal(fMap.get(JSON.stringify(['user','city']))?.value,'Porto')
+    // Next request must encode cleanly with zero duplicate past.* wire IDs
+    request(active,rTwo.session,mkReading('Where do I live?'))
+  }finally{
+    await runtime.lib.close()
+  }
+})
+
+test('14. Opus Type F computeReasonCalc, Type B/E register wires, and Type D premise+question grouping',async()=>{
+  const {computeReasonCalc}=await import('../../wireVMTools/misc/reasoning/index.mjs')
+  const {talkStateWires}=await import('../../models/textVSA/smalltalk.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+
+  // Typed calculation & comparison tool (Opus Type F)
+  assert.equal(computeReasonCalc('add','17','25').text,'42')
+  assert.equal(computeReasonCalc('sub','100','37').text,'63')
+  assert.equal(computeReasonCalc('mul','6','7').text,'42')
+  assert.equal(computeReasonCalc('div','15','4').text,'3.75')
+  assert.equal(computeReasonCalc('div','10','0').ok,false)
+  assert.equal(computeReasonCalc('compare','12','20').relation,'less')
+  assert.equal(computeReasonCalc('compare','20','12').relation,'greater')
+  assert.equal(computeReasonCalc('compare','5','5').relation,'equal')
+  assert.equal(computeReasonCalc('time_diff','9:30 am','2:15 pm').text,'4 hours 45 minutes')
+  assert.equal(computeReasonCalc('time_diff','14:00','15:30').value,90)
+
+  // Callable conversational register wires (Opus Type B & E)
+  const ws={
+    world:{...emptyWorld(),reason:{...emptyReasonState(),lastSubject:'Hypatia'}},
+    index:4,
+    talk:{},
+    knowledgeFocus:{term:'Spain',source:'knowledge.places',field:'kb.capital',direction:'direction.out'}
+  }
+  const sw=talkStateWires(ws,'nothing',labels)
+  const ctx=sw.find(w=>w.type==='talk.state')
+  assert.ok(ctx.slots.some(s=>s[0]==='lastKbField'&&s[2]==='kb.capital'))
+  assert.ok(ctx.slots.some(s=>s[0]==='lastKbSource'&&s[2]==='knowledge.places'))
+  const kfReg=sw.find(w=>w.id==='register.kf.term')
+  const rsReg=sw.find(w=>w.id==='register.reason.subject')
+  assert.ok(kfReg&&kfReg.slots.some(s=>s[0]==='text'&&s[2]==='Spain'))
+  assert.ok(rsReg&&rsReg.slots.some(s=>s[0]==='text'&&s[2]==='Hypatia'))
+
+  // Premise + question sharing nominal terms stays together; imperative command + question splits (Opus Type D)
+  const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+  const syl='All men are mortal. Socrate is a man. Is Socrate a mortal?'
+  assert.equal(messageReading(syl,chunker.read(syl)).length,1)
+  const imp='Add a blue box called Leo. Is Leo connected to Fog?'
+  assert.equal(messageReading(imp,chunker.read(imp)).length,2)
+})
+
+test('15. 3-tier grounding bridge (world.journal > VM knowledge > commonsense) and ungrounded unknown',async()=>{
+  const {journalToFacts,knowledgeWiresToFacts,solveReasonQuery}=await import('../../wireVMTools/misc/reasoning/index.mjs')
+  const {wire,str,ref,atom}=await import('../../wireVMTools/common/wires.mjs')
+  // Tier 3: active positive visitor journal fact (correction overrides earlier city)
+  const world={
+    ...emptyWorld(),
+    journal:[
+      {subject:'user',category:'person',field:'city',value:'Lyon',turn:0,speaker:'user',positive:true},
+      {subject:'user',category:'person',field:'city',value:'Paris',turn:2,speaker:'user',positive:true}
+    ]
+  }
+  const jFacts=journalToFacts(world,cs)
+  assert.ok(jFacts.some(f=>f.subject==='user'&&f.rel==='at_loc'&&f.object==='paris'&&f.tier===3))
+  assert.ok(!jFacts.some(f=>f.object==='lyon'),'latest correction overrides earlier city')
+  // Tier 2: VM knowledge fact (Paris -> France)
+  const kbWires=[wire('fact.t1.1','knowledge.fact',ref('batch','batch.t1'),str('source','natural-earth 5.1.2'),str('subject','Paris'),str('relation','at_loc'),str('value','France'),atom('partial','false'))]
+  const kFacts=knowledgeWiresToFacts(kbWires,cs)
+  assert.ok(kFacts.some(f=>f.subject==='paris'&&f.rel==='at_loc'&&f.object==='france'))
+  // Cross-tier multi-hop: user at_loc Paris (journal T3) + Paris at_loc France (knowledge T2) => yes!
+  const hit=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.at_loc',subject:'user',object:'France'},{cs,knowledgeFacts:[...jFacts,...kFacts]})
+  assert.equal(hit.verdict,'yes')
+  // Ungrounded across all 3 tiers => unknown
+  const miss=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.at_loc',subject:'Zorgon',object:'Mars'},{cs,knowledgeFacts:[...jFacts,...kFacts]})
+  assert.equal(miss.verdict,'unknown')
+})

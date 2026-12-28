@@ -21,26 +21,35 @@ export {requestScope}
 // One change, whatever node it is made on.
 const changeOf=(op,a)=>[op,a.property??a.direction??'',folded(a.value??'')].join(' ')
 const changing=['delete','remove','rename','set','scale','shift','at','move','stretch','dimensions','copy','place','swap']
+const edgeEdit=['redirect','reconnect','reverse']
 function guard(c,scene,op,a,context){
   // A new name, or a label, which is a name too: only what is said to stay is kept from it. Under "not" and
   // "instead of" the thing named is the wrong name: "label it Shutters instead of Morning Special".
   const naming=op==='rename'||op==='set'&&a.property==='label'
-  const ids=op==='arrow'?[a.from,a.to]:changing.includes(op)?[a.target,...(op==='swap'?[a.other]:[])]:[]
+  const edge=edgeEdit.includes(op)?scene.objects.find(o=>o.id===a.edge&&o.kind==='edge'):undefined
+  const ids=op==='arrow'?[a.from,a.to]:
+    op==='redirect'?[a.to,...(edge?[edge.end]:[])]:
+    op==='reconnect'?[a.start,...(edge?[edge.start]:[])]:
+    op==='reverse'?[...(edge?[edge.start,edge.end]:[])]:
+    changing.includes(op)?[a.target,...(op==='swap'?[a.other]:[])]:[]
   if(ids.length){
-    const barred=outOfReach(context,scene)
+    const barred=outOfReach(context,scene,op==='delete'||op==='remove'||edgeEdit.includes(op))
     for(const id of ids){
       const entry=barred.get(id)
-      if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
+      if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow'&&op!=='redirect'&&op!=='reconnect')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,lookup.focus))continue
       // "Make all of them gold, except Kiln, which is blue", "Keep Mill but make it a document": what is left out is
       // left out of what the others get. Another change that the message then asks for it, by a word that points
       // back or after the others got theirs, is no part of the exception. 311 written messages were refused so.
-      if((entry.how==='excepted'||entry.how==='kept')&&!removal&&op!=='arrow'&&(pointsBack(context,lookup.focus)||
+      if((entry.how==='excepted'||entry.how==='kept')&&!removal&&op!=='arrow'&&!edgeEdit.includes(op)&&(pointsBack(context,lookup.focus)||
         context.changes?.length&&!context.changes.includes(changeOf(op,a))))continue
       // An arrow is refused for an end that the message leaves out, "but not to Queue". A negated verb beside
       // an arrow is mostly a correction of its direction: "Not Knife -> Weave, the other way round".
       if(op==='arrow'&&entry.how!=='excepted'&&entry.how!=='end'||entry.how==='spared'&&!(removal&&entry.removes))continue
+      // For redirect/reconnect/reverse, an excepted/kept node cannot be touched unless it was specifically named as the old edge endpoint in the same clause.
+      if(edgeEdit.includes(op)&&entry.how==='spared')continue
+      if(edgeEdit.includes(op)&&entry.how==='end'&&id!==a.to&&id!==a.start)continue
       throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
     }
   }
@@ -161,8 +170,8 @@ function resolved(c,scene,op,a,context,ofRow){
       return {...a,...result.resolved}
     }
   }
-  if(rules.name&&(op==='node'||op==='rename'||op==='set'&&a.property==='label')){
-    const result=wholeName(c,scene,a,context)
+  if(rules.name&&(op==='node'||op==='rename'||op==='group'||op==='set'&&a.property==='label')){
+    const result=wholeName(c,scene,a,context,op==='group')
     if(result){
       context.notes.push(result)
       return {...a,[op==='set'?'value':'name']:result.resolved.name}

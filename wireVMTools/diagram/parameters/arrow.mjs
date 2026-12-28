@@ -1,6 +1,7 @@
 // Only a pair supplied by the policy can be oriented. In the special case
 // of a duplicated endpoint, consult its successful lookups from this turn.
 import book from './book.mjs'
+import register from '../register-book.mjs'
 import lookup from '../lookup-book.mjs'
 import {field,note,objectMentions,occurrences,question,requestScope,together,unit} from './scope.mjs'
 import {pairDirection} from './direction.mjs'
@@ -66,10 +67,20 @@ export function arrowParameters(scene,a,context,foreign){
       continue
     }
     const relation=p.kind==='marker'&&field(book.endRole,p.key),subject=p.kind==='verb'&&field(book.endSubject,p.key)
-    if(!relation&&!subject)continue
+    const dirVerb=!subject&&p.kind==='verb'&&(field(book.directSubject,p.key)||field(book.endDependency,p.key))
+    if(!relation&&!subject&&!dirVerb)continue
     // One group: of a list, "to Kiln, Glaze and Oven", each member may be the end of another arrow.
     const [end,...list]=relation?p.chunk.ties:p.chunk.under.filter(c=>c.role==='subject')
-    if(!list.length)for(const {id,span} of anchors)if(span.some(q=>unit(q)===end))orient(p,id,relation||subject)
+    if(relation||subject){
+      if(!list.length)for(const {id,span} of anchors)if(span.some(q=>unit(q)===end))orient(p,id,relation||subject)
+    }else if(end&&!list.length){
+      // "Have Hub feed both of them": Hub is the unique subject of the directed verb, and its complement is a group
+      // pronoun ("both"/"them") or the other anchor — never an unrelated verb like "Reservoir needs somewhere to go".
+      const comp=p.chunk.under.filter(c=>c.role==='complement')
+      const refersToOther=comp.some(c=>Object.hasOwn(register.group,c.key)||anchors.some(m=>m.span.some(q=>unit(q)===c&&!m.span.some(w=>unit(w)===end))))
+      const subjIds=[...new Set(anchors.filter(m=>m.span.some(q=>unit(q)===end)).map(m=>m.id))]
+      if(subjIds.length===1&&refersToOther)orient(p,subjIds[0],dirVerb)
+    }
   }
   // A marker on a different pair in a coordinated command is not evidence.
   // Prefer the smallest segment containing both anchors and that relation.

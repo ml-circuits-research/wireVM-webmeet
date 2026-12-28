@@ -206,7 +206,7 @@ test('VM forbids drawing requests from modules and forbids draw-sketch at start 
   }finally{await close()}
 })
 
-test('smallTalk module: start closes only on sure direct answer to its own preceding ask question, never on drawing requests',async()=>{
+test('smallTalk module: start/startPart always pass so textVSA runs first; dialogReply handles delegated turns and never overrides drawing requests',async()=>{
   const {runtime,close}=await openTestRuntime()
   try{
     const config=await talkMenu(sampleLabels,sampleAxes)
@@ -226,14 +226,22 @@ test('smallTalk module: start closes only on sure direct answer to its own prece
     const st=makeStub(cityAnswer,sureMargins)
     const askedSession={...start(initial([])),index:2,talk:{lastMove:'ask',lastField:'city',lastQuestion:'Where do you live?',askedTurn:2,sinceDraw:1}}
 
-    // 1. Bare answer "Bristol." right after smallTalk asked city -> CLOSES at start
+    // 1. Bare answer "Bristol." right after smallTalk asked city -> textVSA runs first, delegates via ack, smallTalk handles at reply
     let policyCalled=false
-    const mClose={async run(){policyCalled=true;throw Error('must not run')}}
+    const mClose={async run(rt,state){policyCalled=true;return {session:{...state,index:state.index+2},calls:[],receipts:[],observations:[],changed:false,response:'Noted.',presentation:{text:'Noted.',sources:[],citations:[],knowledge:false},decisions:1}}}
     installCircuits(mClose)
     const resClose=await mClose.run({...runtime,dialog:[st]},askedSession,makeReading('Bristol'))
-    assert.equal(policyCalled,false)
-    assert.equal(resClose.closedBy,'smallTalk')
+    assert.equal(policyCalled,true)
+    assert.equal(resClose.closedBy,undefined)
+    assert.equal(resClose.smallTalk?.action,'reply')
+    assert.equal(resClose.smallTalk?.replaced,true)
     assert.equal(worldView(resClose.session.world).facts.get(JSON.stringify(['user','city']))?.value,'Bristol')
+
+    // Verify start() and startPart() always pass on both bare and mixed inputs
+    const startCheck=await st.start({reading:makeReading('Bristol'),chunks:[],world:askedSession.world,talk:askedSession.talk,index:2})
+    assert.equal(startCheck.action,'pass')
+    const startPartCheck=await st.startPart({reading:makeReading('Bristol'),chunks:[],world:askedSession.world,talk:askedSession.talk,index:2})
+    assert.equal(startPartCheck.action,'pass')
 
     // 2. Mixed with imperative drawing request "Bristol and make River blue" -> MUST NOT close
     const mixedReading=makeReading('Bristol and make River blue',[

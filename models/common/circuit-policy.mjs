@@ -4,7 +4,8 @@
 import {syntaxCircuits} from './circuits.mjs'
 import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
-import {activeModules,dialogStart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
+import {activeModules,dialogStart,dialogStartPart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
+import {changeState} from '../../wireVMTools/common/state.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
@@ -73,9 +74,10 @@ export function assembleCircuits(before,steps,links){
   // There may be several exchanges in the transcript. Never append an
   // artificial exchange or an inferred visitor reply after composition.
   const circuits=steps.map(({calls,decisions,observations,receipts,response,error,partial,interrupted,
-      replySyntax,interviewQuestion,session,presentation},i)=>({
+      replySyntax,interviewQuestion,session,presentation,origin,closedBy},i)=>({
     index:i+1,calls,decisions,observations,receipts,response,error,partial,interrupted,
-    replySyntax,interviewQuestion,turn:session.index/2,presentation}))
+    replySyntax,interviewQuestion,turn:session.index/2,presentation,
+    ...(origin?{origin}:{}),...(closedBy?{closedBy}:{})}))
   return {...trace,session,circuits,links,changed,presentation,reply:spoken?.reply,
     ...(ok?{}:{error:text||'All circuits failed'}),
     ...(consent.length?{consent:{type:consent.every(r=>r.consent.type==='bulk-delete')?'bulk-delete':'unknown',targets}}:{}),
@@ -132,17 +134,46 @@ export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
-  model.run=async(runtime,state,reading,text)=>withDialog(runtime,state,reading,async current=>withNoted(withUntouched(runtime,current,reading,await parted(runtime,current,reading,text))))
-  async function parted(runtime,state,reading,text){
+  model.run=async(runtime,state,reading,text)=>{
+    if(!activeModules(runtime).length){
+      return withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text)))
+    }
+    const {parts}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
+    if(parts.length<=1){
+      return withDialog(runtime,state,reading,async current=>withNoted(withUntouched(runtime,current,reading,plain(await run(runtime,current,reading,text)))))
+    }
+    const whole=withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text,{useDialogParts:false})))
+    const prior=whole?.presentation?.text??whole?.response
+    const out=await dialogReply(runtime,state,reading,whole,{calls:[],receipts:[],observations:[],events:[]},prior)
+    if(out===whole)return whole
+    return {
+      ...out,
+      ...(whole?.presentation&&out.dialogSpoke?{presentation:{...basePresentation(whole),text:out.response}}:{})
+    }
+  }
+  function basePresentation(whole){return whole.presentation}
+  async function parted(runtime,state,reading,text,{useDialogParts=false}={}){
     const {parts,original}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1)return plain(await run(runtime,state,reading,text))
     const steps=[]
+    const partReadings=[]
     // namedGroups: the nodes named together so far, those of the message before first (common/register.mjs).
     let current={...state,namedGroups:[state.mentions??[]]}
-    for(const part of parts){
+    for(const [pi,part] of parts.entries()){
       // Keep the full, already formalized message available to a selected
       // tool. Only the current part supplies argument pointers to the model.
       const input=Object.assign([],part,{completeReading:reading})
+      partReadings.push(input)
+      if(useDialogParts){
+        const ps=await dialogStartPart(runtime,current,input,{partIndex:pi,partCount:parts.length,scene:current.scene??state.scene})
+        if(ps.closed){
+          steps.push(ps.result)
+          runtime.progress?.({part:steps.length,of:parts.length,result:ps.result})
+          current=ps.session
+          continue
+        }
+        current=ps.session
+      }
       // The later parts know where the message began: the interview takes one turn a message.
       const result=await run(runtime,steps.length?{...current,messageIndex:state.index}:current,input)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
@@ -153,9 +184,23 @@ export function installCircuits(model,project=syntaxCircuits){
       if(!result.error&&!result.cancelled)current=result.session
     }
     const whole=assembleCircuits(state,steps,original.map(p=>p.joins))
+    whole.partReadings=partReadings
     // Where every part failed the session is the one before the message, untouched.
     if(whole.session&&whole.session!==state){
       const {messageIndex,namedGroups,...session}=whole.session
+      // Keep the ordered union of nodes mentioned across all parts of this message so a later remark
+      // ("Make Engineer a circle. Manager stays as is.") never drops the pair for a follow-up "the other".
+      if(session.scene?.objects){
+        const alive=new Set(session.scene.objects.filter(o=>o.kind==='node').map(o=>o.id))
+        const union=[...new Set((namedGroups?.slice(1)??[]).flat())].filter(id=>alive.has(id))
+        if(union.length>(session.mentions?.length??0))session.mentions=union
+        // A non-editing trailing part should not steal focus away from the node edited earlier in the same message.
+        const lastChanged=steps.findLast(r=>!r.error&&!r.cancelled&&r.changed)
+        if(lastChanged&&lastChanged!==steps.findLast(r=>!r.error&&!r.cancelled)&&lastChanged.session?.focus&&alive.has(lastChanged.session.focus)){
+          session.focus=lastChanged.session.focus
+          if(session.current)session.current=changeState(runtime.host,session.current,'document',{scene:session.scene,focus:session.focus,pending:session.pending})
+        }
+      }
       whole.session=session
     }
     return whole

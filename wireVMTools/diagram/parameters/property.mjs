@@ -55,6 +55,33 @@ export function propertyParameters(c,scene,a,context){
   const used=options.flatMap(o=>o.parts)
   if(options.some(o=>o.value!==chosen.value||o.property!==chosen.property))
     return keep('multiple property values')
+  if(!chosen&&!hint&&c.conversationRegister){
+    const singleCues=new Set(['same','too','also','ditto','likewise','match','repeat'])
+    const pairCues=new Set(['as well','that colour','that color','that shape','that size','do that','same deal','same thing','same treatment','same colour','same color','same shape','same size'])
+    const words=(scope.available??[]).filter(p=>!p.literal&&!p.symbol)
+    const cueParts=[]
+    for(let i=0;i<words.length;i++){
+      const p=words[i],q=words[i+1]
+      if(q&&q.sentence===p.sentence&&q.index===p.index+1&&pairCues.has(p.key+' '+q.key)){cueParts.push(p,q);i++}
+      else if(singleCues.has(p.key))cueParts.push(p)
+    }
+    const hintWord=singleCues.has(key)||pairCues.has(key)
+    if(cueParts.length||hintWord){
+      const prev=context.lastSet
+      if(!prev)throw question(note('property',a,scope,'ask',undefined,cueParts,'no prior property change to repeat'),
+        'I am not sure what property change to repeat.')
+      const compatible=item.kind==='edge'?['colour','style'].includes(prev.property):['colour','background','shape','size'].includes(prev.property)
+      if(compatible){
+        const surfaceCue=words.map(p=>p.key).find(k=>['shape','size','style','colour','color','background','fill'].includes(k))
+        const surfaceProp=surfaceCue==='color'?'colour':surfaceCue==='fill'?'background':surfaceCue
+        const sameSurface=!surfaceProp||surfaceProp===prev.property||surfaceProp==='colour'&&prev.property==='background'||surfaceProp==='background'&&prev.property==='colour'
+        if(sameSurface){
+          const prop=surfaceProp&&['colour','background'].includes(surfaceProp)&&['colour','background'].includes(prev.property)&&item.kind!=='edge'?surfaceProp:prev.property
+          return note('property',a,scope,'rule',{property:prop,value:prev.value},cueParts,'inherited property and value from previous set')
+        }
+      }
+    }
+  }
   if(!chosen&&scope.parts.some(p=>p.key===key&&scope.used.has(p.index)))return keep('value already used')
   if(!chosen&&(!hint||scope.labels.size&&[...scope.labels].some(p=>p.key===key)))return keep('no independent value')
   const {property:kind,value}=chosen??hint

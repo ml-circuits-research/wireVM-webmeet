@@ -74,8 +74,19 @@ test('tool.dialog-say contract reads closed catalogues and talkMenu matches cont
   assert.throws(()=>contract.validate({act:'act.sympathy',topic:'topic.work',tone:'tone.low',move:'move.none',kind:'kind.thing'}),/Invalid dialog-say about/)
 
   const config=await talkMenu(sampleLabels,sampleAxes)
-  assert.deepEqual(config.ops,[null,'tool.frame-set','tool.profile-infer','tool.draw-sketch','tool.dialog-say'])
-  assert.deepEqual(config.slots,[[],['subject','field','value'],['axis','score'],['subject'],['act','topic','tone','move','field','kind','about']])
+  assert.equal(config.limit,12)
+  assert.deepEqual(config.ops,[
+    null,'tool.frame-set','tool.frame-lookup','tool.frame-confirm','tool.profile-infer','tool.draw-sketch','tool.dialog-say',
+    'tool.reason-assert','tool.reason-scope','tool.reason-kb','tool.reason-query','tool.reason-render','tool.reason-calc',
+    'tool.knowledge-find','tool.knowledge-get'
+  ])
+  assert.deepEqual(config.slots,[
+    [],['subject','field','value'],['subject','field'],['subject','field','value'],['axis','score'],['subject'],['act','topic','tone','move','field','kind','about'],
+    ['rel','polarity','weight','subject','object'],['mode','agent','anchor'],['domain','subject','rel'],
+    ['op','rel','subject','object'],['format','verdict','focus'],['op','a','b'],
+    ['query','source'],['batch','field','direction']
+  ])
+  assert.ok(config.public.some(w=>w.id==='party.assistant'&&w.type==='dialog.subject'))
   assert.equal(config.talk,true)
   assert.equal(config.labels.kind.length,12)
 })

@@ -1,6 +1,6 @@
 // A schema-bound interface over the editor transaction. No data writer or dialogue
 // history of its own. The only extra state is the current, validated call prefix.
-import {get,all,wire,ref,atom,serialize,represent} from '../common/wires.mjs'
+import {get,all,wire,ref,atom,str,serialize,represent} from '../common/wires.mjs'
 import {prompt} from '../common/prompt.mjs'
 import {identity,conclude} from './identity.mjs'
 import {begin} from '../common/vm.mjs'
@@ -8,6 +8,7 @@ import {activeMemory} from '../common/state.mjs'
 import {checkDeclaredEffect} from '../common/tool-contract.mjs'
 import {validateWire} from '../common/sop-world-instance.mjs'
 import {constantFeatures} from '../../models/common/encoder.mjs'
+import reportBook from './report-book.mjs'
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
 const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))
@@ -185,8 +186,12 @@ export function bindEditor(c,lib,s,vm){
       validateWire(lib.profile,call,mem)
       let results
       if(type==='tool.knowledge-find'){
-        literal(args.query)
-        const found=await lib.library.find(call,vm.inputs,undefined,compose)
+        const termText=literal(args.query)
+        let findInputs=vm.inputs
+        if(c.conversationRegister&&s?.knowledgeFocus?.term&&reportBook.knowledgeRef.includes(termText)&&!s.scene.objects.some(o=>fold(o.label)===termText)){
+          findInputs=vm.inputs.map(w=>w.id===args.query?wire(w.id,w.type,...w.slots.map(([k,t,v])=>k==='text'?str('text',s.knowledgeFocus.term):[k,t,v])):w)
+        }
+        const found=await lib.library.find(call,findInputs,undefined,compose)
         need(!aborted,'Transaction was cancelled')
         snapshots.set(found.results[0].id,found.snapshot)
         results=found.results
@@ -297,7 +302,13 @@ export function bindEditor(c,lib,s,vm){
     // proof IDs for each answer, even with interleaved and reversed reads.
     const lines=published.map(w=>w.type==='knowledge.answer'||w.type==='draw.result'?get(w,'text'):empty.get(w.id)).filter(Boolean)
     if(edited&&result.response&&!published.some(w=>w.type==='draw.result'))lines.unshift(result.response)
-    return {...result,knowledgeReads:{unfinished,empty},response:lines.join('\n')}
+    const lastBatch=published.findLast(w=>w.type==='knowledge.batch'&&(get(w,'matched')||get(w,'term')))
+    const lastGet=calls.findLast(w=>w.type==='tool.knowledge-get')
+    const knowledgeFocus=lastBatch
+      ?{term:get(lastBatch,'matched')||get(lastBatch,'term'),source:get(lastBatch,'source'),field:lastGet?get(lastGet,'field'):'',direction:lastGet?get(lastGet,'direction'):'',turn:s.index}
+      :result.session?.knowledgeFocus
+    const session=knowledgeFocus?{...result.session,knowledgeFocus}:result.session
+    return {...result,session,knowledgeReads:{unfinished,empty},response:lines.join('\n')}
   }
   function savepoint(){
     need(!busy&&!aborted,'Inactive request')

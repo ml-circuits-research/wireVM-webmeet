@@ -4,12 +4,37 @@
 // No module sees raw message words outside syntactic-chunk readings, the drawing scene, runtime, or another module.
 import {request} from './inference.mjs'
 import {groupsOf} from './chunks.mjs'
-import {get} from './wires.mjs'
+import {get,wire,ref,str} from './wires.mjs'
 import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
+import reportBook from '../profiling/report-book.mjs'
+
+function partMentionsBoardNode(reading,scene){
+  const objs=scene?.objects??[]
+  if(!Array.isArray(objs)||!objs.length||!Array.isArray(reading)||!reading.length)return false
+  const labels=new Set(objs.map(o=>lower(o?.label??o?.name??'')).filter(Boolean))
+  if(!labels.size)return false
+  for(const rows of reading){
+    const list=Array.isArray(rows?.chunks)?rows.chunks:(rows?.sourceOrder?.length?groupsOf(rows):[])
+    for(const c of list){
+      if(c?.kind!=='nominal')continue
+      const txt=lower(c.value??c.head??'')
+      if(txt&&labels.has(txt))return true
+    }
+    for(const o of (rows?.sourceOrder??[])){
+      const v=lower(o?.value??'')
+      if(v&&labels.has(v))return true
+    }
+  }
+  return false
+}
 
 const PREPARE_OPS=new Set(['tool.frame-set','tool.profile-infer'])
-const REPLY_OPS=new Set(['tool.frame-set','tool.profile-infer','tool.draw-sketch'])
+const CLOSE_OPS=new Set(['tool.frame-set','tool.frame-lookup','tool.frame-confirm','tool.profile-infer','tool.knowledge-find','tool.knowledge-get'])
+const REPLY_OPS=new Set(['tool.frame-set','tool.frame-lookup','tool.frame-confirm','tool.profile-infer','tool.draw-sketch','tool.knowledge-find','tool.knowledge-get'])
+const REASON_OPS=new Set(['tool.reason-assert','tool.reason-scope','tool.reason-kb','tool.reason-query','tool.reason-render','tool.reason-calc'])
+const isReasonCall=c=>Boolean(c&&REASON_OPS.has(c.type))
+const isKnowledgeCall=c=>Boolean(c&&(c.type==='tool.knowledge-find'||c.type==='tool.knowledge-get'))
 const CHUNKER_HOST=Object.freeze({
   sourceOrder:true,nominalSpans:true,adjacentValues:true,saidValues:true,literalParts:true,valueOrder:'text',syntacticChunker:true
 })
@@ -43,7 +68,7 @@ export function activeModules(runtime){
 }
 
 function readChunks(reading){
-  return Array.isArray(reading)?reading.map(rows=>groupsOf(rows)):[]
+  return Array.isArray(reading)?reading.map(rows=>Array.isArray(rows)?groupsOf(rows):[]):[]
 }
 
 function buildContext(state,reading,chunks,extra){
@@ -54,6 +79,7 @@ function buildContext(state,reading,chunks,extra){
     talk:state?.talk??{},
     index:state?.index??0,
     interview:state?.interviewView??null,
+    knowledgeFocus:state?.knowledgeFocus??null,
     pending:Boolean(state?.pending||state?.world?.waiting?.length),
     ...extra
   }
@@ -87,7 +113,7 @@ function resolveLiteral(inputWires,id){
 
 function factExists(session,subjectId,fieldId,val){
   const fieldName=fieldId.startsWith('field.')?fieldId.slice(6):fieldId
-  const subjectKey=subjectId==='party.user'?'user':subjectId
+  const subjectKey=subjectId.startsWith('party.')?subjectId.slice(6):subjectId
   const old=worldView(session?.world??emptyWorld()).facts.get(JSON.stringify([subjectKey,fieldName]))
   return {old,same:Boolean(old?.positive&&val!=null&&lower(old.value)===lower(val))}
 }
@@ -118,25 +144,159 @@ function mergePrepared(base,next){
 
 async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=false,stage='start',turnIndex}={}){
   if(!Array.isArray(proposed)||!proposed.length){
-    return {session,calls:[],receipts:[],observations:[],changed:false,sketchResponse:''}
+    return {session,calls:[],receipts:[],observations:[],changed:false,sketchResponse:'',toolResponse:'',knowledgeFocus:null}
   }
-  const allowed=allowSketch?REPLY_OPS:PREPARE_OPS
+  const allowed=stage==='reply'?REPLY_OPS:stage==='close'?CLOSE_OPS:PREPARE_OPS
   for(const call of proposed){
-    if(!call||!allowed.has(call.type)){
+    if(!call||!allowed.has(call.type)||(call.type==='tool.draw-sketch'&&!allowSketch)){
       throw Error('Dialogue module '+origin+' is not allowed to call '+String(call?.type)+' at '+stage)
     }
   }
   const execRuntime=reading?.fromChunker?{...runtime,host:{...runtime.host,...CHUNKER_HOST}}:runtime
-  let current=session,changed=false,sketchResponse=''
+  let current=session,changed=false,sketchResponse='',toolResponse='',knowledgeFocus=null,didFinish=false
   const calls=[],receipts=[],observations=[]
   const seenFacts=new Set()
   const baseIndex=turnIndex??(session?.index??0)
+  const confirmStatuses=[]
+  const multiConfirm=proposed.length>=2&&proposed.every(c=>c.type==='tool.frame-confirm')
+  const keepTurnHistory=(prev,next)=>{
+    if(didFinish&&prev.interviewHistory!==undefined)return {...next,interviewHistory:prev.interviewHistory}
+    didFinish=true
+    return next
+  }
+  // Execute real tool.knowledge-find / tool.knowledge-get pairs inside one validated VM transaction.
+  if(proposed.some(isKnowledgeCall)){
+    const runState=current.index===baseIndex?current:{...current,index:baseIndex,
+      ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
+    const tx=request(execRuntime,runState,reading)
+    let lastBatch=null,lastSource=null
+    const remaining=[]
+    for(const raw of proposed){
+      if(!isKnowledgeCall(raw)){remaining.push(raw);continue}
+      try{
+        let mapped=raw
+        if(raw.type==='tool.knowledge-find'){
+          lastSource=raw.args?.source??null
+          await tx.step(mapped)
+          lastBatch=tx.observations.findLast(w=>w.type==='knowledge.batch')
+        }else if(raw.type==='tool.knowledge-get'){
+          const batchId=lastBatch?.id??raw.args?.batch
+          mapped={type:'tool.knowledge-get',args:{batch:batchId,field:raw.args?.field,direction:raw.args?.direction}}
+          await tx.step(mapped)
+          if(lastBatch){
+            knowledgeFocus={
+              term:get(lastBatch,'matched')||get(lastBatch,'term')||'',
+              source:lastSource??get(lastBatch,'source'),
+              field:raw.args?.field,
+              direction:raw.args?.direction,
+              turn:baseIndex
+            }
+          }
+        }
+        calls.push({...mapped,origin})
+      }catch(e){
+        observations.push(...tx.observations)
+        return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus}
+      }
+    }
+    const res=tx.finish()
+    if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    if(res.observations?.length)observations.push(...res.observations)
+    if(!res.error&&res.session){
+      const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
+      const next=res.session.index===targetIndex?res.session:{
+        ...res.session,
+        index:targetIndex,
+        ...(res.session.current?{current:res.session.current.replace('clock',[clock({...res.session,index:targetIndex})])}:{})
+      }
+      current=keepTurnHistory(current,next)
+      if(knowledgeFocus)current={...current,knowledgeFocus}
+      if(res.response)toolResponse=res.response
+      else if(lastBatch&&get(lastBatch,'total')==='0'){
+        const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
+        toolResponse=`I don’t know — I have nothing on record about “${term}”.`
+      }
+    }
+    proposed=remaining
+    if(!proposed.length)return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
+  }
+  if(multiConfirm){
+    const runState=current.index===baseIndex?current:{...current,index:baseIndex,
+      ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
+    const tx=request(execRuntime,runState,reading)
+    let res,lastFinding=null
+    try{
+      for(const raw of proposed){
+        const {skip,mapped}=prepareCall(current,raw,tx.inputWires)
+        if(skip)continue
+        await tx.step(mapped)
+        const finding=tx.observations.findLast(w=>w.type==='dialog.finding')
+        if(!finding)throw Error('Missing dialog.finding from '+mapped.type)
+        lastFinding=finding
+        const status=get(finding,'status')
+        calls.push({...mapped,origin})
+        confirmStatuses.push(status)
+        if(status==='no')break
+      }
+      if(lastFinding)await tx.step({type:'tool.dialog-report',args:{finding:lastFinding.id}})
+      res=tx.finish()
+    }catch(e){
+      res={error:e.message,observations:tx.observations,receipts:[]}
+    }
+    if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    if(res.observations?.length)observations.push(...res.observations)
+    if(!res.error&&res.session){
+      const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
+      const next=res.session.index===targetIndex?res.session:{
+        ...res.session,
+        index:targetIndex,
+        ...(res.session.current?{current:res.session.current.replace('clock',[clock({...res.session,index:targetIndex})])}:{})
+      }
+      current=keepTurnHistory(current,next)
+      if(res.response)toolResponse=res.response
+    }
+    if(confirmStatuses.length){
+      if(confirmStatuses.some(s=>s==='no'))toolResponse=reportBook.report.no
+      else if(confirmStatuses.length===proposed.length&&confirmStatuses.every(s=>s==='yes'))toolResponse=reportBook.report.yes
+      else toolResponse=reportBook.report.unknown
+    }
+    return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
+  }
   for(const raw of proposed){
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
       ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
     const tx=request(execRuntime,runState,reading)
     const {skip,mapped}=prepareCall(current,raw,tx.inputWires)
     if(skip)continue
+    if(mapped.type==='tool.frame-lookup'||mapped.type==='tool.frame-confirm'){
+      let res,status='unknown'
+      try{
+        await tx.step(mapped)
+        const finding=tx.observations.findLast(w=>w.type==='dialog.finding')
+        if(!finding)throw Error('Missing dialog.finding from '+mapped.type)
+        status=get(finding,'status')
+        await tx.step({type:'tool.dialog-report',args:{finding:finding.id}})
+        res=tx.finish()
+      }catch(e){
+        res={error:e.message,observations:tx.observations,receipts:[]}
+      }
+      const taggedCall={...mapped,origin}
+      calls.push(taggedCall)
+      if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+      if(res.observations?.length)observations.push(...res.observations)
+      if(!res.error&&res.session){
+        const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
+        const next=res.session.index===targetIndex?res.session:{
+          ...res.session,
+          index:targetIndex,
+          ...(res.session.current?{current:res.session.current.replace('clock',[clock({...res.session,index:targetIndex})])}:{})
+        }
+        current=keepTurnHistory(current,next)
+        if(res.response)toolResponse=res.response
+      }
+      if(mapped.type==='tool.frame-confirm')confirmStatuses.push(status)
+      continue
+    }
     if(mapped.type==='tool.frame-set'){
       const val=resolveLiteral(tx.inputWires,mapped.args.value)
       const fk=JSON.stringify([mapped.args.subject,mapped.args.field,lower(val)])
@@ -155,19 +315,21 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         current=mergePrepared(current,res.session)
       }else{
         const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
-        current=res.session.index===targetIndex?res.session:{
+        const next=res.session.index===targetIndex?res.session:{
           ...res.session,
           index:targetIndex,
           ...(res.session.current?{current:res.session.current.replace('clock',[clock({...res.session,index:targetIndex})])}:{})
         }
+        current=keepTurnHistory(current,next)
       }
+      if(res.response)toolResponse=res.response
       if(res.changed){
         changed=true
         if(mapped.type==='tool.draw-sketch'&&res.response)sketchResponse=res.response
       }
     }
   }
-  return {session:current,calls,receipts,observations,changed,sketchResponse}
+  return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
 }
 
 export async function dialogStart(runtime,state,reading){
@@ -178,7 +340,7 @@ export async function dialogStart(runtime,state,reading){
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
     if(typeof mod.start!=='function')continue
-    const ctx=buildContext(current,reading,chunks)
+    const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length)})
     const decision=await mod.start(ctx)
     if(!decision||decision.action==='pass'){
       if(decision?.talk)current={...current,talk:decision.talk}
@@ -195,22 +357,29 @@ export async function dialogStart(runtime,state,reading){
       continue
     }
     if(decision.action==='close'){
-      if(typeof decision.reply!=='string'||!decision.reply.trim()){
+      const proposed=decision.calls??[]
+      const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
+      const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
+      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0})
+      const finalReply=decision.useToolReply&&ran.toolResponse?ran.toolResponse:decision.reply
+      if(typeof finalReply!=='string'||!finalReply.trim()){
+        if(decision.useToolReply)continue
         throw Error('Dialogue module '+mod.name+' closed without a reply')
       }
-      const ran=await runCalls(runtime,current,reading,decision.calls??[],mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0})
       const nextIndex=(state?.index??0)+2
       let closedSession=ran.session.index===nextIndex?ran.session:{
         ...ran.session,
         index:nextIndex,
         ...(ran.session.current?{current:ran.session.current.replace('clock',[clock({...ran.session,index:nextIndex})])}:{})
       }
+      if(decision.world)closedSession={...closedSession,world:decision.world}
       if(decision.talk)closedSession={...closedSession,talk:decision.talk}
-      calls.push(...ran.calls)
+      if(ran.knowledgeFocus)closedSession={...closedSession,knowledgeFocus:ran.knowledgeFocus}
+      calls.push(...reasonProposed,...ran.calls)
       receipts.push(...ran.receipts)
       observations.push(...ran.observations)
-      const entry={module:mod.name,origin:mod.name,stage:'start',action:'close',calls:ran.calls,receipts:ran.receipts,reply:decision.reply,
-        ...(decision.say?{say:decision.say}:{}),...(decision.doubt?{doubt:decision.doubt}:{})}
+      const entry={module:mod.name,origin:mod.name,stage:'start',action:'close',calls:[...reasonProposed,...ran.calls],receipts:ran.receipts,reply:finalReply,
+        ...(decision.say?{say:decision.say}:{}),...(decision.verdict?{verdict:decision.verdict}:{}),...(decision.doubt?{doubt:decision.doubt}:{})}
       events.push(entry)
       const result={
         session:closedSession,
@@ -219,7 +388,7 @@ export async function dialogStart(runtime,state,reading){
         receipts,
         observations,
         changed:false,
-        response:decision.reply,
+        response:finalReply,
         origin:mod.name,
         closedBy:mod.name,
         dialog:events,
@@ -228,6 +397,69 @@ export async function dialogStart(runtime,state,reading){
       return {active:true,closed:true,session:closedSession,result,calls,receipts,observations,events}
     }
     throw Error('Invalid dialog-start action from '+mod.name+': '+String(decision.action))
+  }
+  return {active:true,closed:false,session:current,calls,receipts,observations,events}
+}
+
+export async function dialogStartPart(runtime,state,reading,meta={}){
+  const modules=activeModules(runtime)
+  if(!modules.length)return {active:false,closed:false,session:state,calls:[],receipts:[],observations:[],events:[]}
+  const chunks=readChunks(reading)
+  let current=state
+  const calls=[],receipts=[],observations=[],events=[]
+  for(const mod of modules){
+    const hook=typeof mod.startPart==='function'?mod.startPart:mod.start
+    if(typeof hook!=='function')continue
+    const ctx=buildContext(current,reading,chunks,{
+      scene:meta.scene??state?.scene??null,
+      partIndex:meta.partIndex??0,
+      partCount:meta.partCount??1,
+      mentionsBoardNode:meta.mentionsBoardNode
+    })
+    const decision=await hook(ctx)
+    if(!decision||decision.action==='pass'){
+      if(decision?.world)current={...current,world:decision.world}
+      if(decision?.talk)current={...current,talk:decision.talk}
+      if(decision?.doubt)events.push({module:mod.name,origin:mod.name,stage:'startPart',action:'pass',doubt:decision.doubt})
+      continue
+    }
+    if(decision.action==='close'){
+      const proposed=decision.calls??[]
+      const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
+      const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
+      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0})
+      const finalReply=decision.useToolReply&&ran.toolResponse?ran.toolResponse:decision.reply
+      if(typeof finalReply!=='string'||!finalReply.trim()){
+        if(decision.useToolReply)continue
+        throw Error('Dialogue module '+mod.name+' closed part without a reply')
+      }
+      let nextSession=ran.session
+      if(decision.world)nextSession={...nextSession,world:decision.world}
+      if(decision.talk)nextSession={...nextSession,talk:decision.talk}
+      if(ran.knowledgeFocus)nextSession={...nextSession,knowledgeFocus:ran.knowledgeFocus}
+      calls.push(...reasonProposed,...ran.calls)
+      receipts.push(...ran.receipts)
+      observations.push(...ran.observations)
+      const entry={module:mod.name,origin:mod.name,stage:'startPart',action:'close',calls:[...reasonProposed,...ran.calls],receipts:ran.receipts,reply:finalReply,
+        ...(decision.say?{say:decision.say}:{}),...(decision.verdict?{verdict:decision.verdict}:{}),...(decision.doubt?{doubt:decision.doubt}:{})}
+      events.push(entry)
+      const result={
+        session:nextSession,
+        decisions:0,
+        calls,
+        receipts,
+        observations,
+        changed:false,
+        response:finalReply,
+        presentation:{text:finalReply,sources:[mod.name],citations:[],knowledge:Boolean(ran.knowledgeFocus)},
+        origin:mod.name,
+        closedBy:mod.name,
+        dialog:events,
+        ...(mod.name==='smallTalk'?{smallTalk:entry}:{})
+      }
+      return {active:true,closed:true,session:nextSession,result,calls,receipts,observations,events}
+    }
+    throw Error('Invalid dialog-start-part action from '+mod.name+': '+String(decision.action))
   }
   return {active:true,closed:false,session:current,calls,receipts,observations,events}
 }
@@ -242,13 +474,17 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const startObs=started?.observations??[]
   const events=[...(started?.events??[])]
   const status=classifyOutcome(result,policyCalls)
-  const unhandledParts=Array.isArray(result.circuits)&&result.circuits.length===reading.length
+  const partReadings=Array.isArray(result.partReadings)&&result.partReadings.length===reading.length?result.partReadings:null
+  const hasCircuits=Array.isArray(result.circuits)&&result.circuits.length>0
+  const unhandledParts=hasCircuits
     ?result.circuits.flatMap((c,i)=>{
       const ps=classifyOutcome(c,c.calls)
-      return ps.nothing&&!ps.protectedReply?[{index:i+1,reading:[reading[i]],chunks:[chunks[i]],calls:c.calls??[]}]:[]
+      const pReading=partReadings?.[i]??(Array.isArray(result.partReadings)?result.partReadings[i]:null)??(result.circuits.length===reading.length?[reading[i]]:reading)
+      const pChunks=Array.isArray(pReading)&&pReading.every(Array.isArray)?pReading.map(rows=>groupsOf(rows)):chunks
+      return ps.nothing&&!ps.protectedReply?[{index:i+1,circuitIndex:i,reading:pReading,chunks:pChunks,calls:c.calls??[]}]:[]
     })
     :status.nothing&&!status.protectedReply
-      ?[{index:1,reading,chunks,calls:policyCalls}]
+      ?[{index:1,circuitIndex:0,reading,chunks,calls:policyCalls}]
       :[]
   let current=result.error?before:(result.session??before)
   const extraCalls=[],extraReceipts=[],extraObs=[]
@@ -258,10 +494,116 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   let spoke=false
   let smallTalkEntry=events.find(e=>e.module==='smallTalk')
   const turnIndex=before?.index??0
+  const updatedCircuits=hasCircuits?result.circuits.map(c=>({...c})):null
+  const handledPartIndices=new Set()
+
+  // Sequential per-part delegation: for every part that textVSA delegated (nothing && !protectedReply),
+  // run dialogue modules in order, advancing world (journal + world.reason), talk, knowledgeFocus, and scene.
+  if(unhandledParts.length>0&&hasCircuits&&result.circuits.length>1){
+    for(const part of unhandledParts){
+      for(const mod of modules){
+        if(typeof mod.reply!=='function')continue
+        const pCtx=buildContext(current,part.reading,part.chunks,{
+          mentionsBoardNode:partMentionsBoardNode(part.reading,current?.scene??before?.scene??null),
+          sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
+          turnIndex,
+          calls:[...startCalls,...policyCalls,...extraCalls],
+          policyCalls:[...part.calls],
+          receipts:[...startReceipts,...(result.receipts??[]),...extraReceipts],
+          unhandledParts:[part],
+          delegatedPart:true,
+          partIndex:part.circuitIndex,
+          partCount:result.circuits.length,
+          hasReply:Boolean(response.trim()),
+          replyState:current?.story?.reply??null,
+          outcome:'nothing',changed:false,answered:false,refused:false,nothing:true,
+          unchanged:false,question:false,error:false,protectedReply:false
+        })
+        const decision=await mod.reply(pCtx)
+        if(!decision||decision.action==='pass'){
+          if(decision?.world)current={...current,world:decision.world}
+          if(decision?.talk)current={...current,talk:decision.talk}
+          if(decision?.doubt){
+            const entry={module:mod.name,origin:mod.name,stage:'reply',part:part.index,action:'pass',doubt:decision.doubt}
+            events.push(entry)
+            if(mod.name==='smallTalk')smallTalkEntry=entry
+          }
+          continue
+        }
+        if(decision.action==='close')throw Error('Dialogue module '+mod.name+' may not close at reply')
+        if(decision.action!=='prepare'&&decision.action!=='reply'){
+          throw Error('Invalid dialog-reply action from '+mod.name+': '+String(decision.action))
+        }
+        const proposed=decision.calls??[]
+        const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
+        const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
+        const allowSketch=runtime?.host?.sketching!==false
+        const ran=await runCalls(runtime,current,part.reading,ordinaryProposed,mod.name,{
+          allowSketch,stage:'reply',turnIndex
+        })
+        current=ran.session
+        if(decision.world)current={...current,world:decision.world}
+        if(decision.talk)current={...current,talk:decision.talk}
+        if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
+        if(ran.changed)changed=true
+        const pCalls=[...reasonProposed,...ran.calls]
+        extraCalls.push(...pCalls)
+        extraReceipts.push(...ran.receipts)
+        extraObs.push(...ran.observations)
+        const wording=decision.useToolReply&&ran.toolResponse?ran.toolResponse:
+          (decision.action==='reply'&&typeof decision.reply==='string'?decision.reply.trim():'')
+        const finalPartText=ran.sketchResponse&&wording?joinLines([ran.sketchResponse,wording]):(ran.sketchResponse||wording)
+        if(finalPartText&&decision.replace){
+          updatedCircuits[part.circuitIndex]={
+            ...updatedCircuits[part.circuitIndex],
+            origin:mod.name,
+            closedBy:mod.name,
+            calls:[...part.calls,...pCalls],
+            response:finalPartText,
+            presentation:{text:finalPartText,sources:[mod.name],citations:[],knowledge:Boolean(ran.knowledgeFocus)}
+          }
+          handledPartIndices.add(part.circuitIndex)
+          replaced=true
+          spoke=true
+        }
+        const entry={
+          module:mod.name,origin:mod.name,stage:'reply',part:part.index,action:decision.action,
+          calls:pCalls,receipts:ran.receipts,replaced:Boolean(finalPartText&&decision.replace),reply:finalPartText,
+          ...(decision.say?{say:decision.say}:{}),...(decision.verdict?{verdict:decision.verdict}:{}),...(decision.doubt?{doubt:decision.doubt}:{})
+        }
+        events.push(entry)
+        if(mod.name==='smallTalk')smallTalkEntry=entry
+        if(handledPartIndices.has(part.circuitIndex))break
+      }
+    }
+    if(spoke){
+      response=joinLines(updatedCircuits.map(c=>c.response??''))
+    }
+    const allCalls=[...startCalls,...policyCalls,...extraCalls]
+    const allReceipts=[...startReceipts,...(result.receipts??[]),...extraReceipts]
+    const allObs=[...startObs,...(result.observations??[]),...extraObs]
+    return {
+      ...result,
+      circuits:updatedCircuits,
+      session:current,
+      changed,
+      calls:allCalls,
+      receipts:allReceipts,
+      observations:allObs,
+      ...(spoke?{response}:{}),
+      dialog:events,
+      dialogReplaced:replaced,
+      dialogSpoke:spoke,
+      ...(smallTalkEntry?{smallTalk:smallTalkEntry}:{})
+    }
+  }
 
   for(const mod of modules){
     if(typeof mod.reply!=='function')continue
     const ctx=buildContext(current,reading,chunks,{
+      mentionsBoardNode:partMentionsBoardNode(reading,current?.scene??before?.scene??null),
+      sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
+      turnIndex,
       calls:[...startCalls,...policyCalls,...extraCalls],
       policyCalls:[...policyCalls],
       receipts:[...startReceipts,...(result.receipts??[]),...extraReceipts],
@@ -272,6 +614,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     })
     const decision=await mod.reply(ctx)
     if(!decision||decision.action==='pass'){
+      if(decision?.world)current={...current,world:decision.world}
       if(decision?.talk)current={...current,talk:decision.talk}
       if(decision?.doubt){
         const entry={module:mod.name,origin:mod.name,stage:'reply',action:'pass',doubt:decision.doubt}
@@ -286,15 +629,24 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     if(decision.action!=='prepare'&&decision.action!=='reply'){
       throw Error('Invalid dialog-reply action from '+mod.name+': '+String(decision.action))
     }
-    const ran=await runCalls(runtime,current,reading,decision.calls??[],mod.name,{
-      allowSketch:status.nothing,stage:'reply',turnIndex
+    const proposed=decision.calls??[]
+    const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
+    const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
+    const allowSketch=status.nothing&&runtime?.host?.sketching!==false
+    const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{
+      allowSketch,stage:'reply',turnIndex
     })
-    current=decision.talk?{...ran.session,talk:decision.talk}:ran.session
+    current=ran.session
+    if(decision.world)current={...current,world:decision.world}
+    if(decision.talk)current={...current,talk:decision.talk}
+    if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
     if(ran.changed)changed=true
-    extraCalls.push(...ran.calls)
+    const modCalls=[...reasonProposed,...ran.calls]
+    extraCalls.push(...modCalls)
     extraReceipts.push(...ran.receipts)
     extraObs.push(...ran.observations)
-    const wording=decision.action==='reply'&&typeof decision.reply==='string'?decision.reply.trim():''
+    const wording=decision.useToolReply&&ran.toolResponse?ran.toolResponse:
+      (decision.action==='reply'&&typeof decision.reply==='string'?decision.reply.trim():'')
     let didReplace=false
     if(wording){
       const canReplace=Boolean(decision.replace)&&status.nothing&&!status.protectedReply&&!replaced
@@ -316,15 +668,18 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       origin:mod.name,
       stage:'reply',
       action:decision.action,
-      calls:ran.calls,
+      calls:modCalls,
       receipts:ran.receipts,
       replaced:didReplace,
       reply:wording,
       ...(decision.say?{say:decision.say}:{}),
+      ...(decision.verdict?{verdict:decision.verdict}:{}),
       ...(decision.doubt?{doubt:decision.doubt}:{})
     }
     events.push(entry)
     if(mod.name==='smallTalk')smallTalkEntry=entry
+    if(didReplace&&reasonProposed.length)break
+    if(didReplace&&decision.useToolReply)break
   }
 
   const allCalls=[...startCalls,...policyCalls,...extraCalls]

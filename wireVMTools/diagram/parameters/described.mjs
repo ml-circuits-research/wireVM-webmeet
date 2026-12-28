@@ -14,6 +14,9 @@ import register from '../register-book.mjs'
 import {objectMentions,requestScope} from './scope.mjs'
 
 const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
+const possOut=new Set(['target','destination','successor','next','child','output','recipient'])
+const possIn=new Set(['source','origin','predecessor','feeder','parent','input','sender'])
+export const isPossessiveNeighbor=span=>span.some((p,i)=>book.possessive.includes(p.key)&&span[i+1]&&(possOut.has(span[i+1].key)||possIn.has(span[i+1].key)))
 // Conservative 1-edit Damerau-Levenshtein check for misspelled long edge nouns ("arraw", "arow", "conection").
 // Requires matching first letter so words like "narrow", "marrow", or "barrow" never match "arrow".
 function oneEdit(a,b){
@@ -131,9 +134,20 @@ export function describedNodes(c,scene,span,context,focus=''){
   while(span.length>1&&span[0].kind==='verb'&&!span[0].literal)span=span.slice(1)
   const kinds=defaults.kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
   const {parts}=context,names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
-  if(!nodes.length||!span.length||span[0].literal||inName.has(span[0]))return
+  if(!nodes.length||!span.length||span[0].literal||inName.has(span[0])&&!isPossessiveNeighbor(span))return
   // The clause from the hint on, as far as the next sign: a name in it can be what the description leans on.
-  const line=parts.filter(p=>p.sentence===span[0].sentence),from=line.indexOf(span[0])
+  const line=parts.filter(p=>p.sentence===span[0].sentence)
+  let from=line.indexOf(span[0])
+  // If the hint starts at "the arrow from X" inside "where the arrow from X lands", include the leading "where"/"place".
+  if(from>0&&!isHead(kinds,line[from])){
+    const lead=line.slice(Math.max(0,from-4),from).findLastIndex(p=>!p.literal&&!p.symbol&&is('open',p)&&(p.key==='where'||p.key==='wherever'||p.key==='place'))
+    if(lead>=0){
+      const start=Math.max(0,from-4)+lead
+      if(line.slice(start+1,from).every(p=>!p.symbol&&!inName.has(p)&&(book.determiner.includes(p.key)||is('relative',p)))){
+        span=[...line.slice(start,from),...span];from=start
+      }
+    }
+  }
   let end=from
   while(end<line.length&&end<from+12&&(!line[end].symbol||span.includes(line[end])))end++
   const run=line.slice(from,end)
@@ -153,8 +167,39 @@ export function describedNodes(c,scene,span,context,focus=''){
   const whole=p=>{const next=run[run.indexOf(p)+1];return !p.literal&&book.universal.includes(p.key)&&!!next&&(is('relative',next)||next.key==='with')}
   let words=span.filter(p=>!inName.has(p)),rows=nodes,reason=[]
 
+  // Possessive neighbor and chain-end descriptions:
+  // "X's target", "X's destination", "X's source", "end of (the) chain from X".
+  if(!reason.length&&anchor){
+    const at=run.indexOf(anchor.span[0]),gap=run.slice(0,at),tail=run.slice(at+anchor.span.length)
+    // "end of (the) chain from X" -> follow outgoing edges transitively until a sink node (with cycle guard).
+    const chainEnd=gap.some(p=>!p.literal&&p.key==='end')&&gap.some(p=>!p.literal&&p.key==='chain')&&gap.some(p=>is('away',p))
+    if(chainEnd){
+      const seen=new Set([anchor.id]);let cur=[anchor.id]
+      for(;;){
+        const next=[...new Set(cur.flatMap(id=>edges.filter(e=>e.start===id).map(e=>e.end)).filter(id=>!seen.has(id)))]
+        if(!next.length)break
+        for(const id of next)seen.add(id)
+        cur=next
+      }
+      const sinks=cur.filter(id=>id!==anchor.id&&!edges.some(e=>e.start===id&&seen.has(e.end)))
+      if(sinks.length){
+        rows=nodes.filter(o=>sinks.includes(o.id));reason.push('beside a named node');words=[]
+      }
+    }
+    // "X's target" / "X's source" (possessive 's right after anchor).
+    if(!reason.length&&tail.length>=2&&book.possessive.includes(tail[0].key)){
+      const noun=tail[1].key
+      const side=possOut.has(noun)?'next':possIn.has(noun)?'past':undefined
+      if(side){
+        const ids=side==='next'?edges.filter(e=>e.start===anchor.id).map(e=>e.end):edges.filter(e=>e.end===anchor.id).map(e=>e.start)
+        rows=nodes.filter(o=>ids.includes(o.id));reason.push('beside a named node')
+        if(!rows.length)return {objects:[],reason:'no node stands there'}
+        words=[]
+      }
+    }
+  }
   // Beside a named node, along the arrows: "the one after Kiln", "what feeds Kiln", "the one Kiln points to".
-  if(anchor){
+  if(!reason.length&&anchor){
     const at=run.indexOf(anchor.span[0]),told=besideName(kinds,run.slice(0,at),run.slice(at+anchor.span.length))
     if(told){
       const next=edges.filter(e=>e.start===anchor.id).map(e=>e.end),past=edges.filter(e=>e.end===anchor.id).map(e=>e.start)

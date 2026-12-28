@@ -233,12 +233,23 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           return near.length===1?near[0]:undefined
         }
         // A name that an arrow already carries as its label gets the next free one.
-        const make=name=>{[scene,focus]=edit(c,scene,'node',{name:fresh(scene,name)});return focus}
+        const make=name=>{
+          let created
+          ;[scene,created]=edit(c,scene,'node',{name:fresh(scene,name)})
+          focus=created
+          story={...story,sketchIds:[...(story?.sketchIds??[]),created]}
+          return created
+        }
         // The speaker is one node through the conversation: named as he names himself, "Me" until he does.
+        // Never adopt or rename an explicit board node created by the user outside draw-sketch.
         function speaker(){
-          let known=node(story?.speaker)
+          const owned=o=>!!o&&(story?.sketchIds??[]).includes(o.id)
+          const prev=node(story?.speaker)
+          let known=owned(prev)?prev:undefined
           if(named&&known&&known.label!==named&&!byLabel(named))[scene]=edit(c,scene,'rename',{target:known.id,name:named})
-          const id=known?.id??byLabel(named??book.speakerName)?.id??make(named??book.speakerName)
+          const found=byLabel(named??book.speakerName)
+          const reusable=owned(found)?found:undefined
+          const id=known?.id??reusable?.id??make(named??book.speakerName)
           story={...story,speaker:id}
           return id
         }

@@ -48,6 +48,14 @@ function reach(g,groups){
     const word=groups[j].key,joined=groups.slice(0,j).some(alike)
     if(joined&&book.insteadWord.includes(word)||all&&(joined||!above)&&book.exceptWord.includes(word))return 'excepted'
   }
+  // Fronted negated object: "Please, regulation you must not erase" — the complement stands at the front with no
+  // verb attached, before the subject and its negated transitive verb that has no complement of its own.
+  if(!above&&object&&!g.negated){
+    const next=groups.slice(at+1).find(c=>c.kind==='verb')
+    if(next&&next.negated&&acts(next)&&!argument(next,'complement'))return 'negated'
+  }
+  // Trailing discourse negation at the end of a clause/message: "Hexagon for chutes; for city vans, no."
+  if(!g.negated&&groups[at+1]?.kind==='discourse'&&groups[at+1].key==='no'&&at+1===groups.length-1)return 'excepted'
   // As a fragment that leans on a clause before it, "but not Parser", "not Cache". "Why not, Cache too" leans on nothing.
   // "Not only Kiln", "not just Kiln" takes Kiln in and more beside it.
   if(g.negated&&object)return above&&!book.onlyWord.includes(groups[at-1]?.key)?'excepted':undefined
@@ -83,7 +91,9 @@ function reach(g,groups){
   // "Connect Parser to Cache but not to Queue", "never to Translators": the end of an arrow that is not
   // wanted. The node itself may be made, coloured or named.
   // "Orange for all of them, not Kiln": no marker, and it hangs from the word for all.
-  if(g.negated)return !marker&&all&&above?.kind==='nominal'?'excepted':'end'
+  // "Gold goes on pantry, and not on Canned Goods": a non-arrow marker ("on", "for") rules out the node itself.
+  // "start at A, not at B": "at" names an arrow endpoint, like "to"/"from".
+  if(g.negated)return (!marker&&all&&above?.kind==='nominal')||(marker&&marker!=='at'&&!Object.hasOwn(book.endRole,marker))?'excepted':'end'
   // A name of several words may be read as a nominal with others hanging from it without a marker: "Silo 3 92",
   // "Grain Cart 88". They share its fate. Only a number hangs so from a name.
   if(!marker&&above?.kind==='nominal'&&/^\p{N}/u.test(g.key))return reach(above,groups)

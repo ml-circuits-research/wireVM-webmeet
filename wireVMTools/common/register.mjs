@@ -10,6 +10,7 @@
 // rest) and order (the first, the last). No word is written here.
 import {numberOf,looksPlural} from './words/index.mjs'
 const fold=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ')
+const clean=s=>s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')
 
 // At the end of a message: the nodes it named, in the order of the text, then the nodes its calls found, made or
 // changed. words are the words of the message in order; touched are node ids in the order of the calls.
@@ -19,12 +20,35 @@ export function mentioned(nodes,words,touched=[]){
     const label=fold(o.label).split(' ')
     if(!label[0])continue
     for(let i=0;i+label.length<=text.length;i++){
-      if(label.every((w,k)=>text[i+k].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')===w)){at.set(o.id,i);break}
+      if(label.every((w,k)=>clean(text[i+k])===w)){at.set(o.id,i);break}
     }
   }
   const ids=[...at].sort((a,b)=>a[1]-b[1]).map(x=>x[0])
   for(const id of touched)if(!ids.includes(id)&&nodes.some(o=>o.id===id))ids.push(id)
   return ids
+}
+
+// When a message mentions exactly two distinct nodes and singles one out by repeating it as the last
+// mention (e.g. "Pantry and Patio — Patio is fine as it is."), return that node id as the focus.
+export function repeatedFocus(nodes,words){
+  const text=words.map(fold),counts=new Map(),lastAt=new Map()
+  for(const o of nodes){
+    const label=fold(o.label).split(' ')
+    if(!label[0])continue
+    let count=0,last=-1
+    for(let i=0;i+label.length<=text.length;i++){
+      if(label.every((w,k)=>clean(text[i+k])===w)){
+        count++;last=i;i+=label.length-1
+      }
+    }
+    if(count){counts.set(o.id,count);lastAt.set(o.id,last)}
+  }
+  if(counts.size!==2)return
+  const [[a,ca],[b,cb]]=[...counts.entries()]
+  if(ca===cb)return
+  const [most,cm,cl]=ca>cb?[a,ca,lastAt.get(a)]:[b,cb,lastAt.get(b)]
+  const otherLast=ca>cb?lastAt.get(b):lastAt.get(a)
+  if(cm>=2&&cl>otherLast)return most
 }
 
 // "The other one" is one node, "the other two" are two, "the others" more than one; "the rest" is any number.

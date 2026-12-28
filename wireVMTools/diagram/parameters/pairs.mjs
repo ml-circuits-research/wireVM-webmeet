@@ -61,6 +61,10 @@ function plausible(parts,scene,stated,a){
 }
 
 export function statedArrow(scene,a,context){
+  // Never override an endpoint resolved from a graph-relative description back to its anchor node.
+  const described=new Set((context.notes??[]).filter(n=>n.rule==='lookup'&&n.resolved?.status==='found'&&
+    String(n.reason??'').startsWith('a description:')).flatMap(n=>n.resolved.objects))
+  if(described.has(a.from)||described.has(a.to))return
   const {parts}=context
   const stated=statedPairs(parts,scene)
   const same=p=>p.from===a.from&&p.to===a.to||p.from===a.to&&p.to===a.from

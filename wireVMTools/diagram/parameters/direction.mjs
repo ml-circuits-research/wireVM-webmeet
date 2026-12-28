@@ -2,6 +2,7 @@
 // The two labels must be tied to the same operator or syntactic relation.
 import book from './book.mjs'
 import {subjectsOf} from '../../common/chunks.mjs'
+import {formAmong} from '../../common/words/index.mjs'
 import {field,folded,objectMentions,requestScope,unit} from './scope.mjs'
 
 export function evidence(parts,mentions,pair,scene){
@@ -108,6 +109,46 @@ export function evidence(parts,mentions,pair,scene){
       if(subjectRole===role)continue
       connect(role==='to'?'from':'to',objects,[verb,p],'subject and directed endpoint')
     }
+  }
+  // Nominal endpoint role predicates: "Approval is the origin, Review the destination."
+  // and role-before-name form: "origin Next Train, destination Itinerary", "whose destination is X, whose source is Y".
+  for(const m of anchors){
+    const startIdx=m.span[0].index,endIdx=m.span.at(-1).index,sent=m.span[0].sentence
+    let role,marker
+    const after=parts.filter(p=>p.sentence===sent&&p.index>endIdx).slice(0,4)
+    for(const p of after){
+      if(p.literal||p.symbol)break
+      if(anchors.some(o=>o.id!==m.id&&o.span.includes(p)))break
+      const r=p.kind!=='verb'?field(book.endSubject,p.key):undefined
+      if(r){role=r;marker=p;break}
+      if(p.kind==='verb'&&!book.copula.includes(p.key))break
+    }
+    if(!role){
+      const before=parts.filter(p=>p.sentence===sent&&p.index<startIdx).slice(-3).reverse()
+      for(const p of before){
+        if(p.literal||p.symbol)break
+        if(anchors.some(o=>o.id!==m.id&&o.span.includes(p)))break
+        const r=p.kind!=='verb'?field(book.endSubject,p.key):undefined
+        if(r){role=r;marker=p;break}
+        if(book.determiner.includes(p.key)||book.copula.includes(p.key))continue
+        break
+      }
+    }
+    if(role&&marker){
+      const other=pair.find(k=>k!==m.id)
+      propose(role==='from'?m.id:other,role==='from'?other:m.id,[marker],'nominal endpoint role')
+    }
+  }
+  // Prerequisite routing: "Whoever wants X has to go through Y." -> Y feeds X.
+  for(const p of parts){
+    if(p.literal||labels.has(p)||p.kind!=='verb'||!formAmong(p.key,book.wantVerb))continue
+    const sent=p.sentence
+    const afterWant=parts.filter(q=>q.sentence===sent&&q.index>p.index)
+    const through=afterWant.find(q=>!q.literal&&!labels.has(q)&&(q.key==='through'||q.key==='via'))
+    if(!through)continue
+    const x=anchors.find(m=>m.span[0].sentence===sent&&m.span[0].index>p.index&&m.span.at(-1).index<through.index)
+    const y=anchors.find(m=>m.span[0].sentence===sent&&m.span[0].index>through.index)
+    if(x&&y&&x.id!==y.id)propose(y.id,x.id,[p,through],'prerequisite through mediator')
   }
   return claims
 }

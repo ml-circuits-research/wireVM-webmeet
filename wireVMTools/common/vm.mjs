@@ -13,12 +13,15 @@ const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&
   Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
   Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k])))
 import {handle,view,question,activeMemory,bar,clock,openState,changeState,readState} from './state.mjs'
-import {mentioned} from './register.mjs'
+import {mentioned,repeatedFocus} from './register.mjs'
 export function context(c,s){
   const state=[wire('rev','draw.revision',atom('number',s.scene.revision))]
   for(const o of s.scene.objects)state.push(handle(o),view(c,'view.'+o.id,o,'rev'))
   if(s.focus)state.push(wire('focus','draw.focus',ref('object',s.focus)))
-  state.push(wire('history','draw.history',atom('undo',s.back.length),atom('redo',s.forward.length),str('last',s.last)))
+  const lastNote=c.conversationRegister&&s.knowledgeFocus?.turn===s.index-2&&s.knowledgeFocus.source
+    ?(s.last?s.last+' ':'')+'['+s.knowledgeFocus.source.slice(10)+':'+(s.knowledgeFocus.field?s.knowledgeFocus.field.slice(3):'none')+']'
+    :s.last
+  state.push(wire('history','draw.history',atom('undo',s.back.length),atom('redo',s.forward.length),str('last',lastNote)))
   if(s.pending)state.push(question('pending',s.pending))
   s.scene.bars.forEach((entry,i)=>state.push(bar('bar'+i,entry)))
   const current=s.current??openState(c,s)
@@ -42,10 +45,25 @@ function stacks(s,op,changed){
   if(op==='redo')return {forward:s.forward.slice(0,-1),back:[...s.back,last]}
   return changed?{back:[...s.back,last],forward:[]}:{}
 }
+function pruneSketch(story,scene){
+  if(!story)return story
+  const ids=new Set(scene.objects.filter(o=>o.kind==='node').map(o=>o.id))
+  const sketchIds=Array.isArray(story.sketchIds)?story.sketchIds.filter(k=>ids.has(k)):undefined
+  const speaker=story.speaker&&ids.has(story.speaker)&&(!sketchIds||sketchIds.includes(story.speaker))?story.speaker:undefined
+  const last=story.last&&ids.has(story.last)?story.last:undefined
+  const next={...story}
+  if(sketchIds)next.sketchIds=sketchIds
+  if(speaker)next.speaker=speaker;else delete next.speaker
+  if(last)next.last=last;else delete next.last
+  return next
+}
 export function control(s,op){
   if(op==='undo'&&s.pending)return {...s,current:undefined,pending:null}
   const [scene,focus]=direction(s,op)
-  return {...s,current:undefined,...stacks(s,op,true),scene,focus,pending:null,last:op+'.'}
+  const next={...s,current:undefined,...stacks(s,op,true),scene,focus,pending:null,last:op+'.'}
+  delete next.lastSet
+  if(s.story)next.story=pruneSketch(s.story,scene)
+  return next
 }
 export function parseProgram(program){
   const calls=[]
@@ -77,7 +95,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   const state=context(c,s),inputs=[...perception(c,sentences,s.index),...provided]
   // The words of the message in order, and the nodes it names itself.
   const said=sentences.flatMap(rows=>(rows.sourceOrder??[]).flatMap(p=>String(p.value).split(' ')))
-  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups}
+  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups,...(c.conversationRegister&&s.lastSet?{lastSet:s.lastSet}:{})}
   for(const w of provided)check(['vm.value','draw.selection'].includes(w.type)&&get(w,'source')==='user',
     'Controls can only supply current literal values and selections')
   const mem=new Map(),calls=[],events=[]
@@ -92,8 +110,10 @@ export function begin(c,parse,s,sentences,provided=[]){
   const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(sentences):undefined
   // The nodes that earlier parts of this message spoke of, those deleted since among them.
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
+  if(scope&&c.conversationRegister&&s.lastSet)scope.lastSet=s.lastSet
   const parameterLog=scope?.notes
   let {scene,focus,pending,names}=s
+  let lastSet=c.conversationRegister?s.lastSet:undefined
   // Kept by the virtual machine beside the register of the conversation, outside the drawing: whether drawing from
   // the discussion is off, which node is the speaker and which subject a sketch drew last. An undo leaves it.
   let story=s.story??{}
@@ -168,7 +188,28 @@ export function begin(c,parse,s,sentences,provided=[]){
     const writes=[...(changedDocument?['document']:[]),...(changedMemory?['memory']:[])]
     checkEffect(results,mem,writes,c.setTargets)
     if(changedDocument){
-      if(previous.scene!==scene)verifyEdits(c,previous.scene,scene,results,revision)
+      if(previous.scene!==scene){
+        verifyEdits(c,previous.scene,scene,results,revision)
+        if(c.conversationRegister){
+          if(op==='set'){
+            const setKeys=['colour','background','shape','size','style']
+            let found
+            for(const o of scene.objects){
+              const prev=previous.scene.objects.find(q=>q.id===o.id)
+              if(!prev)continue
+              const changed=setKeys.find(k=>o[k]!==prev[k]&&o[k]!==''&&o[k]!==undefined)
+              if(changed){found={property:changed,value:String(o[changed]).toLowerCase()};break}
+            }
+            lastSet=found
+            if(scope){if(found)scope.lastSet=found;else delete scope.lastSet}
+          }else{
+            lastSet=undefined
+            if(scope)delete scope.lastSet
+          }
+        }
+      }
+      if(c.conversationRegister&&(op==='undo'||op==='redo'||op==='clear'||op==='reset')){lastSet=undefined;if(scope)delete scope.lastSet}
+      if(op==='undo'||op==='redo'||op==='reset'||op==='clear')story=pruneSketch(story,scene)
       graph=changeState(c,graph,'document',{scene,focus,pending})
       ;({scene,focus,pending}=readState(c,graph))
     }
@@ -217,10 +258,14 @@ export function begin(c,parse,s,sentences,provided=[]){
     if(c.conversationRegister&&!changed&&!pending){
       // A message that changes nothing and names one node of the drawing is about that node, whether or not the
       // policy looked it up. The next message can then say "it" (review of 24 December 2026, 00:29).
-      const only=mentioned(scene.objects.filter(o=>o.kind==='node'),said)
+      // Likewise, when two nodes are named and one is singled out by repetition as the last mention
+      // ("Pantry and Patio — Patio is fine as it is."), that node becomes the focus so "the other" works next.
+      const boardNodes=scene.objects.filter(o=>o.kind==='node')
+      const only=mentioned(boardNodes,said)
       const looked=events.some(w=>w.type==='draw.outcome'&&get(w,'status')==='found')
-      if(only.length===1&&!looked&&only[0]!==focus){
-        focus=only[0]
+      const target=!looked&&(only.length===1?only[0]:only.length===2?repeatedFocus(boardNodes,said):undefined)
+      if(target&&target!==focus){
+        focus=target
         graph=changeState(c,graph,'document',{scene,focus,pending})
       }
     }
@@ -237,6 +282,8 @@ export function begin(c,parse,s,sentences,provided=[]){
     const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,[...made,...worked])
     const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
     const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
+    if(lastSet)session.lastSet=lastSet
+    else delete session.lastSet
     // For the later parts of the same message (installCircuits): what this part spoke of, as one group.
     if(s.namedGroups){
       const nodes=new Set([...s.scene.objects,...scene.objects].filter(o=>o.kind==='node').map(o=>o.id))
@@ -244,6 +291,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       session.namedGroups=group.length?[...s.namedGroups,group]:s.namedGroups
     }
     if(Object.keys(story).length)session.story=story
+    if(c.conversationRegister&&s.knowledgeFocus&&!changed)session.knowledgeFocus=s.knowledgeFocus
     session.current=graph.replace('clock',[clock(session)])
     session.world=world
     return {session,requested,calls,events,changed,response,reply,svg}

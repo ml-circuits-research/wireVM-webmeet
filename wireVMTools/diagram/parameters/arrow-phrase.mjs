@@ -136,9 +136,36 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
   // "Draw one arrow leaving Kiln": one that is not there yet.
   if(!several&&before.some(p=>p.key==='a'||p.key==='an'||numberOf(p.key)?.value===1))return
   const after=endsAfter(line,at,nameAt),ends=several||after.length?after:endsBefore(line,at,names),fit=several?fitting(edges,ends):endsOf(edges,ends)
+  // "where the arrow from X lands -> make that one an ellipse" names the landing node, not the arrow itself.
+  const landingVerb=new Set(['land','lands','landed','terminate','terminates','arrive','arrives','stop','stops','end','ends','go','goes','point','points'])
+  const placeBefore=line.slice(Math.max(0,at-4),at).some(p=>plain(p)&&(p.key==='where'||p.key==='wherever'||p.key==='place'))
+  const lastEnd=ends.length?names.find(m=>m.id===ends.at(-1).id&&line.includes(m.span[0])):undefined
+  const afterEnd=lastEnd?line.slice(line.indexOf(lastEnd.span.at(-1))+1,line.indexOf(lastEnd.span.at(-1))+3):[]
+  const hasModal=afterEnd.some(p=>plain(p)&&p.kind==='auxiliary')
+  if(!several&&placeBefore&&!hasModal&&afterEnd.some(p=>plain(p)&&landingVerb.has(p.key)))return
   // Three names give the arrow another end: "The arrow from Kiln to Crating should go to Rejects." See arrowByEnds.
   if(!word&&!['from','to'].every(role=>ends.some(e=>e.role===role)))return
-  if(!several)return ends.length&&ends.length<3&&fit.length>=1?{objects:fit.map(e=>e.id),...(fit.length>1?{several:true}:{}),reason:'an arrow told by its ends',
+  // Endpoint-scoped disambiguation: "W replaces X at the beginning of the arrow to Z".
+  // When multiple arrows enter/leave Z, narrow to the one whose replaced end is X.
+  let chosen=fit
+  if(!several&&chosen.length>1){
+    const startCue=new Set(['beginning','start','origin','tail','source'])
+    const endCue=new Set(['end','tip','head','target','destination'])
+    const pre=line.slice(Math.max(0,at-6),at)
+    const slot=pre.some(p=>plain(p)&&startCue.has(p.key))?'start':pre.some(p=>plain(p)&&endCue.has(p.key))?'end':undefined
+    if(slot){
+      const usedIds=new Set(ends.map(e=>e.id))
+      const cueIdx=pre.findLastIndex(p=>plain(p)&&(slot==='start'?startCue.has(p.key):endCue.has(p.key)))
+      const cut=line.indexOf(pre[cueIdx])
+      const oldEnd=names.filter(m=>!usedIds.has(m.id)&&line.includes(m.span[0])&&line.indexOf(m.span.at(-1))<cut)
+        .sort((x,y)=>line.indexOf(y.span.at(-1))-line.indexOf(x.span.at(-1)))[0]
+      if(oldEnd){
+        const narrowed=chosen.filter(e=>e[slot]===oldEnd.id)
+        if(narrowed.length===1)chosen=narrowed
+      }
+    }
+  }
+  if(!several)return ends.length&&ends.length<3&&chosen.length>=1?{objects:chosen.map(e=>e.id),...(chosen.length>1?{several:true}:{}),reason:'an arrow told by its ends',
     // Said so plainly that a name inside the hint is an end: "edge into Mill" of "the edge into Mill".
     sure:head.kind!=='verb'&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
   const open=line[at+1]

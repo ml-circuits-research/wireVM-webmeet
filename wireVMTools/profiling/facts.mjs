@@ -1,6 +1,7 @@
 // Typed conversation state. The caller commits this journal only after the entire program succeeds.
 import {wire,atom,str,ref,get} from '../common/wires.mjs'
 import {requireThat as check} from '../diagram/scene.mjs'
+import reportBook from './report-book.mjs'
 
 export const emptyWorld=()=>({entities:[],journal:[],topic:'',mentions:[],waiting:[],clarification:[]})
 const lower=x=>x.toLowerCase()
@@ -150,6 +151,7 @@ export function perform({book,op,args,mem,evidence,id,put,answer,index,associati
     if(op==='report'){
       const result=arg('finding'),status=get(result,'status')
       if(status==='known')return answer(get(result,'content')+'.')
+      if(status==='unknown'&&get(result,'subject')==='assistant'&&get(result,'field')==='name')return answer(responses.unnamed??reportBook.report.unnamed)
       check(['ambiguous','unknown','yes','no'].includes(status),'The result cannot be reported')
       return answer(responses[status],status==='ambiguous'?'question':'answer')
     }

@@ -20,15 +20,16 @@ const kindPlural=(c,key)=>key.endsWith('s')&&(book.nodeWord.includes(key)||Objec
 // The reader gives the word for the nodes and the first name of a longer list as one word: "Make nodes Alder,
 // Birch, Cedar and Damson." read "nodes Alder". A lower-case word for a node before a capitalised name is no part
 // of it, unless the message writes both inside quotes.
-export function wholeName(c,scene,a,context){
-  const hint=a.name??a.value,r=resolvedName(c,scene,a,context),[first,...rest]=(r?.resolved?.name??'').trim().split(' ')
-  if(!rest.length||first!==folded(first)||rest[0]===folded(rest[0])||!(book.nodeWord.includes(first)||kindPlural(c,first)))return r
+export function wholeName(c,scene,a,context,isGroup=false){
+  const hint=a.name??a.value,r=resolvedName(c,scene,a,context,isGroup),[first,...rest]=(r?.resolved?.name??'').trim().split(' ')
+  const groupKind=isGroup&&first==='group'
+  if(!rest.length||first!==folded(first)||!groupKind&&(rest[0]===folded(rest[0])||!(book.nodeWord.includes(first)||kindPlural(c,first))))return r
   if(context.parts.some(p=>p.literal&&p.literal!=='compound'&&p.key.includes(folded(r.resolved.name))))return r
   return note('name',a,targetScope(context,scene,a.target,[hint]),'rule',{name:rest.join(' ')},
     context.parts.filter(p=>p.key===folded(r.resolved.name)),'without the word for the nodes before the name')
 }
 
-function resolvedName(c,scene,a,context){
+function resolvedName(c,scene,a,context,isGroup=false){
   const hint=a.name??a.value
   if(!hint)return
   const scope=targetScope(context,scene,a.target,[hint])
@@ -135,6 +136,15 @@ function resolvedName(c,scene,a,context){
       while(i&&joined(all[i-1],all[i])&&edge(all[i-1])&&title(all[i-1])&&!(chosen&&starts(all[i-1]))&&!generic(all[i-1])){
         if(other(i-1)){i=a;break}
         i--
+      }
+      // For a group heading introduced by a name noun ("Under the heading thickness sensor"), include the full
+      // lower-case nominal modifier span after that heading/title/label/name word.
+      if(isGroup&&i===a0){
+        const groupLead=new Set([...book.nameNoun,'heading','group'])
+        const start=i
+        let k=i
+        while(k&&joined(all[k-1],all[k])&&!other(k-1)&&!generic(all[k-1])&&!groupLead.has(all[k-1].key)&&!book.determiner.includes(all[k-1].key)&&edge(all[k-1]))k--
+        if(k<start&&k>0&&joined(all[k-1],all[k])&&groupLead.has(all[k-1].key))i=k
       }
       while(all[j+1]&&joined(all[j],all[j+1])&&edge(all[j+1])&&title(all[j+1])&&follows(all[j],all[j+1])&&!generic(all[j+1])){
         if(other(j+1)){j=b;break}

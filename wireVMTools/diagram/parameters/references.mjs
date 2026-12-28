@@ -7,7 +7,7 @@ import {lookupObjects,describedObjects,descriptionFields,nodesThatFit} from '../
 import book from './book.mjs'
 import register from '../register-book.mjs'
 import {folded,objectMentions,occurrences,together,words,note} from './scope.mjs'
-import {describedNodes,isEdge,looksIn,negates} from './described.mjs'
+import {describedNodes,isEdge,isPossessiveNeighbor,looksIn,negates} from './described.mjs'
 import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
@@ -22,7 +22,7 @@ const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&defaults.ig
 // named first, or the only one that runs between any two of the three.
 function arrowByEnds(c,scene,parts,hits,labels){
   const kinds=defaults.kind
-  const head=hits.find(p=>!p.literal&&!p.symbol&&isEdge(kinds,p))
+  const head=hits.find(p=>!p.literal&&!p.symbol&&!labels.some(m=>m.span.includes(p))&&isEdge(kinds,p))
   if(!head)return
   // What hangs by a marker from its nominal, or from the verb that has it as an argument.
   const arrow=head.chunk,from=[arrow,arrow.role&&arrow.verb]
@@ -166,8 +166,62 @@ function lookedUp(c,scene,query,focus,context){
     }
   }
   // A description without a name, from version 16 of execution: see described.mjs. A name of the drawing goes first.
+  // "On second thought, delete it altogether." — "second" modifies "thought", not ordinal #2.
+  // If the same sentence names the focus pronoun ("it"), resolve to the focused node instead.
+  if(c.parameterRules?.lookup&&folded(query)==='second'){
+    const occs=occurrences(parts,query)
+    const thoughtOnly=occs.length>0&&occs.every(sp=>{
+      const idx=parts.indexOf(sp.at(-1)),nxt=parts[idx+1]
+      return nxt&&nxt.sentence===sp[0].sentence&&!nxt.literal&&(nxt.key==='thought'||nxt.key==='thoughts')
+    })
+    if(thoughtOnly){
+      if(focus&&scene.objects.some(o=>o.kind==='node'&&o.id===focus)){
+        const sent=occs[0][0].sentence
+        const itSpan=parts.find(p=>p.sentence===sent&&!p.literal&&p.key==='it'&&!labels.some(m=>m.span.includes(p)))
+        if(itSpan)return receipt({status:'found',objects:[focus],basis:['focus']},{span:[itSpan]},'rule','focused reference (idiomatic "on second thought")',!segment)
+      }
+      return receipt({status:'missing',objects:[],basis:[]},null,'rule','"on second thought" is not an ordinal',!segment)
+    }
+  }
+  // Anchor-label redirect: when the policy passes a node's literal name (e.g. "maple farm") whose ONLY
+  // mention in the sentence sits inside a graph-relative description ("the thing sitting after maple farm",
+  // "what bass line sends on", "the one Return Date 67 points to"), resolve to the described neighbor node.
+  if(c.parameterRules?.lookup&&c.describedLookup&&direct.status==='found'&&direct.objects.length===1&&
+     !direct.guessed&&direct.basis.some(b=>b.split(' ').includes('label'))){
+    const anchorId=direct.objects[0]
+    const anchorMentions=labels.filter(m=>m.id===anchorId)
+    if(anchorMentions.length===1){
+      const m=anchorMentions[0],sent=m.span[0].sentence
+      const line=parts.filter(p=>p.sentence===sent),pos=line.indexOf(m.span[0])
+      const heads=line.slice(Math.max(0,pos-8),pos).filter((p,idx,arr)=>!p.literal&&!p.symbol&&
+        (said.head.includes(p.key)||defaults.kind[p.key]==='node')&&
+        !arr.slice(idx+1).some(q=>q.symbol||book.listJoin.includes(q.key)||book.subordinator.includes(q.key)&&!said.relative.includes(q.key)))
+      // Also require no prior lookup already resolved any token in this span and no other node appears in it.
+      for(const h of heads){
+        const hi=line.indexOf(h),span=line.slice(hi,line.indexOf(m.span.at(-1))+1)
+        if(span.some(p=>used.has(p.index)))continue
+        if(labels.some(o=>o.id!==anchorId&&o.span.some(p=>span.includes(p))))continue
+        if(span.some(p=>book.nameOpen.includes(p.key)))continue
+        if(book.elided.includes(line[hi+1]?.key))continue
+        if(line[pos-1]?.key==='in')continue
+        if(h.key==='who'){
+          const relational=span.some(p=>['link','receive','outgoing','incoming','either','after','before','toward','away'].some(list=>said[list]?.includes(p.key)))
+          if(!relational)continue
+        }
+        if(h.key==='place'&&line[hi+1]?.key==='for')continue
+        if(h.key==='where'&&book.copula.includes(line[line.indexOf(m.span.at(-1))+1]?.key))continue
+        const meant=describedNodes(c,scene,span,context,focus)
+        if(meant?.reason?.startsWith('beside a named node')&&meant.objects.length&&!meant.objects.includes(anchorId)){
+          const status=meant.several?'ambiguous':'found'
+          return receipt({status,objects:meant.objects,basis:meant.objects.map(()=>'described')},{span},'rule','a description: '+meant.reason,!segment)
+        }
+      }
+    }
+  }
+  const landingHint=c.describedLookup&&(isPossessiveNeighbor(place)||place.some(p=>isEdge(kinds,p)&&!p.literal&&!labels.some(m=>m.span.includes(p)))&&
+    (()=>{const s=place[0]?.sentence,line=parts.filter(p=>p.sentence===s),i=line.indexOf(place[0]);return i>=0&&line.slice(Math.max(0,i-4),i).some(p=>!p.literal&&!p.symbol&&(p.key==='where'||p.key==='wherever'||p.key==='place'))})())
   const told=!c.describedLookup?[]:hits.length?occurrences(parts,query):occurrences(parts,query,true)
-  if(told.length&&!(direct.status==='found'&&!direct.guessed&&direct.basis.some(b=>b.split(' ').includes('label')))){
+  if(told.length&&(landingHint||!(direct.status==='found'&&!direct.guessed&&direct.basis.some(b=>b.split(' ').includes('label'))))){
     const span=told.find(s=>s.every(p=>!used.has(p.index)))??told[0]
     const meant=describedNodes(c,scene,span,context,focus)
     if(meant&&(meant.several||!meant.objects.length))return receipt({status:meant.several?'ambiguous':'missing',objects:meant.objects,basis:meant.objects.map(()=>'described')},

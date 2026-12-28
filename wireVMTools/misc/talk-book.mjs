@@ -1046,7 +1046,33 @@ export default {
       "r0763",
       "r0764",
       "r0765",
-      "r0766"
+      "r0766",
+      "r0767",
+      "r0768",
+      "r0769",
+      "r0770",
+      "r0771",
+      "r0772",
+      "r0773",
+      "r0774",
+      "r0775",
+      "r0776",
+      "r0777",
+      "r0778",
+      "r0779",
+      "r0780",
+      "r0781",
+      "r0782",
+      "r0783",
+      "r0784",
+      "r0785",
+      "r0786",
+      "r0787",
+      "r0788",
+      "r0789",
+      "r0790",
+      "r0791",
+      "r0792"
     ],
     "wording": [
       "Hello there, welcome in.",
@@ -1515,9 +1541,9 @@ export default {
       "Plenty puzzling, especially landing on you out of nowhere.",
       "What a flat, strange way for things to turn.",
       "Quietly jarring when things go sideways like that.",
-      "Just code and clean lines.",
-      "All software, nothing hidden.",
-      "Plain software, no tricks here.",
+      "I run small local learned policies and tools — no cloud LLM.",
+      "I draw diagrams, remember facts, and check reasoning locally.",
+      "I read syntax chunks, pick a tool, and run it directly.",
       "No secret life back here.",
       "Just boxes, arrows, and pixels.",
       "Always here, never off duty.",
@@ -1554,9 +1580,9 @@ export default {
       "Time passes lightly for software; the board stays fresh.",
       "Fair enough. Just a small program here, nothing pretending to be human.",
       "Straightforward code here, aiming to get the drawing right.",
-      "Big question for today.",
-      "Hard one to settle.",
-      "A riddle for the ages.",
+      "That is worth thinking through step by step.",
+      "There isn't one fixed answer to that.",
+      "It depends on what assumptions you start from.",
       "No tidy answer to that.",
       "Worth turning over a bit.",
       "Not an easy one.",
@@ -1594,9 +1620,9 @@ export default {
       "Plenty of room for wild guesses on that one.",
       "People do make a muddle of the simple things sometimes.",
       "The kind of everyday oddity nobody has ever properly explained.",
-      "That sits outside my trade.",
-      "Diagrams are my limit.",
-      "No crystal ball in here.",
+      "I don't have enough information to answer that.",
+      "I can't verify that — I only use stated or stored facts.",
+      "I don't know the answer to that from what we have.",
       "Wrong shop for that one.",
       "Too important for my guesswork.",
       "Out of my depth.",
@@ -1674,9 +1700,9 @@ export default {
       "Something clearly needs airing out. Go ahead.",
       "Let the whole thing out, rough edges and all.",
       "The drawing can sit still while you get that out.",
-      "Right you are.",
-      "Plain and simple.",
-      "All in order.",
+      "Got it. Tell me what to work on next.",
+      "Understood — I'm following along.",
+      "Noted. Ask a question or change the board anytime.",
       "Easy as that.",
       "No fuss about it.",
       "Fair enough, {name}.",
@@ -1814,7 +1840,33 @@ export default {
       "Hard to fault that line of thinking.",
       "Well, that is not something you expect to hear.",
       "On it, all clear.",
-      "That lays it out clearly."
+      "That lays it out clearly.",
+      "I use small local models instead of a large language model.",
+      "I split your message, bind arguments, and call checked tools.",
+      "I can draw, edit boards, track visitor facts, and check deductions.",
+      "If I misread a request, tell me the exact step to change.",
+      "Everything I do happens locally with transparent tool calls.",
+      "I rely on verified tools for edits, facts, and logic checks.",
+      "Ask me why I made a change and I can explain the last step.",
+      "I keep separate memory for your facts and the board state.",
+      "My mistake — tell me what to fix and I'll change it.",
+      "I got that wrong. Give me the exact edit you meant.",
+      "Good catch. Tell me which part should be different.",
+      "Sorry I missed the point. Spell out the change you want.",
+      "That wasn't right. Say the action plainly and I'll redo it.",
+      "Understood — tell me what I misunderstood.",
+      "I don't know that — there isn't enough context here.",
+      "I can't answer that without the missing facts.",
+      "That isn't something I have on record to answer.",
+      "I don't have a reliable fact for that question.",
+      "Outside what I can verify — I'd rather not guess.",
+      "I don't know; tell me the premise if you want me to check.",
+      "Got it. Let me know what you'd like next.",
+      "Okay, I'm keeping that in mind.",
+      "Makes sense — thanks for sharing that.",
+      "Clear enough, I'm following.",
+      "Interesting trade-off — depends on what matters most.",
+      "Worth comparing the concrete options first."
     ],
     "act": [
       [
@@ -4114,6 +4166,84 @@ export default {
       ],
       [
         9
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        12
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        14
+      ],
+      [
+        14
+      ],
+      [
+        14
+      ],
+      [
+        14
+      ],
+      [
+        14
+      ],
+      [
+        14
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        9
+      ],
+      [
+        9
+      ],
+      [
+        13
+      ],
+      [
+        13
       ]
     ],
     "tone": [
@@ -6563,9 +6693,126 @@ export default {
       [
         1,
         0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1
       ]
     ],
     "topic": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -8269,6 +8516,32 @@ export default {
       [],
       [],
       [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
       []
     ],
     "beside": [
@@ -8738,42 +9011,6 @@ export default {
       0,
       0,
       0,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -8781,10 +9018,9 @@ export default {
       1,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -8822,9 +9058,6 @@ export default {
       1,
       1,
       1,
-      1,
-      1,
-      1,
       0,
       0,
       0,
@@ -8857,9 +9090,9 @@ export default {
       0,
       0,
       0,
-      1,
-      1,
-      1,
+      0,
+      0,
+      0,
       1,
       1,
       1,
@@ -8903,6 +9136,46 @@ export default {
       1,
       1,
       1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
       0,
       0,
       0,
@@ -9037,7 +9310,33 @@ export default {
       0,
       0,
       1,
-      1
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
     ],
     "sentences": [
       1,
@@ -9665,9 +9964,9 @@ export default {
       2,
       1,
       1,
+      2,
       1,
-      1,
-      1,
+      2,
       1,
       1,
       1,
@@ -9801,6 +10100,32 @@ export default {
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
       1,
       1,
       1,
@@ -9808,6 +10133,32 @@ export default {
       1
     ],
     "questions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -11220,7 +11571,23 @@ export default {
       "l0640",
       "l0641",
       "l0642",
-      "l0643"
+      "l0643",
+      "l0644",
+      "l0645",
+      "l0646",
+      "l0647",
+      "l0648",
+      "l0649",
+      "l0650",
+      "l0651",
+      "l0652",
+      "l0653",
+      "l0654",
+      "l0655",
+      "l0656",
+      "l0657",
+      "l0658",
+      "l0659"
     ],
     "wording": [
       "Each craft keeps a few secrets that never reach the manual.",
@@ -11865,9 +12232,41 @@ export default {
       "Money questions rarely stay simple for very long.",
       "Finding something genuinely worth the price is always satisfying.",
       "Close family ties leave a mark on almost every chapter.",
-      "School days have a way of magnifying every bump in the road."
+      "School days have a way of magnifying every bump in the road.",
+      "I run small learned policies locally and call checked tools directly.",
+      "You can ask me about the board, your facts, or a logical step.",
+      "When I say I don't know, it means the premise isn't stored yet.",
+      "Start with the main steps first, then link them in order.",
+      "Grouping related nodes keeps a larger flow readable.",
+      "For branches, keep one decision node feeding each outcome.",
+      "Short labels make crowded diagrams much easier to scan.",
+      "If a layout feels tight, switching to row, column, or ring helps.",
+      "Color works best when it marks just one status or category.",
+      "Mapping inputs, steps, and outputs usually clarifies a workflow.",
+      "Breaking a plan into three to five milestones keeps it manageable.",
+      "Writing each rule plainly makes it easier to check what follows.",
+      "Local context often explains details that maps leave out.",
+      "Taking one concrete step at a time helps keep momentum.",
+      "Simple prep ahead of time saves a lot of rush later.",
+      "Behavior usually fits the habitat once you look closely."
     ],
     "act": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -14881,6 +15280,58 @@ export default {
         2,
         3,
         4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
       ]
     ],
     "topic": [
@@ -16812,9 +17263,73 @@ export default {
       ],
       [
         5
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        44
+      ],
+      [
+        44
+      ],
+      [
+        44
+      ],
+      [
+        44
+      ],
+      [
+        44
+      ],
+      [
+        44
+      ],
+      [
+        0
+      ],
+      [
+        38
+      ],
+      [
+        27
+      ],
+      [
+        39
+      ],
+      [
+        42
+      ],
+      [
+        15
+      ],
+      [
+        13
       ]
     ],
     "needs": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
       [],
       [],
       [],
@@ -18102,6 +18617,22 @@ export default {
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0
     ],
     "sentences": [
@@ -18747,9 +19278,41 @@ export default {
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       1
     ],
     "questions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       0,
       0,
       0,
@@ -27955,7 +28518,30 @@ export default {
       "t1504",
       "t1505",
       "t1506",
-      "t1507"
+      "t1507",
+      "t1508",
+      "t1509",
+      "t1510",
+      "t1511",
+      "t1512",
+      "t1513",
+      "t1514",
+      "t1515",
+      "t1516",
+      "t1517",
+      "t1518",
+      "t1519",
+      "t1520",
+      "t1521",
+      "t1522",
+      "t1523",
+      "t1524",
+      "t1525",
+      "t1526",
+      "t1527",
+      "t1528",
+      "t1529",
+      "t1530"
     ],
     "wording": [
       "Fun, {about}! What is the appeal?",
@@ -29464,7 +30050,30 @@ export default {
       "Curious angle on {about}. Shall I draw that on the board?",
       "Funny how {about} can stay on your mind. Should I sketch that out?",
       "Setting {about} aside for now, what goes on the canvas next?",
-      "Right with you there. Would you like {about} drawn on the board?"
+      "Right with you there. Would you like {about} drawn on the board?",
+      "I handle {about} using local learned policies and checked tools.",
+      "For {about}, I run small local models right in the browser.",
+      "I track {about} directly without relying on a cloud LLM.",
+      "For {about}, tell me the step you want to test next.",
+      "My {about} stays transparent — every edit goes through a tool.",
+      "My mistake on {about}. Tell me what you wanted instead.",
+      "Good catch on {about} — say the exact change and I'll redo it.",
+      "I misread {about}. Spell out the adjustment you want.",
+      "Fair point about {about} — let's fix that cleanly.",
+      "I don't have enough information about {about} to answer reliably.",
+      "I can't verify {about} from what's stored here.",
+      "Share the key facts about {about} if you want me to check.",
+      "I can't answer {about} directly, though I can help map it out.",
+      "{about} usually depends on which constraints matter most.",
+      "For {about}, what outcome are you trying to reach?",
+      "Got it — {about} gives useful context.",
+      "{about} sounds straightforward once you lay out the steps.",
+      "Good to know about {about}.",
+      "Noted on {about} — thanks for the context.",
+      "That matches how {about} tends to work in practice.",
+      "Fair point about {about}.",
+      "Noted on {about}.",
+      "Understood regarding {about}."
     ],
     "act": [
       9,
@@ -30973,7 +31582,30 @@ export default {
       13,
       13,
       16,
-      10
+      10,
+      12,
+      12,
+      12,
+      12,
+      12,
+      5,
+      5,
+      5,
+      5,
+      14,
+      14,
+      14,
+      14,
+      13,
+      13,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      16,
+      16
     ],
     "move": [
       1,
@@ -32482,7 +33114,30 @@ export default {
       4,
       4,
       5,
-      4
+      4,
+      7,
+      7,
+      2,
+      5,
+      2,
+      7,
+      5,
+      7,
+      2,
+      7,
+      7,
+      2,
+      5,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      7,
+      7
     ],
     "kind": [
       3,
@@ -33991,7 +34646,30 @@ export default {
       3,
       3,
       2,
-      2
+      2,
+      8,
+      3,
+      8,
+      8,
+      5,
+      8,
+      8,
+      3,
+      6,
+      8,
+      3,
+      8,
+      5,
+      8,
+      8,
+      3,
+      5,
+      0,
+      2,
+      8,
+      3,
+      3,
+      8
     ],
     "tone": [
       [
@@ -37584,7 +38262,89 @@ export default {
         5
       ],
       null,
-      null
+      null,
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
     ],
     "topic": [
       [
@@ -39973,6 +40733,41 @@ export default {
       null,
       null,
       null,
+      null,
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      [
+        43
+      ],
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       null
     ],
     "field": [
@@ -41478,6 +42273,29 @@ export default {
       -1,
       -1,
       4,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
       -1,
       -1,
       -1,
@@ -43296,6 +44114,29 @@ export default {
       [],
       [],
       [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
       []
     ],
     "sentences": [
@@ -44805,7 +45646,30 @@ export default {
       2,
       2,
       1,
-      2
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
     ],
     "questions": [
       1,
@@ -46314,7 +47178,30 @@ export default {
       1,
       1,
       1,
-      1
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ]
   }
 }

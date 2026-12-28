@@ -252,7 +252,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
     <section id="drawing">
       <div class="eyebrow">08 / Desen prin conversație</div>
       <h2>Desenul: versiuni, mulțimi de noduri, date și publicare</h2>
-      <p>Secțiunea descrie demonstrația de desen așa cum a fost construită din 23 decembrie 2026: cum se rulează un mesaj, ce este o versiune de execuție, cum se scriu și se antrenează datele și cum ajunge o construcție pe pagină. Starea curentă e mereu în <a data-source="status.md">status.md</a>, pașii următori și hotărârile proprietarului în <a data-source="PLAN.md">PLAN.md</a>, verificarea independentă în <a data-source="review.md">review.md</a>.</p>
+      <p>Secțiunea descrie demonstrația de desen așa cum a fost construită din 23 decembrie 2026: cum se rulează un mesaj, ce este o versiune de execuție, cum se scriu și se antrenează datele și cum ajunge o construcție pe pagină. Regulile de integritate ale modelului și organizarea datelor sunt mereu în <a data-source="AGENTS.md">AGENTS.md</a>; tabelele de bază publicate, amprentele modelelor și recenziile anterioare stau în <code>nlu-demo/benchmarks/webmeet/results/context/release162/README.md</code> și în istoricul git.</p>
       <h3>Cum se rulează un mesaj</h3>
       <ol>
         <li>Cititorul din <code>soplang-nlu</code> dă sintaxa SOP a mesajului. Un despărțitor învățat (<code>cutter-r3</code>) îl taie în părți; <a data-source="models/common/circuit-policy.mjs">circuit-policy.mjs</a> rulează politica pe fiecare parte și adoptă sesiunea o singură dată, pentru tot mesajul.</li>
@@ -291,7 +291,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
         <li>Măsurători, în această ordine: poveștile din Replay ale paginii (<code>stories.mjs</code>), apoi cele șase seturi de dezvoltare (<code>sets.sh</code>), conversațiile adăugate și cele cu negații. După o schimbare în unelte se rulează doar rândurile învățate (<code>packable.py</code>) și poveștile; setul întreg, cu pagina construită local într-un browser, o singură dată, înaintea unei publicări.</li>
       </ol>
       <h3>Publicarea unei construcții</h3>
-      <p>Modelul propus pentru verificare stă în <code>models/review/candidate.zip</code>, cu setările lui în <code>status.md</code>. În <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> fixează commitul acestui depozit, amprenta arhivei și versiunea pe care o citește vizitatorul și construiește situl lângă depozit, numai din acele commituri. <code>node scripts/build.mjs --verify</code> și <code>--check-starts162</code> îl verifică, <code>--activate-starts162</code> îl pune în <code>docs/</code>, iar notele de versiune merg în <code>benchmarks/webmeet/results/context/release162/</code>. O versiune este <code>major.minor.build</code>: major când se schimbă uneltele modelului sau ce i se arată, minor pentru o arhivă nou antrenată, build un contor.</p>
+      <p>Modelul propus pentru verificare stă în <code>models/review/candidate.zip</code>, cu setările lui în <code>nlu-demo/benchmarks/webmeet/results/context/release162/README.md</code>. În <code>nlu-demo</code>, <code>scripts/starts162/stage.mjs</code> fixează commitul acestui depozit, amprenta arhivei și versiunea pe care o citește vizitatorul și construiește situl lângă depozit, numai din acele commituri. <code>node scripts/build.mjs --verify</code> și <code>--check-starts162</code> îl verifică, <code>--activate-starts162</code> îl pune în <code>docs/</code>, iar notele de versiune merg în <code>benchmarks/webmeet/results/context/release162/</code>. O versiune este <code>major.minor.build</code>: major când se schimbă uneltele modelului sau ce i se arată, minor pentru o arhivă nou antrenată, build un contor.</p>
     </section>
     <section id="extending">
       <div class="eyebrow">09 / Dezvoltare</div>
@@ -303,6 +303,7 @@ python3 models/train.py --fit --device cuda --experiment verified --prepared run
         <li>Adaugă teste în directorul modulului și descrieri în ambele limbi în <a data-source="docs/locales/">docs/locales/</a>. Rulează <code>npm run docs</code>, <code>npm test</code> și apoi reconstruiește demo-ul. Testele verifică dacă inventarul publicat corespunde meniurilor curente.</li>
       </ol>
       <p>Un model nou implementează <code>createStrategy</code> în propriul <code>models/&lt;nume&gt;/inference.mjs</code>. Înregistrează-l în <a data-source="models/index.mjs">models/index.mjs</a> și adaugă configurarea necesară în demo.</p>
+      <p>Motorul neuro-simbolic de raționament și cunoștințe (<a data-source="wireVMTools/misc/reasoning/README.md">wireVMTools/misc/reasoning/README.md</a>) rulează în pipeline-ul de dialog peste o ierarhie pe trei niveluri (sesiune și jurnalul vizitatorului &gt; cunoștințe VM &gt; graf commonsense), cu inferență mărginită focalizată pe întrebare, calcul tipizat (<code>tool.reason-calc</code>) și răspunsuri oneste <code>unknown</code> când lipsesc dovezile.</p>
     </section>
     <footer>wireVM WebMeet · <a href="#overview">Înapoi sus ↑</a></footer>
   </main>

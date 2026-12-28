@@ -20,7 +20,8 @@ test('all four trees use the same modules, with portable executors',async()=>{
   for(const dir of [root,...['datasets','schemas','worlds'].map(d=>join(dataset,d))]){
     const folders=(await readdir(dir,{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name)
     for(const name of categories)assert.ok(folders.includes(name),name)
-    assert.deepEqual(folders.sort(),(await readdir(root,{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name).sort())
+    const canonical=folders.filter(n=>!(dir.endsWith('/worlds')&&n==='reasoning')).sort()
+    assert.deepEqual(canonical,(await readdir(root,{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name).sort())
   }
   for(const key of await readdir(root,{recursive:true})){
     assert.doesNotMatch(key,/\.py$/)

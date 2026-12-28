@@ -145,15 +145,19 @@ test('syntacticChunker WASM linear kernel matches JS output identically', async 
 })
 
 test('messageReading keeps a short message whole and divides a long one only between sentences', () => {
-  const chunkedOf = (text, cuts) => {
+  const chunkedOf = (text, cuts, verbs = {}) => {
     const spans = [...text.matchAll(/[\p{L}\p{N}]+/gu)].map(m => [m.index, m.index + m[0].length])
     let request = 1
-    const chunks = spans.map(([a, b], i) => ({id: 'k' + (i + 1), text: text.slice(a, b), kind: 'nominal', request: cuts.includes(i) ? ++request : request, first: i, last: i}))
+    const chunks = spans.map(([a, b], i) => {
+      const w = text.slice(a, b)
+      const form = verbs[w]
+      return {id: 'k' + (i + 1), text: w, kind: form ? 'verb' : 'nominal', ...(form ? {form} : {}), request: cuts.includes(i) ? ++request : request, first: i, last: i}
+    })
     return {words: chunks.map(c => c.text), spans, chunks}
   }
   const short = 'Inbound Belt should be orange, and a diamond.'
   assert.equal(chunkReading(short, chunkedOf(short, [5])).length, 2)
   assert.equal(messageReading(short, chunkedOf(short, [5])).length, 1)
   const long = 'Add one two three four five six seven eight nine, and ten eleven. Then make Tray blue and link it to the big stand over there.'
-  assert.deepEqual(messageReading(long, chunkedOf(long, [10, 13])).map(r => r.sourceOrder[0].value), ['Add', 'Then'])
+  assert.deepEqual(messageReading(long, chunkedOf(long, [10, 13], {Add: 'imperative', make: 'imperative', link: 'imperative'})).map(r => r.sourceOrder[0].value), ['Add', 'Then'])
 })

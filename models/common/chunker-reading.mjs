@@ -253,19 +253,214 @@ export function chunkReading(text,chunked){
   return reading
 }
 
-// A message of at most WHOLE words is given to the policy whole. A longer one is divided where syntacticChunker begins a request
-// after the end of a sentence or a line. Cuts inside a sentence leave pieces such as “and a diamond”, which ask for nothing alone.
-// 28 December 2026, 2,375 messages kept out, percent right: at every request 86.6, whole 87.5, as here 88.2.
-const WHOLE=20
+// Divide a message by syntactic and semantic independence rather than an arbitrary word-count cap:
+// keep elliptical fragments, subordinate/epistemic clauses, anaphoric continuations, and entity-cohesive
+// follow-ups attached, while splitting independent sentences, questions, greetings, and clear run-ons.
+const COORD_WORDS=new Set(['and','or','but','nor','plus'])
+const SUBORDINATORS=new Set(['while','because','although','though','since','unless','until','if','when','whenever','where','whereas','whether','after','before'])
+const UNPUNCT_FRAME_WORDS=new Set([...SUBORDINATORS,'wonder','wondering','who','whom','whose','what','which','how','why','so'])
+const EPISTEMIC_I_VERBS=new Set(['think','guess','suppose','believe','wonder','asked','meant','mean','feel','hope','doubt','assume','recall','remember','reckon','imagine','expect','know','forget','forgot','notice','noticed','suspect','bet','see'])
+const STANDALONE_COMMANDS=new Set(['undo','redo','clear','reset','help','stop','start','yes','no','ok','okay','thanks','thank'])
+const ANAPHOR_PRONOUNS=new Set(['it','its','itself','they','them','their','theirs','themselves','he','him','his','she','her','hers'])
+const ANAPHOR_DEMONSTRATIVES=new Set(['that','this','these','those'])
+const ANAPHOR_FORMS=new Set([...ANAPHOR_PRONOUNS,...ANAPHOR_DEMONSTRATIVES,'both','same','other','others','another','either','neither','rest','former','latter','everything','such'])
+const SHELL_NOUNS=new Set(['one','ones','other','others','same','rest','first','second','third','fourth','fifth','last','former','latter','pair','two','three','four','five','group','bundle','copy','arrow','arrows','link','links','line','lines','connector','node','nodes','box','boxes','end','place','way','kind','type'])
+const CONTINUATION_LEAD=new Set(['so','instead','also','too','otherwise','therefore','thus','hence','anyway','likewise','equally'])
+const TRANSITIVE_EDIT_VERBS=new Set(['delete','remove','erase','update','rename','move','copy','apply','color','colour','paint','make','set','change','turn','flip','shrink','grow','connect','link','group','ungroup','bundle','split','label','write','put','point','send','add','draw','mark','do','show','keep','leave','scoot','bring'])
+const CONTENT_STOPWORDS=new Set([
+  'the','and','for','are','but','not','you','your','yours','all','can','had','her','was','one','our','ours','out','day','get','has','him','his','how','its','may','new','now','old','see','two','way','who','did','let','put','say','she','too','use','will','with','from','that','this','these','those','they','them','their','there','here','what','when','where','which','while','would','could','should','shall','must','have','been','being','into','onto','over','under','more','most','some','such','than','then','very','just','also','only','well','back','even','still','both','each','same','make','made','call','called','want','need','needs','keep','stay','stays','give','take','show','tell','look','like','find','know','think','please','sorry','thanks','thank','hello','okay','yeah','yes','nope','nah','hmm','oops','hey','sure','maybe','really','actually','honestly','simply','just','here','very','bit','lot','much','many','next','last','first','second','third'
+])
+const hasVerb=list=>list.some(x=>x.kind==='verb')
+const hasFiniteVerb=list=>list.some(x=>x.kind==='verb'&&Boolean(x.form))
+const hasPredicate=list=>list.some(x=>x.kind==='verb'||x.kind==='discourse')
+const hasBoundary=gap=>/[.!?;\n]/u.test(gap)
+const hasStrongBoundary=gap=>/[!?;\n]/u.test(gap)
+const wordsOfSlice=(slice,words)=>slice.length?words.slice(slice[0].first,slice.at(-1).last+1).map(w=>w.toLowerCase()):[]
+function isCoordEllipsis(list,words){
+  if(!hasVerb(list))return true
+  const first=list[0]
+  if(first.kind!=='conjunction')return false
+  if(!COORD_WORDS.has(words[first.first].toLowerCase()))return false
+  const ids=new Set(list.map(x=>x.id))
+  const v=list.find(x=>x.kind==='verb')
+  if(!v)return true
+  if(v.form==='imperative'||v.form==='interrogative')return false
+  return !list.some(x=>x.kind==='nominal'&&x.role==='subject'&&x.verb===v.id&&ids.has(v.id))
+}
+function isPureDiscourseOpener(left,rightIds){
+  return !hasVerb(left)&&left.some(x=>x.kind==='discourse')&&!left.some(x=>x.verb&&rightIds.has(x.verb))
+}
+function isEpistemicI(slice,words){
+  if(!slice.length||words[slice[0].first]!=='I')return false
+  const low=wordsOfSlice(slice,words).slice(0,5)
+  const w1=low[1]??'',w2=low[2]??'',w3=low[3]??''
+  if(EPISTEMIC_I_VERBS.has(w1))return true
+  if((w1==="'m"||w1==='am')&&(w2==='sure'||(w2==='not'&&w3==='sure')))return true
+  if((w1==='do'||w1==='did')&&(w2==="n't"||w2==='not')&&w3==='know')return true
+  if(w1==="'d"&&(w2==='say'||w2==='call'))return true
+  return false
+}
+function isDanglingCommand(right,words){
+  const verbs=right.filter(x=>x.kind==='verb')
+  if(!verbs.length)return true
+  const root=verbs.find(x=>x.form==='imperative'||x.form==='interrogative'||x.form==='declarative')
+  if(!root)return true
+  const low=wordsOfSlice(right,words)
+  if(low.length===1&&STANDALONE_COMMANDS.has(low[0]))return false
+  const vWord=words[root.first]?.toLowerCase()
+  const after=right.filter(x=>x.first>root.last)
+  const hasArg=after.some(x=>x.kind==='nominal'||x.kind==='modifier'||x.kind==='verb')
+  if(!hasArg&&TRANSITIVE_EDIT_VERBS.has(vWord))return true
+  return false
+}
+const IRREG_STEM={men:'man',women:'woman',children:'child',mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',people:'person'}
+function stemWord(w){
+  if(IRREG_STEM[w])return IRREG_STEM[w]
+  if(w.length>=5&&w.endsWith('ies'))return w.slice(0,-3)+'y'
+  if(w.length>=5&&/(ss|sh|ch|x|z)es$/u.test(w))return w.slice(0,-2)
+  if(w.length>=4&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1)
+  return w
+}
+function hasLexicalOverlap(left,right,words){
+  const leftSet=new Set(wordsOfSlice(left,words).filter(w=>w.length>=3&&/^[a-z]/u.test(w)&&!CONTENT_STOPWORDS.has(w)).map(stemWord))
+  if(!leftSet.size)return false
+  return wordsOfSlice(right,words).some(w=>leftSet.has(stemWord(w)))
+}
+const isShellNP=cw=>(cw[0]==='the'||cw[0]==='a'||cw[0]==='an')&&cw.length>=2&&SHELL_NOUNS.has(cw.at(-1))
+function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
+  const rWords=wordsOfSlice(right,words)
+  if(!rWords.length)return false
+  if(!rightIsQuestion&&CONTINUATION_LEAD.has(rWords[0]))return true
+  // Leading nominal/non-verbal chunk is an anaphoric pronoun, demonstrative, or "the <shell/repeated noun>".
+  const leftAll=new Set(wordsOfSlice(left,words))
+  const leadNom=right.find(x=>x.kind==='nominal')
+  if(leadNom){
+    const lw=words.slice(leadNom.first,leadNom.last+1).map(w=>w.toLowerCase())
+    if(ANAPHOR_FORMS.has(lw[0])&&!(lw.length===1&&lw[0]==='other'))return true
+    if(lw.some(w=>ANAPHOR_PRONOUNS.has(w)||ANAPHOR_DEMONSTRATIVES.has(w)))return true
+    if(lw[0]==='the'&&lw.length>=2&&(SHELL_NOUNS.has(lw.at(-1))||leftAll.has(lw.at(-1))))return true
+  }
+  // Definite anaphoric shell noun referring back to left (e.g. "I'd call the group Notice Board", "Mark the two in gold").
+  for(const ch of right){
+    if(ch.kind!=='nominal')continue
+    const cw=words.slice(ch.first,ch.last+1).map(w=>w.toLowerCase())
+    if(cw[0]==='the'&&cw.length>=2){
+      const head=cw.at(-1)
+      if(['two','three','four','five','other','others','same','rest','pair','group','bundle'].includes(head))return true
+    }
+  }
+  // Anaphoric pronoun/demonstrative occurring before any fresh non-shell entity noun, OR as a PP pronoun complement.
+  let seenFreshEntity=false
+  let seenLocationNoun=false
+  const clauseEnd=right.findIndex(x=>x.kind==='conjunction'&&COORD_WORDS.has(words[x.first]?.toLowerCase()))
+  const scan=clauseEnd>0?right.slice(0,clauseEnd):right
+  for(let idx=0;idx<scan.length;idx++){
+    const ch=scan[idx]
+    const cw=words.slice(ch.first,ch.last+1).map(w=>w.toLowerCase())
+    if(ch.kind==='nominal'){
+      const first=cw[0]
+      const prevChunk=scan[idx-1]
+      const inPP=prevChunk?.kind==='marker'&&['after','before','from','on','to','with','for','of','in','by','into','onto','at','about','between'].includes(words[prevChunk.first]?.toLowerCase())
+      if(ANAPHOR_PRONOUNS.has(first)){
+        if(!seenFreshEntity||inPP)return true
+      }else if(ANAPHOR_DEMONSTRATIVES.has(first)){
+        if(!seenFreshEntity)return true
+      }else if(isShellNP(cw)){
+        // shell noun does not introduce a fresh antecedent
+      }else if(!['i','me','my','you','your','we','us','our','who','what','which','all','over'].includes(first)){
+        seenFreshEntity=true
+        seenLocationNoun=true
+      }
+    }else if(ch.kind==='modifier'&&cw.includes('there')){
+      // Existential "there is/are" is not locative anaphora; "over there" after a noun is local.
+      const prevChunk=scan[idx-1]
+      const isExistential=idx===0&&scan[1]?.kind==='verb'
+      const isLocalOver=prevChunk&&words[prevChunk.last]?.toLowerCase()==='over'&&seenLocationNoun
+      if(!isExistential&&!isLocalOver)return true
+    }
+  }
+  // Standalone "there" tagged as nominal (e.g. "Greenhouse goes there.").
+  let sawNoun=false
+  if(scan.some((ch,idx)=>{
+    const cw=words.slice(ch.first,ch.last+1).map(w=>w.toLowerCase())
+    if(ch.kind==='nominal'&&!cw.includes('there')&&cw[0]!=='over'){
+      if(!['i','me','my','you','your','we','us','our','it','this','that','these','those'].includes(cw[0]))sawNoun=true
+      return false
+    }
+    if(ch.kind!=='nominal'||!cw.includes('there'))return false
+    const prevChunk=scan[idx-1]
+    const isExistential=idx===0&&scan[1]?.kind==='verb'
+    const isLocalOver=prevChunk&&words[prevChunk.last]?.toLowerCase()==='over'&&sawNoun
+    return !isExistential&&!isLocalOver
+  }))return true
+  // Lexical entity repetition across a plain period: keep declarative premises attached to a following
+  // question that shares entities (Opus Type D), while keeping imperative drawing commands separate.
+  const leftHasImperative=left.some(x=>x.kind==='verb'&&x.form==='imperative')
+  if(!hasStrongBoundary(gap)&&hasLexicalOverlap(left,right,words)&&(!rightIsQuestion||!leftHasImperative))return true
+  return false
+}
 export function messageReading(text,chunked){
   const {words=[],spans=[]}=chunked??{}
-  if(!words.length)return chunkReading(text,chunked)
-  const ended=c=>/[.!?;\n]/u.test(text.slice(spans[c.first-1][1],spans[c.first][0]))
-  let now=1,last
-  const chunks=[...chunked.chunks].sort((a,b)=>a.first-b.first).map(c=>{
-    const request=c.request??1
-    if(last!==undefined&&request!==last&&words.length>WHOLE&&ended(c))now++
-    last=request
+  if(!words.length||!chunked?.chunks?.length)return chunkReading(text,chunked)
+  const ordered=[...chunked.chunks].sort((a,b)=>a.first-b.first)
+  const gapBefore=i=>i>0?text.slice(spans[ordered[i-1].last][1],spans[ordered[i].first][0]):''
+  const rightSlice=i=>{
+    const out=[ordered[i]]
+    for(let j=i+1;j<ordered.length;j++){
+      if(hasBoundary(gapBefore(j)))break
+      out.push(ordered[j])
+    }
+    return out
+  }
+  const splits=new Set()
+  let start=0
+  for(let i=1;i<ordered.length;i++){
+    const c=ordered[i],prev=ordered[i-1]
+    const gap=gapBefore(i)
+    const left=ordered.slice(start,i)
+    if(!hasPredicate(left))continue
+    if(prev.kind==='conjunction'||prev.kind==='marker'||prev.kind==='auxiliary'||prev.kind==='negation')continue
+    const right=rightSlice(i)
+    if(!hasVerb(right)||isCoordEllipsis(right,words))continue
+    const leftIds=new Set(left.map(x=>x.id))
+    const rightIds=new Set(right.map(x=>x.id))
+    // Never cut a syntactic dependency linking left into right (e.g. "Whether ... feeds" -> "check", "Oops" -> "mean").
+    if(left.some(x=>x.verb&&rightIds.has(x.verb)))continue
+    const reqChanged=(c.request??1)!==(prev.request??1)
+    const sentenceEnd=hasBoundary(gap)
+    let cut=false
+    if(sentenceEnd){
+      if(isPureDiscourseOpener(left,rightIds)){
+        cut=!isDanglingCommand(right,words)
+      }else if(hasFiniteVerb(left)&&!isDanglingCommand(right,words)){
+        const rootVerb=right.find(x=>x.kind==='verb'&&(!x.verb||!leftIds.has(x.verb)))
+        const isIndependentForm=Boolean(rootVerb&&(rootVerb.form==='imperative'||rootVerb.form==='interrogative'||right.some(x=>x.kind==='nominal'&&x.role==='subject'&&x.verb===rootVerb.id&&rightIds.has(rootVerb.id))))
+        const rightIsQuestion=rootVerb?.form==='interrogative'
+        if((reqChanged||hasStrongBoundary(gap)||c.kind==='discourse'||isIndependentForm)&&!isAnaphoricContinuation(left,right,words,gap,rightIsQuestion)){
+          cut=true
+        }
+      }
+    }else if(!/[,:;()[\]{}]/u.test(gap)&&/\s/u.test(gap)&&c.first>=2){
+      const w0=words[c.first]??''
+      const isUpper=/^\p{Lu}/u.test(w0)
+      const isSub=SUBORDINATORS.has(w0.toLowerCase())
+      const hasOpenFrame=wordsOfSlice(left,words).some(w=>UNPUNCT_FRAME_WORDS.has(w))
+      if(isUpper&&!isSub&&!hasOpenFrame&&!isEpistemicI(right,words)&&c.kind!=='conjunction'&&(!c.verb||!leftIds.has(c.verb))){
+        const leftFinite=left.find(x=>x.kind==='verb'&&(x.form==='declarative'||x.form==='interrogative'))
+        const leftComplete=Boolean(leftFinite&&left.some(x=>x.kind==='nominal'&&(x.role==='subject'||x.role==='complement')&&x.verb===leftFinite.id))
+        const rightRoot=right.find(x=>x.kind==='verb'&&(x.form==='declarative'||x.form==='interrogative')&&(!x.verb||!leftIds.has(x.verb)))
+        const rightHasSubject=Boolean(rightRoot&&right.some(x=>x.kind==='nominal'&&x.role==='subject'&&x.verb===rightRoot.id))
+        if(leftComplete&&rightHasSubject)cut=true
+      }
+    }
+    if(cut){
+      splits.add(i)
+      start=i
+    }
+  }
+  let now=1
+  const chunks=ordered.map((c,i)=>{
+    if(splits.has(i))now++
     return {...c,request:now}
   })
   return chunkReading(text,{...chunked,chunks})
