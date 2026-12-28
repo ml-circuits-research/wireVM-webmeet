@@ -108,7 +108,8 @@ test('talkStateWires exposes known/unknown visitor facts from facts.mjs and conv
   assert.equal(get(stateWire,'lastAct'),'act.greeting')
   assert.equal(get(stateWire,'lastMove'),'move.ask')
   assert.equal(get(stateWire,'askedField'),'field.work')
-  assert.equal(get(stateWire,'lastQuestion'),'What do you do?')
+  assert.equal(get(stateWire,'askedQuestion'),'yes')
+  assert.equal(get(stateWire,'lastQuestion'),'')
 })
 
 test('draw-sketch is gated out of the menu unless drawn is nothing, and talkTarget masks field when move != ask',async()=>{
@@ -170,10 +171,11 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
     // are tested, below.
     const fittedCandidates=process.env.SMALLTALK?[resolve(process.env.SMALLTALK)]:[]
     const sharedPath=resolve(root,'models/textVSA/weights/starts162.zip')
-    const labelsPath=resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
+    const defaultLabels=resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
+    const labelsPath=existsSync(defaultLabels)?defaultLabels:resolve(root,'runs/v42/talk/labels.json')
     const axesPath=resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')
     const {unpack}=await import('../../models/common/archive.mjs')
-    const labelsObj=JSON.parse(readFileSync(labelsPath,'utf8'))
+    const labelsObj=existsSync(labelsPath)?JSON.parse(readFileSync(labelsPath,'utf8')):sampleLabels
     const axesObj=JSON.parse(readFileSync(axesPath,'utf8'))
     const expectedDataset=(await talkMenu(labelsObj,axesObj)).dataset
     let fittedPath=null

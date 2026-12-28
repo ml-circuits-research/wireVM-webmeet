@@ -61,12 +61,13 @@ function buildSourceOrder(text,words,spans){
 
 // Lightweight schema-valid anchor wires from syntacticChunker chunks (stripped by textVSA's takenOut, used only for
 // vm.value source links, placeholders.mjs nominal scanning, knowledge-find provenance and acknowledge/profiling).
-// Named x0, x1, ... and folding clause small words onto their verb's wire so profile.live-source matches training.
+// Keeps x0, x1, ... (syntax.nominal and syntax.clause with 'atom' form) in exact chunk order so placeholders.mjs
+// matches training; appends syntax.coordination (lN), verb complement refs and syntax.relation (rN) so tools such as
+// acknowledgement/reflected() keep full clause structure and continuous sourceOrder wire coverage.
 function anchorWires(chunks,parts){
   const byId=new Map(chunks.map(c=>[c.id,c]))
-  const subjectOf=new Map(),attached=new Map()
+  const attached=new Map()
   for(const c of chunks){
-    if(c.kind==='nominal'&&c.verb&&c.role==='subject'&&!subjectOf.has(c.verb))subjectOf.set(c.verb,c.id)
     if(CLAUSE_SLOT.has(c.kind)&&c.verb&&byId.get(c.verb)?.kind==='verb'){
       if(!attached.has(c.verb))attached.set(c.verb,[])
       attached.get(c.verb).push(c)
@@ -75,18 +76,20 @@ function anchorWires(chunks,parts){
   const wireId=new Map(),rows=[]
   for(const c of chunks){
     if(CLAUSE_SLOT.has(c.kind)&&c.verb&&byId.get(c.verb)?.kind==='verb')continue
+    if(c.kind==='conjunction'||c.kind==='marker')continue
     const id='x'+rows.length
     wireId.set(c.id,id)
     rows.push({chunk:c,id})
   }
   for(const [vid,list] of attached)for(const c of list)wireId.set(c.id,wireId.get(vid))
+  const own=new Map()
   const wires=rows.map(({chunk:c,id})=>{
     const words=c.parts.map(i=>parts[i].value)
+    let w
     if(c.kind==='nominal'){
-      const slots=words.length>1?[...words.slice(0,-1).map(w=>['dependent','str',w]),['head','str',words.at(-1)]]:[['head','str',words[0]]]
-      return {id,type:'syntax.nominal',slots}
-    }
-    if(c.kind==='verb'){
+      const slots=words.length>1?[...words.slice(0,-1).map(x=>['dependent','str',x]),['head','str',words.at(-1)]]:[['head','str',words[0]]]
+      w={id,type:'syntax.nominal',slots}
+    }else if(c.kind==='verb'){
       const form=c.form||'fragment',slots=[['form','atom',form],['verb','str',words.join(' ')]]
       let hasNeg=false
       for(const a of attached.get(c.id)??[]){
@@ -94,13 +97,90 @@ function anchorWires(chunks,parts){
         slots.push([a.kind,'str',a.parts.map(i=>parts[i].value).join(' ')])
       }
       if(c.negated&&!hasNeg)slots.push(['negation','str','not'])
-      const subj=subjectOf.get(c.id)
-      if(subj&&wireId.has(subj))slots.push(['subject','ref',wireId.get(subj)])
-      return {id,type:'syntax.clause',slots}
+      w={id,type:'syntax.clause',slots}
+    }else{
+      const slot=CLAUSE_SLOT.has(c.kind)?c.kind:'modifier'
+      w={id,type:'syntax.clause',slots:[['form','atom','fragment'],[slot,'str',words.join(' ')]]}
     }
-    const slot=CLAUSE_SLOT.has(c.kind)?c.kind:'modifier'
-    return {id,type:'syntax.clause',slots:[['form','atom','fragment'],[slot,'str',words.join(' ')]]}
+    own.set(c.id,w)
+    return w
   })
+  // Lists of nominals hanging alike, with nothing but conjunctions or boundaries between them.
+  const lists=[],units=chunks.filter(c=>c.kind==='nominal'||c.kind==='marker'||c.kind==='verb'||c.kind==='conjunction'||c.kind==='modifier'||c.kind==='negation')
+  const alike=(a,b)=>a.kind==='nominal'&&b.kind==='nominal'&&a.verb===b.verb&&a.role===b.role&&a.marker===b.marker&&!a.negated===!b.negated&&a.request===b.request
+  for(const [i,c] of units.entries()){
+    if(c.kind!=='nominal')continue
+    let j=i-1;const joins=[]
+    while(units[j]?.kind==='conjunction'){joins.push(units[j]);j--}
+    const last=units[j],first=parts[c.parts[0]]
+    if(last&&alike(last,c)&&(joins.length||first?.boundary)&&(c.verb||c.marker||joins.length)){
+      const list=lists.find(l=>l.members.includes(last))??lists[lists.push({members:[last],joins:[]})-1]
+      list.members.push(c);list.joins.push(...joins)
+    }
+  }
+  const group=new Map(),joined=new Map()
+  for(const [n,l] of lists.entries()){
+    const id='l'+(n+1)
+    const w={id,type:'syntax.coordination',slots:[...l.joins.map(j=>['conjunction','str',j.parts.map(i=>parts[i].value).join(' ')]),...l.members.map(m=>['conjunct','ref',wireId.get(m.id)])]}
+    wires.push(w)
+    for(const m of l.members)group.set(m,w)
+    for(const j of l.joins){joined.set(j,w);wireId.set(j.id,id)}
+  }
+  // Remaining conjunctions join the nearest verb clauses around them (or fall back to a standalone fragment slot).
+  const verbs=chunks.filter(c=>c.kind==='verb')
+  let extraCoord=lists.length
+  for(const c of chunks)if(c.kind==='conjunction'&&!joined.has(c)){
+    const i=chunks.indexOf(c),a=verbs.findLast(v=>chunks.indexOf(v)<i),b=verbs.find(v=>chunks.indexOf(v)>i)
+    const text=c.parts.map(k=>parts[k].value).join(' ')
+    const refs=[a,b].filter(Boolean).map(v=>['conjunct','ref',wireId.get(v.id)])
+    if(refs.length){
+      const id='l'+(++extraCoord)
+      const w={id,type:'syntax.coordination',slots:[['conjunction','str',text],...refs]}
+      wires.push(w);joined.set(c,w);wireId.set(c.id,id)
+    }else{
+      const id='x'+rows.length
+      const w={id,type:'syntax.clause',slots:[['form','atom','fragment'],['modifier','str',text]]}
+      wires.push(w);wireId.set(c.id,id);rows.push({chunk:c,id})
+    }
+  }
+  // Attach subjects, complements and relations (leaving x0..xN nominal/clause slots in order).
+  const ties=new Map(),done=new Set()
+  let relCount=0
+  for(const c of chunks){
+    if(c.kind!=='nominal'&&c.kind!=='verb')continue
+    const target=group.get(c)??own.get(c.id)
+    if(!target||done.has(target))continue
+    done.add(target)
+    const above=byId.get(c.verb),aboveWire=above&&own.get(above.id)
+    if(c.role&&!c.negated&&above?.kind==='verb'&&aboveWire){
+      if(c.role==='subject'){
+        if(!aboveWire.slots.some(([k])=>k==='subject'))aboveWire.slots.push(['subject','ref',target.id])
+      }else if(c.role==='complement'){
+        aboveWire.slots.push(['complement','ref',target.id])
+      }
+    }else if(c.marker||(above&&c.kind==='verb')||(above&&!c.role)){
+      const from=above??chunks.find(x=>x!==c&&(x.kind==='verb'||x.kind==='nominal')&&x.request===c.request)
+      const fromWire=from&&own.get(from.id)
+      if(fromWire){
+        const id='r'+(++relCount)
+        const slots=[...c.marker?[['marker','str',c.marker]]:[],...c.negated&&c.kind==='nominal'?[['negation','str','not']]:[],['from','ref',fromWire.id],['to','ref',target.id]]
+        const w={id,type:'syntax.relation',slots}
+        wires.push(w);ties.set(c,w)
+      }
+    }
+  }
+  // Map marker chunks to the relation of the group they introduce (or a standalone modifier slot if unmatched).
+  for(const [i,c] of chunks.entries()){
+    if(c.kind!=='marker')continue
+    const text=c.parts.map(k=>parts[k].value).join(' ')
+    const low=text.toLowerCase().split(/\s+/)
+    const next=chunks.slice(i+1).find(x=>ties.has(x)&&x.marker&&x.marker.toLowerCase().split(/\s+/).some(v=>low.includes(v)))
+      ??chunks.slice(i+1).find(x=>ties.has(x)&&x.request===c.request)
+    if(next){wireId.set(c.id,ties.get(next).id);continue}
+    const id='x'+rows.length
+    const w={id,type:'syntax.clause',slots:[['form','atom','fragment'],['modifier','str',text]]}
+    wires.push(w);wireId.set(c.id,id);rows.push({chunk:c,id})
+  }
   return {wires,wireId}
 }
 

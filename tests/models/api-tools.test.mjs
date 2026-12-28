@@ -5,8 +5,9 @@ import '../../tools/simulation/starts162/hooks.mjs'   // the reader of the relea
 import {sentences} from '../../models/common/training/translate.mjs'
 import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
 import {declare} from '../../models/apiLLM/tool-text.mjs'
-import {POLICY,toolsFor} from '../../models/apiLLM/instructions.mjs'
+import {CHUNK_WIRES,POLICY,toolsFor} from '../../models/apiLLM/instructions.mjs'
 import {createStrategy,most} from '../../models/apiLLM/policy.mjs'
+import {messageReading} from '../../models/common/chunker-reading.mjs'
 import {declarations} from '../../tools/simulation/compare3/view.mjs'
 
 const {loadCandidate}=await import('../../tools/simulation/load.mjs')
@@ -65,4 +66,39 @@ test('SOP syntax can stand in place of the sentence',async()=>{
   const {seen}=await play([set,stop],{syntax:true})
   assert.match(seen[0].text,/syntax\.nominal head="Kiln"/)
   assert(!seen[0].text.includes('Paint Kiln red.'))
+  assert.equal(seen[0].system,POLICY)
+})
+test('syntactic-chunk wires stand in place of the sentence and include wire instructions',async()=>{
+  const chunked={
+    words:['Paint','Kiln','red'],
+    spans:[[0,5],[6,10],[11,14]],
+    chunks:[
+      {id:'k1',text:'Paint',kind:'verb',request:1,first:0,last:0,form:'imperative'},
+      {id:'k2',text:'Kiln',kind:'nominal',request:1,first:1,last:1,verb:'k1',role:'complement'},
+      {id:'k3',text:'red',kind:'modifier',request:1,first:2,last:2,verb:'k1'}
+    ]
+  }
+  const reading=messageReading('Paint Kiln red.',chunked)
+  const prev=runtime.host.syntacticChunker
+  runtime.host.syntacticChunker=true
+  try{
+    const seen=[],client={model:'stand-in',async step(input){seen.push(input);return {pick:[set,stop][seen.length-1],usage:{inputTokens:10,outputTokens:1}}}}
+    const {model}=createStrategy({runtime,client,api:{syntax:true,label:'stand-in'}});model.whole()
+    const result=await model.run(runtime,board(),reading,'Paint Kiln red.')
+    assert.equal(colour(result),'red')
+    assert.match(seen[0].text,/The part to carry out, as syntactic-chunk wires:\n@k1 syntactic-chunk text="Paint" kind=verb request=1 form=imperative/)
+    assert.match(seen[0].text,/@k2 syntactic-chunk text="Kiln" kind=nominal request=1 verb=\$k1 role=complement/)
+    assert(!seen[0].text.includes('syntax.nominal'))
+    assert(!seen[0].text.includes('Paint Kiln red.'))
+    assert.equal(seen[0].system,POLICY+'\n\n'+CHUNK_WIRES)
+    assert.match(result.apiLines[0],/syntactic-chunk wires/)
+    // NL Direct with syntacticChunker keeps plain POLICY and sends the text
+    const seenNL=[],clientNL={model:'stand-in',async step(input){seenNL.push(input);return {pick:[set,stop][seenNL.length-1],usage:{inputTokens:10,outputTokens:1}}}}
+    const {model:modelNL}=createStrategy({runtime,client:clientNL,api:{label:'stand-in'}});modelNL.whole()
+    const resNL=await modelNL.run(runtime,board(),reading,'Paint Kiln red.')
+    assert.equal(colour(resNL),'red')
+    assert.equal(seenNL[0].system,POLICY)
+    assert.match(seenNL[0].text,/The part to carry out: Paint Kiln red\./)
+    assert(!seenNL[0].text.includes('syntactic-chunk'))
+  }finally{runtime.host.syntacticChunker=prev}
 })

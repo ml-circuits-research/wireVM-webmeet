@@ -10,6 +10,7 @@ import {get} from '../../../wireVMTools/common/wires.mjs'
 import {acknowledgement} from '../../../wireVMTools/misc/acknowledge.mjs'
 import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
 import {openSmallTalk} from '../../../models/textVSA/smalltalk.mjs'
+import {applyTurnBefore} from './talk-before.mjs'
 import {loadCandidate} from '../load.mjs'
 
 const args=process.argv.slice(2)
@@ -28,6 +29,8 @@ const composerPath=opt('--composer',resolve(root,'wireVMTools/misc/talk.mjs'))
 const seed=Number(opt('--seed','731'))
 // --gold: the replies are composed from the labels of the data and not from the model's choice: the most that the written pieces can give.
 const gold=args.includes('--gold')
+// --rollout: advance conversation state from smallTalk's own predicted facts/state instead of gold labels.
+const rollout=args.includes('--rollout')
 
 const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
 const axes=JSON.parse(readFileSync(axesPath,'utf8'))
@@ -55,10 +58,10 @@ const fallbackCompose=({say})=>{
 }
 const runCompose=compose??fallbackCompose
 
-// The scores of the last call: how far the chosen act, move and thing to take up stand before the next best.
+// The scores of the last call: how far the chosen act, topic, move, kind and thing to take up stand before the next best.
 let seen=null
 const saySlots=()=>st.config.slots[st.config.ops.indexOf('tool.dialog-say')]
-const ahead=()=>Object.fromEntries((seen?.scores??[]).map((v,k)=>[saySlots()[k],Object.values(v).sort((a,b)=>b-a)]).filter(([k])=>['act','move','kind','about'].includes(k)).map(([k,s])=>[k,s.length>1?+(s[0]-s[1]).toFixed(3):null]))
+const ahead=()=>Object.fromEntries((seen?.scores??[]).map((v,k)=>[saySlots()[k],Object.values(v).sort((a,b)=>b-a)]).filter(([k])=>['act','topic','move','kind','about'].includes(k)).map(([k,s])=>[k,s.length>1?+(s[0]-s[1]).toFixed(3):null]))
 const st=await openSmallTalk({
   item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
   load:async name=>{
@@ -130,6 +133,7 @@ for(const raw of lines){
       session={...session,world:{...session.world,journal:j}}
     }
     if(turn.talk!==undefined)session={...session,talk:{...session.talk,sinceDraw:Number(turn.talk)|0}}
+    if(!rollout||ti===0)session=applyTurnBefore(session,turn)
     const sayText=String(turn.say??'').trim()
     if(!sayText)continue
     const drawn=turn.drawn??'nothing'
@@ -226,23 +230,51 @@ for(const raw of lines){
     }
     pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:said,ahead:margins})
 
-    // Advance conversation session using gold turn facts/state for consistent per-turn evaluation
+    // Advance conversation session: either from smallTalk's own predicted calls (--rollout) or gold labels.
     const nextJournal=[...session.world.journal]
-    for(const pair of (turn.facts??[])){
-      const [f,v]=Array.isArray(pair)?pair:[pair.field,pair.value]
-      if(f&&v)nextJournal.push({subject:'user',category:'person',field:f,value:String(v),turn:session.index,speaker:'user',positive:true})
-    }
+    const nextIndex=session.index+2
     const sinceDraw=drawn==='changed'?0:(session.talk.sinceDraw+1)
-    session={
-      index:session.index+2,
-      world:{...session.world,journal:nextJournal},
-      talk:{topic:turn.topic,lastAct:turn.act,lastMove:turn.move,lastField:turn.move==='ask'?turn.field:null,lastQuestion:turn.move==='ask'?turn.field:null,sinceDraw}
+    if(rollout){
+      for(const [f,v] of predFacts){
+        if(f&&v)nextJournal.push({subject:'user',category:'person',field:f,value:String(v),turn:session.index,speaker:'user',positive:true})
+      }
+      const prevT=session.talk??{}
+      const q=composedRes?.state?.lastQuestion??composedRes?.question??(sayObj?.move==='ask'?sayObj.field:null)
+      const askedQ=Boolean((typeof q==='string'&&q.includes('?'))||sayObj?.move==='ask')
+      session={
+        index:nextIndex,
+        world:{...session.world,journal:nextJournal},
+        talk:sayObj?{
+          topic:sayObj.topic,lastAct:sayObj.act,lastMove:sayObj.move,
+          lastField:sayObj.move==='ask'?sayObj.field:null,
+          lastQuestion:q,askedQuestion:askedQ,askedTurn:sayObj.move==='ask'&&sayObj.field&&askedQ?nextIndex:null,
+          sinceDraw,
+          said:composedRes?.state?.said??prevT.said??[],
+          turn:composedRes?.state?.turn??((Number(prevT.turn??0)|0)+1),
+          questionStreak:composedRes?.state?.questionStreak??prevT.questionStreak??0,
+          lastFactUse:composedRes?.state?.lastFactUse!==undefined?composedRes.state.lastFactUse:(prevT.lastFactUse??null),
+          seed:composedRes?.state?.seed??prevT.seed??0
+        }:{...prevT,sinceDraw}
+      }
+    }else{
+      for(const pair of (turn.facts??[])){
+        const [f,v]=Array.isArray(pair)?pair:[pair.field,pair.value]
+        if(f&&v)nextJournal.push({subject:'user',category:'person',field:f,value:String(v),turn:session.index,speaker:'user',positive:true})
+      }
+      const askedField=turn.move==='ask'?turn.field:null
+      session={
+        index:nextIndex,
+        world:{...session.world,journal:nextJournal},
+        talk:{topic:turn.topic,lastAct:turn.act,lastMove:turn.move,lastField:askedField,lastQuestion:askedField,
+          askedQuestion:Boolean(askedField),askedTurn:askedField?nextIndex:null,sinceDraw}
+      }
     }
   }
 }
 
 const summary={
   archive:archivePath,shared:sharedPath,data:dataPath,composer:composerName,
+  mode:rollout?'rollout':'gold-state',
   todayMode:todayArchive?'textVSA':'acknowledgement',
   turns:c.turns,
   dialogSay:[c.dialogSay,c.turns,pct(c.dialogSay,c.turns)],

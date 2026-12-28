@@ -11,7 +11,7 @@ cmd=(node ../external/Ploinky-Worker/bin/pworker.mjs gpu-job submit --kinds tool
   --param "order=${ORDER:-links}" --param "out=$R/fits/$N" --param "passes=$P" --param "seconds=$S" --param "start=$START"
   --param "rate=$RATE" --param "seed=${SEED:-731}" --param "list=$L" --param "replaced=${REPLACED:-$R/replaced.txt}"
   --param "shown=${SHOWN:-none}" --param "layers=${LAYERS:-none}" --param "syntax=${SYNTAX:-none}" --param "names=${NAMES:-none}"
-  --param "courtesy=${COURTESY:-none}" --param "chunker=${CHUNKER:-none}" --param "said=${SAID_FROM:-none}")
+  --param "courtesy=${COURTESY:-none}" --param "chunker=${CHUNKER:-none}" --param "said=${SAID_FROM:-none}" --param "held=${HELD:-none}")
 if [ "${DRY:-0}" = 1 ]; then printf '%s\n' "${cmd[*]}"; exit 0; fi
 mkdir -p "$R"
 "${cmd[@]}" > "$R/submit-$N-$P-$S.txt" 2>&1 < /dev/null

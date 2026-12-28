@@ -2,9 +2,9 @@
 // local policies, and is asked for one call at a time, each carried out before the next is chosen. It is told in words
 // what they learned from examples (instructions.mjs). Loaded only when the visitor selected it.
 import {request} from '../../wireVMTools/common/inference.mjs'
-import {serialize,turn} from '../../wireVMTools/common/wires.mjs'
+import {atom,ref,serialize,str,turn,wire} from '../../wireVMTools/common/wires.mjs'
 import {situation,clean,wiresOf,spanOf,fromText} from './tool-text.mjs'
-import {POLICY,toolsFor,stop} from './instructions.mjs'
+import {CHUNK_WIRES,POLICY,toolsFor,stop} from './instructions.mjs'
 import {browserClient} from './transport.mjs'
 
 // Each step is a request that somebody pays for: a message ends after this many, whatever its length.
@@ -40,13 +40,27 @@ export function createStrategy({runtime,api,stage=()=>{},client}){
     from.set(whole,span.end)
     return span.text
   }
-  const asWires=reading=>reading.flatMap((u,i)=>turn(u,i,'user').slice(1)).map(serialize).join('\n')
+  const chunkWire=(c,order)=>wire(c.id,'syntactic-chunk',
+    str('text',c.parts&&order?c.parts.map(i=>order[i].value).join(' '):c.text),
+    atom('kind',c.kind),
+    ...(c.request!=null?[atom('request',c.request)]:[]),
+    ...(c.verb?[ref('verb',c.verb)]:[]),
+    ...(c.role?[atom('role',c.role)]:[]),
+    ...(c.marker?[str('marker',c.marker)]:[]),
+    ...(c.negated?[atom('negated','true')]:[]),
+    ...(c.form?[atom('form',c.form)]:[]))
+  const chunked=reading=>reading.some(u=>u.chunks)
+  const asWires=reading=>chunked(reading)
+    ?reading.flatMap(u=>(u.chunks??[]).map(c=>chunkWire(c,u.sourceOrder))).map(serialize).join('\n')
+    :reading.flatMap((u,i)=>turn(u,i,'user').slice(1)).map(serialize).join('\n')
 
   async function run(_,state,reading){
     const tx=request(runtime,state,reading),mem=wiresOf(config,tx),done=[]
+    const isChunked=chunked(reading)
     const part=api?.syntax?null:partOf(reading)
+    const system=part===null&&isChunked?POLICY+'\n\n'+CHUNK_WIRES:POLICY
     const opening=[...world(tx,state.scene,state.story),...(part!==null&&part.trim()!==message.trim()?['The whole message: '+clean(message)]:[]),
-      part===null?'The part to carry out, as SOP syntax:\n'+asWires(reading):'The part to carry out: '+clean(part)].join('\n')
+      part===null?(isChunked?'The part to carry out, as syntactic-chunk wires:\n':'The part to carry out, as SOP syntax:\n')+asWires(reading):'The part to carry out: '+clean(part)].join('\n')
     let heard=0,revision='rev'
     async function choose(enc){
       const rows=tx.observations.slice(heard);heard=tx.observations.length
@@ -56,7 +70,7 @@ export function createStrategy({runtime,api,stage=()=>{},client}){
       for(let miss=0;miss<tries;miss++){
         if(++steps>most)throw Error('Stopped after '+most+' requests to the provider.')
         stage('External · '+(api?.model??link.model)+' · step '+steps)
-        const reply=await link.step({system:POLICY,tools,maxTokens:4096,
+        const reply=await link.step({system,tools,maxTokens:4096,
           text:opening+(done.length?'\n\nCalls so far\n'+done.join('\n'):'')+'\n\nThe next call:'})
         spent.requests++
         for(const k of ['inputTokens','outputTokens','cachedInputTokens'])spent[k]+=reply.usage?.[k]??0
@@ -87,7 +101,7 @@ export function createStrategy({runtime,api,stage=()=>{},client}){
       let result
       try{result=await parted(at,state,reading)}
       catch(e){result={error:redact(said(e)),session:state,calls:[],observations:[],decisions:steps}}
-      const identity=['apiLLM',api?.label??link.model,api?.syntax?'SOP syntax':'NL Direct',api?.menu].filter(Boolean).join(' · ')
+      const identity=['apiLLM',api?.label??link.model,api?.syntax?(runtime.host?.syntacticChunker?'syntactic-chunk wires':'SOP syntax'):'NL Direct',api?.menu].filter(Boolean).join(' · ')
       return {...result,...(result.error?{error:redact(result.error)}:{}),usage:spent,apiLines:[identity,...(api?.profile?['Profile SHA-256 · '+api.profile]:[]),...lines,
         'Provider requests · '+spent.requests+' · '+spent.inputTokens+' input tokens, '+spent.cachedInputTokens+' of them cached · '+spent.outputTokens+' output tokens'].map(redact)}
     }

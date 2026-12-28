@@ -59,6 +59,13 @@ Care
 - After a refused call read the reason. Correct the call or leave it out, and never send the same call again.
 - Do not repeat what is done. When the last thing asked is done, call stop.`
 
+// Appended only when the part is sent as syntactic-chunk wires instead of plain text.
+export const CHUNK_WIRES=`Syntactic-chunk wires: each @kN line is a word group in message order.
+- text: the group's words; copy request-word arguments verbatim from these.
+- kind: verb, nominal, auxiliary, modifier, negation, marker, conjunction or discourse.
+- request: part number; optional verb=$kM: verb or nominal group this hangs from.
+- Optional: role (subject or complement), marker (linking word, e.g. "from", "to"), negated=true (denied), form on verbs (imperative, declarative, interrogative, nonfinite).`
+
 // The tools as JSON Schema, for the function calling of the providers. An argument of constants lists them.
 export function toolsFor(config){
   const open=new Map()

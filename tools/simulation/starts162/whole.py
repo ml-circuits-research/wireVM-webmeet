@@ -13,7 +13,7 @@ import contextlib, hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX', 'SAID_FROM', 'DEVICE', 'STEPS', 'BATCH', 'COURTESY', 'CHUNKER'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX', 'SAID_FROM', 'DEVICE', 'STEPS', 'BATCH', 'COURTESY', 'CHUNKER', 'HELD'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 # START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
 fresh = os.environ.get('START') == 'new'

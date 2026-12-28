@@ -4,6 +4,7 @@
 import {syntaxCircuits} from './circuits.mjs'
 import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
+import {activeModules,dialogStart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
@@ -108,26 +109,22 @@ export function withNoted(result){
   return {...result,response:text,...(result.presentation?{presentation:{...result.presentation,text}}:{})}
 }
 
-// Optional smallTalk hook after the drawing part ends: off by default (host.smallTalk).
-async function withSmallTalk(runtime,state,reading,result,text){
-  if(!runtime?.host?.smallTalk||!runtime?.smallTalk||result?.cancelled)return result
-  const drawn=result.error?'refused':result.changed?'changed':
-    result.calls?.some(c=>c.type!=='tool.dialog-reply')?'answered':'nothing'
-  const base=result.error?state:(result.session??state)
-  const message=text??reading.flatMap(rows=>(rows.sourceOrder??[]).map(o=>String(o.value))).join(' ')
-  const extra=await runtime.smallTalk.talk(base,message,drawn)
-  if(!extra?.enabled||!extra.calls?.length)return extra?.doubt?{...result,smallTalk:extra}:result
-  const replyText=extra.reply?lines([result.error?'':(result.presentation?.text??result.response),extra.reply]):(result.presentation?.text??result.response)
+// Dialogue module hooks (dialog-start before the policy, dialog-reply after it ends).
+// When no module is enabled, results are returned untouched, byte for byte.
+async function withDialog(runtime,state,reading,runPolicy){
+  if(!activeModules(runtime).length)return runPolicy(state)
+  const started=await dialogStart(runtime,state,reading)
+  if(started.closed){
+    const r=started.result
+    return {...r,presentation:{text:r.response,sources:[r.origin],citations:[],knowledge:false}}
+  }
+  const base=await runPolicy(started.session)
+  const prior=base?.presentation?.text??base?.response
+  const out=await dialogReply(runtime,started.session,reading,base,started,prior)
+  if(out===base)return base
   return {
-    ...result,
-    session:extra.session,
-    changed:Boolean(result.changed||extra.changed),
-    calls:[...(result.calls??[]),...extra.calls],
-    receipts:[...(result.receipts??[]),...(extra.receipts??[])],
-    observations:[...(result.observations??[]),...(extra.observations??[])],
-    smallTalk:extra,
-    response:extra.reply?lines([result.error?'':result.response,extra.reply]):result.response,
-    ...(result.presentation?{presentation:{...result.presentation,text:replyText}}:{})
+    ...out,
+    ...(base?.presentation&&out.dialogSpoke?{presentation:{...base.presentation,text:out.response}}:{})
   }
 }
 
@@ -135,10 +132,10 @@ export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
-  model.run=async(runtime,state,reading,text)=>withSmallTalk(runtime,state,reading,withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading))),text)
-  async function parted(runtime,state,reading){
+  model.run=async(runtime,state,reading,text)=>withDialog(runtime,state,reading,async current=>withNoted(withUntouched(runtime,current,reading,await parted(runtime,current,reading,text))))
+  async function parted(runtime,state,reading,text){
     const {parts,original}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
-    if(parts.length<=1)return plain(await run(runtime,state,reading))
+    if(parts.length<=1)return plain(await run(runtime,state,reading,text))
     const steps=[]
     // namedGroups: the nodes named together so far, those of the message before first (common/register.mjs).
     let current={...state,namedGroups:[state.mentions??[]]}

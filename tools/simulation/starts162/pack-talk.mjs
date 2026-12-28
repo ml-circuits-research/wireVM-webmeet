@@ -9,6 +9,7 @@ import {emptyWorld} from '../../../wireVMTools/profiling/facts.mjs'
 import {
   drawnValues,talkMenu,encodeTalkTurn,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall
 } from '../../../models/textVSA/smalltalk.mjs'
+import {applyTurnBefore} from './talk-before.mjs'
 import {encoder} from '../../context/encode.mjs'
 
 const args=process.argv.slice(2)
@@ -77,16 +78,20 @@ function advanceSession(session,turn){
   const drawn=turn.drawn??'nothing'
   const prev=session.talk??{}
   const sinceDraw=drawn==='changed'?0:(Number(prev.sinceDraw??0)|0)+1
+  const nextIndex=session.index+2
+  const askedField=turn.move==='ask'&&validFields.has(turn.field)?turn.field:null
   return {
     ...session,
-    index:session.index+2,
+    index:nextIndex,
     world:{...session.world,journal},
     talk:{
       topic:validTopics.has(turn.topic)?turn.topic:(prev.topic??null),
       lastAct:validActs.has(turn.act)?turn.act:(prev.lastAct??null),
       lastMove:validMoves.has(turn.move)?turn.move:(prev.lastMove??null),
-      lastField:turn.move==='ask'&&validFields.has(turn.field)?turn.field:null,
-      lastQuestion:turn.move==='ask'&&validFields.has(turn.field)?turn.field:(prev.lastQuestion??null),
+      lastField:askedField,
+      lastQuestion:askedField,
+      askedQuestion:Boolean(askedField),
+      askedTurn:askedField?nextIndex:null,
       sinceDraw
     }
   }
@@ -109,9 +114,7 @@ try{
       const rowId=conv.turns.length>1?`${conv.id}-${ti}`:conv.id
       if(turn.known)session=seedKnown(session,turn.known)
       if(turn.talk!==undefined)session={...session,talk:{...session.talk,sinceDraw:Number(turn.talk)|0}}
-      if(typeof turn.before==='string'&&turn.before.trim()){
-        session={...session,talk:{...session.talk,lastQuestion:turn.before.trim()}}
-      }
+      session=applyTurnBefore(session,turn)
       const say=String(turn.say??'').trim()
       const drawn=turn.drawn??'nothing'
       let dropReason=null
