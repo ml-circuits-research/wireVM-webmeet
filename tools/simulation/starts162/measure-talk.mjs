@@ -26,6 +26,8 @@ const outPairs=opt('--out-pairs')
 const todayArchive=opt('--today-archive')
 const composerPath=opt('--composer',resolve(root,'wireVMTools/misc/talk.mjs'))
 const seed=Number(opt('--seed','731'))
+// --gold: the replies are composed from the labels of the data and not from the model's choice: the most that the written pieces can give.
+const gold=args.includes('--gold')
 
 const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
 const axes=JSON.parse(readFileSync(axesPath,'utf8'))
@@ -205,7 +207,8 @@ for(const raw of lines){
     if((turn.sketch?lower(turn.sketch):null)===predSketch)c.sketchExact++
 
     // Reply of smallTalk vs reply of today for blind judge
-    const composedRes=sayObj?await runCompose({session,say:sayObj,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
+    const said=gold?{act:turn.act,topic:turn.topic,tone:turn.tone,move:turn.move,field:turn.field??null,kind:turn.kind??'none',about:turn.about??null}:sayObj
+    const composedRes=said?await runCompose({session,say:said,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
     const stReply=composedRes?.text??composedRes?.reply??''
     let todayReply=''
     if(todayRunner){
@@ -217,7 +220,7 @@ for(const raw of lines){
       todayStory=ack.story
       todayReply=ack.wording
     }
-    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:sayObj})
+    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:said})
 
     // Advance conversation session using gold turn facts/state for consistent per-turn evaluation
     const nextJournal=[...session.world.journal]
