@@ -56,5 +56,5 @@ test('a row of arrows is reversed by one call',async()=>{
   const r=await run(now,state,said,[find('all the arrows'),{type:'tool.draw-reverse',args:{edge:'d2'}}])
   assert.equal(r.error,undefined,r.error)
   assert.deepEqual(arrows(r.session,name),['Broker>Mill','Crating>Kiln'])
-  assert.match(JSON.stringify(r.receipts.at(-1)),/I reversed all 2 arrows\./)
+  assert.match(JSON.stringify(r.receipts.at(-1)),/I reversed both arrows\./)
 })

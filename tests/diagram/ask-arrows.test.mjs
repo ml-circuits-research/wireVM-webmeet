@@ -38,7 +38,9 @@ test('a call that leaves the drawing says why: a question is taken back, or the 
   const before=active.host.saidAnswers
   try{
     active.host.saidAnswers=true
-    assert.equal((await run(s)).response,'I can’t do that, so I left the drawing unchanged.')
+    // Worded in turn, by the number of the message.
+    assert.equal((await run(s)).response,'Sorry, I can’t do that one, so I left the drawing as it was.')
+    assert.equal((await run({...s,index:2})).response,'That’s not something I can do, I’m afraid. The drawing is unchanged.')
     assert.equal((await run({...s,pending:['target','',[]]})).response,'I left the drawing unchanged.')
   }finally{active.host.saidAnswers=before}
 })

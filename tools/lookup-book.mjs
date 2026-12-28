@@ -71,6 +71,16 @@ async function lookupBook(write=false){
   assert.equal(await readFile(spoken,'utf8'),worded,'Stale acknowledgement wordings')
   for(const list of ['plain','more'])assert(wordings[list].length>=30&&wordings[list].every(e=>e.text&&e.syntax.startsWith('@')),list)
   assert.equal(new Set(wordings.plain.map(e=>e.text)).size,wordings.plain.length)
+  // The wordings of a courtesy, by the group of the choice and by whether it stands alone or beside a request.
+  const {about:_,...courtesies}=JSON.parse(await read('worlds/misc/editor/courtesies.json'))
+  const polite=new URL('../wireVMTools/misc/courtesy-book.mjs',import.meta.url)
+  const kind=Object.fromEntries(Object.entries(courtesies).map(([g,v])=>[g,{alone:pairs(v.alone),beside:pairs(v.beside)}]))
+  const courteous='// Generated from worlds/misc/editor/courtesies.json by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(kind,null,2)+'\n'
+  if(write)await writeFile(polite,courteous)
+  assert.equal(await readFile(polite,'utf8'),courteous,'Stale courtesy wordings')
+  for(const [g,v] of Object.entries(courtesies))for(const k of ['alone','beside'])
+    assert(v[k].length>=5&&new Set(v[k].map(e=>e.text)).size===v[k].length&&v[k].every(e=>e.text&&e.syntax.startsWith('@')),g+' '+k)
   const references=JSON.parse(await readFile(resolve(dataset,'worlds/diagram/editor/references.json'),'utf8'))
   const overlay=new URL('../wireVMTools/diagram/reference-book.mjs',import.meta.url)
   const exported='// Generated from worlds/diagram/editor/references.json by npm run lookup-book.\n'+

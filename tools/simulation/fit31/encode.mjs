@@ -1,4 +1,4 @@
-import {withAcknowledgement} from '../../../wireVMTools/misc/acknowledgement.mjs'
+import {withCourtesy} from '../../../wireVMTools/misc/acknowledgement.mjs'
 // Offline replay. Each substituted object is tested on a fresh transaction.
 // A legal pointer is a negative only if the executor commits a conflicting board.
 import assert from 'node:assert/strict'
@@ -24,7 +24,8 @@ import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
 assert.equal(condition,'input4')
-const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withAcknowledgement:undefined,observer:'typed'})
+// The acknowledgement is worded the same with the courtesies enabled; rows with ["reply",KIND] need them (starts162/build.mjs).
+const {runtime} = await openModel('wireVSS',{weights:false,tools:process.env.WEBMEET_ACK==='1'?withCourtesy:undefined,observer:'typed'})
 // These older training packs predate linked nominal values. Reproduce their exact inputs.
 if(process.env.RELABEL54)runtime.host.valueProjection='nominal-v1'
 // Experiments whose code left the tools on 27 December 2026. A pack that asks for one is refused, not made without it.
@@ -116,7 +117,9 @@ async function prepare(row) {
     ...policyConfig.bank.filter(b=>b.id!==first))
   const initial = row.history[0] ?? row
   // The register of the conversation, where the row records it, is part of the state the row starts from.
-  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{})}
+  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{}),
+    // What the visitor told of themselves before, and the drawing a reset goes back to (starts162/build.mjs).
+    ...(initial.memory??{}),...(initial.initial?{initial:initial.initial}:{})}
   if(row.initialQuestion){
     assert(ordered&&row.opening==='assistant'&&row.initialQuestion.axis===first)
     const {withInitialQuestion}=await import('../connections86/context.mjs')

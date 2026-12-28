@@ -20,7 +20,7 @@ def templates(folder):
     for p in sorted(Path(folder).glob('*.jsonl')):
         for r in map(json.loads, open(p)):
             if 'turns' in r and isinstance(r['turns'], list):
-                out[r['id']] = [[q for s in t for q in polite(s['text'], bool(s.get('do', True)))] if isinstance(t, list) else [(t, True)] for t in r['turns']]
+                out[r['id']] = [[q for s in t for q in polite(s['text'], s.get('do') is None or any(o[0] != 'reply' for o in s['do']))] if isinstance(t, list) else [(t, True)] for t in r['turns']]
     return out
 # What people say out of courtesy, as a sentence by itself: "Thank you so much.", "Good morning!", "Lovely work so far."
 COURTESY = r'(?:hi|hello|hey|good(?: morning| afternoon| evening| day| night| job| work| one)?|thanks|thank you|many thanks|cheers|great|perfect|nice|lovely|awesome|brilliant|excellent|wonderful|sorry|bye|goodbye)\b[^.!?;:,{}\n]{0,32}[.!]+'

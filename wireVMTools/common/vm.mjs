@@ -192,7 +192,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     verifyImage(c,scene,svg)
     const by=call('tool.draw-check',{image:image.id})
     add('outcome',ref('by',by),ref('revision',revision),atom('status','valid'))
-    if(!response)response='SVG ready.'
+    if(!response)response='Your drawing is ready as an SVG file.'
   }
   function performFinish(){
     check(calls.length,'Empty plan')

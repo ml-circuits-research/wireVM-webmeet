@@ -38,7 +38,12 @@ export function saidEdit(c,op,a,before,after){
     }
     return 'I changed '+thing(a.target)+'.'
   }
-  if(op==='move'||op==='shift'||op==='at'||op==='place')return 'I moved '+thing(a.target)+'.'
+  // Where it went, read from the drawing before and after (y grows downwards).
+  if(op==='move'||op==='shift'||op==='at'||op==='place'){
+    const o=was(a.target),n=is(a.target),dx=o&&n?n.x-o.x:0,dy=o&&n?n.y-o.y:0
+    const way=[dy<0?'up':dy>0?'down':'',dx<0?'left':dx>0?'right':''].filter(Boolean).join(' and ')
+    return 'I moved '+thing(a.target)+(way?' '+way:'')+'.'
+  }
   if(op==='swap')return 'I swapped '+thing(a.target)+' and '+thing(a.other)+'.'
   if(op==='dimensions'||op==='stretch')return 'I resized '+thing(a.target)+'.'
   if(op==='copy'){
@@ -88,7 +93,8 @@ export function saidRow(c,op,before,after,done,slot,args){
   const was=id=>before.objects.find(o=>o.id===id),is=id=>after.objects.find(o=>o.id===id)
   const kinds=new Set(done.map(id=>was(id)?.kind)),kind=kinds.size===1?[...kinds][0]:undefined
   const every=before.objects.filter(o=>o.kind===(kind??'node')).length===done.length
-  const nodes=(every?'all ':'')+done.length+(kind==='edge'?' arrows':kind==='group'?' groups':' nodes')
+  const noun=kind==='edge'?'arrows':kind==='group'?'groups':'nodes'
+  const nodes=every&&done.length===2?'both '+noun:(every?'all ':'')+done.length+' '+noun
   if(op==='delete')return 'I deleted '+nodes+'.'
   if(op==='reverse')return 'I reversed '+nodes+'.'
   if(op==='copy')return 'I copied '+nodes+'.'
@@ -127,7 +133,9 @@ export function saidDrawing(scene){
   const nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
   if(!scene.objects.length)return 'The drawing is empty.'
   const label=id=>quoted(scene.objects.find(x=>x.id===id)?.label||'a node')
-  const lines=['The drawing has '+plural(nodes.length,'node')+(nodes.length?': '+listed(nodes.map(o=>quoted(o.label))):'')+'.']
+  // A look that is not the plain one is said beside the name: "“Kiln” (blue star)".
+  const look=o=>[o.size!=='medium'&&o.size,o.colour!=='grey'&&o.colour,o.shape!=='rounded'&&o.shape].filter(Boolean).join(' ')
+  const lines=['The drawing has '+plural(nodes.length,'node')+(nodes.length?': '+listed(nodes.map(o=>quoted(o.label)+(look(o)?' ('+look(o)+')':''))):'')+'.']
   lines.push(edges.length?'It has '+plural(edges.length,'arrow')+': '+listed(edges.map(e=>label(e.start)+' → '+label(e.end)))+'.':'It has no arrows.')
   return lines.join(' ')
 }
