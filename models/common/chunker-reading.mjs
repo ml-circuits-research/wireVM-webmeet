@@ -152,7 +152,7 @@ function anchorWires(chunks,parts){
     if(!target||done.has(target))continue
     done.add(target)
     const above=byId.get(c.verb),aboveWire=above&&own.get(above.id)
-    if(c.role&&!c.negated&&above?.kind==='verb'&&aboveWire){
+    if(c.role&&c.kind==='nominal'&&!c.negated&&above?.kind==='verb'&&aboveWire){
       if(c.role==='subject'){
         if(!aboveWire.slots.some(([k])=>k==='subject'))aboveWire.slots.push(['subject','ref',target.id])
       }else if(c.role==='complement'){
