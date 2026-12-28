@@ -155,6 +155,8 @@ def call(n):
         try: d = json.loads(l)
         except Exception: continue
         if not isinstance(d.get('turns'), list) or 'board' not in d: continue
+        # A segment without its text stops the check of the whole file (z415, 28 December).
+        if not all(isinstance(q, list) and all(isinstance(s, dict) and isinstance(s.get('text'), str) and isinstance(s.get('do'), list) for s in q) for q in d['turns']): continue
         try: spaced(d['turns'])
         except (KeyError, TypeError): continue
         d['id'] = '%s%03d' % (tag, len(rows)+1); rows.append(d)
