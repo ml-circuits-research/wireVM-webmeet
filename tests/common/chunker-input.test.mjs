@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
-import {chunkReading} from '../../models/common/chunker-reading.mjs'
+import {chunkReading, messageReading} from '../../models/common/chunker-reading.mjs'
 import {chunkCandidates, chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {groupsOf} from '../../wireVMTools/common/chunks.mjs'
 import {perception, get} from '../../wireVMTools/common/wires.mjs'
@@ -142,4 +142,18 @@ test('syntacticChunker WASM linear kernel matches JS output identically', async 
   const b = wasmCk.read('Delete Kiln.')
   assert.equal(a.wires, b.wires)
   assert.deepEqual(a.chunks, b.chunks)
+})
+
+test('messageReading keeps a short message whole and divides a long one only between sentences', () => {
+  const chunkedOf = (text, cuts) => {
+    const spans = [...text.matchAll(/[\p{L}\p{N}]+/gu)].map(m => [m.index, m.index + m[0].length])
+    let request = 1
+    const chunks = spans.map(([a, b], i) => ({id: 'k' + (i + 1), text: text.slice(a, b), kind: 'nominal', request: cuts.includes(i) ? ++request : request, first: i, last: i}))
+    return {words: chunks.map(c => c.text), spans, chunks}
+  }
+  const short = 'Inbound Belt should be orange, and a diamond.'
+  assert.equal(chunkReading(short, chunkedOf(short, [5])).length, 2)
+  assert.equal(messageReading(short, chunkedOf(short, [5])).length, 1)
+  const long = 'Add one two three four five six seven eight nine, and ten eleven. Then make Tray blue and link it to the big stand over there.'
+  assert.deepEqual(messageReading(long, chunkedOf(long, [10, 13])).map(r => r.sourceOrder[0].value), ['Add', 'Then'])
 })

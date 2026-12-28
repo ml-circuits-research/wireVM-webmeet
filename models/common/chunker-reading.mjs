@@ -1,6 +1,7 @@
 // chunker-reading.mjs: build request parts, sourceOrder and lightweight anchor wires from syntacticChunker output,
 // outside wireVMTools/ so tools never touch raw message text.
 //   chunkReading(text, chunked) -> array of request parts for model.run (one per chunk.request)
+//   messageReading(text, chunked) -> the same for a message of a visitor, divided no more than needed
 
 const QUOTES=/“[^”\n]+”|«[^»\n]+»|"(?:\\.|[^"\\\n])+"|‘(?:[^’\n]|’(?=[\p{L}\p{N}]))+’|(?<![\p{L}\p{N}])'(?:[^'\n]|'(?=[\p{L}\p{N}]))+'(?![\p{L}\p{N}])/gu
 const COMPOUND=/[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
@@ -170,4 +171,22 @@ export function chunkReading(text,chunked){
   }
   reading.fromChunker=true
   return reading
+}
+
+// A message of at most WHOLE words is given to the policy whole. A longer one is divided where syntacticChunker begins a request
+// after the end of a sentence or a line. Cuts inside a sentence leave pieces such as “and a diamond”, which ask for nothing alone.
+// 28 December 2026, 2,375 messages kept out, percent right: at every request 86.6, whole 87.5, as here 88.2.
+const WHOLE=20
+export function messageReading(text,chunked){
+  const {words=[],spans=[]}=chunked??{}
+  if(!words.length)return chunkReading(text,chunked)
+  const ended=c=>/[.!?;\n]/u.test(text.slice(spans[c.first-1][1],spans[c.first][0]))
+  let now=1,last
+  const chunks=[...chunked.chunks].sort((a,b)=>a.first-b.first).map(c=>{
+    const request=c.request??1
+    if(last!==undefined&&request!==last&&words.length>WHOLE&&ended(c))now++
+    last=request
+    return {...c,request:now}
+  })
+  return chunkReading(text,{...chunked,chunks})
 }
