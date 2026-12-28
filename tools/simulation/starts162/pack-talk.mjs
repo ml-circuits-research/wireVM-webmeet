@@ -14,8 +14,8 @@ import {encoder} from '../../context/encode.mjs'
 const args=process.argv.slice(2)
 const opt=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fallback}
 const root=resolve(import.meta.dirname,'../../..')
-const labelsPath=resolve(opt('--labels',resolve(root,'runs/v42/talk/labels.json')))
-const chunkerPath=resolve(opt('--chunker',resolve(root,'runs/agy-rows/chunker-third-i8.sc.gz')))
+const labelsPath=resolve(opt('--labels',resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')))
+const chunkerPath=resolve(opt('--chunker',resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')))
 const axesPath=resolve(opt('--axes',resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')))
 const auditPath=resolve(opt('--audit'))
 const wordsPath=resolve(opt('--words'))

@@ -58,7 +58,7 @@ test('takenOut and textVSA/words strip profile.live-source only when manifest.sa
 })
 
 test('translate.mjs round-trips serialized multi-part chunker readings',()=>{
-  const weights='runs/agy-rows/chunker-third-i8.sc.gz'
+  const weights='models/textVSA/weights/chunker-i8.sc.gz'
   let bytes
   try{bytes=readFileSync(weights)}catch{return}
   return loadChunker(bytes).then(chunker=>{
@@ -80,7 +80,7 @@ test('translate.mjs round-trips serialized multi-part chunker readings',()=>{
 })
 
 test('reread-chunker upgrades courtesy-only speech.ack rows and keeps non-courtesy remarks as speech.ack',()=>{
-  const weights='runs/agy-rows/chunker-third-i8.sc.gz'
+  const weights='models/textVSA/weights/chunker-i8.sc.gz'
   let shown
   try{readFileSync(weights);shown=readFileSync('runs/v41/shown-words.json')}catch{return}
   void shown

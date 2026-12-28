@@ -1,5 +1,5 @@
 // smallTalk: second small textVSA policy over its own menu and conversation state wires
-// (runs/v42/talk/contract.md). Reuses models/textVSA and models/common/network.mjs with no copy.
+// (sop-llm-dataset, batch smalltalk181, briefs/contract.md). Reuses models/textVSA and models/common/network.mjs with no copy.
 import {wire,str,atom,ref,get,handle} from '../../wireVMTools/common/wires.mjs'
 import {compileMenu,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {chunkCandidates} from '../../wireVMTools/common/chunker-input.mjs'

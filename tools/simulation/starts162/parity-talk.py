@@ -22,8 +22,8 @@ def main():
     p.add_argument('shared', type=Path)
     p.add_argument('pack_dir', type=Path)
     p.add_argument('input_jsonl', type=Path)
-    p.add_argument('--labels', type=Path, default=root/'runs/v42/talk/labels.json')
-    p.add_argument('--chunker', type=Path, default=root/'runs/agy-rows/chunker-third-i8.sc.gz')
+    p.add_argument('--labels', type=Path, default=root/'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
+    p.add_argument('--chunker', type=Path, default=root/'models/textVSA/weights/chunker-i8.sc.gz')
     p.add_argument('--limit', type=int, default=50)
     args = p.parse_args()
 

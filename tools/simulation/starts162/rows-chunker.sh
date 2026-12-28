@@ -4,7 +4,7 @@
 # was left out and why.
 #
 # Usage:
-#   bash tools/simulation/starts162/rows-chunker.sh runs/v42 16 [runs/agy-rows/chunker-third-i8.sc.gz]
+#   bash tools/simulation/starts162/rows-chunker.sh runs/v42 16 [models/textVSA/weights/chunker-i8.sc.gz]
 #
 # Optional env overrides (used for partial / sample runs):
 #   WEBMEET_EXECUTION=20       execution version
@@ -23,7 +23,7 @@ D=tools/simulation/starts162
 
 OUT=${1:?usage: rows-chunker.sh OUT PROCS [WEIGHTS]}
 PROCS=${2:?usage: rows-chunker.sh OUT PROCS [WEIGHTS]}
-WEIGHTS=${3:-runs/agy-rows/chunker-third-i8.sc.gz}
+WEIGHTS=${3:-models/textVSA/weights/chunker-i8.sc.gz}
 [ -f "$WEIGHTS" ] || { echo "Missing chunker weights: $WEIGHTS" >&2; exit 1; }
 
 export BATCH CASES

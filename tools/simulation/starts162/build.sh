@@ -14,9 +14,12 @@ if [ "${FRAMES:-}" = absent ]; then
   python3 $D/absent.py "$OUT/absent.jsonl" "$BATCH"/authored/conv-*.jsonl | cut -c1-200
   F=$OUT/absent.jsonl
 else
+  # The overlays name conversations of the whole batch: OVERLAYS=0 for a round that none of them names.
+  [ "${OVERLAYS:-1}" = 0 ] || {
   [ -f "$BATCH/overlay/sketch.jsonl" ] && export SKETCH_OVERLAY=$BATCH/overlay/sketch.jsonl
   [ -f "$BATCH/overlay/teller.jsonl" ] && export TELLER_OVERLAY=$BATCH/overlay/teller.jsonl
   [ -f "$BATCH/overlay/courtesy.jsonl" ] && export COURTESY_OVERLAY=$BATCH/overlay/courtesy.jsonl
+  :; }
   F=${FRAMES:-$(ls "$BATCH"/authored/*.jsonl | paste -sd,)}
 fi
 export F OUT COPIES LANES LABELS=${LABELS:-$BATCH/names.jsonl}

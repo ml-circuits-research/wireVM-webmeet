@@ -166,16 +166,11 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
     base.host.extensions=true
     base.host.partialResults=true
     const runtime=await interviewPolicy(base,policyConfig,{positions:4096,windowSize:4096})
-    // Build a tiny deterministic archive in-memory? Instead test openSmallTalk against real fitted archive if present,
-    // AND always test the ordinary-tool execution path via openSmallTalk with a mock archive check.
-    const fittedCandidates=[
-      resolve(root,'runs/v42/talk/program2/parity-model.zip'),
-      resolve(root,'runs/agy-talk/fit-tvsa-pass1.zip')
-    ]
+    // SMALLTALK names a fitted archive, made with the word table of the committed textVSA; without it only the ordinary tools
+    // are tested, below.
+    const fittedCandidates=process.env.SMALLTALK?[resolve(process.env.SMALLTALK)]:[]
     const sharedPath=resolve(root,'models/textVSA/weights/starts162.zip')
-    const labelsPath=existsSync(resolve(root,'runs/v42/talk/program2/labels.json'))
-      ?resolve(root,'runs/v42/talk/program2/labels.json')
-      :resolve(root,'runs/v42/talk/labels.json')
+    const labelsPath=resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
     const axesPath=resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')
     const {unpack}=await import('../../models/common/archive.mjs')
     const labelsObj=JSON.parse(readFileSync(labelsPath,'utf8'))
