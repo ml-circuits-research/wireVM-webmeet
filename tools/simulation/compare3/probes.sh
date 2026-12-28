@@ -3,19 +3,20 @@
 # 80 pairs of a remark and a request (starts162/remark-pairs.jsonl via evaluate.sh),
 # 45 nodes told by place and 16 deletions with an exception (kept162/probes.jsonl via said-wires.mjs).
 # LANES defaults to 4; LIMIT defaults to 0 (all cases per set). Optional env: NICE (15).
-set -euo pipefail
+# HOOKS=chunker-hooks.mjs WEBMEET_CHUNKER=weights.sc.gz: textVSA without a reader.
+set -euo pipefail; HK=$(basename "${HOOKS:-hooks.mjs}")
 cd "$(dirname "$0")/../../.."; export OMP_NUM_THREADS=1
 A=$(realpath "$1"); O=$(mkdir -p "$2" && realpath "$2"); L=${3:-4}; LIMIT=${4:-0}; NICE=${NICE:-15}
 D=tools/simulation/starts162; C3=tools/simulation/compare3
 RP=../nlu-demo/benchmarks/webmeet/cases/context/starts162/remark-pairs.jsonl
 PR=../nlu-demo/benchmarks/webmeet/cases/context/kept162/probes.jsonl
-H="nice -n $NICE node --import ./$C3/hooks.mjs"
+H="nice -n $NICE node --import ./$C3/$HK"
 TMP=$O/.tmp; mkdir -p "$TMP"; trap 'rm -rf "$TMP"' EXIT
 # 1. Remark pairs via starts162/evaluate.sh
 RP_IN=$RP
 if [ "$LIMIT" -gt 0 ]; then head -n "$LIMIT" "$RP" > "$TMP/remark-pairs.jsonl"; RP_IN=$TMP/remark-pairs.jsonl; fi
 rm -f "$O/remarks.json"
-HOOKS=./$C3/hooks.mjs LANES=$L NICE=$NICE bash $D/evaluate.sh "$A" "$RP_IN" "$O/remarks" split > "$O/remarks.log" 2>&1 < /dev/null
+HOOKS=./$C3/$HK LANES=$L NICE=$NICE bash $D/evaluate.sh "$A" "$RP_IN" "$O/remarks" split > "$O/remarks.log" 2>&1 < /dev/null
 # 2. Split probes.jsonl (place and all-but-one) into LANES shards and run said-wires.mjs
 python3 - "$PR" "$TMP" "$L" "$LIMIT" <<'P'
 import json,sys

@@ -4,11 +4,12 @@
 # written messages kept out before round 14 (kept162/before-round14.jsonl.gz).
 # LANES defaults to 4; LIMIT defaults to 0 (all cases per set).
 # Optional env: WITH_MEASURE=1 (also run compare3/measure.sh NAME ARCHIVE LANES), REPLACED (file of ids for named/not-named split), NICE (15).
-set -euo pipefail
+# HOOKS=chunker-hooks.mjs WEBMEET_CHUNKER=weights.sc.gz: textVSA without a reader.
+set -euo pipefail; HK=$(basename "${HOOKS:-hooks.mjs}")
 cd "$(dirname "$0")/../../.."; export OMP_NUM_THREADS=1
 A=$(realpath "$1"); O=$(mkdir -p "$2" && realpath "$2"); L=${3:-4}; LIMIT=${4:-0}; NICE=${NICE:-15}
 D=tools/simulation/starts162; K=../nlu-demo/benchmarks/webmeet/cases/context/kept162
-H="nice -n $NICE node --import ./tools/simulation/compare3/hooks.mjs"
+H="nice -n $NICE node --import ./tools/simulation/compare3/$HK"
 TMP=$O/.tmp; mkdir -p "$TMP"; trap 'rm -rf "$TMP"' EXIT
 echo "$(date +%H:%M:%S) $(basename "$O") tools of $(git rev-parse --short HEAD)"
 if [ "${WITH_MEASURE:-0}" = 1 ]; then
@@ -19,7 +20,7 @@ export COMPARE_LOG=$O/calls
 # 1. Questions of fact via starts162/known.sh
 KH=../nlu-demo/benchmarks/webmeet/cases/context/knowledge163/heldout.jsonl
 if [ "$LIMIT" -gt 0 ]; then head -n "$LIMIT" "$KH" > "$TMP/known.jsonl"; KH=$TMP/known.jsonl; fi
-HOOKS=./tools/simulation/compare3/hooks.mjs CASES_FILE=$KH NICE=$NICE bash $D/known.sh "$A" "$O/known" "$L" > "$O/known.txt" 2>&1 < /dev/null
+HOOKS=./tools/simulation/compare3/$HK CASES_FILE=$KH NICE=$NICE bash $D/known.sh "$A" "$O/known" "$L" > "$O/known.txt" 2>&1 < /dev/null
 # 2. Shard gzipped kept162 message sets and run starts162/messages.mjs
 python3 - "$K" "$TMP" "$L" "$LIMIT" <<'P'
 import gzip,json,sys
