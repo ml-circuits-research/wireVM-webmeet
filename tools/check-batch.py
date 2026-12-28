@@ -15,6 +15,10 @@ for folder in (batch, cases):
         old = json.loads(m.read_text()) if m.exists() else {}
         m.write_text(json.dumps({**old, 'files': now}, indent=1)+'\n')
     elif json.loads(m.read_text())['files'] != now: bad.append(f'{folder} differs from its manifest')
+# The names on the drawing of a case; a built row has its scene and not a board.
+def names(r):
+    if 'board' in r: return {*r['nodes'], *r['board']['nodes']}
+    return {o['label'] for o in r.get('scene', {}).get('objects', []) if o.get('label')}
 clean = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
 # Rows of the batch that no fit reads, each with its reason.
 out = {json.loads(l)['id'].split('-', 1)[-1] for l in (batch/'left-out.jsonl').open()} if (batch/'left-out.jsonl').exists() else set()
@@ -25,7 +29,7 @@ for p in (batch/'authored').glob('*.jsonl'):
         if r['id'] in out: continue
         turns = [''.join(s['text'] for s in t) for t in r['turns']] if 'turns' in r else [r['text']]
         wording |= {clean(re.sub(r'\{[A-H]\}', '_', t)) for t in turns}
-for p in sorted(cases.glob('*.jsonl')):
+for p in sorted(cases.glob('*.jsonl*')):
     rows = lines(p); same = []; near = 0
     for r in rows:
         turns = r['turns'] if 'turns' in r else [r.get('text', r.get('say'))]
@@ -41,7 +45,7 @@ for p in sorted(cases.glob('*.jsonl')):
         if any(clean(t) in taught for t in turns): same.append(r['id'])
         blank = []
         for t in turns:
-            for n in sorted({*r['nodes'], *r['board']['nodes']}, key=len, reverse=True): t = re.sub(re.escape(n), '_', t, flags=re.I)
+            for n in sorted(names(r), key=len, reverse=True): t = re.sub(re.escape(n), '_', t, flags=re.I)
             blank.append(clean(t))
         near += any(t in wording for t in blank)
     print(f'{p.name}: {len(rows)} requests, {len(same)} taught word for word, {near} with a taught wording')
