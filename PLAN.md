@@ -171,7 +171,8 @@ Criteriul e cel cerut de proprietar la 15:37: fiecare lucru se judecă după pri
   - *Ajută un model care citește toată propoziția?* Puțin, dacă e gata făcut: codificatorul de propoziții al paginii dă 60%, cât un clasificator simplu care face media înțelesurilor cuvintelor (61%). DistilBERT antrenat pe etichete ajunge la 67%, dar are 66 de milioane de numere. Cei doi etichetatori se potrivesc cu datele la 78–81%.
   - *Știe smallTalk când e sigur?* Da. Unde felul ales stă cel mai departe de al doilea, primele 40% din mesaje, îl nimerește în 83% din cazuri; judecate pe nevăzute: preferat smallTalk 74, azi 28, la fel 18; pe lângă subiect 25%, față de 29% la răspunsul de azi. Pragul era ales pe aceleași mesaje, așa că a fost verificat pe alte 320, nejudecate înainte: preferat smallTalk 205, azi 73, la fel 42; pe lângă subiect 18%, față de 26%.
   - *Făcut:* sub prag smallTalk tace și rămâne răspunsul de azi; alegerea de care s-a îndoit se vede în rezultat (`doubt`). Rămâne oprit pe pagină până la răspunsul proprietarului despre `AGENTS.md`. Când se pornește, răspunsul lui trebuie să înlocuiască vorba de curtoazie de azi, nu să i se adauge.
-  - *Urmează:* antrenare care să nu învețe pe de rost (vreo 4 puncte pierdute); mai multe exemple pentru „ce să reia” și pentru fapte.
+  - *Învață pe de rost?* Da, dar nu asta îl ține în loc: antrenat de patru ori mai lent, iese la fel (57%, față de 58%; la cele mai sigure 40%, 82% față de 83%). Rămâne prima antrenare.
+  - *Urmează:* mai multe exemple pentru „ce să reia” și pentru fapte; textele care sună fals și cu eticheta corectă.
 - **28 decembrie, 02:11.** agy folosit intens, fiindcă limita de 5 ore a sesiunii acesteia se apropie. → *În vigoare: sesiunea doar pornește, verifică și unește; construirea rândurilor pornește singură după ce se termină scriitorii (`runs/v42/chain.sh`).*
 
 ## Ce vreau verificat la review
