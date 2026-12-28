@@ -146,7 +146,7 @@ def call(n):
                 subprocess.run(['codex', 'exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-m', model, '-c', 'model_reasoning_effort=low', '-o', str(out.resolve()), '-'],
                                input=prompt, text=True, cwd=empty, stdout=e, stderr=e, timeout=2400)
             elif model.startswith('agy'):    # agy, or agy:MODEL
-                subprocess.run(['agy', '--sandbox', '--mode', 'plan', '--print-timeout', '1500s', *(['--model', model[4:]] if model[3:] else []), '-p', prompt], cwd=empty, stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
+                subprocess.run(['agy', '--sandbox', '--mode', 'accept-edits', '--print-timeout', '1500s', *(['--model', model[4:]] if model[3:] else []), '-p', prompt], cwd=empty, stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
             else: subprocess.run(['claude', '-p', prompt, '--model', model, '--tools', ''], stdin=subprocess.DEVNULL, stdout=o, stderr=e, timeout=2400)
     rows = []
     for l in out.read_text().splitlines():
