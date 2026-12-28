@@ -105,6 +105,7 @@ function verdictSentence(res){
     return brief?`I can’t tell — ${brief}.`:'I don’t know.'
   }
   if(res.verdict==='unknown'){
+    if(res.partial&&reason)return `Not necessarily — ${reason}.`
     return 'I don’t know.'
   }
   if(res.verdict==='yes'){

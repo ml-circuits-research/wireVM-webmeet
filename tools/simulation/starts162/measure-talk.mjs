@@ -10,7 +10,8 @@ import {get} from '../../../wireVMTools/common/wires.mjs'
 import {acknowledgement} from '../../../wireVMTools/misc/acknowledge.mjs'
 import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
-import {openSmallTalk,applyThresholds,directTalkActs,defaultThresholds,legacyTalkMenu} from '../../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk,applyThresholds,directTalkActs,defaultThresholds,resolveTalkMenu} from '../../../models/textVSA/smalltalk.mjs'
+import {vsaFactorPerplexity,evaluatePlausibility} from '../../../models/textVSA/plausibility.mjs'
 import {unpack} from '../../../models/common/archive.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {loadCandidate} from '../load.mjs'
@@ -72,9 +73,7 @@ let seen=null
 const saySlots=()=>st.config.slots[st.config.ops.indexOf('tool.dialog-say')]
 const ahead=()=>Object.fromEntries((seen?.scores??[]).map((v,k)=>[saySlots()[k],Object.values(v).sort((a,b)=>b-a)]).filter(([k])=>['act','topic','move','kind','about'].includes(k)).map(([k,s])=>[k,s.length>1?+(s[0]-s[1]).toFixed(3):null]))
 const stArch=await unpack(archiveBuf.slice(0))
-const stMenu=stArch.get('manifest.json')?.dataset==='04f328f1e915b8e4902cdf96d7bc3f91560c274b31f9ae9efe53d146c8b355c6'
-  ?await legacyTalkMenu(labels,axes)
-  :null
+const stMenu=await resolveTalkMenu(labels,axes,stArch.get('manifest.json')?.dataset)
 const st=await openSmallTalk({
   item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
   menu:stMenu,
@@ -131,9 +130,27 @@ function normalizeConv(row){
 }
 
 const lines=readFileSync(dataPath,'utf8').split('\n').filter(Boolean).map(JSON.parse)
+// Pragmatic act compatibility groups for open-ended dialogue evaluation (prevents over-optimizing 1-of-16 exact label identity).
+const ACT_COMPAT_GROUP=Object.freeze({
+  sympathy:'empathy',trouble:'empathy',
+  'good-news':'celebrate',praise:'celebrate',encouragement:'celebrate',
+  plain:'converse',musing:'converse',opinion:'converse',question:'converse',
+  complaint:'repair',apology:'repair',
+  greeting:'greeting',farewell:'farewell',thanks:'thanks',
+  'about-assistant':'about-assistant','no-answer':'no-answer'
+})
+const NEG_ACTS=new Set(['sympathy','trouble','complaint','apology'])
+const POS_ACTS=new Set(['good-news','praise','encouragement','thanks'])
+const POS_TONES=new Set(['warm','cheerful','playful','bright','joking','upbeat','excited','happy'])
+const NEG_TONES=new Set(['sad','sympathetic','heavy','grim','somber','sorry'])
+const toneClash=(act,tone)=>Boolean((NEG_ACTS.has(act)&&POS_TONES.has(tone))||(POS_ACTS.has(act)&&NEG_TONES.has(tone)))
+const actsCompatible=(predAct,goldAct,predTone)=>Boolean(predAct&&goldAct&&(predAct===goldAct||(ACT_COMPAT_GROUP[predAct]&&ACT_COMPAT_GROUP[predAct]===ACT_COMPAT_GROUP[goldAct]))&&!toneClash(goldAct,predTone))
 const c={
   turns:0,dialogSay:0,spoken:0,spokenActOk:0,
-  act:0,topic:0,tone:0,move:0,
+  act:0,compatibleAct:0,toneClashCount:0,groundedSpecific:0,
+  topic:0,tone:0,move:0,
+  pplRightSum:0,pplRightN:0,pplWrongSum:0,pplWrongN:0,
+  turnPplSum:0,turnCovSum:0,turnQSum:0,turnPlausN:0,
   kindRight:0,goldKind:0,
   aboutRight:0,goldAbout:0,aboutWhenBoth:0,bothAbout:0,
   fieldRight:0,goldAsk:0,fieldOnBothAsk:0,bothAsk:0,
@@ -162,18 +179,20 @@ for(const raw of lines){
       }
       session={...session,world:{...session.world,journal:j}}
       if(ti===0&&todayState){
-        const j0=[...todayState.world.journal]
+        const bw0=todayState.world??emptyWorld()
+        const j0=[...bw0.journal]
         for(const [f,v] of Object.entries(turn.known)){
           if(v!=null&&String(v).trim())j0.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
         }
-        todayState={...todayState,world:{...todayState.world,journal:j0}}
+        todayState={...todayState,world:{...bw0,journal:j0}}
       }
       if(ti===0&&stFullState){
-        const j1=[...stFullState.world.journal]
+        const bw1=stFullState.world??emptyWorld()
+        const j1=[...bw1.journal]
         for(const [f,v] of Object.entries(turn.known)){
           if(v!=null&&String(v).trim())j1.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
         }
-        stFullState={...stFullState,world:{...stFullState.world,journal:j1}}
+        stFullState={...stFullState,world:{...bw1,journal:j1}}
       }
     }
     if(turn.talk!==undefined)session={...session,talk:{...session.talk,sinceDraw:Number(turn.talk)|0}}
@@ -189,7 +208,7 @@ for(const raw of lines){
     const goldFacts=(turn.facts??[]).map(p=>Array.isArray(p)?[p[0],lower(p[1])]:[p.field,lower(p.value)])
     const knownWithCurrent=new Set([...knownBefore,...goldFacts.map(([f])=>f)])
 
-    const pred=st.predict(session,sayText,drawn),margins=ahead()
+    const pred=st.predict(session,sayText,drawn),margins=pred.margins??ahead()
     const wireText=new Map(pred.wires.filter(w=>w.type==='vm.value').map(w=>[w.id,get(w,'text')]))
 
     // dialog-say metrics
@@ -209,9 +228,28 @@ for(const raw of lines){
         about:predAbout
       }
       if(sayObj.act===turn.act)c.act++
+      if(actsCompatible(sayObj.act,turn.act,sayObj.tone))c.compatibleAct++
+      if(toneClash(turn.act,sayObj.tone))c.toneClashCount++
+      const actStat=vsaFactorPerplexity(seen?.scores?.[saySlots().indexOf('act')]??{})
+      const topicStat=vsaFactorPerplexity(seen?.scores?.[saySlots().indexOf('topic')]??{})
+      const aboutStat=vsaFactorPerplexity(seen?.scores?.[saySlots().indexOf('about')]??{},pred.wires)
+      if(sayObj.act===turn.act){c.pplRightSum+=actStat.ppl;c.pplRightN++}
+      else{c.pplWrongSum+=actStat.ppl;c.pplWrongN++}
+      const pl=evaluatePlausibility({
+        reading:pred.reading,calls:pred.calls,inputWires:pred.wires,
+        factorStats:[actStat,topicStat,aboutStat],
+        question:turn.move==='ask',answered:Boolean(sayObj.about||pred.calls.some(x=>x.type==='tool.frame-set')),
+        changed:false,repeated:false,
+        knownFactAsked:Boolean(sayObj.move==='ask'&&sayObj.field&&knownWithCurrent.has(sayObj.field)),
+        toneClash:toneClash(turn.act,sayObj.tone)
+      })
+      c.turnPplSum+=pl.meanPpl;c.turnCovSum+=pl.coverage;c.turnQSum+=pl.q;c.turnPlausN++
       if(sayObj.topic===turn.topic)c.topic++
       if(sayObj.tone===turn.tone)c.tone++
       if(sayObj.move===turn.move)c.move++
+      const msgLow=lower(sayText)
+      const groundedAbout=Boolean(sayObj.about&&msgLow.includes(lower(sayObj.about)))
+      if(groundedAbout||directTalkActs.has(sayObj.act)||pred.calls.some(x=>x.type==='tool.frame-set'))c.groundedSpecific++
       if(sayObj.move==='ask'){
         c.predAsk++
         if(sayObj.field&&knownWithCurrent.has(sayObj.field))c.knownFactAsked++
@@ -359,6 +397,9 @@ const summary={
   precisionWhenAnswering:[c.spokenActOk,c.spoken,pct(c.spokenActOk,c.spoken)],
   dialogSay:[c.dialogSay,c.turns,pct(c.dialogSay,c.turns)],
   act:[c.act,c.turns,pct(c.act,c.turns)],
+  compatibleAct:[c.compatibleAct,c.turns,pct(c.compatibleAct,c.turns)],
+  toneClash:c.toneClashCount,
+  groundedSpecificShare:[c.groundedSpecific,c.turns,pct(c.groundedSpecific,c.turns)],
   topic:[c.topic,c.turns,pct(c.topic,c.turns)],
   tone:[c.tone,c.turns,pct(c.tone,c.turns)],
   move:[c.move,c.turns,pct(c.move,c.turns)],
@@ -381,7 +422,14 @@ const summary={
     recall:[c.traitGoldMatched,c.traitGoldTotal,pct(c.traitGoldMatched,c.traitGoldTotal)],
     precision:[c.traitGoldMatched,c.traitPredTotal,pct(c.traitGoldMatched,c.traitPredTotal)]
   },
-  sketch:{exact:[c.sketchExact,c.turns,pct(c.sketchExact,c.turns)],whenDrawn:c.sketchWhenDrawn}
+  sketch:{exact:[c.sketchExact,c.turns,pct(c.sketchExact,c.turns)],whenDrawn:c.sketchWhenDrawn},
+  plausibility:{
+    meanActPplWhenRight:c.pplRightN?+(c.pplRightSum/c.pplRightN).toFixed(3):null,
+    meanActPplWhenWrong:c.pplWrongN?+(c.pplWrongSum/c.pplWrongN).toFixed(3):null,
+    meanTurnPpl:c.turnPlausN?+(c.turnPplSum/c.turnPlausN).toFixed(3):null,
+    meanCoverage:c.turnPlausN?+(c.turnCovSum/c.turnPlausN).toFixed(3):null,
+    meanPlausibilityQ:c.turnPlausN?+(c.turnQSum/c.turnPlausN).toFixed(3):null
+  }
 }
 
 if(outMetrics)writeFileSync(resolve(outMetrics),JSON.stringify(summary,null,2)+'\n')
@@ -394,7 +442,14 @@ if(outPairs){
   const blindLines=[],keyLines=[]
   for(const item of shuffled){
     const flip=rand()<0.5
-    blindLines.push(JSON.stringify({id:item.id,message:item.message,context:item.context,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
+    const blindCtx={
+      prevMessage:item.context.prevMessage,
+      prevA:flip?item.context.prevSmallTalk:item.context.prevToday,
+      prevB:flip?item.context.prevToday:item.context.prevSmallTalk,
+      drawn:item.context.drawn,
+      known:item.context.known
+    }
+    blindLines.push(JSON.stringify({id:item.id,message:item.message,context:blindCtx,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
     keyLines.push(JSON.stringify({id:item.id,a:flip?'smallTalk':'today',b:flip?'today':'smallTalk',say:item.say,ahead:item.ahead}))
   }
   const outP=resolve(outPairs)

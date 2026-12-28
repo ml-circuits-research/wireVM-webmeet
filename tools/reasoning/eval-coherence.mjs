@@ -18,7 +18,7 @@ import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {initial, start} from '../../wireVMTools/diagram/scene.mjs'
 import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
-import {openSmallTalk, openReasoning, legacyTalkMenu, legacyV6TalkMenu} from '../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk, openReasoning, resolveTalkMenu} from '../../models/textVSA/smalltalk.mjs'
 import {loadCandidate} from '../simulation/load.mjs'
 
 const args = process.argv.slice(2)
@@ -59,9 +59,9 @@ async function main() {
   const rBuf = toBuf(reasoningPath)
   const sharedArch = await unpack(sharedBuf.slice(0))
   const stArch = await unpack(stBuf.slice(0))
-  const stMenu = stArch.get('manifest.json')?.dataset === '04f328f1e915b8e4902cdf96d7bc3f91560c274b31f9ae9efe53d146c8b355c6'
-    ? await legacyTalkMenu(labels, axes)
-    : null
+  const stMenu = await resolveTalkMenu(labels, axes, stArch.get('manifest.json')?.dataset)
+  const rArch = await unpack(rBuf.slice(0))
+  const rMenu = await resolveTalkMenu(labels, axes, rArch.get('manifest.json')?.dataset)
 
   let rt, closeFn, runTurn
   if (mode === 'full-page') {
@@ -74,9 +74,6 @@ async function main() {
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
       labels, axes, chunker
     })
-    const rArch = await unpack(rBuf.slice(0))
-    const v6Menu = await legacyV6TalkMenu(labels, axes)
-    const rMenu = rArch.get('manifest.json')?.dataset === v6Menu.dataset ? v6Menu : null
     const rMod = await openReasoning({
       runtime: cand.runtime, sure: reasonSure, menu: rMenu,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('reasoning.zip') || n.endsWith('smallTalk.zip') ? rBuf : sharedBuf,
@@ -99,9 +96,6 @@ async function main() {
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
       labels, axes, chunker
     })
-    const rArch = await unpack(rBuf.slice(0))
-    const v6Menu = await legacyV6TalkMenu(labels, axes)
-    const rMenu = rArch.get('manifest.json')?.dataset === v6Menu.dataset ? v6Menu : null
     const rMod = await openReasoning({
       runtime: active, sure: reasonSure, menu: rMenu,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('reasoning.zip') || n.endsWith('smallTalk.zip') ? rBuf : sharedBuf,

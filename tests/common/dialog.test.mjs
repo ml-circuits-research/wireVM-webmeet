@@ -3,7 +3,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installCircuits} from '../../models/common/circuit-policy.mjs'
-import {activeModules,classifyOutcome,ackFallbackModule} from '../../wireVMTools/common/dialog.mjs'
+import {activeModules,classifyOutcome,ackFallbackModule,dialogReply} from '../../wireVMTools/common/dialog.mjs'
+import {request} from '../../wireVMTools/common/inference.mjs'
 import {acknowledgement} from '../../wireVMTools/misc/acknowledge.mjs'
 import {chunkReading} from '../../models/common/chunker-reading.mjs'
 import {openModel} from '../../models/common/release.mjs'
@@ -465,9 +466,9 @@ test('same fact is never recorded twice within a turn or across turns',async()=>
 })
 
 test('applyThresholds suppresses unsure topic lines (e.g. money on schoolbooks) and unsure about spans',()=>{
-  // Money on schoolbooks with low topic margin (0.043 < 0.10) and low about margin (0.095 < 0.15)
+  // Money on schoolbooks with low topic margin (0.043 < 0.18) and low about margin (0.095 < 0.15)
   const raw={act:'sympathy',topic:'money',tone:'low',move:'comment',field:null,kind:'thing',about:'three civil procedure textbooks'}
-  const checked=applyThresholds(raw,{act:0.174,topic:0.043,about:0.095})
+  const checked=applyThresholds(raw,{act:0.25,topic:0.043,about:0.095})
   assert.equal(checked.sure,true)
   assert.equal(checked.say.topic,'other')
   assert.equal(checked.say.kind,'none')
@@ -480,7 +481,7 @@ test('applyThresholds suppresses unsure topic lines (e.g. money on schoolbooks) 
   assert.ok(!composed.reply.toLowerCase().includes('money'))
 
   // Sure topic and sure about are preserved
-  const sureCheck=applyThresholds(raw,{act:0.20,topic:0.15,about:0.22})
+  const sureCheck=applyThresholds(raw,{act:0.25,topic:0.22,about:0.22})
   assert.equal(sureCheck.sure,true)
   assert.equal(sureCheck.say.topic,'money')
   assert.equal(sureCheck.say.about,'three civil procedure textbooks')
@@ -594,4 +595,45 @@ test('ackFallbackModule fills bare STOP when smallTalk is unsure, leaves non-emp
   assert.equal(seenUnhandled[0].index,2)
   assert.equal(seenUnhandled[0].chunks.length,1)
   assert.equal(outTwo.dialog?.some(e=>e.module==='ack-fallback')??false,false)
+})
+
+test('multi-part delegated frame-set calls do not emit duplicate interviewHistory wire IDs',async()=>{
+  const {runtime,close}=await openTestRuntime()
+  try{
+    const s0=start(initial([]))
+    const p1=makeReading('I am Max.')
+    const p2=makeReading('I live in Lyon.')
+    const combined=[...p1,...p2]
+    let partSeen=0
+    const mod={
+      name:'multiFact',
+      reply(ctx){
+        partSeen++
+        const tx=request(runtime,s0,ctx.reading)
+        const val=partSeen===1?'Max':'Lyon'
+        const fld=partSeen===1?'field.name':'field.city'
+        const lit=tx.inputWires.find(w=>w.type==='vm.value'&&get(w,'text')===val)
+        return {
+          action:'reply',
+          replace:true,
+          useToolReply:true,
+          calls:[{type:'tool.frame-set',args:{subject:'party.user',field:fld,value:lit.id}}],
+          reply:''
+        }
+      }
+    }
+    const base={
+      session:{...s0,index:s0.index+2},
+      calls:[],receipts:[],observations:[],changed:false,response:'Noted.',
+      circuits:[
+        {calls:[],receipts:[],observations:[],changed:false,response:'Noted.'},
+        {calls:[],receipts:[],observations:[],changed:false,response:'Noted.'}
+      ],
+      partReadings:[p1,p2]
+    }
+    const res=await dialogReply({...runtime,dialog:[mod]},s0,combined,base,{calls:[],receipts:[],observations:[],events:[]},'Noted.')
+    assert.ok(!res.error)
+    // Next turn encoding must succeed with zero "Duplicate or absent wire ID" error!
+    request(runtime,res.session,makeReading('What is my name?'))
+  }finally{await close()}
 })

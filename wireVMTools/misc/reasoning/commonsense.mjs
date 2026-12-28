@@ -50,6 +50,7 @@ export function termForms(value,lemmaFn=lemmatiseWord){
     }
     if(base.endsWith('es')&&base.length>4)add(base.slice(0,-2))
     if(base.endsWith('ies')&&base.length>4)add(base.slice(0,-3)+'y')
+    if(base.endsWith('ss')&&base.length>4)add(base.slice(0,-1))
   }else{
     const parts=base.split(' ')
     const last=parts.at(-1)

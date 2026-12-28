@@ -419,8 +419,31 @@ export function messageReading(text,chunked){
     const gap=gapBefore(i)
     const left=ordered.slice(start,i)
     if(!hasPredicate(left))continue
-    if(prev.kind==='conjunction'||prev.kind==='marker'||prev.kind==='auxiliary'||prev.kind==='negation')continue
     const right=rightSlice(i)
+    if(prev.kind==='conjunction'||prev.kind==='marker'||prev.kind==='auxiliary'||prev.kind==='negation'){
+      // Split independent clauses joined by a coordinating conjunction when their grammatical moods shift
+      // (imperative vs declarative-with-subject/interrogative) with no back-referring anaphora.
+      if(prev.kind==='conjunction'&&COORD_WORDS.has(words[prev.first]?.toLowerCase())&&i>=2&&hasVerb(right)&&!isCoordEllipsis(right,words)){
+        const leftCore=left.slice(0,-1)
+        const leftIdsCore=new Set(leftCore.map(x=>x.id))
+        const leftHasImp=leftCore.some(x=>x.kind==='verb'&&x.form==='imperative')
+        const leftHasDecl=leftCore.some(x=>x.kind==='verb'&&x.form==='declarative')
+        const leftHasInt=leftCore.some(x=>x.kind==='verb'&&x.form==='interrogative')
+        const leftHasSubj=leftCore.some(x=>x.kind==='nominal'&&x.role==='subject'&&leftIdsCore.has(x.verb))
+        const rightRoot=right.find(x=>x.kind==='verb'&&(!x.verb||!leftIdsCore.has(x.verb)))
+        const rightIsImp=rightRoot?.form==='imperative'
+        const rightIsInt=rightRoot?.form==='interrogative'
+        const rightHasDeclSubj=rightRoot?.form==='declarative'&&right.some(x=>x.kind==='nominal'&&x.role==='subject'&&x.verb===rightRoot.id)
+        const declToImp=(leftHasDecl&&!leftHasImp&&leftHasSubj&&rightIsImp)
+        const impToNonImp=(leftHasImp&&(rightHasDeclSubj||rightIsInt))
+        const intToImp=(leftHasInt&&rightIsImp)
+        if((declToImp||impToNonImp||intToImp)&&!isDanglingCommand(right,words)&&!isAnaphoricContinuation(leftCore,right,words,gap,rightIsInt)){
+          splits.add(i-1)
+          start=i-1
+        }
+      }
+      continue
+    }
     if(!hasVerb(right)||isCoordEllipsis(right,words))continue
     const leftIds=new Set(left.map(x=>x.id))
     const rightIds=new Set(right.map(x=>x.id))

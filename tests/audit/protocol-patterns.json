@@ -16,6 +16,16 @@
     "/\\s+/u",
     "/\\s+/u"
   ],
+  "common/dialog.mjs": [
+    "/\\[([^\\]]+)\\]/g",
+    "/\\s*\\[[^\\]]+\\]\\s*/g",
+    "/\\s+/g",
+    "/\\.+$/",
+    "/,/g",
+    "/\\.0$/",
+    "/\\.+$/",
+    "/\\.+$/"
+  ],
   "common/knowledge-context.mjs": [
     "/\\s+/gu"
   ],
@@ -168,11 +178,18 @@
   ],
   "misc/reasoning/calc.mjs": [
     "/^([+-]?\\d+(?:\\.\\d+)?)\\s*(%)?$/",
+    "/[+-]?\\d+(?:\\.\\d+)?\\s*%?/g",
+    "/^([+-]?\\d+(?:\\.\\d+)?)\\s*(%)?$/",
+    "/^(?:at|from|until|by|for|about)\\s+/",
     "/^(\\d{1,2}):(\\d{2})(?:\\s*(am|pm))?$/",
     "/^(\\d{1,2})\\s*(am|pm)$/",
     "/^([+-]?\\d+(?:\\.\\d+)?)\\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)$/",
+    "/([+-]?\\d+(?:\\.\\d+)?)\\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\\b/g",
     "/^calcop\\./",
     "/\\b(am|pm|:)\\b/i",
-    "/\\b(am|pm|:)\\b/i"
+    "/\\b(am|pm|:)\\b/i",
+    "/(?::|\\b(?:am|pm)\\b)/i",
+    "/(?::|\\b(?:am|pm)\\b)/i",
+    "/\\b(am|pm)\\b/i"
   ]
 }

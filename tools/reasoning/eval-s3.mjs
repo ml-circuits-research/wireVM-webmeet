@@ -9,17 +9,19 @@ import {resolve, join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
 import {messageReading} from '../../models/common/chunker-reading.mjs'
+import {installCircuits} from '../../models/common/circuit-policy.mjs'
 import {openModel} from '../../models/common/release.mjs'
 import {unpack} from '../../models/common/archive.mjs'
 import {withAcknowledgement} from '../../wireVMTools/misc/acknowledgement.mjs'
 import {execution, encoder} from '../simulation/execution.mjs'
 import {policy} from '../simulation/arms.mjs'
+import {loadCandidate} from '../simulation/load.mjs'
 import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {initial, start} from '../../wireVMTools/diagram/scene.mjs'
 import {emptyWorld, view as worldView} from '../../wireVMTools/profiling/facts.mjs'
 import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
-import {openSmallTalk, openReasoning, legacyTalkMenu, legacyV6TalkMenu, defaultThresholds} from '../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk, openReasoning, resolveTalkMenu, defaultThresholds} from '../../models/textVSA/smalltalk.mjs'
 import {get} from '../../wireVMTools/common/wires.mjs'
 
 const args = process.argv.slice(2)
@@ -115,9 +117,7 @@ async function openAll() {
   const active = await policy(runtime, 'frozen', [...policyConfig.bank])
   encoder(run, active.lib.config)
 
-  const stMenu = stArch.get('manifest.json')?.dataset === '04f328f1e915b8e4902cdf96d7bc3f91560c274b31f9ae9efe53d146c8b355c6'
-    ? await legacyTalkMenu(labels, axes)
-    : null
+  const stMenu = await resolveTalkMenu(labels, axes, stArch.get('manifest.json')?.dataset)
   const stMod = await openSmallTalk({
     runtime: active,
     item: {name: 'smallTalk', mode: 'textVSA', variant: 'twice'},
@@ -131,8 +131,7 @@ async function openAll() {
     labels, axes, chunker
   })
   const rArch = await unpack(rBuf.slice(0))
-  const v6Menu = await legacyV6TalkMenu(labels, axes)
-  const rMenu = rArch.get('manifest.json')?.dataset === v6Menu.dataset ? v6Menu : null
+  const rMenu = await resolveTalkMenu(labels, axes, rArch.get('manifest.json')?.dataset)
   const rMod = await openReasoning({
     runtime: active,
     sure: reasonSure,
@@ -146,7 +145,27 @@ async function openAll() {
     labels, axes, chunker
   })
   const rt = {...active, dialog: [rMod, stMod]}
-  return {rt, rMod, stMod, chunker, runtime, labels}
+  let fullPageRunner = null
+  if (fullPage) {
+    const cand = await loadCandidate('textVSA', sharedPath, undefined, undefined, {
+      reusePrefix: false, circuits: false, syntacticChunker: true
+    })
+    installCircuits(cand.model)
+    const fpSt = await openSmallTalk({
+      runtime: cand.runtime, menu: stMenu,
+      load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
+      labels, axes, chunker
+    })
+    const fpR = await openReasoning({
+      runtime: cand.runtime, sure: reasonSure, menu: rMenu,
+      load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('reasoning.zip') || n.endsWith('smallTalk.zip') ? rBuf : sharedBuf,
+      labels, axes, chunker
+    })
+    cand.runtime.host = {...cand.runtime.host, smallTalk: true}
+    cand.runtime.dialog = [fpR, fpSt]
+    fullPageRunner = cand
+  }
+  return {rt, rMod, stMod, chunker, runtime, labels, fullPageRunner}
 }
 
 // Simulate Owner 14:59 delegation unless --full-page is passed (which runs real textVSA -> Reasoning -> smallTalk!).
@@ -164,7 +183,7 @@ async function delegateTurn(rt, state, chunker, msg, fullPageRunner = null) {
   return await dialogReply(rt, state, rd, base, {calls: [], receipts: [], observations: [], events: []}, 'Noted.')
 }
 
-async function evalReasoningFile(rt, chunker, filePath, isAcademic = false) {
+async function evalReasoningFile(rt, chunker, filePath, isAcademic = false, fullPageRunner = null) {
   const rows = readFileSync(filePath, 'utf8').split('\n').filter(Boolean).map(JSON.parse)
   let right = 0, nonUnkRight = 0
   const byCat = {}, mandatory = []
@@ -190,7 +209,7 @@ async function evalReasoningFile(rt, chunker, filePath, isAcademic = false) {
       const text = typeof t === 'string' ? t : String(t.say ?? t.text ?? '')
       const lines = (isAcademic || row.expected_verdict !== undefined) ? text.split(/\n+/).map(s => s.trim()).filter(Boolean) : [text]
       for (const ln of lines) {
-        lastRes = await delegateTurn(rt, state, chunker, ln)
+        lastRes = await delegateTurn(rt, state, chunker, ln, fullPageRunner)
         if (!lastRes.error && !lastRes.cancelled) state = lastRes.session
         allCalls.push(...(lastRes.calls ?? []))
       }
@@ -250,16 +269,17 @@ async function evalReasoningFile(rt, chunker, filePath, isAcademic = false) {
 }
 
 async function main() {
-  const {rt, rMod, stMod, chunker, runtime} = await openAll()
+  const {rt, rMod, stMod, chunker, runtime, fullPageRunner} = await openAll()
   const report = {
     shared: {path: sharedPath, sha256: sha256(sharedPath)},
     smallTalk: {path: smallTalkPath, sha256: sha256(smallTalkPath)},
     reasoning: {path: reasoningPath, sha256: sha256(reasoningPath)},
-    reasonSure
+    reasonSure,
+    fullPage
   }
   try {
     if (want('heldout')) {
-      const h = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/heldout.jsonl'), false)
+      const h = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/heldout.jsonl'), false, fullPageRunner)
       report.heldout = h
       console.log(`\nheldout.jsonl (dev): ${h.right}/${h.total} (${h.pct}%)`)
       for (const [f, v] of Object.entries(h.byCat)) console.log(`  ${f}: ${v.right}/${v.total} (${(100 * v.right / v.total).toFixed(1)}%)`)
@@ -267,13 +287,13 @@ async function main() {
       for (const m of h.mandatory) console.log(`  [${m.ok ? 'OK' : 'MISS'}] ${m.prompt} => ${JSON.stringify(m.reply)} (exp=${m.expected}, got=${m.got})`)
     }
     if (want('external')) {
-      const e = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/external-public.jsonl'), false)
+      const e = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/external-public.jsonl'), false, fullPageRunner)
       report.external = e
       console.log(`\nexternal-public.jsonl: ${e.right}/${e.total} (${e.pct}%), nonUnk=${e.nonUnkRight}`)
       for (const [f, v] of Object.entries(e.byCat)) console.log(`  ${f}: ${v.right}/${v.total} (${(100 * v.right / v.total).toFixed(1)}%), unk=${v.unkCorrect}/${v.unkGold}, nonUnk=${v.nonUnkRight}`)
     }
     if (want('academic')) {
-      const a = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/academic-verbatim.jsonl'), true)
+      const a = await evalReasoningFile(rt, chunker, join(WORKSPACE, 'nlu-demo/benchmarks/webmeet/cases/reasoning/academic-verbatim.jsonl'), true, fullPageRunner)
       report.academic = a
       console.log(`\nacademic-verbatim.jsonl: ${a.right}/${a.total} (${a.pct}%), nonUnk=${a.nonUnkRight}`)
       for (const [f, v] of Object.entries(a.byCat)) console.log(`  ${f}: ${v.right}/${v.total} (${(100 * v.right / v.total).toFixed(1)}%), unk=${v.unkCorrect}/${v.unkGold}, nonUnk=${v.nonUnkRight}`)
@@ -290,7 +310,7 @@ async function main() {
       ]
       const probes = []
       for (const p of probeMsgs) {
-        const res = await delegateTurn(rt, start(initial([])), chunker, p.msg)
+        const res = await delegateTurn(rt, start(initial([])), chunker, p.msg, fullPageRunner)
         const rep = res.presentation?.text ?? res.response ?? ''
         const calls = (res.calls ?? []).map(c => c.type)
         probes.push({msg: p.msg, reply: rep, calls, ok: lower(rep).includes(p.expect) && calls.includes('tool.knowledge-find')})
@@ -301,7 +321,7 @@ async function main() {
         const pool = KB_SAMPLES[thingKey] ?? KB_SAMPLES.country
         const term = row.term ?? pool[i % pool.length]
         const msg = row.text.replace('{XS}', term + 's').replace('{X}', term)
-        const res = await delegateTurn(rt, start(initial([])), chunker, msg)
+        const res = await delegateTurn(rt, start(initial([])), chunker, msg, fullPageRunner)
         const rep = lower(res.presentation?.text ?? res.response ?? '')
         const calls = (res.calls ?? []).map(c => c.type)
         const hasFind = calls.includes('tool.knowledge-find')
@@ -323,18 +343,19 @@ async function main() {
           hit = hasFind && /nothing on record|don[’']t know|no record/.test(rep)
           exactMatch = hit
         } else if (k === 'about') {
-          exactMatch = hasFind && hasGet && rep.includes('[') && !/nothing on record/.test(rep)
+          exactMatch = hasFind && hasGet && factObs.length > 0 && rep.length > 0 && !/nothing on record/.test(rep)
           hit = exactMatch
         } else if (spec) {
           const rightGet = getCalls.some(c => c.args?.field === spec.field && c.args?.direction === spec.direction)
           const ev = KB_EXPECTED[k]?.[term]
+          const factVals = factObs.map(w => lower((w.slots ?? []).filter(s => s[0] === 'value').map(s => s[2]).join(' '))).join(' ')
           const valueOk = ev
-            ? (ev instanceof RegExp ? ev.test(rep) : rep.includes(ev))
-            : (rep.includes('[') && !/nothing on record/.test(rep))
+            ? (ev instanceof RegExp ? (ev.test(rep) || ev.test(factVals)) : (rep.includes(ev) || (k === 'population' && /million|\d/.test(rep) && factVals.includes(ev))))
+            : (factObs.length > 0 && !/nothing on record/.test(rep))
           exactMatch = hasFind && rightGet && valueOk
           hit = exactMatch
         } else {
-          exactMatch = hasFind && hasGet && rep.length > 0 && rep !== 'noted.' && !/nothing on record/.test(rep)
+          exactMatch = hasFind && hasGet && factObs.length > 0 && rep.length > 0 && rep !== 'noted.' && !/nothing on record/.test(rep)
           hit = exactMatch
         }
         if (hit) { ok++; byKind[k].ok++ }
@@ -384,7 +405,7 @@ async function main() {
         let state = start(initial([]))
         const log = []
         for (const msg of turns) {
-          const res = await delegateTurn(rt, state, chunker, msg)
+          const res = await delegateTurn(rt, state, chunker, msg, fullPageRunner)
           if (!res.error && !res.cancelled) state = res.session
           log.push({
             user: msg,
@@ -453,6 +474,7 @@ async function main() {
     }
     if (outJson) writeFileSync(resolve(outJson), JSON.stringify(report, null, 2) + '\n')
   } finally {
+    if (fullPageRunner) await fullPageRunner.runtime.lib.close()
     await runtime.lib.close()
   }
 }

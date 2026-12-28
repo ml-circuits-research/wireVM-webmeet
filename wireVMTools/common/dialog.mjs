@@ -4,7 +4,7 @@
 // No module sees raw message words outside syntactic-chunk readings, the drawing scene, runtime, or another module.
 import {request} from './inference.mjs'
 import {groupsOf} from './chunks.mjs'
-import {get,wire,ref,str} from './wires.mjs'
+import {get,all,wire,ref,str} from './wires.mjs'
 import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
@@ -36,7 +36,7 @@ const REASON_OPS=new Set(['tool.reason-assert','tool.reason-scope','tool.reason-
 const isReasonCall=c=>Boolean(c&&REASON_OPS.has(c.type))
 const isKnowledgeCall=c=>Boolean(c&&(c.type==='tool.knowledge-find'||c.type==='tool.knowledge-get'))
 const CHUNKER_HOST=Object.freeze({
-  sourceOrder:true,nominalSpans:true,adjacentValues:true,saidValues:true,literalParts:true,valueOrder:'text',syntacticChunker:true
+  sourceOrder:true,nominalSpans:true,adjacentValues:true,saidValues:true,literalParts:true,valueOrder:'text',syntacticChunker:true,composeKnowledge:true,partialResults:true
 })
 
 const lower=x=>String(x??'').trim().toLowerCase()
@@ -131,6 +131,17 @@ function prepareCall(session,call,inputWires){
   return {skip:false,mapped:call}
 }
 
+function preserveDialogueFields(prev,next){
+  if(!next||!prev)return next
+  let out=next
+  if(prev.world?.reason&&!out.world?.reason){
+    out={...out,world:{...(out.world??emptyWorld()),reason:prev.world.reason}}
+  }
+  if(prev.talk&&!out.talk)out={...out,talk:prev.talk}
+  if(prev.knowledgeFocus&&!out.knowledgeFocus)out={...out,knowledgeFocus:prev.knowledgeFocus}
+  return out
+}
+
 function mergePrepared(base,next){
   const merged={
     ...base,
@@ -139,12 +150,78 @@ function mergePrepared(base,next){
     ...(next.interview?{interview:next.interview,interviewView:next.interviewView}:{})
   }
   if(next.current)merged.current=next.current.replace('clock',[clock(merged)])
-  return merged
+  return preserveDialogueFields(base,merged)
 }
 
-async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=false,stage='start',turnIndex}={}){
+// Clean human-readable knowledge sentence builder (Opus 2G): strips [source] tags into citations[]
+// while leaving wireVMTools/knowledge/index.mjs untouched for historical wireVSS lineage tests.
+function extractCitations(rawResponse){
+  const cites=[],seen=new Set()
+  const add=s=>{const t=s.trim();if(t&&!seen.has(t)){seen.add(t);cites.push(t)}}
+  for(const m of String(rawResponse??'').matchAll(/\[([^\]]+)\]/g)){
+    for(const part of m[1].split(','))add(part)
+  }
+  return cites
+}
+
+function cleanKnowledgeValues(rawLine){
+  const segs=String(rawLine??'').split(' / ').map(s=>s.replace(/\s*\[[^\]]+\]\s*/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean)
+  const out=[],seen=new Set()
+  for(const s of segs){
+    const k=s.toLowerCase()
+    if(!seen.has(k)){seen.add(k);out.push(s)}
+  }
+  return out.join(', ')
+}
+
+function capFirst(s){const t=String(s??'').trim();return t?t[0].toUpperCase()+t.slice(1):''}
+
+function formatSingleKnowledgeLine(val,getCall,subj,subjRaw){
+  if(!getCall)return capFirst(val).replace(/\.+$/,'')+'.'
+  const field=String(getCall.args?.field??'')
+  const dir=String(getCall.args?.direction??'')
+  if(field==='kb.capital'&&dir==='direction.out'&&subj)return `${capFirst(val)} is the capital of ${subj}.`
+  if(field==='kb.capital'&&dir==='direction.in'&&subj)return `${subj} is the capital of ${capFirst(val)}.`
+  if(field==='kb.country'&&dir==='direction.out'&&subj)return `${subj} is in ${capFirst(val)}.`
+  if(field==='kb.population'&&subj){
+    const n=Number(val.replace(/,/g,''))
+    if(Number.isFinite(n)&&n>=1e6){
+      const mil=(n/1e6).toFixed(1).replace(/\.0$/,'')
+      return `${subj} has a population of about ${mil} million.`
+    }
+    if(Number.isFinite(n)&&n>=1000){
+      return `${subj} has a population of about ${Math.round(n).toLocaleString('en-US')}.`
+    }
+    return `${subj} has a population of ${val}.`
+  }
+  if(field==='kb.legs'&&subj)return `A ${subjRaw.toLowerCase()} has ${val} legs.`
+  if(field==='kb.eats'&&subj)return `A ${subjRaw.toLowerCase()} eats ${val}.`
+  if(field==='kb.habitat'&&subj)return `A ${subjRaw.toLowerCase()} lives in ${val}.`
+  if(field==='kb.sound'&&subj)return `A ${subjRaw.toLowerCase()} makes a ${val} sound.`
+  if(field==='kb.baby'&&subj)return `A baby ${subjRaw.toLowerCase()} is a ${val}.`
+  return `${capFirst(val).replace(/\.+$/,'')}.`
+}
+
+function formatKnowledgeSentence(rawResponse,{lastBatch,lastGet,getCalls,batchFacts}={}){
+  const citations=extractCitations(rawResponse)
+  const lines=String(rawResponse??'').split('\n').map(cleanKnowledgeValues).filter(Boolean)
+  if(!lines.length)return {body:'',citations}
+  const subjRaw=(batchFacts??[]).map(w=>get(w,'subject')).find(Boolean)||get(lastBatch,'matched')||get(lastBatch,'term')||''
+  const subj=capFirst(subjRaw)
+  if(lastGet&&lines.length===1){
+    return {body:formatSingleKnowledgeLine(lines[0],lastGet,subj,subjRaw),citations}
+  }
+  if(Array.isArray(getCalls)&&getCalls.length===lines.length&&lines.length>1){
+    const formatted=lines.map((l,i)=>formatSingleKnowledgeLine(l,getCalls[i],subj,subjRaw))
+    return {body:formatted.join('\n'),citations}
+  }
+  const clean=lines.map(l=>capFirst(l).replace(/\.+$/,'')+'.').join('\n')
+  return {body:clean,citations}
+}
+
+async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=false,stage='start',turnIndex,initialHistoryLen}={}){
   if(!Array.isArray(proposed)||!proposed.length){
-    return {session,calls:[],receipts:[],observations:[],changed:false,sketchResponse:'',toolResponse:'',knowledgeFocus:null}
+    return {session,calls:[],receipts:[],observations:[],changed:false,sketchResponse:'',toolResponse:'',knowledgeFocus:null,citations:[]}
   }
   const allowed=stage==='reply'?REPLY_OPS:stage==='close'?CLOSE_OPS:PREPARE_OPS
   for(const call of proposed){
@@ -152,24 +229,27 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       throw Error('Dialogue module '+origin+' is not allowed to call '+String(call?.type)+' at '+stage)
     }
   }
-  const execRuntime=reading?.fromChunker?{...runtime,host:{...runtime.host,...CHUNKER_HOST}}:runtime
-  let current=session,changed=false,sketchResponse='',toolResponse='',knowledgeFocus=null,didFinish=false
+  const isChunker=Boolean(reading?.fromChunker||(Array.isArray(reading)&&reading.some(r=>r?.fromChunker)))
+  const execRuntime=isChunker?{...runtime,host:{...runtime.host,...CHUNKER_HOST}}:{...runtime,host:{...runtime.host,composeKnowledge:true,partialResults:true}}
+  let current=session,changed=false,sketchResponse='',toolResponse='',knowledgeFocus=null,didFinish=initialHistoryLen!==undefined&&(session?.interviewHistory?.length??0)>initialHistoryLen
   const calls=[],receipts=[],observations=[]
   const seenFacts=new Set()
   const baseIndex=turnIndex??(session?.index??0)
   const confirmStatuses=[]
   const multiConfirm=proposed.length>=2&&proposed.every(c=>c.type==='tool.frame-confirm')
   const keepTurnHistory=(prev,next)=>{
-    if(didFinish&&prev.interviewHistory!==undefined)return {...next,interviewHistory:prev.interviewHistory}
+    const kept=preserveDialogueFields(prev,next)
+    if(didFinish&&prev.interviewHistory!==undefined)return {...kept,interviewHistory:prev.interviewHistory}
     didFinish=true
-    return next
+    return kept
   }
   // Execute real tool.knowledge-find / tool.knowledge-get pairs inside one validated VM transaction.
   if(proposed.some(isKnowledgeCall)){
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
       ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
     const tx=request(execRuntime,runState,reading)
-    let lastBatch=null,lastSource=null
+    let lastBatch=null,lastSource=null,lastGet=null,getCount=0,citations=[]
+    const getCalls=[]
     const remaining=[]
     for(const raw of proposed){
       if(!isKnowledgeCall(raw)){remaining.push(raw);continue}
@@ -179,10 +259,22 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           lastSource=raw.args?.source??null
           await tx.step(mapped)
           lastBatch=tx.observations.findLast(w=>w.type==='knowledge.batch')
+          if(lastBatch){
+            knowledgeFocus={
+              term:get(lastBatch,'matched')||get(lastBatch,'term')||'',
+              source:lastSource??get(lastBatch,'source'),
+              field:null,
+              direction:null,
+              turn:baseIndex
+            }
+          }
         }else if(raw.type==='tool.knowledge-get'){
           const batchId=lastBatch?.id??raw.args?.batch
           mapped={type:'tool.knowledge-get',args:{batch:batchId,field:raw.args?.field,direction:raw.args?.direction}}
           await tx.step(mapped)
+          lastGet=mapped
+          getCalls.push(mapped)
+          getCount++
           if(lastBatch){
             knowledgeFocus={
               term:get(lastBatch,'matched')||get(lastBatch,'term')||'',
@@ -196,12 +288,18 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         calls.push({...mapped,origin})
       }catch(e){
         observations.push(...tx.observations)
-        return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus}
+        if(knowledgeFocus)current={...current,knowledgeFocus}
+        if(lastBatch){
+          const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
+          toolResponse=`I don’t know — I have nothing on record about that for “${term}”.`
+        }
+        return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}
       }
     }
     const res=tx.finish()
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
-    if(res.observations?.length)observations.push(...res.observations)
+    const allObs=tx.observations?.length?tx.observations:(res.observations??[])
+    if(allObs.length)observations.push(...allObs)
     if(!res.error&&res.session){
       const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
       const next=res.session.index===targetIndex?res.session:{
@@ -211,14 +309,30 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       }
       current=keepTurnHistory(current,next)
       if(knowledgeFocus)current={...current,knowledgeFocus}
-      if(res.response)toolResponse=res.response
-      else if(lastBatch&&get(lastBatch,'total')==='0'){
-        const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
-        toolResponse=`I don’t know — I have nothing on record about “${term}”.`
+      const batchFacts=lastBatch?allObs.filter(w=>w.type==='knowledge.fact'&&get(w,'batch')===lastBatch.id):[]
+      if(res.response){
+        const formatted=formatKnowledgeSentence(res.response,{lastBatch,lastGet:getCount===1?lastGet:null,getCalls,batchFacts})
+        toolResponse=formatted.body||res.response
+        citations=formatted.citations
+      }else if(lastBatch){
+        if(Number(get(lastBatch,'total')??0)===0||batchFacts.length===0){
+          const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
+          toolResponse=`I don’t know — I have nothing on record about “${term}”.`
+        }else{
+          const matched=lower(get(lastBatch,'matched')||get(lastBatch,'term')||'')
+          const seenLines=new Set(),lines=[],cSet=new Set()
+          for(const f of batchFacts){
+            if(matched&&lower(get(f,'subject'))!==matched)continue
+            const vals=all(f,'value').join(', ')
+            for(const s of all(f,'source'))cSet.add(s)
+            if(vals&&!seenLines.has(vals.toLowerCase())){seenLines.add(vals.toLowerCase());lines.push(capFirst(vals)+'.')}
+          }
+          if(lines.length){toolResponse=lines.join('\n');citations=[...cSet]}
+        }
       }
     }
     proposed=remaining
-    if(!proposed.length)return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
+    if(!proposed.length)return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}
   }
   if(multiConfirm){
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
@@ -486,7 +600,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     :status.nothing&&!status.protectedReply
       ?[{index:1,circuitIndex:0,reading,chunks,calls:policyCalls}]
       :[]
-  let current=result.error?before:(result.session??before)
+  let current=preserveDialogueFields(before,result.error?before:(result.session??before))
   const extraCalls=[],extraReceipts=[],extraObs=[]
   let changed=Boolean(result.changed)
   let response=result.error?'':(priorReply??result.response??'')
@@ -494,6 +608,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   let spoke=false
   let smallTalkEntry=events.find(e=>e.module==='smallTalk')
   const turnIndex=before?.index??0
+  const initialHistoryLen=before?.interviewHistory?.length??0
   const updatedCircuits=hasCircuits?result.circuits.map(c=>({...c})):null
   const handledPartIndices=new Set()
 
@@ -539,7 +654,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
         const allowSketch=runtime?.host?.sketching!==false
         const ran=await runCalls(runtime,current,part.reading,ordinaryProposed,mod.name,{
-          allowSketch,stage:'reply',turnIndex
+          allowSketch,stage:'reply',turnIndex,initialHistoryLen
         })
         current=ran.session
         if(decision.world)current={...current,world:decision.world}
@@ -560,7 +675,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
             closedBy:mod.name,
             calls:[...part.calls,...pCalls],
             response:finalPartText,
-            presentation:{text:finalPartText,sources:[mod.name],citations:[],knowledge:Boolean(ran.knowledgeFocus)}
+            presentation:{text:finalPartText,sources:[mod.name],citations:ran.citations??[],knowledge:Boolean(ran.knowledgeFocus)}
           }
           handledPartIndices.add(part.circuitIndex)
           replaced=true
@@ -634,7 +749,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
     const allowSketch=status.nothing&&runtime?.host?.sketching!==false
     const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{
-      allowSketch,stage:'reply',turnIndex
+      allowSketch,stage:'reply',turnIndex,initialHistoryLen
     })
     current=ran.session
     if(decision.world)current={...current,world:decision.world}
@@ -674,7 +789,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       reply:wording,
       ...(decision.say?{say:decision.say}:{}),
       ...(decision.verdict?{verdict:decision.verdict}:{}),
-      ...(decision.doubt?{doubt:decision.doubt}:{})
+      ...(decision.doubt?{doubt:decision.doubt}:{}),
+      ...(ran.citations?.length?{citations:ran.citations}:{})
     }
     events.push(entry)
     if(mod.name==='smallTalk')smallTalkEntry=entry
@@ -687,6 +803,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const allObs=[...startObs,...(result.observations??[]),...extraObs]
   const modified=startCalls.length>0||extraCalls.length>0||spoke||current!==(result.error?before:(result.session??before))
   if(!modified&&!events.length)return result
+  const allCitations=[...new Set(events.flatMap(e=>e.citations??[]))]
   return {
     ...result,
     session:current,
@@ -695,6 +812,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     receipts:allReceipts,
     observations:allObs,
     ...(spoke?{response}:{}),
+    ...(spoke&&allCitations.length?{presentation:{...(result.presentation??{}),text:response,citations:allCitations,knowledge:Boolean(current?.knowledgeFocus)}}:{}),
     dialog:events,
     dialogReplaced:replaced,
     dialogSpoke:spoke,

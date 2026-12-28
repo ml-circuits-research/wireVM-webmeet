@@ -14,6 +14,8 @@ import {
 import {installCircuits} from '../../models/common/circuit-policy.mjs'
 import {emptyWorld} from '../../wireVMTools/profiling/facts.mjs'
 import {wire,atom,str,ref} from '../../wireVMTools/common/wires.mjs'
+import {vsaFactorPerplexity,evaluatePlausibility} from '../../models/textVSA/plausibility.mjs'
+import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
 
 const root=resolve(import.meta.dirname,'../..')
 const labels=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
@@ -47,9 +49,9 @@ test('talkMenu matches exact 5-op reasoning contract with limit=12 and optional 
   const cfg=await talkMenu(labels,axes)
   assert.equal(cfg.limit,12)
   for(const op of reasonMenuOps)assert.ok(cfg.ops.includes(op),'missing '+op)
-  assert.equal(reasonRels.length,20)
+  assert.equal(reasonRels.length,21)
   assert.equal(reasonModalities.length,9)
-  assert.equal(reasonWeights.length,7)
+  assert.equal(reasonWeights.length,8)
   assert.equal(reasonScopes.length,6)
   assert.equal(reasonKbDomains.length,5)
   assert.equal(reasonOps.length,7)
@@ -303,8 +305,9 @@ test('10. mixed reasoning + drawing turn: parts 1-3 closed by smallTalk, part 4 
   assert.equal(drawCalls.length,1)
   assert.equal(drawCalls[0],'Add a blue box for Socrate')
   assert.equal(res.circuits.length,4)
-  assert.equal(res.circuits[0].origin,'smallTalk')
-  assert.equal(res.circuits[1].origin,'smallTalk')
+  // Opus 2F.3: premise-only parts prepare state without suppressing smallTalk; query part closes with verdict.
+  assert.ok(res.dialog.some(e=>e.part===1&&e.action==='prepare'&&e.origin==='smallTalk'))
+  assert.ok(res.dialog.some(e=>e.part===2&&e.action==='prepare'&&e.origin==='smallTalk'))
   assert.equal(res.circuits[2].origin,'smallTalk')
   assert.match(res.circuits[2].response,/^Yes — socrate is a man, and man is mortal\.$/i)
   assert.equal(res.changed,true)
@@ -574,4 +577,144 @@ test('15. 3-tier grounding bridge (world.journal > VM knowledge > commonsense) a
   // Ungrounded across all 3 tiers => unknown
   const miss=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.at_loc',subject:'Zorgon',object:'Mars'},{cs,knowledgeFacts:[...jFacts,...kFacts]})
   assert.equal(miss.verdict,'unknown')
+})
+
+test('16. smalltalk-v8: time_add, existential non-transitivity, disjunctive syllogism, frame-set preservation, resolveTalkMenu',async()=>{
+  const {computeReasonCalc,applyReasonAssert,solveReasonQuery,renderReasoning}=await import('../../wireVMTools/misc/reasoning/index.mjs')
+  const {resolveTalkMenu,legacyV7TalkMenu,legacyV6TalkMenu,legacyTalkMenu,smallTalkModule}=await import('../../models/textVSA/smalltalk.mjs')
+  const {wire,str}=await import('../../wireVMTools/common/wires.mjs')
+
+  // time_add & single-number extraction
+  assert.equal(computeReasonCalc('time_add','12:45','45 minutes').text,'13:30')
+  assert.equal(computeReasonCalc('time_add','9:30 am','90 min').text,'11:00 am')
+  assert.equal(computeReasonCalc('time_add','09:00','1 hour 30 minutes').text,'10:30')
+  assert.equal(computeReasonCalc('add','12 apples','5 apples').text,'17')
+  assert.equal(computeReasonCalc('sub','100 liters','28 liters').text,'72')
+
+  // Existential non-transitivity: All A are B + Some B are C => unknown (NOT yes!)
+  let rs=emptyReasonState()
+  rs=applyReasonAssert(rs,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'glorb',object:'blint'},{cs}).reason
+  rs=applyReasonAssert(rs,{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.some',subject:'blint',object:'shiny'},{cs}).reason
+  const u1=solveReasonQuery(rs,{op:'rop.check',rel:'rel.has_prop',subject:'glorb',object:'shiny'},{cs})
+  assert.equal(u1.verdict,'unknown')
+  assert.equal(u1.partial,true)
+  assert.match(renderReasoning(u1,'rout.explain').text,/^Not necessarily/i)
+
+  // All A are B + Some B are C (is_a chain) => blocked (unknown)
+  let rs2=emptyReasonState()
+  rs2=applyReasonAssert(rs2,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'frob',object:'plim'},{cs}).reason
+  rs2=applyReasonAssert(rs2,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.some',subject:'plim',object:'tall'},{cs}).reason
+  const u2=solveReasonQuery(rs2,{op:'rop.check',rel:'rel.is_a',subject:'frob',object:'tall'},{cs})
+  assert.equal(u2.verdict,'unknown')
+
+  // Disjunctive syllogism: either Brno or Coimbra + not Brno => Coimbra; alone => unknown (partial)
+  let rs3=emptyReasonState()
+  rs3=applyReasonAssert(rs3,{rel:'rel.either_or',polarity:'mod.pos',weight:'wt.all',subject:'Brno',object:'Coimbra'},{cs}).reason
+  const djUnknown=solveReasonQuery(rs3,{op:'rop.check',rel:'rel.at_loc',subject:'Sonia',object:'Brno'},{cs})
+  assert.equal(djUnknown.verdict,'unknown')
+  assert.equal(djUnknown.partial,true)
+  rs3=applyReasonAssert(rs3,{rel:'rel.at_loc',polarity:'mod.neg',weight:'wt.all',subject:'Sonia',object:'Brno'},{cs}).reason
+  const djYes=solveReasonQuery(rs3,{op:'rop.check',rel:'rel.at_loc',subject:'Sonia',object:'Coimbra'},{cs})
+  assert.equal(djYes.verdict,'yes')
+
+  // smallTalkModule preserves high-confidence frame-set even when dialog-say fails `sure`
+  const cfg=await talkMenu(labels,axes)
+  const mod=smallTalkModule({
+    config:cfg,
+    predictReading:()=>({
+      calls:[
+        {type:'tool.frame-set',args:{subject:'party.user',field:'field.city',value:'literal.Lyon'},margins:{field:0.5,value:0.5}},
+        {type:'tool.dialog-say',args:{act:'act.plain',topic:'topic.other',tone:'tone.neutral',move:'move.none',kind:'kind.none'}}
+      ],
+      wires:[wire('literal.Lyon','vm.value',str('text','Lyon'))],
+      margins:{act:0.01,topic:0.01,about:0.01}
+    })
+  })
+  const kept=await mod.reply({
+    reading:[Object.assign([],{sourceOrder:[{value:'I'},{value:'live'},{value:'in'},{value:'Lyon'}],chunks:[]})],
+    chunks:[[]],world:emptyWorld(),talk:{},index:0,nothing:true,changed:false,protectedReply:false
+  })
+  assert.equal(kept.action,'reply')
+  assert.equal(kept.useToolReply,true)
+  assert.equal(kept.calls[0].type,'tool.frame-set')
+
+  // resolveTalkMenu matches v8, v7, v6, v3
+  const v7=await legacyV7TalkMenu(labels,axes)
+  const v6=await legacyV6TalkMenu(labels,axes)
+  const v3=await legacyTalkMenu(labels,axes)
+  assert.equal((await resolveTalkMenu(labels,axes,cfg.dataset)).dataset,cfg.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,v7.dataset)).dataset,v7.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,v6.dataset)).dataset,v6.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,v3.dataset)).dataset,v3.dataset)
+
+  // Opus 2F.3: premise-only reason-assert returns action:'prepare' so smallTalk still speaks
+  const modAssert=smallTalkModule({
+    config:cfg,
+    predictReading:()=>({
+      calls:[{type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'literal.Socrates',object:'literal.man'}}],
+      wires:[wire('literal.Socrates','vm.value',str('text','Socrates')),wire('literal.man','vm.value',str('text','man'))],
+      margins:{op:0.3}
+    })
+  })
+  const prep=await modAssert.reply({
+    reading:[Object.assign([],{sourceOrder:[{value:'Socrates'},{value:'is'},{value:'a'},{value:'man'}],chunks:[]})],
+    chunks:[[]],world:emptyWorld(),talk:{},index:0,nothing:true,changed:false,protectedReply:false
+  })
+  assert.equal(prep.action,'prepare')
+  assert.equal(prep.replace,false)
+})
+
+test('17. vsaFactorPerplexity referent grouping & dialogReply multi-turn world.reason/talk persistence',async()=>{
+  const wOven=wire('v1','vm.value',str('text','my oven'))
+  const wOvenShort=wire('v2','vm.value',str('text','oven'))
+  const wFridge=wire('v3','vm.value',str('text','fridge'))
+  const scoresOverlap={v1:0.50,v2:0.45,v3:0.10}
+  const stOverlap=vsaFactorPerplexity(scoresOverlap,[wOven,wOvenShort,wFridge])
+  assert.equal(stOverlap.clusters,2)
+  assert.ok(Math.abs(stOverlap.disjointMargin-0.40)<1e-9,'overlapping spans should reinforce one cluster')
+  assert.ok(stOverlap.ppl<1.05,'single dominant referent should have near-1 perplexity')
+
+  const stDisjoint=vsaFactorPerplexity({v1:0.50,v3:0.49},[wOven,wFridge])
+  assert.equal(stDisjoint.clusters,2)
+  assert.ok(Math.abs(stDisjoint.disjointMargin-0.01)<1e-9,'disjoint spans stay separate')
+  assert.ok(stDisjoint.ppl>1.8,'two tied disjoint referents yield perplexity near 2')
+
+  const reading=[Object.assign([],{
+    sourceOrder:[{value:'My'},{value:'oven'},{value:'broke'}],
+    chunks:[{kind:'nominal',parts:[0,1]}]
+  })]
+  const plCovered=evaluatePlausibility({
+    reading,calls:[{type:'tool.dialog-say',args:{about:'v2'}}],inputWires:[wOven,wOvenShort],
+    factorStats:[stOverlap],question:false,answered:true
+  })
+  const plEmpty=evaluatePlausibility({
+    reading,calls:[],inputWires:[wOven,wOvenShort],
+    factorStats:[stDisjoint],question:true,answered:false,changed:true
+  })
+  assert.equal(plCovered.coverage,1)
+  assert.ok(plCovered.q>0.8)
+  assert.equal(plEmpty.coverage,0)
+  assert.equal(plEmpty.q,0)
+
+  // Verify dialogReply preserves world.reason, talk, and knowledgeFocus across vm.finish()-like results
+  const reasonState=applyReasonAssert(emptyReasonState(),{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Socrates',object:'man'},{cs,turn:0}).reason
+  const before={
+    index:0,
+    world:{...emptyWorld(),reason:reasonState},
+    talk:{lastAct:'plain',said:['x'],turn:1},
+    knowledgeFocus:{term:'Paris',source:'knowledge.places',field:'kb.country',direction:'direction.out',turn:0}
+  }
+  const vmResult={
+    session:{index:2,world:emptyWorld()},
+    calls:[{type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}}],
+    receipts:[],observations:[],changed:false,response:'Noted.'
+  }
+  let seenCtx=null
+  const rt={dialog:[{name:'probe',reply(ctx){seenCtx=ctx;return {action:'pass'}}}]}
+  const out=await dialogReply(rt,before,reading,vmResult,{calls:[],receipts:[],observations:[],events:[]},'Noted.')
+  assert.ok(seenCtx?.world?.reason?.premises?.length===1,'world.reason must survive delegated turn')
+  assert.deepEqual(seenCtx?.talk,before.talk,'session.talk must survive delegated turn')
+  assert.deepEqual(seenCtx?.knowledgeFocus,before.knowledgeFocus,'knowledgeFocus must survive delegated turn')
+  assert.ok(out.session.world.reason.premises.length===1)
+  assert.deepEqual(out.session.talk,before.talk)
 })

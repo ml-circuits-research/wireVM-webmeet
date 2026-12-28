@@ -8,6 +8,7 @@ export const WEIGHT_VALUES=Object.freeze({
   most:0.85,
   likely:0.70,
   even:0.50,
+  some:0.35,
   rarely:0.15,
   never:0.0
 })
@@ -315,6 +316,7 @@ function edgeText(f){
   if(rel==='has_part')return neg?`${s} lacks ${o} ${tag}`:`${s} has ${o} ${tag}`
   if(rel==='requires')return `${s} requires ${o} ${tag}`
   if(rel==='implies')return `${s} implies ${o} ${tag}`
+  if(rel==='either_or')return `either ${s} or ${o} ${tag}`
   if(rel==='before')return `${s} is before ${o} ${tag}`
   if(rel==='after')return `${s} is after ${o} ${tag}`
   if(rel==='during')return `${s} is during ${tag}`
@@ -341,16 +343,25 @@ function mutuallyExclusive(a,b,cs){
   return cs.antonymsOf(a).includes(b)||cs.areDisjoint(a,b)
 }
 
+const NON_UNIVERSAL_WEIGHTS=new Set(['some','most','likely','even','rarely'])
+const isUniversalEdge=e=>(e.weight??1.0)>=1.0&&!NON_UNIVERSAL_WEIGHTS.has(e.weightLabel)
+const isExistentialEdge=e=>e.weightLabel==='some'||((e.weight??1.0)>0&&(e.weight??1.0)<1.0)
+
 // BFS over is_a edges across session (highest priority), knowledge, and commonsense.
+// Respects quantifier transitivity:
+// - All A are B + All B are C => universal (C)
+// - Some A are B + All B are C => existential/partial (C, universal: false)
+// - All A are B + Some B are C => BLOCKED (undistributed middle)
+// - Some A are B + Some B are C => BLOCKED
 function getAncestors(subject,facts,cs,maxDepth=6){
-  const best=new Map() // term -> {term, dist, tier, path:[]}
+  const best=new Map() // term -> {term, dist, tier, universal, path:[]}
   const start=canonicalTerm(subject,cs?.terms)
-  const queue=[{term:start,dist:0,tier:TIER_RANK.session,path:[]}]
+  const queue=[{term:start,dist:0,tier:TIER_RANK.session,universal:true,path:[]}]
   best.set(start,queue[0])
   // Seed equivalent aliases from termForms
   for(const f of termForms(subject)){
     if(!best.has(f)){
-      const entry={term:f,dist:0,tier:TIER_RANK.session,path:[]}
+      const entry={term:f,dist:0,tier:TIER_RANK.session,universal:true,path:[]}
       best.set(f,entry);queue.push(entry)
     }
   }
@@ -363,18 +374,29 @@ function getAncestors(subject,facts,cs,maxDepth=6){
       ...facts.csFacts(cur.term,'is_a').filter(f=>f.polarity>0)
     ]
     for(const e of edges){
+      const edgeUniv=isUniversalEdge(e)
+      // Block undistributed middle (All A are B + Some B are C) and double existential (Some + Some).
+      if(!edgeUniv){
+        if(!isExistentialEdge(e)||!cur.universal||cur.dist>0)continue
+      }
+      const nextUniversal=cur.universal&&edgeUniv
       const next=canonicalTerm(e.object,cs?.terms)
       if(!next||next===cur.term)continue
       const nextDist=cur.dist+1
       const nextTier=Math.min(cur.tier,TIER_RANK[e.origin]??1)
       const prev=best.get(next)
-      if(prev&&(prev.dist<nextDist||(prev.dist===nextDist&&prev.tier>=nextTier)))continue
-      const entry={term:next,dist:nextDist,tier:nextTier,path:[...cur.path,e]}
+      if(prev){
+        const prevScore=(prev.universal?1:0)
+        const nextScore=(nextUniversal?1:0)
+        if(prevScore>nextScore)continue
+        if(prevScore===nextScore&&(prev.dist<nextDist||(prev.dist===nextDist&&prev.tier>=nextTier)))continue
+      }
+      const entry={term:next,dist:nextDist,tier:nextTier,universal:nextUniversal,path:[...cur.path,e]}
       best.set(next,entry)
       queue.push(entry)
     }
   }
-  return [...best.values()].sort((a,b)=>a.dist-b.dist||b.tier-a.tier)
+  return [...best.values()].sort((a,b)=>a.dist-b.dist||Number(b.universal)-Number(a.universal)||b.tier-a.tier)
 }
 
 function getAllEdgesFor(term,rel,facts,cs){
@@ -521,6 +543,10 @@ function solveDeductive(subject,rel,object,facts,cs){
     }
     if(posMatch){
       const steps=posMatch.path.map(edgeText)
+      if(posMatch.universal===false){
+        return {verdict:'unknown',partial:true,polarity:0,confidence:0.35,op:'check',rel,subject:s,object:o,
+          steps,sources:[...new Set(posMatch.path.map(e=>e.origin))]}
+      }
       return {verdict:'yes',polarity:1,confidence:1.0,op:'check',rel,subject:s,object:o,
         steps,sources:[...new Set(posMatch.path.map(e=>e.origin))]}
     }
@@ -554,30 +580,65 @@ function solveDeductive(subject,rel,object,facts,cs){
   }
 
   // 2) General property/capability/relation inheritance with specificity & counterfactual override
+  // Disjunctive syllogism: either_or(A, B) + not A => B; either_or(A, B) alone => unknown (partial: true).
+  const eitherEdges=facts.sessionFacts.filter(f=>f.rel==='either_or'&&f.polarity>0)
+  if(eitherEdges.length&&o){
+    const isNegated=(term)=>facts.sessionFacts.some(f=>f.polarity<0&&
+      (sameTerm(f.object,term,cs)&&(!s||sameTerm(f.subject,s,cs)||sameTerm(f.subject,term,cs))||
+       sameTerm(f.subject,term,cs)))
+    for(const dj of eitherEdges){
+      const matchObj=sameTerm(dj.object,o,cs)?dj.object:sameTerm(dj.subject,o,cs)?dj.subject:null
+      if(!matchObj)continue
+      const other=sameTerm(dj.object,o,cs)?dj.subject:dj.object
+      const negHit=facts.sessionFacts.find(f=>f.polarity<0&&
+        ((sameTerm(f.object,other,cs)&&(!s||sameTerm(f.subject,s,cs)||f.subject===other))||sameTerm(f.subject,other,cs)))
+      if(negHit){
+        return {
+          verdict:'yes',polarity:1,confidence:1.0,op:'check',rel,subject:s,object:o,
+          steps:[edgeText(dj),edgeText(negHit)],sources:['session']
+        }
+      }
+      if(!isNegated(o)){
+        return {
+          verdict:'unknown',partial:true,polarity:0,confidence:0.5,op:'check',rel,subject:s,object:o,
+          steps:[edgeText(dj)],sources:['session']
+        }
+      }
+    }
+  }
+
   const candidates=[]
+  const partialCandidates=[]
   for(const anc of ancestors){
     for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
       const eObj=canonicalTerm(e.object,cs?.terms)
+      const isPartial=anc.universal===false||e.weightLabel==='some'
       if(sameTerm(eObj,o,cs)){
-        candidates.push({
+        const cand={
           polarity:e.polarity,
           weight:e.weight??1.0,
           tier:TIER_RANK[e.origin]??1,
           dist:anc.dist,
           isDefault:Boolean(e.isDefault),
+          partial:isPartial,
           path:[...anc.path,e]
-        })
+        }
+        if(isPartial)partialCandidates.push(cand)
+        else candidates.push(cand)
       }else if(e.polarity>0&&mutuallyExclusive(eObj,o,cs)){
         // E.g. mercury has_prop liquid (d=0) defeats metal has_prop solid (d=1).
-        candidates.push({
+        const cand={
           polarity:-1,
           weight:e.weight??1.0,
           tier:TIER_RANK[e.origin]??1,
           dist:anc.dist,
           isDefault:Boolean(e.isDefault),
+          partial:isPartial,
           excludedBy:eObj,
           path:[...anc.path,e]
-        })
+        }
+        if(isPartial)partialCandidates.push(cand)
+        else candidates.push(cand)
       }
     }
   }
@@ -658,6 +719,24 @@ function solveDeductive(subject,rel,object,facts,cs){
       steps,
       prerequisites:w.polarity<0?prereqs:[],
       sources:[...new Set(w.path.map(e=>e.origin))]
+    }
+  }
+
+  if(partialCandidates.length){
+    const pw=partialCandidates.sort((a,b)=>b.tier-a.tier||a.dist-b.dist)[0]
+    return {
+      verdict:'unknown',
+      partial:true,
+      polarity:0,
+      confidence:Math.min(pw.weight??0.35,0.5),
+      op:'check',
+      rel,
+      subject:s,
+      object:o,
+      knownEntity,
+      checked:['session','knowledge','commonsense'],
+      steps:pw.path.map(edgeText),
+      sources:[...new Set(pw.path.map(e=>e.origin))]
     }
   }
 

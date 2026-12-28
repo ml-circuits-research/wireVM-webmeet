@@ -63,7 +63,8 @@ async function runText(text,scene,focus=''){
   const unwantedEdit=mutated||barsChanged||pendingChanged||historyChanged||focusChanged
   const ops=allCalls.map(c=>c.type+(c.args?.choice?`(${c.args.choice})`:''))
   const reply=String(r?.presentation?.text??r?.response??r?.error??'').slice(0,120)
-  return {text,delegated,onlyDelegate,onlyCancel,unwantedEdit,mutated,barsChanged,pendingChanged,historyChanged,focusChanged,execError,runError,ops,afterObjects:afterScene.objects.length,reply}
+  const afterObjects=afterScene.objects??[]
+  return {text,delegated,onlyDelegate,onlyCancel,unwantedEdit,mutated,barsChanged,pendingChanged,historyChanged,focusChanged,execError,runError,ops,afterObjects:afterObjects.length,afterSceneObjects:afterObjects,reply}
 }
 
 // 1. All 202 knowledge163/heldout.jsonl questions (exact known.mjs rendering & 3-node board)
@@ -99,17 +100,33 @@ for(const board of ['empty','populated']){
   for(const p of probeTexts)pResults.push({board,group:p.group,...await runText(p.text,scene,focus)})
 }
 
-// 3. Explicit drawing contrast guard (must mutate board and NOT delegate!)
+// 3. Explicit drawing contrast guard (must mutate EXACT target property/object, preserve unrelated objects, and NOT delegate!)
+const byId=(objs,id)=>objs.find(o=>o.id===id)
+const sameExcept=(a,b,skipIds)=>{
+  const sa=new Set(skipIds)
+  return JSON.stringify(a.filter(o=>!sa.has(o.id)).map(canonObj))===JSON.stringify(b.filter(o=>!sa.has(o.id)).map(canonObj))
+}
 const drawChecks=[
-  {name:'add-two-connect',scene:emptyScene,focus:'',text:'Draw a box named Intake and a box named Review, then connect Intake to Review.',check:r=>!r.execError&&r.mutated&&r.afterObjects===3&&!r.onlyDelegate},
-  {name:'recolor-node',scene:popScene,focus:'obj1',text:'Color Gateway blue.',check:r=>!r.execError&&r.mutated&&r.afterObjects===3&&!r.onlyDelegate},
-  {name:'add-node-pop',scene:popScene,focus:'',text:'Add a diamond called Check.',check:r=>!r.execError&&r.mutated&&r.afterObjects===4&&!r.onlyDelegate},
-  {name:'delete-edge',scene:popScene,focus:'',text:'Remove the arrow from Router to Gateway.',check:r=>!r.execError&&r.mutated&&r.afterObjects===2&&!r.onlyDelegate},
+  {name:'add-two-connect',scene:emptyScene,focus:'',text:'Draw a box named Intake and a box named Review, then connect Intake to Review.',check:r=>{
+    const nodes=r.afterSceneObjects.filter(o=>o.kind==='node'),edges=r.afterSceneObjects.filter(o=>o.kind==='edge')
+    const nIn=nodes.find(o=>o.label==='Intake'),nRev=nodes.find(o=>o.label==='Review')
+    return !r.execError&&r.mutated&&!r.onlyDelegate&&nodes.length===2&&edges.length===1&&Boolean(nIn&&nRev)&&edges[0].start===nIn.id&&edges[0].end===nRev.id
+  }},
+  {name:'recolor-node',scene:popScene,focus:'obj1',text:'Color Gateway blue.',check:r=>{
+    const gw=byId(r.afterSceneObjects,'obj2')
+    return !r.execError&&r.mutated&&!r.onlyDelegate&&r.afterObjects===3&&gw?.label==='Gateway'&&gw?.colour==='blue'&&sameExcept(popScene.objects,r.afterSceneObjects,['obj2'])
+  }},
+  {name:'add-node-pop',scene:popScene,focus:'',text:'Add a diamond called Check.',check:r=>{
+    const added=r.afterSceneObjects.filter(o=>!popScene.objects.some(p=>p.id===o.id))
+    return !r.execError&&r.mutated&&!r.onlyDelegate&&r.afterObjects===4&&added.length===1&&added[0].label==='Check'&&added[0].shape==='diamond'&&sameExcept(popScene.objects,r.afterSceneObjects,[added[0].id])
+  }},
+  {name:'delete-edge',scene:popScene,focus:'',text:'Remove the arrow from Router to Gateway.',check:r=>!r.execError&&r.mutated&&!r.onlyDelegate&&r.afterObjects===2&&!byId(r.afterSceneObjects,'obj3')&&sameExcept(popScene.objects,r.afterSceneObjects,['obj3'])},
 ]
 const dResults=[]
 for(const d of drawChecks){
   const r=await runText(d.text,d.scene,d.focus)
-  dResults.push({name:d.name,passed:Boolean(d.check(r)),...r})
+  const {afterSceneObjects,...rest}=r
+  dResults.push({name:d.name,passed:Boolean(d.check(r)),...rest})
 }
 
 const pct=(a,b)=>b?+(100*a/b).toFixed(1):0
