@@ -118,17 +118,122 @@ function factExists(session,subjectId,fieldId,val){
   return {old,same:Boolean(old?.positive&&val!=null&&lower(old.value)===lower(val))}
 }
 
-function prepareCall(session,call,inputWires){
+function prepareCall(session,call,inputWires,subjectOverride){
   if(call.type==='tool.frame-set'){
-    const val=resolveLiteral(inputWires,call.args?.value)
-    if(val==null)return {skip:false,mapped:call}
-    const {old,same}=factExists(session,call.args.subject,call.args.field,val)
-    if(same)return {skip:true}
-    if(call.args.act)return {skip:false,mapped:call}
+    const subj=subjectOverride??call.args.subject
+    const {role:_role,...cleanArgs}=call.args??{}
+    const val=resolveLiteral(inputWires,cleanArgs.value)
+    if(val==null)return {skip:false,mapped:{type:call.type,args:{...cleanArgs,subject:subj}}}
+    const {old,same}=factExists(session,subj,cleanArgs.field,val)
+    if(same&&!subjectOverride)return {skip:true}
+    if(cleanArgs.act)return {skip:false,mapped:{type:call.type,args:{...cleanArgs,subject:subj}}}
     const act=old?.positive?'act.correct':'act.write'
-    return {skip:false,mapped:{type:'tool.frame-set',args:{subject:call.args.subject,field:call.args.field,act,value:call.args.value}}}
+    return {skip:false,mapped:{type:'tool.frame-set',args:{subject:subj,field:cleanArgs.field,act,value:cleanArgs.value}}}
+  }
+  if((call.type==='tool.frame-lookup'||call.type==='tool.frame-confirm')&&call.args?.role){
+    const {role:_role,...cleanArgs}=call.args
+    return {skip:false,mapped:{type:call.type,args:{...cleanArgs,subject:subjectOverride??cleanArgs.subject}}}
   }
   return {skip:false,mapped:call}
+}
+
+function findRoleWire(tx,roleRef,valueRef,reading,book,fieldRef,isUserSubject,isUserSet){
+  const roleTypes=book?.['talk-role-types']??null
+  const values=tx.inputWires.filter(w=>w.type==='vm.value')
+  const byText=txt=>{
+    const f=lower(txt)
+    if(!f)return null
+    return values.find(w=>lower(get(w,'text'))===f)??null
+  }
+  const stripPoss=txt=>{
+    const parts=String(txt??'').trim().split(' ').filter(Boolean)
+    if(parts.length>1&&['my','our','your','his','her','their'].includes(lower(parts[0])))return parts.slice(1).join(' ')
+    return String(txt??'').trim()
+  }
+  const firstPersonPos=['my','our','his','her','their']
+  const allTokens=Array.isArray(reading)?reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(String(o?.value??'')))):[]
+  const hasPossessiveBefore=headLow=>{
+    if(!headLow||!Array.isArray(reading))return false
+    for(const rows of reading){
+      if(!Array.isArray(rows))continue
+      for(const nw of rows){
+        if(nw.type!=='syntax.nominal')continue
+        if(lower(get(nw,'head'))===headLow&&all(nw,'dependent').map(lower).some(d=>firstPersonPos.includes(d)))return true
+      }
+    }
+    for(let i=0;i<allTokens.length;i++){
+      if(allTokens[i]===headLow&&allTokens.slice(Math.max(0,i-3),i).some(t=>firstPersonPos.includes(t)))return true
+    }
+    return false
+  }
+  const valRef=valueRef?values.find(x=>x.id===valueRef):null
+  const valLow=valRef?lower(get(valRef,'text')):''
+  // Step A: explicit roleRef hint from policy (validated against roleTypes, value, and possessive context; falls through on invalid hint).
+  if(roleRef){
+    const w=values.find(x=>x.id===roleRef)
+    const rawText=w?get(w,'text'):''
+    const head=stripPoss(rawText)
+    const headLow=lower(head||rawText)
+    const valid=Boolean(headLow&&(!valLow||headLow!==valLow)&&(!roleTypes||Object.hasOwn(roleTypes,headLow))&&(!Array.isArray(reading)||hasPossessiveBefore(headLow)))
+    if(valid){
+      const headWire=head!==rawText?byText(head):null
+      return {roleWireId:(headWire??w)?.id??roleRef,roleName:headLow,blocked:false}
+    }
+  }
+  // Step B: reading-grounded possessive <role> resolution for user-subject frame operations.
+  if(isUserSubject&&Array.isArray(reading)&&roleTypes){
+    for(const rows of reading){
+      if(!Array.isArray(rows))continue
+      for(const nw of rows){
+        if(nw.type!=='syntax.nominal')continue
+        const head=lower(get(nw,'head'))
+        if(!head||(valLow&&head===valLow)||!Object.hasOwn(roleTypes,head))continue
+        const deps=all(nw,'dependent').map(lower)
+        if(deps.some(d=>firstPersonPos.includes(d))||hasPossessiveBefore(head)){
+          const hw=byText(head)
+          if(hw)return {roleWireId:hw.id,roleName:head,blocked:false}
+          if(isUserSet)return {roleWireId:null,roleName:head,blocked:true}
+        }
+      }
+    }
+  }
+  // Step C: 3rd-person human subject guard only when writing a user fact without any 1st-person token.
+  if(isUserSet&&Array.isArray(reading)){
+    const fieldName=typeof fieldRef==='string'&&fieldRef.startsWith('field.')?lower(fieldRef.slice(6)):''
+    const knownFields=new Set([
+      ...(fieldName?[fieldName]:[]),
+      ...Object.keys(book?.['talk-unique']??{}).map(lower),
+      ...Object.keys(book?.['talk-changeable']??{}).map(lower)
+    ])
+    let hasThirdPersonSubject=false
+    for(const rows of reading){
+      if(!Array.isArray(rows))continue
+      const byId=new Map(rows.map(w=>[w.id,w]))
+      for(const w of rows){
+        if(w.type!=='syntax.clause')continue
+        const subjId=get(w,'subject')
+        if(!subjId)continue
+        const sw=byId.get(subjId)
+        const sHead=sw?lower(get(sw,'head')):''
+        if(!sHead||!knownFields.has(sHead))hasThirdPersonSubject=true
+      }
+    }
+    if(hasThirdPersonSubject){
+      const firstPerson=new Set(['i','me','my','mine','myself','we','us','our','ours','ourselves',"i'm","i've","i'd","i'll","we're","we've",'im'])
+      const tokens=reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(String(o?.value??'').replaceAll('’',"'"))))
+      if(tokens.length&&!tokens.some(t=>firstPerson.has(t))){
+        return {roleWireId:null,roleName:'third-person',blocked:true}
+      }
+    }
+  }
+  return null
+}
+
+async function linkThirdPartySubject(tx,parentId,roleWireId){
+  const parent=parentId&&parentId.startsWith('party.')?parentId:'party.user'
+  await tx.step({type:'tool.frame-link',args:{parent,relation:'relation.role',role:roleWireId,kind:'kind.person'}})
+  const linked=tx.observations.findLast(w=>w.type==='dialog.subject')
+  return linked?.id??null
 }
 
 function preserveDialogueFields(prev,next){
@@ -168,13 +273,17 @@ function cleanKnowledgeValues(rawLine){
   const segs=String(rawLine??'').split(' / ').map(s=>s.replace(/\s*\[[^\]]+\]\s*/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean)
   const out=[],seen=new Set()
   for(const s of segs){
-    const k=s.toLowerCase()
-    if(!seen.has(k)){seen.add(k);out.push(s)}
+    for(const part of s.split(',')){
+      const clean=part.trim()
+      const k=clean.toLowerCase()
+      if(clean&&!seen.has(k)){seen.add(k);out.push(clean)}
+    }
   }
   return out.join(', ')
 }
 
 function capFirst(s){const t=String(s??'').trim();return t?t[0].toUpperCase()+t.slice(1):''}
+function indefCap(s){const ch=String(s??'').trim().toLowerCase()[0]??'';return 'aeiou'.includes(ch)?'An':'A'}
 
 function formatSingleKnowledgeLine(val,getCall,subj,subjRaw){
   if(!getCall)return capFirst(val).replace(/\.+$/,'')+'.'
@@ -194,11 +303,11 @@ function formatSingleKnowledgeLine(val,getCall,subj,subjRaw){
     }
     return `${subj} has a population of ${val}.`
   }
-  if(field==='kb.legs'&&subj)return `A ${subjRaw.toLowerCase()} has ${val} legs.`
-  if(field==='kb.eats'&&subj)return `A ${subjRaw.toLowerCase()} eats ${val}.`
-  if(field==='kb.habitat'&&subj)return `A ${subjRaw.toLowerCase()} lives in ${val}.`
-  if(field==='kb.sound'&&subj)return `A ${subjRaw.toLowerCase()} makes a ${val} sound.`
-  if(field==='kb.baby'&&subj)return `A baby ${subjRaw.toLowerCase()} is a ${val}.`
+  if(field==='kb.legs'&&subj)return `${indefCap(subjRaw)} ${subjRaw.toLowerCase()} has ${val} legs.`
+  if(field==='kb.eats'&&subj)return `${indefCap(subjRaw)} ${subjRaw.toLowerCase()} eats ${val}.`
+  if(field==='kb.habitat'&&subj)return `${indefCap(subjRaw)} ${subjRaw.toLowerCase()} lives in ${val}.`
+  if(field==='kb.sound'&&subj)return `${indefCap(subjRaw)} ${subjRaw.toLowerCase()} makes ${indefCap(val).toLowerCase()} ${val} sound.`
+  if(field==='kb.baby'&&subj)return `A baby ${subjRaw.toLowerCase()} is ${indefCap(val).toLowerCase()} ${val}.`
   return `${capFirst(val).replace(/\.+$/,'')}.`
 }
 
@@ -376,11 +485,28 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
     return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
   }
+  const talkBook=runtime?.lib?.book??null
   for(const raw of proposed){
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
       ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
     const tx=request(execRuntime,runState,reading)
-    const {skip,mapped}=prepareCall(current,raw,tx.inputWires)
+    const isFrameOp=raw.type==='tool.frame-set'||raw.type==='tool.frame-lookup'||raw.type==='tool.frame-confirm'
+    const isUserSubject=isFrameOp&&(!raw.args?.subject||raw.args?.subject==='party.user')
+    const roleInfo=isFrameOp?findRoleWire(tx,raw.args?.role,raw.args?.value,reading,talkBook,raw.args?.field,isUserSubject,raw.type==='tool.frame-set'&&isUserSubject):null
+    if(roleInfo?.blocked){
+      receipts.push({issue:'Fact belongs to a third party ('+roleInfo.roleName+'), not the visitor',origin})
+      continue
+    }
+    let linkedSubjectId=null
+    if(roleInfo?.roleWireId){
+      try{
+        linkedSubjectId=await linkThirdPartySubject(tx,raw.args?.subject,roleInfo.roleWireId)
+      }catch(e){
+        receipts.push({issue:e.message,origin})
+        continue
+      }
+    }
+    const {skip,mapped}=prepareCall(current,raw,tx.inputWires,linkedSubjectId)
     if(skip)continue
     if(mapped.type==='tool.frame-lookup'||mapped.type==='tool.frame-confirm'){
       let res,status='unknown'
@@ -413,13 +539,23 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
     if(mapped.type==='tool.frame-set'){
       const val=resolveLiteral(tx.inputWires,mapped.args.value)
-      const fk=JSON.stringify([mapped.args.subject,mapped.args.field,lower(val)])
+      const fk=JSON.stringify([linkedSubjectId??mapped.args.subject,roleInfo?.roleName??'',mapped.args.field,lower(val)])
       if(seenFacts.has(fk))continue
       seenFacts.add(fk)
     }
     let step=0
     const execCall=mapped.type==='tool.profile-infer'?{...mapped,byTool:true}:mapped
-    const res=await tx.predict({begin:()=>()=>step++===0?execCall:null})
+    let res
+    if(linkedSubjectId){
+      try{
+        await tx.step(execCall)
+        res=tx.finish()
+      }catch(e){
+        res={error:e.message,observations:tx.observations,receipts:[]}
+      }
+    }else{
+      res=await tx.predict({begin:()=>()=>step++===0?execCall:null})
+    }
     const taggedCall={...mapped,origin}
     calls.push(taggedCall)
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))

@@ -1,6 +1,6 @@
 // smallTalk: second small textVSA policy over its own menu and conversation state wires
 // (sop-llm-dataset, batch smalltalk181, briefs/contract.md). Reuses models/textVSA and models/common/network.mjs with no copy.
-import {wire,str,atom,ref,get,handle} from '../../wireVMTools/common/wires.mjs'
+import {wire,str,atom,ref,get,all,handle} from '../../wireVMTools/common/wires.mjs'
 import {compileMenu,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {chunkCandidates} from '../../wireVMTools/common/chunker-input.mjs'
 import {chunksOf} from '../../wireVMTools/common/chunks.mjs'
@@ -16,12 +16,12 @@ import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
 import {hash} from '../../wireVMTools/misc/acknowledge.mjs'
 import {encodeCircuit} from '../common/encoder.mjs'
-import {chunkReading} from '../common/chunker-reading.mjs'
+import {chunkReading,sentenceReadings} from '../common/chunker-reading.mjs'
 import {unpack} from '../common/archive.mjs'
 import {createStrategy} from './inference.mjs'
 import {vsaFactorPerplexity} from './plausibility.mjs'
 
-export const smallTalkVersion='smalltalk-v8'
+export const smallTalkVersion='smalltalk-v9'
 export const knowledgeSources=Object.freeze([
   'knowledge.language','knowledge.basics','knowledge.general','knowledge.taxonomy',
   'knowledge.places','knowledge.biography','knowledge.art','knowledge.design',
@@ -36,7 +36,8 @@ export const isKnowledgeOp=type=>type==='tool.knowledge-find'||type==='tool.know
 export const reasonRels=Object.freeze([
   'is_a','has_prop','has_part','capable_of','at_loc','made_of','used_for',
   'causes','same_as','antonym_of','implies','before','after','during',
-  'until','moves_to','holds_at','sees','told','requires','either_or'
+  'until','moves_to','holds_at','sees','told','requires','either_or',
+  'more_than','less_than'
 ])
 export const reasonModalities=Object.freeze([
   'pos','neg','must','may','must_not','can','cannot','always','none'
@@ -61,7 +62,7 @@ export const reasonMenuOps=Object.freeze([
   'tool.reason-assert','tool.reason-scope','tool.reason-kb','tool.reason-query','tool.reason-render','tool.reason-calc'
 ])
 export const isReasonOp=type=>typeof type==='string'&&type.startsWith('tool.reason-')
-export const defaultThresholds=Object.freeze({sure:.21,sureTopic:.18,sureAbout:.15})
+export const defaultThresholds=Object.freeze({sure:.24,sureTopic:.18,sureFact:.10,sureAbout:.15})
 export const defaultReasonSure=0.12
 export const defaultBesideSure=0.18
 export const defaultProfileSure=0.25
@@ -187,9 +188,9 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
   const refSlot=to=>({kind:['ref'],to:[to],required:['true']})
   const profile={
     fields:{
-      'tool.frame-set':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value')},
-      'tool.frame-lookup':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate')},
-      'tool.frame-confirm':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value')},
+      'tool.frame-set':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value'),role:refSlot('vm.value')},
+      'tool.frame-lookup':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),role:refSlot('vm.value')},
+      'tool.frame-confirm':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value'),role:refSlot('vm.value')},
       'tool.profile-infer':{axis:refSlot('profile.axis'),score:refSlot('profile.score')},
       'tool.draw-sketch':{subject:refSlot('vm.value')},
       'tool.dialog-say':{
@@ -198,7 +199,7 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
       },
       'tool.reason-assert':{
         rel:refSlot('reason.rel'),polarity:refSlot('reason.modality'),weight:refSlot('reason.weight'),
-        subject:refSlot('vm.value'),object:refSlot('vm.value')
+        subject:refSlot('vm.value'),object:refSlot('vm.value'),prop:refSlot('vm.value')
       },
       'tool.reason-scope':{
         mode:refSlot('reason.scope'),agent:refSlot('vm.value'),anchor:refSlot('vm.value')
@@ -207,7 +208,7 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
         domain:refSlot('reason.kb'),subject:refSlot('vm.value'),rel:refSlot('reason.rel')
       },
       'tool.reason-query':{
-        op:refSlot('reason.op'),rel:refSlot('reason.rel'),subject:refSlot('vm.value'),object:refSlot('vm.value')
+        op:refSlot('reason.op'),rel:refSlot('reason.rel'),subject:refSlot('vm.value'),object:refSlot('vm.value'),prop:refSlot('vm.value')
       },
       'tool.reason-render':{
         format:refSlot('reason.output'),verdict:refSlot('reason.verdict'),focus:refSlot('vm.value')
@@ -225,9 +226,13 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
     bases:Object.fromEntries(baseClasses.filter(Boolean).map(t=>[t,[t]]))
   }
   const optional={
+    'tool.frame-set':['role'],
+    'tool.frame-lookup':['role'],
+    'tool.frame-confirm':['role'],
     'tool.dialog-say':['about'],
+    'tool.reason-assert':['prop'],
     'tool.reason-scope':['agent','anchor'],
-    'tool.reason-query':['object'],
+    'tool.reason-query':['object','prop'],
     'tool.reason-render':['focus']
   }
   const compiled=compileMenu({bins,dim,positions,limit,classes:[...baseClasses],public:constants},[...menuOps],profile)
@@ -273,6 +278,17 @@ export function talkStateWires(session,drawn,rawLabels,{mentionsBoardNode=false,
       wires.push(wire('talk.fact.'+f,'talk.fact',ref('subject','party.user'),ref('field','field.'+f),atom('status','known'),str('value',known.value)))
     }else{
       wires.push(wire('talk.fact.'+f,'talk.fact',ref('subject','party.user'),ref('field','field.'+f),atom('status','unknown')))
+    }
+  }
+  if(!legacy&&Array.isArray(session?.world?.entities)){
+    for(const [key,parent,roleName] of session.world.entities){
+      if(parent!=='user'||!roleName)continue
+      for(const f of labels.field){
+        const known=facts.get(JSON.stringify([key,f]))
+        if(known?.positive){
+          wires.push(wire('talk.entity.'+key+'.'+f,'talk.fact',ref('subject','party.user'),ref('field','field.'+f),atom('status','known'),str('role',roleName),str('value',known.value)))
+        }
+      }
     }
   }
   const t=session?.talk??{}
@@ -543,6 +559,36 @@ function hasCommandOrQuestion(ctx){
   return false
 }
 
+function hasQuestion(ctx){
+  const reading=ctx.reading??[],chunks=ctx.chunks??[]
+  for(const rows of reading)if((rows.sourceOrder??[]).some(p=>p.ask||p.value==='?'))return true
+  for(const list of chunks)for(const c of list){
+    if(c.kind==='verb'&&c.form==='interrogative')return true
+  }
+  return false
+}
+
+// True when the turn has no operator symbols and at least one non-interrogative sentence that could carry a fact.
+function canExtractFacts(ctx){
+  const reading=ctx.reading??[]
+  for(const rows of reading)if((rows.sourceOrder??[]).some(p=>p.symbol))return false
+  const sents=sentenceReadings(reading)
+  if(!sents.length)return true
+  return sents.some(sRead=>!hasQuestion({reading:sRead,chunks:sRead.map(r=>r.chunks??[])}))
+}
+
+function isStatedInNonQuestionSentence(reading,valueText){
+  if(!Array.isArray(reading)||!reading.length)return true
+  const sents=sentenceReadings(reading)
+  if(!sents.length)return true
+  for(const sRead of sents){
+    if(hasQuestion({reading:sRead,chunks:sRead.map(r=>r.chunks??[])}))continue
+    const stems=sRead.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lightStem(o.value)))
+    if(tokensMatchPhrase(stems,valueText))return true
+  }
+  return false
+}
+
 // Decide from syntactic-chunk wires and smallTalk's own prediction whether this message is purely
 // an answer to a fact question smallTalk itself asked on the immediately preceding turn,
 // with no drawing request. No word lists, no raw-text parser; when in doubt, pass.
@@ -586,7 +632,8 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
       if(!allowFacts)continue
       if(thresholds&&call.margins){
         const fm=call.margins.field??Infinity,vm=call.margins.value??Infinity
-        if(fm<thresholds.sureTopic||vm<thresholds.sureAbout){
+        const needFact=thresholds.sureFact??thresholds.sureTopic
+        if(fm<needFact||vm<needFact){
           held.push({type:call.type,field:call.args.field,ahead:{field:fm,value:vm}})
           continue
         }
@@ -594,11 +641,16 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
       const lit=wires.find(w=>w.id===call.args.value&&w.type==='vm.value')
       const val=lit?get(lit,'text'):null
       if(!val)continue
+      if(Array.isArray(ctx.reading)&&ctx.reading.length&&!isStatedInNonQuestionSentence(ctx.reading,val))continue
       const fieldName=call.args.field.slice(6)
       const subjectKey=call.args.subject?.startsWith('party.')?call.args.subject.slice(6):'user'
-      const old=facts.get(JSON.stringify([subjectKey,fieldName]))
-      if(old?.positive&&lower(old.value)===lower(val))continue
-      const key=subjectKey+'.'+fieldName+'='+lower(val)
+      if(!call.args.role){
+        const old=facts.get(JSON.stringify([subjectKey,fieldName]))
+        if(old?.positive&&lower(old.value)===lower(val))continue
+      }
+      const roleLit=call.args.role?wires.find(w=>w.id===call.args.role&&w.type==='vm.value'):null
+      const roleKey=roleLit?lower(get(roleLit,'text')):''
+      const key=subjectKey+(roleKey?':'+roleKey:'')+'.'+fieldName+'='+lower(val)
       if(seenFacts.has(key))continue
       seenFacts.add(key)
       out.push(call)
@@ -637,9 +689,69 @@ function factsWithPending(world,calls,wires){
   return facts
 }
 
+function lightStem(w){
+  const s=String(w??'').toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')
+  if(s.length>=5&&s.endsWith('ies'))return s.slice(0,-3)+'y'
+  if(s.length>=5&&(s.endsWith('sses')||s.endsWith('shes')||s.endsWith('ches')||s.endsWith('xes')||s.endsWith('zes')))return s.slice(0,-2)
+  if(s.length>=4&&s.endsWith('s')&&!s.endsWith('ss'))return s.slice(0,-1)
+  return s
+}
+
+function tokensMatchPhrase(sentStems,phrase){
+  const pTokens=String(phrase??'').trim().toLowerCase().split(/\s+/).map(lightStem).filter(Boolean)
+  if(!pTokens.length)return false
+  for(let i=0;i<=sentStems.length-pTokens.length;i++){
+    let ok=true
+    for(let j=0;j<pTokens.length;j++){
+      if(sentStems[i+j]!==pTokens[j]){ok=false;break}
+    }
+    if(ok)return true
+  }
+  return false
+}
+
+// Opus 2B Step 1: validate that a tool.reason-assert premise actually comes from one non-interrogative
+// sentence in `reading` containing both subject (or conversational register) and object.
+export function isStatedInDeclarativeSentence(reading,subjText,objText,subjId){
+  if(!Array.isArray(reading)||!reading.length)return true
+  const sents=[]
+  for(const rows of reading){
+    const order=rows?.sourceOrder??[]
+    const chunks=Array.isArray(rows?.chunks)?rows.chunks:[]
+    const bySent=new Map()
+    for(let i=0;i<order.length;i++){
+      const p=order[i]
+      const s=p?.sent??0
+      if(!bySent.has(s))bySent.set(s,{tokens:[],stems:[],ask:false,indices:new Set()})
+      const bucket=bySent.get(s)
+      bucket.tokens.push(p)
+      bucket.stems.push(lightStem(p.value))
+      bucket.indices.add(i)
+      if(p.ask||p.value==='?')bucket.ask=true
+    }
+    for(const c of chunks){
+      if(c?.kind==='verb'&&c.form==='interrogative'){
+        for(const idx of (c.parts??[])){
+          const p=order[idx]
+          if(p&&bySent.has(p.sent??0))bySent.get(p.sent??0).ask=true
+        }
+      }
+    }
+    for(const b of bySent.values())sents.push(b)
+  }
+  if(!sents.length)return true
+  const subjFromRegister=subjId==='register.reason.subject'
+  for(const s of sents){
+    if(s.ask)continue
+    if(!tokensMatchPhrase(s.stems,objText))continue
+    if(subjFromRegister||tokensMatchPhrase(s.stems,subjText))return true
+  }
+  return false
+}
+
 // Execute a sequence of tool.reason-* calls against world.reason + commonsense.
 // Never reads raw text; resolves vm.value handles only from inputWires (and session.knowledgeFocus for anaphora).
-export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonsense(),turn=0,mentionsBoardNode='no',sceneEmpty=false,knowledgeFacts=[],knowledgeFocus=null}={}){
+export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonsense(),turn=0,mentionsBoardNode='no',sceneEmpty=false,knowledgeFacts=[],knowledgeFocus=null,reading=null}={}){
   const baseWorld=world??emptyWorld()
   let reason=ensureReasonState(baseWorld)
   const textOf=id=>{
@@ -666,12 +778,18 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       executed.push({...call,origin:'smallTalk'})
     }else if(call.type==='tool.reason-assert'){
       const subj=textOf(call.args.subject)
+      const obj=textOf(call.args.object)
+      if(!isStatedInDeclarativeSentence(reading,subj,obj,call.args.subject)){
+        executed.push({...call,origin:'smallTalk',added:false,rejected:'not-stated-in-declarative-sentence'})
+        continue
+      }
       const res=applyReasonAssert(reason,{
         rel:call.args.rel,
         polarity:call.args.polarity,
         weight:call.args.weight,
         subject:subj,
-        object:textOf(call.args.object)
+        object:obj,
+        ...(call.args.prop?{prop:textOf(call.args.prop)}:{})
       },{cs,turn})
       reason={...res.reason,...(subj?{lastSubject:subj}:{})}
       executed.push({...call,origin:'smallTalk',added:res.added,duplicate:res.duplicate})
@@ -690,7 +808,8 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
         op:call.args.op,
         rel:call.args.rel,
         subject:subj,
-        object:call.args.object?resolveRef(textOf(call.args.object)):''
+        object:call.args.object?resolveRef(textOf(call.args.object)):'',
+        ...(call.args.prop?{prop:textOf(call.args.prop)}:{})
       },{cs,knowledgeFacts:combinedFacts})
       const vid='verdict.'+step
       verdicts.set(vid,res)
@@ -720,9 +839,37 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
   return {world:{...baseWorld,reason},reason,calls:executed,lastVerdict,reply,drawCalls}
 }
 
+function isPossessiveRoleCall(call,wires,reading){
+  if(!call?.args?.role||!Array.isArray(reading)||!reading.length)return false
+  const roleWire=wires.find(w=>w.id===call.args.role&&w.type==='vm.value')
+  const rawRole=lower(roleWire?get(roleWire,'text'):'')
+  if(!rawRole)return false
+  const poss=['my','our','his','her','their']
+  const parts=rawRole.split(' ').filter(Boolean)
+  const roleHead=parts.length>1&&[...poss,'your'].includes(parts[0])?parts.slice(1).join(' '):rawRole
+  if(!roleHead)return false
+  const valWire=call.args.value?wires.find(w=>w.id===call.args.value&&w.type==='vm.value'):null
+  const valLow=lower(valWire?get(valWire,'text'):'')
+  if(valLow&&roleHead===valLow)return false
+  for(const rows of reading){
+    if(!Array.isArray(rows))continue
+    for(const nw of rows){
+      if(nw.type!=='syntax.nominal')continue
+      if(lower(get(nw,'head'))!==roleHead)continue
+      const deps=all(nw,'dependent').map(lower)
+      if(deps.some(d=>poss.includes(d)))return true
+    }
+  }
+  const tokens=reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(String(o?.value??''))))
+  for(let i=0;i<tokens.length;i++){
+    if(tokens[i]===roleHead&&tokens.slice(Math.max(0,i-3),i).some(t=>poss.includes(t)))return true
+  }
+  return false
+}
+
 // Build a dialogue module ({name:'smallTalk', start, startPart, reply}) from a prediction runner.
-export function smallTalkModule({config,predictReading,compose=composeReply,commonsense=null,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0}){
-  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
+export function smallTalkModule({config,predictReading,compose=composeReply,commonsense=null,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0}){
+  const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
   let convCounter=0
   let csPromise=commonsense?Promise.resolve(commonsense):null
   const getCS=async()=>{
@@ -732,9 +879,10 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
   const runCompose=async(ctx,say,drawn,calls,wires)=>{
     const initSeed=ctx.talk?.seed!==undefined?ctx.talk.seed:
       (hash(((ctx.reading??[]).flatMap(rows=>(rows.sourceOrder??[]).map(o=>o.value)).join(' '))+'#'+(++convCounter))+(Number(seedOffset)||0))%1000003
+    const sketched=calls.some(c=>c.type==='tool.draw-sketch')
     const composed=typeof compose==='function'?await compose({
       session:{world:ctx.world,talk:ctx.talk,index:ctx.index},
-      say,drawn,labels:config.labels,facts:factsWithPending(ctx.world,calls,wires),seed:initSeed
+      say,drawn,labels:config.labels,facts:factsWithPending(ctx.world,calls,wires),seed:initSeed,sketched
     }):null
     const reply=typeof composed==='string'?composed:(composed?.text??composed?.reply??'')
     return {reply,composed:typeof composed==='object'?composed:null}
@@ -757,6 +905,9 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const session={world:ctx.world,talk:ctx.talk,index:ctx.index,turnIndex:ctx.turnIndex??ctx.index,knowledgeFocus:ctx.knowledgeFocus??null}
     const drawn=ctx.nothing?'nothing':'changed'
     const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
+    const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx))
+    const allowFacts=!ctx.changed&&canExtractFacts(ctx)
+    const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure})
     // Handle delegated knowledge, reasoning, & identity/confirm ops ONLY when textVSA delegated this part (nothing && !protectedReply).
     // Note: mentionsBoardNode only blocks proof_graph inside explain.mjs; it NEVER blocks knowledge/factual questions (e.g. "Paris" on board).
     if(ctx.nothing&&!ctx.protectedReply){
@@ -775,11 +926,55 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         }
       }
       const reasonCalls=calls.filter(c=>isReasonOp(c.type))
+      const wholeIsCalc=reasonCalls.some(c=>c.type==='tool.reason-calc')
+      const sents=sentenceReadings(ctx.reading)
+      // Opus 2B Step 2: on multi-sentence turns (e.g. "All ferries are boats. All boats float. Do ferries float?"),
+      // run the reasoning module one sentence at a time so each premise is asserted with declarative provenance.
+      if(sents.length>1&&!wholeIsCalc&&!calls.some(c=>isKnowledgeOp(c.type))){
+        const cs=await getCS()
+        const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
+        let workWorld=ctx.world,lastRan=null,bestOpMargin=margins?.op
+        const allReasonCalls=[]
+        for(const sRead of sents){
+          const sPred=predictReading({...session,world:workWorld},sRead,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
+          const sReason=sPred.calls.filter(c=>isReasonOp(c.type))
+          if(!sReason.length)continue
+          const ran=executeReasonPlan(workWorld,sReason,sPred.wires,{
+            cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+            knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead
+          })
+          workWorld=ran.world
+          allReasonCalls.push(...ran.calls)
+          if(ran.lastVerdict||ran.calls.some(c=>c.type==='tool.reason-calc'))lastRan=ran
+          if(sPred.margins?.op!==undefined)bestOpMargin=Math.max(Number.isFinite(bestOpMargin)?bestOpMargin:-Infinity,sPred.margins.op)
+        }
+        // If per-sentence assertions succeeded but the final query dropped on an elliptical sentence,
+        // run the whole-reading query tail against the updated workWorld.
+        if(!lastRan&&allReasonCalls.some(c=>c.added)&&reasonCalls.some(c=>c.type==='tool.reason-query')){
+          const tailQuery=reasonCalls.filter(c=>c.type!=='tool.reason-assert'&&c.type!=='tool.reason-scope')
+          const tailRan=executeReasonPlan(workWorld,tailQuery,wires,{
+            cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+            knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
+          })
+          workWorld=tailRan.world
+          allReasonCalls.push(...tailRan.calls)
+          if(tailRan.lastVerdict)lastRan=tailRan
+        }
+        if(lastRan||allReasonCalls.some(c=>c.added)){
+          const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1,lastReasonVerdict:lastRan?.lastVerdict?.verdict??null}
+          const mOut={...(margins??{}),...(Number.isFinite(bestOpMargin)?{op:bestOpMargin}:{})}
+          if(!lastRan){
+            return {action:'prepare',replace:false,calls:allReasonCalls,inputWires:wires,reply:'',world:workWorld,margins:mOut,talk:nextTalk}
+          }
+          return {action:'reply',replace:true,calls:allReasonCalls,inputWires:wires,reply:lastRan.reply||'Noted.',world:workWorld,margins:mOut,talk:nextTalk,verdict:lastRan.lastVerdict}
+        }
+      }
       if(reasonCalls.length){
         const cs=await getCS()
         const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
         const ran=executeReasonPlan(ctx.world,reasonCalls,wires,{
-          cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null
+          cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+          knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
         })
         const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1,lastReasonVerdict:ran.lastVerdict?.verdict??null}
         const hasAnswer=Boolean(ran.lastVerdict)||ran.calls.some(c=>c.type==='tool.reason-calc')
@@ -807,8 +1002,10 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           verdict:ran.lastVerdict
         }
       }
-      const frameDirectCalls=calls.filter(c=>c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm'||(c.type==='tool.frame-set'&&c.args.subject==='party.assistant'))
-      if(frameDirectCalls.length){
+      const directFrameOps=calls.filter(c=>c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm'||(c.type==='tool.frame-set'&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading))))
+      if(directFrameOps.length){
+        const siblingFacts=extraCalls.filter(c=>c.type==='tool.frame-set'&&!directFrameOps.includes(c))
+        const frameDirectCalls=[...directFrameOps,...siblingFacts]
         const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1}
         return {
           action:'reply',
@@ -822,9 +1019,6 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         }
       }
     }
-    const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply)
-    const allowFacts=!ctx.changed&&!hasCommandOrQuestion(ctx)
-    const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure})
     const returnExtraFacts=doubt=>{
       const factCalls=extraCalls.filter(c=>c.type==='tool.frame-set')
       if(!factCalls.length)return {action:'pass',...(doubt?{doubt}:{})}
@@ -885,7 +1079,7 @@ export async function legacyV6TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16
   const labels=normalizeLabels(rawLabels),axes=normalizeAxes(rawAxes)
   const v6Classes=baseClasses.filter(c=>c!=='reason.calc.op'&&c!=='tool.reason-calc')
   const v6Ops=menuOps.filter(o=>o!=='tool.reason-calc')
-  const v6Rels=reasonRels.filter(v=>v!=='either_or')
+  const v6Rels=reasonRels.filter(v=>v!=='either_or'&&v!=='more_than'&&v!=='less_than')
   const v6Weights=reasonWeights.filter(v=>v!=='some')
   const constants=[
     wire('party.user','dialog.subject',str('key','user'),str('category','person')),
@@ -990,7 +1184,7 @@ export async function legacyTalkMenu(rawLabels,rawAxes,{positions=4096,bins=1638
 
 export async function legacyV7TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=1024,limit=12}={}){
   const labels=normalizeLabels(rawLabels),axes=normalizeAxes(rawAxes)
-  const v7Rels=reasonRels.filter(v=>v!=='either_or')
+  const v7Rels=reasonRels.filter(v=>v!=='either_or'&&v!=='more_than'&&v!=='less_than')
   const v7Weights=reasonWeights.filter(v=>v!=='some')
   const v7CalcOps=reasonCalcOps.filter(v=>v!=='time_add')
   const constants=[
@@ -1056,9 +1250,77 @@ export async function legacyV7TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16
   return {...compiled,dataset,talk:true,optional,labels,axes,dialogSay:dialogSayContract(rawLabels)}
 }
 
+export async function legacyV8TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=1024,limit=12}={}){
+  const labels=normalizeLabels(rawLabels),axes=normalizeAxes(rawAxes)
+  const v8Rels=reasonRels.filter(v=>v!=='more_than'&&v!=='less_than')
+  const constants=[
+    wire('party.user','dialog.subject',str('key','user'),str('category','person')),
+    wire('party.assistant','dialog.subject',str('key','assistant'),str('category','person')),
+    ...labels.field.map(f=>wire('field.'+f,'dialog.predicate',str('name',f))),
+    ...axes.map(a=>wire('axis.'+a.id,'profile.axis',str('key',a.id),str('group',a.group))),
+    ...scores.map(n=>wire('score.'+n,'profile.score',atom('value',n))),
+    ...labels.act.map(a=>wire('act.'+a,'talk.act',str('name',a))),
+    ...labels.topic.map(t=>wire('topic.'+t,'talk.topic',str('name',t),...labels.sensitive.has(t)?[atom('sensitive','true')]:[])),
+    ...labels.tone.map(o=>wire('tone.'+o,'talk.tone',str('name',o))),
+    ...labels.move.map(m=>wire('move.'+m,'talk.move',str('name',m))),
+    ...labels.kind.map(k=>wire('kind.'+k,'talk.kind',str('name',k))),
+    ...v8Rels.map(v=>wire('rel.'+v,'reason.rel',str('name',v))),
+    ...reasonModalities.map(v=>wire('mod.'+v,'reason.modality',str('name',v))),
+    ...reasonWeights.map(v=>wire('wt.'+v,'reason.weight',str('name',v))),
+    ...reasonScopes.map(v=>wire('scope.'+v,'reason.scope',str('name',v))),
+    ...reasonKbDomains.map(v=>wire('kbdom.'+v,'reason.kb',str('name',v))),
+    ...reasonOps.map(v=>wire('rop.'+v,'reason.op',str('name',v))),
+    ...reasonOutputs.map(v=>wire('rout.'+v,'reason.output',str('name',v))),
+    ...reasonCalcOps.map(v=>wire('calcop.'+v,'reason.calc.op',str('name',v))),
+    ...knowledgeSources.map(v=>wire(v,'knowledge.source',str('name',v.slice(10)))),
+    ...knowledgeFields.map(v=>wire(v,'knowledge.field',str('name',v.slice(3)))),
+    ...knowledgeDirections.map(v=>wire(v,'frames.direction',str('name',v.slice(10))))
+  ]
+  const refSlot=to=>({kind:['ref'],to:[to],required:['true']})
+  const profile={
+    fields:{
+      'tool.frame-set':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value')},
+      'tool.frame-lookup':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate')},
+      'tool.frame-confirm':{subject:refSlot('dialog.subject'),field:refSlot('dialog.predicate'),value:refSlot('vm.value')},
+      'tool.profile-infer':{axis:refSlot('profile.axis'),score:refSlot('profile.score')},
+      'tool.draw-sketch':{subject:refSlot('vm.value')},
+      'tool.dialog-say':{
+        act:refSlot('talk.act'),topic:refSlot('talk.topic'),tone:refSlot('talk.tone'),
+        move:refSlot('talk.move'),field:refSlot('dialog.predicate'),kind:refSlot('talk.kind'),about:refSlot('vm.value')
+      },
+      'tool.reason-assert':{
+        rel:refSlot('reason.rel'),polarity:refSlot('reason.modality'),weight:refSlot('reason.weight'),
+        subject:refSlot('vm.value'),object:refSlot('vm.value')
+      },
+      'tool.reason-scope':{mode:refSlot('reason.scope'),agent:refSlot('vm.value'),anchor:refSlot('vm.value')},
+      'tool.reason-kb':{domain:refSlot('reason.kb'),subject:refSlot('vm.value'),rel:refSlot('reason.rel')},
+      'tool.reason-query':{op:refSlot('reason.op'),rel:refSlot('reason.rel'),subject:refSlot('vm.value'),object:refSlot('vm.value')},
+      'tool.reason-render':{format:refSlot('reason.output'),verdict:refSlot('reason.verdict'),focus:refSlot('vm.value')},
+      'tool.reason-calc':{op:refSlot('reason.calc.op'),a:refSlot('vm.value'),b:refSlot('vm.value')},
+      'tool.knowledge-find':{query:refSlot('vm.value'),source:refSlot('knowledge.source')},
+      'tool.knowledge-get':{batch:refSlot('knowledge.batch'),field:refSlot('knowledge.field'),direction:refSlot('frames.direction')}
+    },
+    bases:Object.fromEntries(baseClasses.filter(Boolean).map(t=>[t,[t]]))
+  }
+  const optional={
+    'tool.dialog-say':['about'],
+    'tool.reason-scope':['agent','anchor'],
+    'tool.reason-query':['object'],
+    'tool.reason-render':['focus']
+  }
+  const compiled=compileMenu({bins,dim,positions,limit,classes:[...baseClasses],public:constants},[...menuOps],profile)
+  const dataset=await sha256({
+    version:'smalltalk-v8',ops:compiled.ops,slots:compiled.slots,classes:compiled.classes,
+    public:compiled.public,optional,positions,dim,bins,limit
+  })
+  return {...compiled,dataset,talk:true,optional,labels,axes,dialogSay:dialogSayContract(rawLabels)}
+}
+
 export async function resolveTalkMenu(rawLabels,rawAxes,datasetId){
   const current=await talkMenu(rawLabels,rawAxes)
   if(!datasetId||current.dataset===datasetId)return current
+  const v8=await legacyV8TalkMenu(rawLabels,rawAxes)
+  if(v8.dataset===datasetId)return v8
   const v7=await legacyV7TalkMenu(rawLabels,rawAxes)
   if(v7.dataset===datasetId)return v7
   const v6=await legacyV6TalkMenu(rawLabels,rawAxes)
@@ -1069,7 +1331,7 @@ export async function resolveTalkMenu(rawLabels,rawAxes,datasetId){
 }
 
 export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,reusePrefix=false,trace,menu=null,
-  sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureAbout=defaultThresholds.sureAbout,
+  sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,
   besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0}={}){
   let config=menu
   if(!config&&typeof load==='function'){
@@ -1164,9 +1426,16 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
         const hit=liveFacts.get(JSON.stringify([subj,fld]))
         outcome={status:hit?.positive?'known':'unknown'}
       }else if(next.type==='tool.reason-assert'&&liveReason){
+        const subj=textOfWire(next.args.subject),obj=textOfWire(next.args.object)
+        if(!isStatedInDeclarativeSentence(encoded.reading,subj,obj,next.args.subject)){
+          encoded.enc.add(talkCallWires(k,next,'Premise not stated in one declarative sentence'))
+          last=next
+          continue
+        }
         const res=applyReasonAssert(liveReason,{
           rel:next.args.rel,polarity:next.args.polarity,weight:next.args.weight,
-          subject:textOfWire(next.args.subject),object:textOfWire(next.args.object)
+          subject:subj,object:obj,
+          ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
         },{cs:emptyCommonsense(),turn:session?.index??0})
         liveReason=res.reason
         outcome={status:res.added?'added':'duplicate'}
@@ -1174,7 +1443,8 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
         const res=solveReasonQuery(liveReason,{
           op:next.args.op,rel:next.args.rel,
           subject:textOfWire(next.args.subject),
-          object:next.args.object?textOfWire(next.args.object):''
+          object:next.args.object?textOfWire(next.args.object):'',
+          ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
         },{cs:emptyCommonsense()})
         outcome={status:res.verdict,verdict:res.verdict}
       }
@@ -1191,8 +1461,8 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
   function predictReading(session,reading,drawn='nothing',extra={}){
     return decodeEncoded(encodeTalkReading(config,session,reading,drawn,extra),session)
   }
-  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
-  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset})
+  const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
+  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset})
   async function talk(session,message,drawn='nothing'){
     if(!runtime?.host?.smallTalk){
       return {enabled:false,session,calls:[],receipts:[],observations:[],say:null,reply:'',response:'',changed:false,origin:'smallTalk'}

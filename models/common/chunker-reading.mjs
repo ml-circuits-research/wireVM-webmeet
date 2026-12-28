@@ -46,15 +46,30 @@ function buildSourceOrder(text,words,spans){
   const gap=i=>i===0?'':text.slice(ws[i-1].end,ws[i].start)
   const line=i=>/[\r\n]/u.test(gap(i))
   const parts=[]
+  let sent=0
+  const sentGaps=[]
   for(let first=0;first<ws.length;){
     const lit=protectedAt.get(first),op=!lit&&isSym(first)
     let last=lit?.last??first
     if(op)while(last+1<ws.length&&!protectedAt.has(last+1)&&isSym(last+1)&&gap(last+1)==='')last++
     const {start,end}=op?operatorSpan(text,ws,first,last):{start:ws[first].start,end:ws[last].end}
     const value=lit?.text??text.slice(start,end)
-    const boundary=!!(parts.length&&(gap(first).trim()||line(first)||op||parts.at(-1).symbol))
-    parts.push({value,first,last,wires:[],...op?{symbol:true}:{},...boundary?{boundary:true}:{},...lit?{literal:lit.kind}:{}})
+    const preGap=gap(first)
+    if(parts.length&&/[.!?;:\n]/u.test(preGap)&&/[.!?;\n]/u.test(preGap)){
+      sentGaps[sent]=preGap
+      sent++
+    }
+    const boundary=!!(parts.length&&(preGap.trim()||line(first)||op||parts.at(-1).symbol))
+    const entry={value,first,last,wires:[],...op?{symbol:true}:{},...boundary?{boundary:true}:{},...lit?{literal:lit.kind}:{}}
+    Object.defineProperty(entry,'sent',{value:sent,enumerable:false,configurable:true,writable:true})
+    parts.push(entry)
     first=last+1
+  }
+  if(parts.length)sentGaps[sent]=text.slice(ws.at(-1).end)
+  for(const p of parts){
+    if(sentGaps[p.sent]?.includes('?')){
+      Object.defineProperty(p,'ask',{value:true,enumerable:false,configurable:true,writable:true})
+    }
   }
   return parts
 }
@@ -224,11 +239,16 @@ export function chunkReading(text,chunked){
     const partIndices=[...partSet].sort((a,b)=>a-b)
     const oldToNew=new Map(partIndices.map((old,idx)=>[old,idx]))
     let cursor=0
+    const sentRemap=new Map()
     const localParts=partIndices.map((old,idx)=>{
       const p=parts[old],span=p.last-p.first+1,first=cursor
       cursor+=span
       const next={...p,first,last:cursor-1}
       if(idx===0)delete next.boundary
+      const rawSent=p.sent??0
+      if(!sentRemap.has(rawSent))sentRemap.set(rawSent,sentRemap.size)
+      Object.defineProperty(next,'sent',{value:sentRemap.get(rawSent),enumerable:false,configurable:true,writable:true})
+      if(p.ask)Object.defineProperty(next,'ask',{value:true,enumerable:false,configurable:true,writable:true})
       return next
     })
     const localChunks=reqChunks.map(c=>{
@@ -236,6 +256,15 @@ export function chunkReading(text,chunked){
       if(out.verb&&!localIds.has(out.verb))delete out.verb
       return out
     })
+    // Propagate interrogative sentence flag from root verb chunks to tokens of that local sentence.
+    for(const c of localChunks){
+      if(c.kind==='verb'&&c.form==='interrogative'&&c.parts.length){
+        const ls=localParts[c.parts[0]]?.sent??0
+        for(const lp of localParts){
+          if((lp.sent??0)===ls)Object.defineProperty(lp,'ask',{value:true,enumerable:false,configurable:true,writable:true})
+        }
+      }
+    }
     // Break any cycle in local verb pointers.
     const byId=new Map(localChunks.map(c=>[c.id,c]))
     for(const c of localChunks)for(let g=byId.get(c.verb),n=localChunks.length;g&&n--;g=byId.get(g.verb))if(g===c)delete c.verb
@@ -251,6 +280,66 @@ export function chunkReading(text,chunked){
   }
   reading.fromChunker=true
   return reading
+}
+
+// Split a chunker reading into one single-row reading per sentence (Opus 2B Step 2).
+// Preserves sourceOrder metadata (sent, ask), chunk indices, and anchor wires.
+export function sentenceReadings(reading){
+  if(!Array.isArray(reading)||!reading.length)return [reading]
+  const out=[]
+  let totalSents=0
+  for(const rows of reading){
+    const so=rows?.sourceOrder??[]
+    const sents=[...new Set(so.map(p=>p?.sent??0))].sort((a,b)=>a-b)
+    totalSents+=Math.max(1,sents.length)
+  }
+  if(totalSents<=1)return [reading]
+  for(const rows of reading){
+    const so=rows?.sourceOrder??[]
+    const sents=[...new Set(so.map(p=>p?.sent??0))].sort((a,b)=>a-b)
+    if(sents.length<=1){
+      const single=[rows]
+      single.fromChunker=Boolean(rows?.fromChunker||reading.fromChunker)
+      out.push(single)
+      continue
+    }
+    const rawChunks=Array.isArray(rows?.chunks)?rows.chunks:[]
+    for(const s of sents){
+      const oldIdx=so.map((p,i)=>(p?.sent??0)===s?i:-1).filter(i=>i>=0)
+      if(!oldIdx.length)continue
+      const oldSet=new Set(oldIdx)
+      const oldToNew=new Map(oldIdx.map((old,idx)=>[old,idx]))
+      let cursor=0
+      const localParts=oldIdx.map((old,idx)=>{
+        const p=so[old],span=(p.last??p.first??0)-(p.first??0)+1,first=cursor
+        cursor+=span
+        const next={...p,first,last:cursor-1}
+        if(idx===0)delete next.boundary
+        Object.defineProperty(next,'sent',{value:0,enumerable:false,configurable:true,writable:true})
+        if(p.ask)Object.defineProperty(next,'ask',{value:true,enumerable:false,configurable:true,writable:true})
+        return next
+      })
+      const localChunks=rawChunks
+        .map(c=>({...c,parts:(c.parts??[]).filter(i=>oldSet.has(i)).map(i=>oldToNew.get(i))}))
+        .filter(c=>c.parts.length>0)
+      const localIds=new Set(localChunks.map(c=>c.id))
+      for(const c of localChunks){
+        if(c.verb&&!localIds.has(c.verb))delete c.verb
+      }
+      const {wires:subRows,wireId}=anchorWires(localChunks,localParts)
+      for(const c of localChunks){
+        c.wire=wireId.get(c.id)
+        for(const i of c.parts)localParts[i].wires=[c.wire]
+      }
+      subRows.sourceOrder=localParts
+      subRows.chunks=localChunks
+      subRows.fromChunker=Boolean(rows?.fromChunker||reading.fromChunker)
+      const wrapped=[subRows]
+      wrapped.fromChunker=Boolean(rows?.fromChunker||reading.fromChunker)
+      out.push(wrapped)
+    }
+  }
+  return out.length?out:[reading]
 }
 
 // Divide a message by syntactic and semantic independence rather than an arbitrary word-count cap:

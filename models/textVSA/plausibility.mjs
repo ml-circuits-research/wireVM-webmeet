@@ -10,10 +10,17 @@ function normSpan(value){
   return String(value??'').trim().toLowerCase().replace(/\s+/g,' ')
 }
 
+function cleanHeadWord(value){
+  return String(value??'').replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi,'').toLowerCase()
+}
+
 export function spansOverlap(valueA,valueB){
   const a=normSpan(valueA),b=normSpan(valueB)
   if(!a||!b)return false
-  return a===b||a.includes(b)||b.includes(a)
+  if(a===b)return true
+  const wa=cleanHeadWord(a.split(' ').at(-1))
+  const wb=cleanHeadWord(b.split(' ').at(-1))
+  return Boolean(wa&&wb&&wa===wb)
 }
 
 function wireValueMap(inputWires){

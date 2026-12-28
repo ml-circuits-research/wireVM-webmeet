@@ -492,12 +492,12 @@ test('reply allows draw-sketch only when nothing was done, and multiple modules 
   const {runtime,close}=await openTestRuntime()
   try{
     const s0=start(initial([]))
-    const reading=makeReading('Paul brought compost to the greenhouse',[
-      {id:'k1',text:'Paul',kind:'nominal',role:'subject',verb:'k2',request:1,first:0,last:0},
-      {id:'k2',text:'brought',kind:'verb',form:'declarative',request:1,first:1,last:1},
-      {id:'k3',text:'compost',kind:'nominal',role:'complement',verb:'k2',request:1,first:2,last:2},
-      {id:'k4',text:'to',kind:'marker',verb:'k2',request:1,first:3,last:3},
-      {id:'k5',text:'the greenhouse',kind:'nominal',role:'complement',verb:'k2',marker:'to',request:1,first:4,last:5}
+    const reading=makeReading('My friend Paul brought compost to the greenhouse',[
+      {id:'k1',text:'My friend Paul',kind:'nominal',role:'subject',verb:'k2',request:1,first:0,last:2},
+      {id:'k2',text:'brought',kind:'verb',form:'declarative',request:1,first:3,last:3},
+      {id:'k3',text:'compost',kind:'nominal',role:'complement',verb:'k2',request:1,first:4,last:4},
+      {id:'k4',text:'to',kind:'marker',verb:'k2',request:1,first:5,last:5},
+      {id:'k5',text:'the greenhouse',kind:'nominal',role:'complement',verb:'k2',marker:'to',request:1,first:6,last:7}
     ])
     const model={
       async run(rt,state){

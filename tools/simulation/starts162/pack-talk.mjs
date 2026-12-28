@@ -75,7 +75,10 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
       const s=lit(a.subject),o=lit(a.object)
       if(!s||!o)return {error:'missingText'}
       args.rel='rel.'+rel;args.polarity='mod.'+pol;args.weight='wt.'+wt;args.subject=s;args.object=o
-      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:a.subject,object:a.object}).reason
+      if(a.prop!=null&&a.prop!==''){
+        const pr=lit(a.prop);if(!pr)return {error:'missingText'};args.prop=pr
+      }
+      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:a.subject,object:a.object,...(a.prop?{prop:a.prop}:{})}).reason
     }else if(rc.type==='tool.reason-scope'){
       const mode=stripPref(a.mode,'scope.')
       if(!validReasonScopes.has(mode))return {error:'invalidLabel'}
@@ -101,6 +104,9 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
         const o=lit(a.object);if(!o)return {error:'missingText'};args.object=o
       }else if(!optSlots['tool.reason-query']?.includes('object')){
         return {error:'missingText'}
+      }
+      if(a.prop!=null&&a.prop!==''){
+        const pr=lit(a.prop);if(!pr)return {error:'missingText'};args.prop=pr
       }
       lastVerdictId='verdict.'+(idx+1)
     }else if(rc.type==='tool.reason-render'){
@@ -158,15 +164,29 @@ function seedKnown(session,known,subjectKey='user'){
 
 function advanceSession(session,turn){
   const journal=[...session.world.journal]
+  const entities=[...(session.world.entities??[])]
+  const ensureEntity=roleName=>{
+    const r=String(roleName??'').trim().toLowerCase()
+    if(!r)return 'user'
+    const existing=entities.find(([,p,role])=>p==='user'&&role===r)
+    if(existing)return existing[0]
+    let n=entities.length+1
+    while(entities.some(([id])=>id==='e'+n))n++
+    const key='e'+n
+    entities.push([key,'user',r])
+    return key
+  }
   for(const pair of (turn.facts??[])){
-    const [field,value]=Array.isArray(pair)?pair:[pair?.field,pair?.value]
+    const [field,value,role]=Array.isArray(pair)?pair:[pair?.field,pair?.value,pair?.role]
     if(validFields.has(field)&&typeof value==='string'&&value.trim()){
-      journal.push({subject:'user',category:'person',field,value:value.trim(),turn:session.index,speaker:'user',positive:true})
+      const sk=role?ensureEntity(role):'user'
+      journal.push({subject:sk,category:'person',field,value:value.trim(),turn:session.index,speaker:'user',positive:true})
     }
   }
   for(const fc of (Array.isArray(turn.calls)?turn.calls:[])){
     if(fc?.type==='tool.frame-set'&&fc.args?.subject&&fc.args?.field&&fc.args?.value){
-      const sk=String(fc.args.subject).startsWith('party.')?String(fc.args.subject).slice(6):String(fc.args.subject)
+      const baseSk=String(fc.args.subject).startsWith('party.')?String(fc.args.subject).slice(6):String(fc.args.subject)
+      const sk=fc.args.role?ensureEntity(fc.args.role):baseSk
       const fn=String(fc.args.field).startsWith('field.')?String(fc.args.field).slice(6):String(fc.args.field)
       if(validFields.has(fn)&&String(fc.args.value).trim()){
         journal.push({subject:sk,category:'person',field:fn,value:String(fc.args.value).trim(),turn:session.index,speaker:'user',positive:true})
@@ -189,7 +209,7 @@ function advanceSession(session,turn){
       nextLastSubj=String(c.args.subject)
     }
   }
-  const nextWorld={...session.world,journal,...(nextLastSubj?{reason:{...(session.world?.reason??{}),lastSubject:nextLastSubj}}:{})}
+  const nextWorld={...session.world,entities,journal,...(nextLastSubj?{reason:{...(session.world?.reason??{}),lastSubject:nextLastSubj}}:{})}
   return {
     ...session,
     index:nextIndex,
@@ -281,22 +301,34 @@ try{
           const subj=a.subject==='party.assistant'?'party.assistant':a.subject==='party.user'?'party.user':null
           const fn=stripPref(a.field,'field.')
           if(!subj||!validFields.has(fn)){dropReason='invalidLabel';break}
+          let roleWireId=null
+          if(a.role!=null&&a.role!==''){
+            const rw=findLiteralWire(encoded.wires,a.role)
+            if(!rw){dropReason='missingText';break}
+            roleWireId=rw.id
+          }
           if(fc.type==='tool.frame-lookup'){
-            calls.push({type:'tool.frame-lookup',args:{subject:subj,field:'field.'+fn}})
+            calls.push({type:'tool.frame-lookup',args:{subject:subj,field:'field.'+fn,...(roleWireId?{role:roleWireId}:{})}})
           }else{
             const lit=findLiteralWire(encoded.wires,a.value)
             if(!lit){dropReason='missingText';break}
-            calls.push({type:fc.type,args:{subject:subj,field:'field.'+fn,value:lit.id}})
+            calls.push({type:fc.type,args:{subject:subj,field:'field.'+fn,value:lit.id,...(roleWireId?{role:roleWireId}:{})}})
           }
         }
         if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
       }
       for(const pair of (turn.facts??[])){
-        const [field,value]=Array.isArray(pair)?pair:[pair?.field,pair?.value]
+        const [field,value,role]=Array.isArray(pair)?pair:[pair?.field,pair?.value,pair?.role]
         if(!validFields.has(field)){dropReason='invalidLabel';break}
         const lit=findLiteralWire(encoded.wires,value)
         if(!lit){dropReason='missingText';break}
-        calls.push({type:'tool.frame-set',args:{subject:'party.user',field:'field.'+field,value:lit.id}})
+        let roleWireId=null
+        if(role!=null&&role!==''){
+          const rw=findLiteralWire(encoded.wires,role)
+          if(!rw){dropReason='missingText';break}
+          roleWireId=rw.id
+        }
+        calls.push({type:'tool.frame-set',args:{subject:'party.user',field:'field.'+field,value:lit.id,...(roleWireId?{role:roleWireId}:{})}})
       }
       if(!dropReason){
         for(const pair of (turn.traits??[])){

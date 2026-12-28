@@ -122,7 +122,10 @@ export function saidThing(scene,o){
   if(o.kind==='group')return 'The group '+quoted(o.label||'without a name')+' holds '+listed(o.members.map(label))+'.'
   const edges=scene.objects.filter(e=>e.kind==='edge'),out=edges.filter(e=>e.start===o.id),into=edges.filter(e=>e.end===o.id)
   const shape=o.shape==='rounded'?'rounded box':o.shape
-  const lines=[quoted(o.label)+' is '+article(o.size)+' '+o.size+', '+o.colour+' '+shape+'.']
+  const plainName=id=>scene.objects.find(x=>x.id===id)?.label||'a node'
+  const labelled=[...out,...into].filter(e=>e.label&&String(e.label).trim())
+  const lines=labelled.map(e=>plainName(e.start)+' '+String(e.label).trim()+' '+plainName(e.end)+'.')
+  lines.push(quoted(o.label)+' is '+article(o.size)+' '+o.size+', '+o.colour+' '+shape+'.')
   if(out.length)lines.push('It points to '+listed(out.map(e=>label(e.end)))+'.')
   if(into.length)lines.push(listed(into.map(e=>label(e.start)))+(into.length===1?' points':' point')+' to it.')
   if(!out.length&&!into.length)lines.push('It has no arrows.')

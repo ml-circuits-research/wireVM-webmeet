@@ -121,15 +121,28 @@ async function main() {
     for (const c of cases) {
       let state = start(initial([]))
       let lastRes = null
+      const turnLog = []
+      let mutatedLast = false
       for (const turn of c.turns) {
         const msg = typeof turn === 'string' ? turn : String(turn.say ?? turn.text ?? '')
+        const beforeObjs = JSON.stringify((state?.scene?.objects ?? []))
         lastRes = await runTurn(state, msg)
+        const nextSession = (!lastRes.error && !lastRes.cancelled && lastRes.session) ? lastRes.session : state
+        const afterObjs = JSON.stringify((nextSession?.scene?.objects ?? []))
+        mutatedLast = beforeObjs !== afterObjs
+        turnLog.push({
+          origin: lastRes?.dialog?.findLast(d => d.replaced || d.action === 'reply')?.origin ?? lastRes?.origin ?? 'none',
+          mutated: mutatedLast,
+          calls: (lastRes?.calls ?? []).map(x => ({type: x.type, origin: x.origin ?? 'policy'}))
+        })
         if (!lastRes.error && !lastRes.cancelled && lastRes.session) state = lastRes.session
       }
       preds.push({
         id: c.id,
         reply: String(lastRes?.presentation?.text ?? lastRes?.response ?? ''),
-        toolCalls: (lastRes?.calls ?? []).map(x => x.type)
+        toolCalls: (lastRes?.calls ?? []).map(x => x.type),
+        mutated: mutatedLast,
+        turnLog
       })
     }
     writeFileSync(outPath, preds.map(p => JSON.stringify(p)).join('\n') + '\n')

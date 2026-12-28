@@ -207,10 +207,12 @@ export function compose(choice={},state={}){
   }
 
   const isSensitive=SENSITIVE.has(topic),allowed=book.movesAfterAct[act]??['none']
-  const canUse=m=>allowed.includes(m)&&m!=='ask'&&(m!=='offer'||(!isSensitive&&hasOffer(saidSet)))&&(m!=='recall'||(factAllowed&&hasRecall(facts,saidSet,false)))
+  const canOffer=!state.sketched&&hasOffer(saidSet)
+  const canUse=m=>allowed.includes(m)&&m!=='ask'&&(m!=='offer'||(!isSensitive&&canOffer))&&(m!=='recall'||(factAllowed&&hasRecall(facts,saidSet,false)))
   const nearest=order=>order.find(canUse)??(allowed.includes('none')?'none':allowed[0]??'none')
   const switchMove=(rule,order,extra={})=>{const next=nearest(order);receipt.push({rule,...extra,from:move,to:next});move=next;field=null}
 
+  if(state.sketched&&move==='offer')switchMove('already-sketched',FALLBACK.streak)
   if(isSensitive){
     if(tone==='playful'){receipt.push({rule:'sensitive-tone',topic,from:tone,to:'neutral'});tone='neutral'}
     if(move==='offer')switchMove('sensitive-no-offer',FALLBACK.streak,{topic})
@@ -221,7 +223,7 @@ export function compose(choice={},state={}){
   if(move==='recall'&&!factAllowed)switchMove('fact-cooldown',FALLBACK.recall,{lastFactUse,turn})
   else if(move==='recall'&&!hasRecall(facts,saidSet,true))switchMove('no-known-fact-for-recall',FALLBACK.recall)
   if(talk>=3&&!isSensitive&&!HEAVY_TONES.includes(tone)&&tone!=='playful'&&act!=='sympathy'&&!ABSTRACT.has(topic)&&
-     allowed.includes('offer')&&move!=='offer'&&move!=='close'&&lastMove!=='offer'&&hasOffer(saidSet)){
+     allowed.includes('offer')&&move!=='offer'&&move!=='close'&&lastMove!=='offer'&&canOffer){
     receipt.push({rule:'talk-streak-offer',talk,from:move,to:'offer'});move='offer';field=null
   }
   if(!allowed.includes(move))switchMove('move-not-allowed-for-act',allowed,{act})
@@ -289,7 +291,7 @@ export function compose(choice={},state={}){
   }
 }
 
-export function composeReply({session,say,drawn='nothing',facts,seed}={}){
+export function composeReply({session,say,drawn='nothing',facts,seed,sketched=false}={}){
   const known={}
   if(facts instanceof Map){
     for(const f of facts.values())if(f?.subject==='user'&&f.positive&&f.value)known[f.field]=f.value
@@ -299,7 +301,7 @@ export function composeReply({session,say,drawn='nothing',facts,seed}={}){
   const t=session?.talk??{}
   const resolvedSeed=t.seed??seed??0
   const res=compose(say,{
-    seed:resolvedSeed,turn:t.turn??0,talk:t.sinceDraw??0,did:drawn,known,
+    seed:resolvedSeed,turn:t.turn??0,talk:t.sinceDraw??0,did:drawn,known,sketched:Boolean(sketched),
     said:t.said??[],lastQuestion:t.lastQuestion??null,questionStreak:t.questionStreak??0,
     lastFactUse:t.lastFactUse??null,lastMove:t.lastMove??null
   })

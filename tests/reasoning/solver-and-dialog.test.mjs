@@ -49,20 +49,21 @@ test('talkMenu matches exact 5-op reasoning contract with limit=12 and optional 
   const cfg=await talkMenu(labels,axes)
   assert.equal(cfg.limit,12)
   for(const op of reasonMenuOps)assert.ok(cfg.ops.includes(op),'missing '+op)
-  assert.equal(reasonRels.length,21)
+  assert.equal(reasonRels.length,23)
   assert.equal(reasonModalities.length,9)
   assert.equal(reasonWeights.length,8)
   assert.equal(reasonScopes.length,6)
   assert.equal(reasonKbDomains.length,5)
   assert.equal(reasonOps.length,7)
   assert.equal(reasonOutputs.length,4)
-  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-assert')],['rel','polarity','weight','subject','object'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-assert')],['rel','polarity','weight','subject','object','prop'])
   assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-scope')],['mode','agent','anchor'])
   assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-kb')],['domain','subject','rel'])
-  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-query')],['op','rel','subject','object'])
+  assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-query')],['op','rel','subject','object','prop'])
   assert.deepEqual(cfg.slots[cfg.ops.indexOf('tool.reason-render')],['format','verdict','focus'])
+  assert.deepEqual(cfg.optional['tool.reason-assert'],['prop'])
   assert.deepEqual(cfg.optional['tool.reason-scope'],['agent','anchor'])
-  assert.deepEqual(cfg.optional['tool.reason-query'],['object'])
+  assert.deepEqual(cfg.optional['tool.reason-query'],['object','prop'])
   assert.deepEqual(cfg.optional['tool.reason-render'],['focus'])
   const sw=talkStateWires({world:{...emptyWorld(),reason:emptyReasonState()},index:0,talk:{}},'nothing',labels)
   const ctx=sw.find(w=>w.type==='talk.state')
@@ -717,4 +718,109 @@ test('17. vsaFactorPerplexity referent grouping & dialogReply multi-turn world.r
   assert.deepEqual(seenCtx?.knowledgeFocus,before.knowledgeFocus,'knowledgeFocus must survive delegated turn')
   assert.ok(out.session.world.reason.premises.length===1)
   assert.deepEqual(out.session.talk,before.talk)
+})
+
+test('18. Milestone 3A: Opus 2A-2E, 4.4, Astra 4B either_or, more_than/less_than, legacyV8TalkMenu',async()=>{
+  const {spansOverlap}=await import('../../models/textVSA/plausibility.mjs')
+  const {sentenceReadings}=await import('../../models/common/chunker-reading.mjs')
+  const {saidThing}=await import('../../wireVMTools/diagram/said.mjs')
+  const {compose}=await import('../../wireVMTools/misc/talk.mjs')
+  const {isStatedInDeclarativeSentence,executeReasonPlan,legacyV8TalkMenu,resolveTalkMenu,talkMenu,defaultThresholds}=await import('../../models/textVSA/smalltalk.mjs')
+
+  // Opus 4.4: whole final head word matching
+  assert.equal(spansOverlap('oven','my oven'),true)
+  assert.equal(spansOverlap('art','the party'),false)
+  assert.equal(spansOverlap('Ann','Joanna'),false)
+  assert.equal(spansOverlap('my sister',"my sister's car"),false)
+
+  // Opus 2A: separate sureFact threshold
+  assert.equal(defaultThresholds.sureFact,0.10)
+  assert.equal(defaultThresholds.sureTopic,0.18)
+
+  // smalltalk-v9 vs legacyV8TalkMenu hash preservation
+  const m9=await talkMenu(labels,axes)
+  const m8=await legacyV8TalkMenu(labels,axes)
+  assert.notEqual(m9.dataset,m8.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,m8.dataset)).dataset,m8.dataset)
+  assert.ok(m9.optional['tool.frame-set'].includes('role'))
+  assert.ok(m9.optional['tool.reason-assert'].includes('prop'))
+
+  // Opus 2B Step 1: refuse premise asserted from interrogative sentence
+  const qSo=[{value:'Is'},{value:'Olga'},{value:'a'},{value:'singer'}]
+  for(const p of qSo){Object.defineProperty(p,'sent',{value:0,enumerable:false});Object.defineProperty(p,'ask',{value:true,enumerable:false})}
+  const qRead=[Object.assign([],{sourceOrder:qSo,chunks:[{kind:'verb',form:'interrogative',parts:[0]}]})]
+  assert.equal(isStatedInDeclarativeSentence(qRead,'Olga','singer','literal.Olga'),false)
+  const wOlga=wire('literal.Olga','vm.value',str('text','Olga'))
+  const wSinger=wire('literal.singer','vm.value',str('text','singer'))
+  const blocked=executeReasonPlan(emptyWorld(),[{
+    type:'tool.reason-assert',
+    args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'literal.Olga',object:'literal.singer'}
+  }],[wOlga,wSinger],{cs,reading:qRead})
+  assert.equal(blocked.reason.premises.length,0,'question must not write a premise')
+  assert.equal(blocked.calls[0].rejected,'not-stated-in-declarative-sentence')
+
+  // Opus 2B Step 2: sentenceReadings splits multi-sentence readings cleanly
+  const s0=[{value:'All'},{value:'ferries'},{value:'are'},{value:'boats'}]
+  const s1=[{value:'All'},{value:'boats'},{value:'float'}]
+  const s2=[{value:'Do'},{value:'ferries'},{value:'float'}]
+  for(const p of s0)Object.defineProperty(p,'sent',{value:0,enumerable:false})
+  for(const p of s1)Object.defineProperty(p,'sent',{value:1,enumerable:false})
+  for(const p of s2){Object.defineProperty(p,'sent',{value:2,enumerable:false});Object.defineProperty(p,'ask',{value:true,enumerable:false})}
+  const multiRead=[Object.assign([],{sourceOrder:[...s0,...s1,...s2],chunks:[
+    {id:'c0',kind:'nominal',parts:[0,1]},{id:'c1',kind:'verb',form:'declarative',parts:[2]},
+    {id:'c2',kind:'nominal',parts:[3]},{id:'c3',kind:'nominal',parts:[4,5]},
+    {id:'c4',kind:'verb',form:'declarative',parts:[6]},{id:'c5',kind:'verb',form:'interrogative',parts:[7]},
+    {id:'c6',kind:'nominal',parts:[8]},{id:'c7',kind:'verb',form:'declarative',parts:[9]}
+  ]})]
+  const splitSents=sentenceReadings(multiRead)
+  assert.equal(splitSents.length,3)
+  assert.equal(isStatedInDeclarativeSentence(splitSents[0],'ferry','boat','literal.ferry'),true)
+  assert.equal(isStatedInDeclarativeSentence(splitSents[2],'ferry','float','literal.ferry'),false)
+
+  // Opus 2C: saidThing prepends labelled arrow sentences
+  const storyScene={objects:[
+    {id:'n1',kind:'node',label:'Mira',size:'medium',colour:'grey',shape:'rounded'},
+    {id:'n2',kind:'node',label:'Gym',size:'medium',colour:'grey',shape:'rounded'},
+    {id:'e1',kind:'edge',label:'went to',start:'n1',end:'n2'}
+  ]}
+  assert.ok(saidThing(storyScene,storyScene.objects[0]).startsWith('Mira went to Gym.'))
+  const plainScene={objects:[
+    {id:'n1',kind:'node',label:'Mira',size:'medium',colour:'grey',shape:'rounded'},
+    {id:'n2',kind:'node',label:'Gym',size:'medium',colour:'grey',shape:'rounded'},
+    {id:'e1',kind:'edge',label:'',start:'n1',end:'n2'}
+  ]}
+  assert.ok(saidThing(plainScene,plainScene.objects[0]).startsWith('“Mira” is a medium'))
+
+  // Opus 2E: suppress sketch offer when draw-sketch just ran
+  const compSk=compose({act:'plain',topic:'other',tone:'neutral',move:'offer',kind:'none'},{sketched:true,seed:7,turn:0})
+  assert.notEqual(compSk.choice.move,'offer')
+
+  // Transitive comparative relations (more_than / less_than with prop)
+  let crs=emptyReasonState()
+  crs=applyReasonAssert(crs,{rel:'rel.more_than',polarity:'mod.pos',weight:'wt.all',subject:'Nora',object:'Felix',prop:'taller'},{cs,turn:0}).reason
+  crs=applyReasonAssert(crs,{rel:'rel.more_than',polarity:'mod.pos',weight:'wt.all',subject:'Felix',object:'Leo',prop:'taller'},{cs,turn:0}).reason
+  const qTall=solveReasonQuery(crs,{op:'rop.check',rel:'rel.more_than',subject:'Nora',object:'Leo',prop:'taller'},{cs})
+  assert.equal(qTall.verdict,'yes')
+  const qShort=solveReasonQuery(crs,{op:'rop.check',rel:'rel.more_than',subject:'Leo',object:'Nora',prop:'taller'},{cs})
+  assert.equal(qShort.verdict,'no')
+  const qLess=solveReasonQuery(crs,{op:'rop.check',rel:'rel.less_than',subject:'Leo',object:'Nora',prop:'taller'},{cs})
+  assert.equal(qLess.verdict,'yes')
+  const qInv=solveReasonQuery(crs,{op:'rop.check',rel:'rel.more_than',subject:'Leo',object:'Nora',prop:'shorter'},{cs})
+  assert.equal(qInv.verdict,'yes')
+
+  // Astra 4B: either_or must not eliminate across different subjects
+  let ers=emptyReasonState()
+  ers=applyReasonAssert(ers,{rel:'rel.either_or',polarity:'mod.pos',weight:'wt.all',subject:'tea',object:'coffee'},{cs,turn:0}).reason
+  ers=applyReasonAssert(ers,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'Bob',object:'tea'},{cs,turn:0}).reason
+  const qAlice=solveReasonQuery(ers,{op:'rop.check',rel:'rel.has_prop',subject:'Alice',object:'coffee'},{cs})
+  assert.equal(qAlice.verdict,'unknown','negation on Bob must not eliminate for Alice')
+
+  // Open WH-query for used_for and at_loc
+  const whUsed=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.used_for',subject:'ladder',object:''},{cs})
+  assert.equal(whUsed.verdict,'yes')
+  assert.equal(whUsed.openQuery,true)
+  assert.ok(renderReasoning(whUsed,'rout.explain').text.toLowerCase().includes('used for'))
+  const whLoc=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.at_loc',subject:'armoire',object:''},{cs})
+  assert.equal(whLoc.verdict,'yes')
+  assert.ok(renderReasoning(whLoc,'rout.explain').text.toLowerCase().includes('find'))
 })

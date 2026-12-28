@@ -134,6 +134,37 @@ export function applyReasonScope(reasonState,args){
   return {...rs,scope}
 }
 
+const COMP_AXES=[
+  ['height',['tall','taller','tallest'],['short','shorter','shortest']],
+  ['length',['long','longer','longest'],['brief','briefer']],
+  ['age',['old','older','oldest'],['young','younger','youngest']],
+  ['size',['large','larger','largest','big','bigger','biggest'],['small','smaller','smallest','tiny','tinier']],
+  ['weight',['heavy','heavier','heaviest'],['light','lighter','lightest']],
+  ['speed',['fast','faster','fastest','quick','quicker','quickest'],['slow','slower','slowest']],
+  ['time',['early','earlier','earliest'],['late','later','latest']],
+  ['altitude',['high','higher','highest'],['low','lower','lowest']],
+  ['temperature',['hot','hotter','hottest','warm','warmer','warmest'],['cold','colder','coldest','cool','cooler','coolest']],
+  ['cost',['expensive','costly','costlier','pricey','pricier'],['cheap','cheaper','cheapest']],
+  ['wealth',['rich','richer','richest','wealthy','wealthier'],['poor','poorer','poorest']],
+  ['strength',['strong','stronger','strongest'],['weak','weaker','weakest']],
+  ['width',['wide','wider','widest','broad','broader'],['narrow','narrower','narrowest']],
+  ['depth',['deep','deeper','deepest'],['shallow','shallower','shallowest']],
+  ['loudness',['loud','louder','loudest'],['quiet','quieter','quietest']]
+]
+
+export function canonicalComparative(rawProp,rel='more_than'){
+  const clean=normalizeTerm(rawProp??'')
+  const isLess=stripPrefix(rel,'rel.')==='less_than'
+  if(clean){
+    for(const [axis,posList,negList] of COMP_AXES){
+      if(posList.includes(clean))return {axis,sign:isLess?-1:1,label:clean}
+      if(negList.includes(clean))return {axis,sign:isLess?1:-1,label:clean}
+    }
+    return {axis:clean.length>3&&clean.endsWith('er')?clean.slice(0,-2):clean,sign:isLess?-1:1,label:clean}
+  }
+  return {axis:'degree',sign:isLess?-1:1,label:''}
+}
+
 export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0,pct=null}={}){
   const rs=ensureReasonState({reason:reasonState})
   const rel=stripPrefix(args.rel,'rel.')
@@ -141,6 +172,7 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
   let weightInfo=parseWeight(args.weight,pct)
   const rawSubj=String(args.subject??'').trim()
   let rawObj=String(args.object??'').trim()
+  const rawProp=String(args.prop??'').trim()
   // Allow numeric percentage literal carried in object when explicit_pct and pct not passed separately.
   if(weightInfo.label==='explicit_pct'&&weightInfo.value==null){
     const parsed=parsePctToken(rawObj)
@@ -151,6 +183,7 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
   if(!subject||!object){
     return {reason:rs,added:false,premise:null,duplicate:false}
   }
+  const comp=(rel==='more_than'||rel==='less_than')?canonicalComparative(rawProp,rel):null
   const weight=weightInfo.value??1.0
   // wt.never flips polarity to negative with certainty 1.0 unless already negated
   const polarity=weightInfo.label==='never'?-1:mod.polarity
@@ -169,6 +202,7 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
     rawSubject:rawSubj,
     object,
     rawObject:rawObj,
+    ...(comp?{prop:comp.label||rawProp,compAxis:comp.axis,compDir:comp.sign}:{}),
     scope,
     isDefault,
     origin:'session',
@@ -324,6 +358,10 @@ function edgeText(f){
   if(rel==='holds_at')return `${s} is at ${o}${f.scope?.anchor?' at '+f.scope.anchor:''} ${tag}`
   if(rel==='sees')return `${s} sees ${o}${f.scope?.anchor?' at '+f.scope.anchor:''} ${tag}`
   if(rel==='told')return `${s} is told about ${o}${f.scope?.anchor?' at '+f.scope.anchor:''} ${tag}`
+  if(rel==='more_than'||rel==='less_than'){
+    const word=f.prop?`${f.prop} than`:(rel==='less_than'?'less than':'more than')
+    return neg?`${s} is not ${word} ${o} ${tag}`:`${s} is ${word} ${o} ${tag}`
+  }
   const wt=f.weight!=null&&f.weight<1?` (${Math.round(f.weight*100)}%)`:''
   return `${s} ${neg?'not ':''}${rel} ${o}${wt} ${tag}`
 }
@@ -505,6 +543,43 @@ function solveDeductive(subject,rel,object,facts,cs){
     facts.kbFacts.some(f=>sameTerm(f.subject,s,cs)||sameTerm(f.object,s,cs))||
     cs.hasTerm(s)
 
+  // 0) Open WH-query (e.g. "What is a ladder used for?", "Where is an armoire found?"):
+  // collect top positive edges for (subject/ancestors, rel). Treat missing object, self-echoed object (s === o),
+  // or non-concept WH span (not in cs/session) when rel has direct positive hits as an open query.
+  const openObj=!o||sameTerm(s,o,cs)||(!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
+  if(openObj&&['used_for','at_loc','made_of','capable_of','has_part'].includes(rel)){
+    const hasExplicitDirectObj=Boolean(o)&&!sameTerm(s,o,cs)
+    if(!hasExplicitDirectObj||facts.kbFacts.some(f=>f.rel===rel&&f.polarity>0&&sameTerm(f.subject,s,cs))){
+    const hits=[]
+    for(const anc of ancestors){
+      if(anc.dist>2)continue
+      for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
+        if(e.polarity<=0)continue
+        const val=String(e.object??'').trim()
+        if(!val)continue
+        hits.push({val,tier:TIER_RANK[e.origin]??1,dist:anc.dist,weight:e.weight??1,edge:e})
+      }
+    }
+    if(hits.length){
+      hits.sort((a,b)=>b.tier-a.tier||a.dist-b.dist||b.weight-a.weight)
+      const uniqueVals=[],topEdges=[],seenV=new Set()
+      for(const h of hits){
+        const k=h.val.toLowerCase()
+        if(seenV.has(k))continue
+        seenV.add(k)
+        uniqueVals.push(h.val)
+        topEdges.push(h.edge)
+        if(uniqueVals.length>=3)break
+      }
+      return {
+        verdict:'yes',openQuery:true,values:uniqueVals,polarity:1,confidence:1.0,
+        op:'check',rel,subject:s,object:uniqueVals[0],
+        steps:topEdges.map(edgeText),sources:[...new Set(topEdges.map(e=>e.origin))]
+      }
+    }
+    }
+  }
+
   // 1) Direct is_a check
   if(rel==='is_a'){
     const directNeg=[]
@@ -580,25 +655,23 @@ function solveDeductive(subject,rel,object,facts,cs){
   }
 
   // 2) General property/capability/relation inheritance with specificity & counterfactual override
-  // Disjunctive syllogism: either_or(A, B) + not A => B; either_or(A, B) alone => unknown (partial: true).
+  // Disjunctive syllogism (Astra 4B): scope elimination strictly to the queried subject (or premise subject).
   const eitherEdges=facts.sessionFacts.filter(f=>f.rel==='either_or'&&f.polarity>0)
   if(eitherEdges.length&&o){
-    const isNegated=(term)=>facts.sessionFacts.some(f=>f.polarity<0&&
-      (sameTerm(f.object,term,cs)&&(!s||sameTerm(f.subject,s,cs)||sameTerm(f.subject,term,cs))||
-       sameTerm(f.subject,term,cs)))
     for(const dj of eitherEdges){
       const matchObj=sameTerm(dj.object,o,cs)?dj.object:sameTerm(dj.subject,o,cs)?dj.subject:null
       if(!matchObj)continue
       const other=sameTerm(dj.object,o,cs)?dj.subject:dj.object
       const negHit=facts.sessionFacts.find(f=>f.polarity<0&&
-        ((sameTerm(f.object,other,cs)&&(!s||sameTerm(f.subject,s,cs)||f.subject===other))||sameTerm(f.subject,other,cs)))
+        sameTerm(f.object,other,cs)&&(!s||sameTerm(f.subject,s,cs)))
       if(negHit){
         return {
           verdict:'yes',polarity:1,confidence:1.0,op:'check',rel,subject:s,object:o,
           steps:[edgeText(dj),edgeText(negHit)],sources:['session']
         }
       }
-      if(!isNegated(o)){
+      const selfNeg=facts.sessionFacts.some(f=>f.polarity<0&&sameTerm(f.object,o,cs)&&(!s||sameTerm(f.subject,s,cs)))
+      if(!selfNeg){
         return {
           verdict:'unknown',partial:true,polarity:0,confidence:0.5,op:'check',rel,subject:s,object:o,
           steps:[edgeText(dj)],sources:['session']
@@ -788,7 +861,7 @@ function solveTemporal(subject,rel,object,facts,cs){
       return {verdict:'unknown',polarity:0,confidence:0,op:'temporal',rel,subject:s,object:o,
         checked:['session'],steps:trace,sources:['session']}
     }
-    if(o){
+    if(o&&!sameTerm(s,o,cs)){
       const match=sameTerm(found.loc,o,cs)
       return {
         verdict:match?'yes':'no',polarity:match?1:-1,confidence:1.0,
@@ -1088,15 +1161,73 @@ function solveProb(subject,rel,object,facts,cs){
   }
 }
 
+function solveComparative(subject,rel,object,prop,facts,cs){
+  const s=canonicalTerm(subject,cs?.terms)
+  const o=canonicalTerm(object,cs?.terms)
+  const compEdges=facts.sessionFacts.filter(f=>(f.rel==='more_than'||f.rel==='less_than')&&f.polarity>0)
+  if(!s||!o||!compEdges.length){
+    return {verdict:'unknown',polarity:0,confidence:0,op:'check',rel,subject:s,object:o,prop:prop||'',checked:['session'],steps:[],sources:[]}
+  }
+  const hasExplicitProp=Boolean(prop&&String(prop).trim())
+  let qComp=canonicalComparative(prop,rel)
+  if(!hasExplicitProp){
+    const axes=[...new Set(compEdges.map(e=>e.compAxis??canonicalComparative(e.prop,e.rel).axis))]
+    if(axes.length===1)qComp={...qComp,axis:axes[0]}
+  }
+  // Directed graph: u -> v means u > v along qComp.axis.
+  const adj=new Map()
+  const addDir=(u,v,edge)=>{
+    if(!adj.has(u))adj.set(u,[])
+    adj.get(u).push({to:v,edge})
+  }
+  for(const e of compEdges){
+    const ax=e.compAxis??canonicalComparative(e.prop,e.rel).axis
+    const dir=e.compDir??canonicalComparative(e.prop,e.rel).sign
+    if(ax!==qComp.axis)continue
+    if(dir>=0)addDir(e.subject,e.object,e)
+    else addDir(e.object,e.subject,e)
+  }
+  const findPath=(src,dst)=>{
+    const q=[{node:src,path:[]}],seen=new Set([src])
+    while(q.length){
+      const cur=q.shift()
+      if(cur.node===dst&&cur.path.length)return cur.path
+      for(const {to,edge} of (adj.get(cur.node)??[])){
+        if(!seen.has(to)){seen.add(to);q.push({node:to,path:[...cur.path,edge]})}
+      }
+    }
+    return null
+  }
+  const greater=findPath(s,o)
+  const lesser=findPath(o,s)
+  if(greater&&lesser){
+    return {verdict:'contradiction',polarity:0,confidence:1.0,op:'check',rel,subject:s,object:o,prop:qComp.label,
+      steps:[...greater.map(edgeText),...lesser.map(edgeText)],sources:['session']}
+  }
+  const wantGreater=qComp.sign>=0
+  if(greater){
+    return {verdict:wantGreater?'yes':'no',polarity:wantGreater?1:-1,confidence:1.0,op:'check',rel,subject:s,object:o,prop:qComp.label,
+      steps:greater.map(edgeText),sources:['session']}
+  }
+  if(lesser){
+    return {verdict:wantGreater?'no':'yes',polarity:wantGreater?-1:1,confidence:1.0,op:'check',rel,subject:s,object:o,prop:qComp.label,
+      steps:lesser.map(edgeText),sources:['session']}
+  }
+  return {verdict:'unknown',polarity:0,confidence:0,op:'check',rel,subject:s,object:o,prop:qComp.label,
+    checked:['session'],steps:[],sources:[]}
+}
+
 export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowledgeFacts=[]}={}){
   const op=stripPrefixes(args.op??'rop.check')
   const rel=stripPrefixes(args.rel??'rel.is_a')
   const subject=args.subject??''
   const object=args.object??''
+  const prop=args.prop??''
   const facts=collectFacts(reasonState,knowledgeFacts,cs)
 
   let result
-  if(op==='temporal')result=solveTemporal(subject,rel,object,facts,cs)
+  if(rel==='more_than'||rel==='less_than')result=solveComparative(subject,rel,object,prop,facts,cs)
+  else if(op==='temporal')result=solveTemporal(subject,rel,object,facts,cs)
   else if(op==='deontic')result=solveDeontic(subject,rel,object,facts,cs)
   else if(op==='alethic')result=solveAlethic(subject,rel,object,facts,cs)
   else if(op==='belief')result=solveBelief(subject,rel,object,reasonState,facts,cs)

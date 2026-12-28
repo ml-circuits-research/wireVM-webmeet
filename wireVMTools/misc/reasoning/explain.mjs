@@ -110,10 +110,22 @@ function verdictSentence(res){
   }
   if(res.verdict==='yes'){
     const lead=res.counterfactual?'Yes, in your scenario':'Yes'
+    if(res.openQuery&&Array.isArray(res.values)&&res.values.length){
+      if(res.rel==='used_for')return `${cap(article(s))} is used for ${res.values.join(', ')}.`
+      if(res.rel==='at_loc')return `You can typically find ${article(s)} in ${res.values.join(' or ')}.`
+      if(res.rel==='made_of')return `${cap(article(s))} is made of ${res.values.join(', ')}.`
+      if(res.rel==='capable_of')return `${cap(article(s))} can ${res.values.join(', ')}.`
+      if(res.rel==='has_part')return `${cap(article(s))} has ${res.values.join(', ')}.`
+      return `${cap(s)}: ${res.values.join(', ')}.`
+    }
     if(reason)return `${lead} — ${reason}.`
     if(res.rel==='capable_of')return `${lead} — ${s} can ${o}.`
     if(res.rel==='is_a')return `${lead} — ${s} is ${article(o)}.`
     if(res.rel==='has_prop')return `${lead} — ${s} is ${o}.`
+    if(res.rel==='more_than'||res.rel==='less_than'){
+      const w=res.prop?`${res.prop} than`:(res.rel==='less_than'?'less than':'more than')
+      return `${lead} — ${s} is ${w} ${o}.`
+    }
     return `${lead} — ${s} ${res.rel} ${o}.`
   }
   if(res.verdict==='no'){
@@ -124,6 +136,10 @@ function verdictSentence(res){
     if(res.rel==='capable_of')return `${lead} — ${s} cannot ${o}.`
     if(res.rel==='is_a')return `${lead} — ${s} is not ${article(o)}.`
     if(res.rel==='has_prop')return `${lead} — ${s} is not ${o}.`
+    if(res.rel==='more_than'||res.rel==='less_than'){
+      const w=res.prop?`${res.prop} than`:(res.rel==='less_than'?'less than':'more than')
+      return `${lead} — ${s} is not ${w} ${o}.`
+    }
     return `${lead} — ${s} does not ${res.rel} ${o}.`
   }
   return 'I don’t know.'

@@ -13,6 +13,7 @@ import lookup from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
 import {asksRemoval} from './removal.mjs'
+import {asksFor} from './request.mjs'
 import {shortId} from './references.mjs'
 import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
@@ -209,6 +210,13 @@ function resolved(c,scene,op,a,context,ofRow){
     const result=statedDeletion(c,scene,a,context)
     // What the sentence of the node says against it was looked at above; now, does the message ask for a deletion at all: removal.mjs.
     const item=scene.objects.find(o=>o.id===a.target)
+    // A deletion asked as a non-request question (e.g. "Is Oven better off without that colour?") asks first.
+    const whole=context.completeReading?requestScope(context.completeReading):context
+    const isQuestion=whole.chunks.some(gs=>gs.some(g=>g.kind==='verb'&&g.form==='interrogative'))||whole.parts.some(p=>p.ask)
+    if(item&&context.parts.length&&isQuestion&&!asksFor(c,whole))
+      throw Object.assign(Error('Did you want me to delete “'+(item.label||'that')+'”? That reads as a question, so I left the drawing unchanged. Say “delete '+(item.label||'it')+'” to remove it.'),
+        {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
+          reason:'sentence is a question that does not request a change',segment:null,consumed:[],used:[],skipped:[]}})
     if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context,scene))
       throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
         {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},

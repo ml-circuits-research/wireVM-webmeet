@@ -205,13 +205,18 @@ async function evalReasoningFile(rt, chunker, filePath, isAcademic = false, full
     }
     let lastRes = null
     const allCalls = []
+    const rejectedAsserts = []
     for (const t of row.turns) {
       const text = typeof t === 'string' ? t : String(t.say ?? t.text ?? '')
       const lines = (isAcademic || row.expected_verdict !== undefined) ? text.split(/\n+/).map(s => s.trim()).filter(Boolean) : [text]
       for (const ln of lines) {
         lastRes = await delegateTurn(rt, state, chunker, ln, fullPageRunner)
         if (!lastRes.error && !lastRes.cancelled) state = lastRes.session
-        allCalls.push(...(lastRes.calls ?? []))
+        const callsNow = lastRes.calls ?? []
+        allCalls.push(...callsNow)
+        for (const c of callsNow) {
+          if (c?.type === 'tool.reason-assert' && c.rejected) rejectedAsserts.push(c.rejected)
+        }
       }
     }
     const cat = isAcademic ? (row.upstream_dataset ?? row.category ?? 'other') : (row.family ?? row.category ?? 'other')
@@ -246,8 +251,19 @@ async function evalReasoningFile(rt, chunker, filePath, isAcademic = false, full
     } else {
       const exp = row.expectedVerdict
       if (!exp) throw Error('Missing expectedVerdict in ' + row.id)
-      if (['yes', 'no', 'unknown', 'contradiction', 'conflict'].includes(exp)) ok = got === exp
-      else if (exp === 'pass') ok = !(lastRes?.dialog ?? []).some(d => (d.calls ?? []).some(c => String(c.type).startsWith('tool.reason-')))
+      if (['yes', 'no', 'unknown', 'contradiction', 'conflict'].includes(exp)) {
+        ok = got === exp
+        if (ok && (exp === 'yes' || exp === 'no') && rejectedAsserts.length > 0 && row.turns?.length === 1) {
+          // Track honest proof provenance separately without altering verdict extraction.
+          byCat[cat].rejectedAssertCount = (byCat[cat].rejectedAssertCount ?? 0) + rejectedAsserts.length
+        }
+      } else if (exp === 'pass') {
+        ok = !(lastRes?.dialog ?? []).some(d => (d.calls ?? []).some(c => String(c.type).startsWith('tool.reason-')))
+        if (row.sub && String(row.sub).startsWith('draw')) {
+          byCat[cat].drawTotal = (byCat[cat].drawTotal ?? 0) + 1
+          if (ok && !lastRes?.error && lastRes?.changed) byCat[cat].drawClean = (byCat[cat].drawClean ?? 0) + 1
+        }
+      }
       else if (exp === 'tool') {
         const calls = lastRes?.calls ?? []
         if (row.sub === 'name_assistant') ok = calls.some(c => c.type === 'tool.frame-set' && c.args?.subject === 'party.assistant')
