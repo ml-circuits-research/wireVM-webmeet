@@ -9,11 +9,12 @@
 #   negations        89 messages that rule something out    rare         325 of operations that data long lacked, and
 #   impossible       40 that no tool can do                              the ordinary messages beside them
 #   kept out         1,918 messages of round 15, never trained
+# HOOKS=chunker-hooks.mjs WEBMEET_CHUNKER=weights.sc.gz: textVSA on the wires of syntacticChunker, without a reader.
 set -u; cd "$(dirname "$0")/../../.."; export OMP_NUM_THREADS=1
 N=$1; A=$(realpath "$2"); L=${3:-4}; O=$PWD/runs/compare/m/$N; D=tools/simulation/starts162; . $D/home.sh
 OPS=${OPS:-runs/compare/sets}   # held-0..3.jsonl and outside-rows.jsonl of round 14: they have no home yet
 [ -e "$O" ] && { echo "$O exists"; exit 1; }; mkdir -p "$O"; export COMPARE_LOG=$O/calls
-H="nice -n 10 node --import ./tools/simulation/compare3/hooks.mjs"; began=$(date +%s)
+H="nice -n 10 node --import ./tools/simulation/compare3/${HOOKS:-hooks.mjs}"; began=$(date +%s)
 tasks(){
   for s in taught-phrasings graph-requests references turns heldout-wordings; do for i in $(seq 0 $((L-1))); do echo "$D/evaluate.mjs $A $CASES/$s.jsonl $O/$s.$i.json split $i $L"; done; done
   for i in $(seq 0 $((L-1))); do echo "$D/regress.mjs $A edits $O/edits.$i.json split $i $L"; done

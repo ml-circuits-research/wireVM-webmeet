@@ -1,4 +1,4 @@
-# Status · 28 December 2026, 01:48
+# Status · 28 December 2026, 05:45
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -21,7 +21,9 @@ wireVSS, toolVSS and toolLLM learned from 845,157 rows of 26 December and went o
 
 **Small trials of textVSA** (four passes, 3,000 messages kept out; with other names): as published 81.4 (80.9); two layers 80.2 (80.1); the syntax beside the words, names not changed 83.5 (79.2); a word seen only as a name is one common hole 81.0 (74.4). The architecture stays.
 
-**Being made:** round 26 (2,400 conversations: courtesies, facts about the visitor, export, examples, reset), the rows of v42 with syntacticChunker, the page for a textVSA without a reader.
+**textVSA fitted without a reader** (going on, `gpu-468247029b96`: from the published weights, 1,261,288 rows of `runs/v42` made with the third syntacticChunker, courtesies taught, three passes, step 0.0005 falling to a tenth, other names in half of the rows). First pass, no reader: 90.4 of the 1,918 messages kept out (published with the reader 92.2), 70.7 of round 17 (69.8). A message of at most 20 words is no longer divided, a longer one only between sentences: on both sets together 86.6 to 88.2 (`messageReading`).
+
+**Being made:** smallTalk (a second small policy for conversation, off by default): lines, labels and templates written, not fitted yet. Left out of the rows without a reader: 2,145 of `profile-observe`, which needs the syntax. The third reading by brainVSS for syntacticChunker's labels is stopped at about nine tenths.
 
 ## Measured, in percent, with the tools of the page
 
