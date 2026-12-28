@@ -20,7 +20,7 @@ export function request(runtime,state,reading,text){
   // The wires of the message, its words in order and whether a pause stands before each, for a policy that reads words (models/textVSA).
   Object.defineProperty(enc,'message',{get:()=>{
     const order=reading.flatMap(rows=>(rows.sourceOrder??[]).map((o,k)=>[String(o.value),!k||!!o.boundary]))
-    return {wires:tx.inputs,words:order.map(([word])=>word),pauses:order.map(([,pause])=>pause)}
+    return {wires:tx.inputs,markers:tx.markers??[],words:order.map(([word])=>word),pauses:order.map(([,pause])=>pause)}
   }})
   const calls=[],observations=[]
   async function step(item){

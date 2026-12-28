@@ -8,7 +8,7 @@ import {seed} from '../common/encoder.mjs'
 import {add,vector} from '../common/tensors.mjs'
 
 const most=2048
-export const takenOut=type=>type==='vm.evidence'||type.startsWith('syntax.')
+export const takenOut=(type,noLiveSource=false)=>type==='vm.evidence'||type.startsWith('syntax.')||(noLiveSource&&type==='profile.live-source')
 // Where a text stands among the words, first and last place, every time it is said. The reader keeps some pairs as one word, "up to", and a text may end inside it.
 export function spans(words,text){
   const want=text.split(/\s+/u).join(''),out=[],parts=words.flatMap((w,k)=>w.split(/\s+/u).filter(Boolean).map(part=>[part,k]))
@@ -56,9 +56,10 @@ export function words({files,math,manifest}){
     return sum
   }
   const position=seed('rposition'),before=[seed('rpause'),seed('vbefore')],after=[seed('rpause'),seed('vafter')]
+  const noLiveSource=Boolean(manifest.said?.noLiveSource)
   // For the wires of a message, counted from the first that is not known to every message: which are taken out, and what is added to the others.
   return rep=>{
-    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,words:said,pauses}=rep.message
+    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,markers=[],words:said,pauses}=rep.message
     for(const {id,type,slots} of wires){
       const cell=at.get(id)
       if(!(cell>=0))continue
@@ -72,6 +73,11 @@ export function words({files,math,manifest}){
         }
         held.set(cell,{places,meaning:meaning(text)})
       }
+    }
+    if(noLiveSource)for(const {id,type} of markers){
+      if(type!=='profile.live-source')continue
+      const cell=at.get(id)
+      if(cell>=0)gone.add(cell)
     }
     return {gone,held}
   }
