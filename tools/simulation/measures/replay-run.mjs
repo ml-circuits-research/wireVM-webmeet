@@ -6,6 +6,8 @@ import {resolve,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH))
 const [site,out]=process.argv.slice(2)
+// MODEL: the model that answers, by the name it has in Settings. A fourth argument names a file with a part of the stories.
+const mode=process.env.MODEL??'wireVSS'
 const siteDir=resolve(site),url='https://ml-circuits-research.github.io/nlu-demo/'
 const demos=JSON.parse(await readFile(process.argv[4]??resolve(siteDir,'demos.json'),'utf8'))
 const conversations=demos.map(d=>d.turns.map(t=>t.say))
@@ -23,12 +25,12 @@ try{
     await route.fulfill({body:await readFile(path),contentType:mime[extname(path)]??'application/octet-stream'})
   })
   await page.goto(url)
-  report.model=await page.evaluate(async()=>{
+  report.model=await page.evaluate(async mode=>{
     const {createSession}=await import('./session.mjs')
     const {default:meta}=await import('./model-comparison/webmeet.mjs')
-    window.chat=await createSession('rvss','browser',()=>{},'wireVSS')
-    return {build:meta.build,joint:meta.joint.wireVSS}
-  })
+    window.chat=await createSession('rvss','browser',()=>{},mode)
+    return {mode,build:meta.build,joint:meta.joint[mode]}
+  },mode)
   for(const turns of conversations){
     await page.evaluate(()=>window.chat.reset([]))
     const rows=[]
