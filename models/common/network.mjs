@@ -337,7 +337,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
       if(write){
         if(literalPrior)throw Error('A call written as a vector takes no prior on literals')
         const {op,logits,chosen,scores,missing}=write(decision,keys,rep,said?.held),args={}
-        chosen.forEach((at,i)=>{args[config.slots[op][i]]=rep.handles[at]})
+        chosen.forEach((at,i)=>{if(at>=0)args[config.slots[op][i]]=rep.handles[at]})
         if(times)profileCost({...times,end:performance.now(),positions:step})
         trace?.({logits:[...logits],scores})
         if(missing!==undefined){

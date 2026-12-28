@@ -28,7 +28,10 @@ export function calls({config,math}){
         if(like>most){most=like;best=j}
       }
       scores.push(near)
-      if(best<0)return {op,logits,chosen,scores,missing:i}
+      if(best<0){
+        if(config.optional?.[config.ops[op]]?.includes(config.slots[op][i])){chosen.push(-1);continue}
+        return {op,logits,chosen,scores,missing:i}
+      }
       chosen.push(best)
     }
     return {op,logits,chosen,scores}

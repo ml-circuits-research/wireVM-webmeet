@@ -64,17 +64,20 @@ test('smallTalk setting is off by default and circuit-policy leaves results unto
 test('tool.dialog-say contract reads closed catalogues and talkMenu matches contract order',async()=>{
   const contract=dialogSayContract(sampleLabels)
   assert.equal(contract.operation,'tool.dialog-say')
-  assert.deepEqual(contract.slots,['act','topic','tone','move','field'])
-  assert.deepEqual(contract.validate({act:'act.greeting',topic:'topic.place',tone:'tone.cheerful',move:'move.ask',field:'field.work'}),
-    {act:'greeting',topic:'place',tone:'cheerful',move:'ask',field:'work'})
-  assert.deepEqual(contract.validate({act:'act.sympathy',topic:'topic.work',tone:'tone.low',move:'move.comment',field:'field.work'}),
-    {act:'sympathy',topic:'work',tone:'low',move:'comment',field:null})
-  assert.throws(()=>contract.validate({act:'act.unknown',topic:'topic.work',tone:'tone.low',move:'move.none'}),/Invalid dialog-say act/)
+  assert.deepEqual(contract.slots,['act','topic','tone','move','field','kind','about'])
+  assert.deepEqual(contract.validate({act:'act.greeting',topic:'topic.place',tone:'tone.cheerful',move:'move.ask',field:'field.work',kind:'kind.none'}),
+    {act:'greeting',topic:'place',tone:'cheerful',move:'ask',field:'work',kind:'none',about:null})
+  assert.deepEqual(contract.validate({act:'act.sympathy',topic:'topic.work',tone:'tone.low',move:'move.comment',field:'field.work',kind:'kind.thing',about:'literal.kettle'}),
+    {act:'sympathy',topic:'work',tone:'low',move:'comment',field:null,kind:'thing',about:'literal.kettle'})
+  assert.throws(()=>contract.validate({act:'act.unknown',topic:'topic.work',tone:'tone.low',move:'move.none',kind:'kind.none'}),/Invalid dialog-say act/)
+  assert.throws(()=>contract.validate({act:'act.sympathy',topic:'topic.work',tone:'tone.low',move:'move.none',kind:'kind.bogus'}),/Invalid dialog-say kind/)
+  assert.throws(()=>contract.validate({act:'act.sympathy',topic:'topic.work',tone:'tone.low',move:'move.none',kind:'kind.thing'}),/Invalid dialog-say about/)
 
   const config=await talkMenu(sampleLabels,sampleAxes)
   assert.deepEqual(config.ops,[null,'tool.frame-set','tool.profile-infer','tool.draw-sketch','tool.dialog-say'])
-  assert.deepEqual(config.slots,[[],['subject','field','value'],['axis','score'],['subject'],['act','topic','tone','move','field']])
+  assert.deepEqual(config.slots,[[],['subject','field','value'],['axis','score'],['subject'],['act','topic','tone','move','field','kind','about']])
   assert.equal(config.talk,true)
+  assert.equal(config.labels.kind.length,12)
 })
 
 test('talkStateWires exposes known/unknown visitor facts from facts.mjs and conversation state, never the drawing',()=>{
@@ -127,11 +130,25 @@ test('draw-sketch is gated out of the menu unless drawn is nothing, and talkTarg
   const rChanged=decode(new Float32Array(width),keys,encChanged.enc)
   assert.notEqual(config.ops[rChanged.op],'tool.draw-sketch')
 
-  // Verify talkTarget puts -1 for field when move != move.ask and real index when move == move.ask.
-  const tComment=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment'}})
+  // Verify talkTarget puts -1 for field when move != move.ask, -1 for about when kind == none,
+  // -1 for kind & about when unlabelled, and real indices when supplied.
+  const tComment=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment',kind:'kind.none'}})
   assert.equal(tComment[6],-1)
-  const tAsk=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.ask',field:'field.work'}})
-  assert.equal(encNothing.enc.handles[tAsk[6]],'field.work')
+  assert.equal(encNothing.enc.handles[tComment[7]],'kind.none')
+  assert.equal(tComment[8],-1)
+  const litBristol=encNothing.wires.find(w=>w.type==='vm.value'&&get(w,'text')==='Bristol')
+  assert.ok(litBristol)
+  const tAskAbout=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.ask',field:'field.work',kind:'kind.place',about:litBristol.id}})
+  assert.equal(encNothing.enc.handles[tAskAbout[6]],'field.work')
+  assert.equal(encNothing.enc.handles[tAskAbout[7]],'kind.place')
+  assert.equal(encNothing.enc.handles[tAskAbout[8]],litBristol.id)
+  const tUnlabelled=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment'}})
+  assert.equal(tUnlabelled[7],-1)
+  assert.equal(tUnlabelled[8],-1)
+  // Also verify validate resolves about literal text when inputWires are passed
+  const validated=config.dialogSay.validate({act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment',kind:'kind.place',about:litBristol.id},encNothing.wires)
+  assert.equal(validated.about,'Bristol')
+  assert.equal(validated.kind,'place')
 })
 
 test('shared said table in words.mjs reads from shared source without duplicating said bytes',()=>{
@@ -151,21 +168,36 @@ test('talk() executes frame-set and profile-infer through ordinary validated too
     const runtime=await interviewPolicy(base,policyConfig,{positions:4096,windowSize:4096})
     // Build a tiny deterministic archive in-memory? Instead test openSmallTalk against real fitted archive if present,
     // AND always test the ordinary-tool execution path via openSmallTalk with a mock archive check.
-    const fittedPath=resolve(root,'runs/agy-talk/fit-tvsa-pass1.zip')
+    const fittedCandidates=[
+      resolve(root,'runs/v42/talk/program2/parity-model.zip'),
+      resolve(root,'runs/agy-talk/fit-tvsa-pass1.zip')
+    ]
     const sharedPath=resolve(root,'models/textVSA/weights/starts162.zip')
-    const labelsPath=resolve(root,'runs/v42/talk/labels.json')
+    const labelsPath=existsSync(resolve(root,'runs/v42/talk/program2/labels.json'))
+      ?resolve(root,'runs/v42/talk/program2/labels.json')
+      :resolve(root,'runs/v42/talk/labels.json')
     const axesPath=resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')
-    if(existsSync(fittedPath)&&existsSync(sharedPath)&&existsSync(labelsPath)){
+    const {unpack}=await import('../../models/common/archive.mjs')
+    const labelsObj=JSON.parse(readFileSync(labelsPath,'utf8'))
+    const axesObj=JSON.parse(readFileSync(axesPath,'utf8'))
+    const expectedDataset=(await talkMenu(labelsObj,axesObj)).dataset
+    let fittedPath=null
+    for(const cand of fittedCandidates){
+      if(!existsSync(cand))continue
+      const files=await unpack(Uint8Array.from(readFileSync(cand)).buffer)
+      if(files.get('manifest.json')?.dataset===expectedDataset){fittedPath=cand;break}
+    }
+    if(fittedPath&&existsSync(sharedPath)&&existsSync(labelsPath)){
       const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
       const toBuf=p=>Uint8Array.from(readFileSync(p)).buffer
       const st=await openSmallTalk({
         runtime,
         item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
         load:async name=>name==='kernels.wasm'?Uint8Array.from(wasm).buffer:name==='smallTalk.zip'?toBuf(fittedPath):toBuf(sharedPath),
-        labels:JSON.parse(readFileSync(labelsPath,'utf8')),
-        axes:JSON.parse(readFileSync(axesPath,'utf8')),
+        labels:labelsObj,
+        axes:axesObj,
         chunker:fakeChunker,
-        compose:({say})=>({text:`reply:${say.act}:${say.move}`})
+        compose:({say})=>({text:`reply:${say.act}:${say.move}:${say.kind}:${say.about??''}`})
       })
       const s0=start(initial([]))
       // Off by default: nothing changes
