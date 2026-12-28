@@ -108,11 +108,34 @@ export function withNoted(result){
   return {...result,response:text,...(result.presentation?{presentation:{...result.presentation,text}}:{})}
 }
 
+// Optional smallTalk hook after the drawing part ends: off by default (host.smallTalk).
+async function withSmallTalk(runtime,state,reading,result,text){
+  if(!runtime?.host?.smallTalk||!runtime?.smallTalk||result?.cancelled)return result
+  const drawn=result.error?'refused':result.changed?'changed':
+    result.calls?.some(c=>c.type!=='tool.dialog-reply')?'answered':'nothing'
+  const base=result.error?state:(result.session??state)
+  const message=text??reading.flatMap(rows=>(rows.sourceOrder??[]).map(o=>String(o.value))).join(' ')
+  const extra=await runtime.smallTalk.talk(base,message,drawn)
+  if(!extra?.enabled||!extra.calls?.length)return result
+  const replyText=extra.reply?lines([result.error?'':(result.presentation?.text??result.response),extra.reply]):(result.presentation?.text??result.response)
+  return {
+    ...result,
+    session:extra.session,
+    changed:Boolean(result.changed||extra.changed),
+    calls:[...(result.calls??[]),...extra.calls],
+    receipts:[...(result.receipts??[]),...(extra.receipts??[])],
+    observations:[...(result.observations??[]),...(extra.observations??[])],
+    smallTalk:extra,
+    response:extra.reply?lines([result.error?'':result.response,extra.reply]):result.response,
+    ...(result.presentation?{presentation:{...result.presentation,text:replyText}}:{})
+  }
+}
+
 export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
-  model.run=async(runtime,state,reading)=>withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading)))
+  model.run=async(runtime,state,reading,text)=>withSmallTalk(runtime,state,reading,withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading))),text)
   async function parted(runtime,state,reading){
     const {parts,original}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1)return plain(await run(runtime,state,reading))

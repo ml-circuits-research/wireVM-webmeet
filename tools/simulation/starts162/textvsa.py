@@ -56,7 +56,7 @@ if __name__ == '__main__':
     for p in sys.argv[1:]: print(*prepare(p), flush=True)
     sys.exit()
 
-import os, zipfile, torch
+import hashlib, os, zipfile, torch
 from torch import nn
 import algebra
 INSIDE = ('meaning.', 'sure')   # weights that the page does not read: they stand in the table, or serve the fit alone
@@ -67,7 +67,7 @@ TAKES = {('tool.draw-node', 'name'), ('tool.draw-rename', 'name'), ('tool.draw-g
 class Said:
     """What the wires of the messages say, for a fit."""
     def __init__(self, menu, device):
-        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.packs, self.holes, self.no_live_source = [], False, None; self.swapped = 0.; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
+        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.packs, self.holes, self.no_live_source = [], False, None; self.swapped = 0.; self.shared = None; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
         self.places = torch.cat((code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]), code(['rpause'])*code(['vbefore', 'vafter']))); domain = menu['domain']
         self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
     def add(self, b, pack):
@@ -93,6 +93,7 @@ class Said:
                     if kind == 'vm.value' and len(refs) == 1 and refs[0] in groups and at[c] >= 0: s['nominal'][at[c]] = True
     def ready(self):
         """The table of DistilBERT, each number brought to mean 0 and spread 1 over the pieces as often as the messages say them."""
+        if self.shared: return
         from transformers import AutoModel
         table = AutoModel.from_pretrained(NAME, local_files_only=True).get_input_embeddings().weight.detach().to(self.device).float(); often = np.zeros(len(table))
         for b in self.sets:
@@ -135,8 +136,23 @@ class Said:
         self.everywhere = np.array([taken[w] >= least*said[w] for w in names]); self.lot = np.random.default_rng(seed)
         self.pool = [spelt[w] for w in names]+[(n,) for n, p in enumerate(piece_of) if p.isascii() and p.isalpha() and len(p) > 2 and p not in words]
         here = [plain(w) for w, e in zip(names, self.everywhere) if not e]; return dict(names=len(names), everywhere=int(self.everywhere.sum()), others=len(self.pool), onlyWhereTaken=sorted(here, key=len)[::max(1, len(here)//14)])
+    def use_shared(self, archive, model):
+        """Share the frozen quantized word-meaning table (`said`) from an existing textVSA archive so it is not stored twice."""
+        archive = Path(archive).resolve()
+        with zipfile.ZipFile(archive) as z:
+            info = json.loads(z.read('manifest.json'))['said']
+            many, wide = info['pieces'], info['width']
+            body = z.read('said')
+        self.table = torch.from_numpy(np.frombuffer(body, '<f4', many)[:, None]*np.frombuffer(body, 'i1', offset=4*many).reshape(many, wide)).to(self.device)
+        self.shared = {'pieces': many, 'width': wide, 'shared': True, 'from': archive.name, 'sha256': hashlib.sha256(body).hexdigest()}
+        model.meaning = nn.Identity()
     def begun(self, archive, model):
         """The way in of an earlier fit: what stood beside its archive, to go on from it; or with SAID=archive the table that the archive holds, as the page reads it."""
+        if self.shared:
+            if beside(archive).exists():
+                kept = torch.load(beside(archive))
+                if 'sure' in kept: model.sure.data.fill_(float(kept['sure']))
+            return
         if os.environ.get('SAID') == 'archive':
             with zipfile.ZipFile(archive) as z: s = json.loads(z.read('manifest.json'))['said']; many, wide = s['pieces'], s['width']; body = z.read('said')
             self.table = torch.from_numpy(np.frombuffer(body, '<f4', many)[:, None]*np.frombuffer(body, 'i1', offset=4*many).reshape(many, wide)).to(self.device); model.meaning = nn.Identity(); return
@@ -144,12 +160,15 @@ class Said:
         self.table = ((self.raw-self.mean)/self.spread).clamp(-6, 6); model.meaning.load_state_dict({'weight': kept['meaning']}); model.sure.data.fill_(float(kept['sure']))
     def write(self, archive, model):
         """Into the archive the table that the page reads, 192 numbers for each piece, eight bits each, and the pieces; beside it what a fit needs to go on."""
+        if self.shared:
+            torch.save(dict(sure=model.sure.item(), shared=self.shared), beside(archive))
+            return
         from transformers import AutoTokenizer
         table = (self.table @ model.meaning.weight.detach().T).float().cpu().numpy(); scale = np.maximum(abs(table).max(1, keepdims=True), 1e-12)/127; names = AutoTokenizer.from_pretrained(NAME, local_files_only=True).get_vocab()
         with zipfile.ZipFile(archive, 'a') as z:
             for name, content in (('said', scale.astype('<f4').tobytes()+np.rint(table/scale).clip(-127, 127).astype('i1').tobytes()), ('vocab.json', json.dumps(sorted(names, key=names.get), ensure_ascii=False, separators=(',', ':')).encode())): z.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         torch.save(dict(meaning=model.meaning.weight.detach().cpu(), mean=self.mean.cpu(), spread=self.spread.cpu(), sure=model.sure.item()), beside(archive))
-    def manifest(self): return {'said': {'pieces': len(self.table), 'width': 192, **({'noLiveSource': True} if self.no_live_source else {})}}
+    def manifest(self): return {'said': self.shared} if self.shared else {'said': {'pieces': len(self.table), 'width': 192, **({'noLiveSource': True} if self.no_live_source else {})}}
     def hidden(self, b, j): n = b.starts[j]; return b.said['gone'][n:n+b.lens[j]]
     def written(self, b, js, whole, a):
         """The batch with a vector of its own for every cell: POSITION goes into the wires with a text, their meaning into self.flat; what is taken out loses its links."""

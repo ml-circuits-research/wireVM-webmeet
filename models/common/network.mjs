@@ -32,15 +32,25 @@ const peak=x=>{let j=0;for(let i=1;i<x.length;i++)if(x[i]>x[j])j=i;return j}
 // `writer` is another way out: it turns the state and the keys of a decision into the tool and the wires of its arguments.
 // `reader` is another way in: of the wires of a message it says which the policy is not shown, and what is added to the others.
 export function localStrategy(mode,architecture,writer,reader){
-  return async function createStrategy({runtime,item,load,trace,alpha=0,reusePrefix,profileCost}){
-    const config=runtime.lib?.config??runtime.host
+  return async function createStrategy({runtime,item,load,trace,alpha=0,reusePrefix,profileCost,shared,config:explicitConfig}){
+    const config=explicitConfig??runtime.lib?.config??runtime.host
     const [zip,wasm]=await Promise.all([load(item.name+'.zip'),load('kernels.wasm')])
     const files=await unpack(zip)
     const info=files.get('manifest.json')
     if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
+    let saidFiles=shared?.saidFiles??shared
+    if(!files.has('said')&&info.said?.shared){
+      if(!saidFiles&&info.said.from)saidFiles=await unpack(await load(info.said.from))
+      if(!saidFiles?.has('said'))throw Error('Missing shared word table '+String(info.said.from??''))
+      if(info.said.sha256){
+        const hash=await crypto.subtle.digest('SHA-256',saidFiles.get('said'))
+        const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+        if(hex!==info.said.sha256)throw Error('Shared word table digest mismatch')
+      }
+    }
     const cache=reusePrefix??(info.keyCache==='exact-prefix')
-    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost,writer,reader})
+    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost,writer,reader,shared:saidFiles})
     model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
     if(info.interview){
       const {extend}=await import('../profiling/interview.mjs')
@@ -50,7 +60,7 @@ export function localStrategy(mode,architecture,writer,reader){
   }
 }
 
-async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost,writer,reader}){
+async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost,writer,reader,shared}){
   const body=files.get('weights')
   const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
   // Marks on keys: the calls and results of a request send nothing back into the sequence; what they point at is
@@ -157,7 +167,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
   const form=names?wireKeys(names):undefined
   const inside=files.get('manifest.json').holes
   if(writer&&!names||inside&&!writer)throw Error('Holes need the names of the keys and a call written as a vector')
-  const write=writer?.({config,math}),read=reader?.({files,math,manifest:metadata})
+  const write=writer?.({config,math}),read=reader?.({files,math,manifest:metadata,shared})
   if(read&&(encoding!=='linked'||!reading||wordWidth))throw Error('Words are read in the order of the links, by an archive without the table of hashed words')
   if(write&&(marked||alternate||outcomes||worldInput||inputProjection||metadata.intentTable))throw Error('A call written as a vector does not know this part of the archive')
   // said: what every wire puts in a pair, and whether the wire of this place says its own.
@@ -191,7 +201,8 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     }
     return result
   }
-  return {mode,interviewFeatures,mat,...writer?{}:{literalPriorVersion:1},begin(){
+  const saidFiles=files.has('said')?files:shared
+  return {mode,interviewFeatures,mat,...saidFiles?{saidFiles}:{},...writer?{}:{literalPriorVersion:1},begin(){
     let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits,literalPrior
     // With marks on keys: where the calls and results of the request begin, what the sequence gave for each
     // position, and the positions that carried a mark at the step before.

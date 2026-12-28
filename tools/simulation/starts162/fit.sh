@@ -1,7 +1,7 @@
 #!/bin/bash
 # fit.sh RUN MODEL NAME PASSES SECONDS LIST RATE [START]: submit a starts162-policy fit through pworker, printing the job id.
 # PASSES 0 is a 30-step trial. DRY=1 prints the pworker command without submitting.
-# Optional env: SEED (731), REPLACED (RUN/replaced.txt), FORM (none), WIRES (keys), LINKS (none), ORDER (links), SHOWN/LAYERS/SYNTAX/NAMES/COURTESY/CHUNKER (none).
+# Optional env: SEED (731), REPLACED (RUN/replaced.txt), FORM (none), WIRES (keys), LINKS (none), ORDER (links), SHOWN/LAYERS/SYNTAX/NAMES/COURTESY/CHUNKER/SAID_FROM (none).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 export PWORKER_HOME="${PWORKER_HOME:-$(realpath ../.pworker-home)}"
@@ -11,7 +11,7 @@ cmd=(node ../external/Ploinky-Worker/bin/pworker.mjs gpu-job submit --kinds tool
   --param "order=${ORDER:-links}" --param "out=$R/fits/$N" --param "passes=$P" --param "seconds=$S" --param "start=$START"
   --param "rate=$RATE" --param "seed=${SEED:-731}" --param "list=$L" --param "replaced=${REPLACED:-$R/replaced.txt}"
   --param "shown=${SHOWN:-none}" --param "layers=${LAYERS:-none}" --param "syntax=${SYNTAX:-none}" --param "names=${NAMES:-none}"
-  --param "courtesy=${COURTESY:-none}" --param "chunker=${CHUNKER:-none}")
+  --param "courtesy=${COURTESY:-none}" --param "chunker=${CHUNKER:-none}" --param "said=${SAID_FROM:-none}")
 if [ "${DRY:-0}" = 1 ]; then printf '%s\n' "${cmd[*]}"; exit 0; fi
 mkdir -p "$R"
 "${cmd[@]}" > "$R/submit-$N-$P-$S.txt" 2>&1 < /dev/null

@@ -18,14 +18,14 @@ out=ROOT/'runs/web31'
 def sha(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True).encode()).hexdigest()
 
-def data(path, info):
+def data(path, info, device='cuda'):
     meta=read(path.with_suffix('.json'))
     assert meta['trace']==digest(path.with_suffix('.jsonl'))
     assert meta['menu']['dataset']==info['dataset']
     with np.load(path.with_suffix('.npz'),allow_pickle=False) as z:
         arrays={k:z[k] for k in z.files if k not in ('atoms','memory')}
     assert not np.any(arrays['dev'])
-    b=Batches(meta['menu'],arrays,'cuda',12)
+    b=Batches(meta['menu'],arrays,device,12)
     codes={r:i+1 for i,r in enumerate(info['roles'])}
     mapping=np.array([0]+[codes.get(r,0) for r in b.roles],dtype=np.int32)
     b.edges[:,1]=mapping[b.edges[:,1]]
