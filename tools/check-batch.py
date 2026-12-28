@@ -28,7 +28,7 @@ for p in (batch/'authored').glob('*.jsonl'):
 for p in sorted(cases.glob('*.jsonl')):
     rows = lines(p); same = []; near = 0
     for r in rows:
-        turns = r['turns'] if 'turns' in r else [r['text']]
+        turns = r['turns'] if 'turns' in r else [r.get('text', r.get('say'))]
         if turns and isinstance(turns[0], list):
             # A case written like a training conversation: segments, and letters for the names. It has no names to
             # execute, so a message with six words of its own that is also written in the batch is the same. Shorter ones,
