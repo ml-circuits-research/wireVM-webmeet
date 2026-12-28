@@ -55,6 +55,10 @@ const fallbackCompose=({say})=>{
 }
 const runCompose=compose??fallbackCompose
 
+// The scores of the last call: how far the chosen act, move and thing to take up stand before the next best.
+let seen=null
+const saySlots=()=>st.config.slots[st.config.ops.indexOf('tool.dialog-say')]
+const ahead=()=>Object.fromEntries((seen?.scores??[]).map((v,k)=>[saySlots()[k],Object.values(v).sort((a,b)=>b-a)]).filter(([k])=>['act','move','kind','about'].includes(k)).map(([k,s])=>[k,s.length>1?+(s[0]-s[1]).toFixed(3):null]))
 const st=await openSmallTalk({
   item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
   load:async name=>{
@@ -63,7 +67,7 @@ const st=await openSmallTalk({
     if(name===sharedPath.split('/').at(-1))return sharedBuf
     throw Error('Unexpected asset '+name)
   },
-  labels,axes,chunker,compose:runCompose
+  labels,axes,chunker,compose:runCompose,trace:x=>{seen=x}
 })
 
 // Optional full today-model reply runner (if --today-archive is given); otherwise uses today's acknowledgement().
@@ -137,7 +141,7 @@ for(const raw of lines){
     const goldFacts=(turn.facts??[]).map(p=>Array.isArray(p)?[p[0],lower(p[1])]:[p.field,lower(p.value)])
     const knownWithCurrent=new Set([...knownBefore,...goldFacts.map(([f])=>f)])
 
-    const pred=st.predict(session,sayText,drawn)
+    const pred=st.predict(session,sayText,drawn),margins=ahead()
     const wireText=new Map(pred.wires.filter(w=>w.type==='vm.value').map(w=>[w.id,get(w,'text')]))
 
     // dialog-say metrics
@@ -220,7 +224,7 @@ for(const raw of lines){
       todayStory=ack.story
       todayReply=ack.wording
     }
-    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:said})
+    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:said,ahead:margins})
 
     // Advance conversation session using gold turn facts/state for consistent per-turn evaluation
     const nextJournal=[...session.world.journal]
@@ -279,7 +283,7 @@ if(outPairs){
   for(const item of shuffled){
     const flip=rand()<0.5
     blindLines.push(JSON.stringify({id:item.id,message:item.message,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
-    keyLines.push(JSON.stringify({id:item.id,a:flip?'smallTalk':'today',b:flip?'today':'smallTalk',say:item.say}))
+    keyLines.push(JSON.stringify({id:item.id,a:flip?'smallTalk':'today',b:flip?'today':'smallTalk',say:item.say,ahead:item.ahead}))
   }
   const outP=resolve(outPairs)
   writeFileSync(outP,blindLines.join('\n')+'\n')
