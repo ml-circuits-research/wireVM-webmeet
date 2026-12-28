@@ -1,10 +1,8 @@
-# Status · 28 December 2026, 10:48
+# Status · 28 December 2026, 10:58
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
-**Live on the public page: 6.3.181** (tag `webmeet-6.3.181`, build `bdf9b4365868baf1`, published 28 December 08:10; `wireVSS` default).
-
-**Staged locally (NOT published, awaiting owner approval): 6.4.182** in `runs/page/release-182` (build `570b8a6631deffd9`, digest `f12e6c1f73c48b7190c0d8d33714ff9010d17c5b4e67e62d444b37f0bc307138`, 299 files / 169 updated vs 6.3.181; `wireVM-webmeet` `62b724c`, `soplang-nlu` `49557314`, `sop-llm-dataset` `51282679`). Changes in 6.4.182:
+**Live on the public page: 6.4.182** (tag `webmeet-6.4.182`, commit `15c86a7e`, build `570b8a6631deffd9`, digest `f12e6c1f73c48b7190c0d8d33714ff9010d17c5b4e67e62d444b37f0bc307138`, published 28 December 10:55, verified live 10:57:43 across 390 public files with 0 differences; `wireVM-webmeet` `62b724c`, `soplang-nlu` `49557314`, `sop-llm-dataset` `51282679`). Changes in 6.4.182:
 - **textVSA is the default engine** (first in `#mode`, Settings and Guide). Default chat downloads **23.3 MB** (`textVSA` 10.0 MB + `syntacticChunker` 9.1 MB + `smallTalk` 4.2 MB), fetching **zero** `rvss.zip`, `brainvss.zip` or `cutter-r3.json`.
 - **smallTalk retrained (`talk-c1-pass6`, `c78d51cbdecc…`)** and wired through `dialog-start`/`dialog-reply` on `textVSA` chat (with `origin: 'smallTalk'`, off in Compare models and evaluations). Four fixes applied: `circuit-policy.mjs` preserves 4th arg `text`; `start()` never injects `dialog.claim` (`prepare`); `reply()` executes zero extra calls when unsure/`!wording`, keeps `profile-infer` off by default (10% precision), suppresses filler reactions on `changed`, and passes on `answered`. `dialog-reply` now also exposes `unhandledParts` per circuit and runs `ackFallbackModule` (`origin: 'ack-fallback'`, off alongside `smallTalk` in Compare models and evaluations) so a bare `STOP` with unsure `smallTalk` never leaves an empty reply.
 - **toolLLM & apiLLM use `syntacticChunker`** (no `rVSS` download). **Settings dependencies** hide irrelevant controls (`#reader` hidden on `textVSA`/`toolLLM`; `apiLLM` shows only `direct`/`chunker`; `wireVSS`/`toolVSS` show only `rvss`/`brainvss`; `context-size`/`full-window` hidden on `toolLLM`; `#joint-limits` hidden on `apiLLM`).
