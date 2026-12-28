@@ -9,7 +9,7 @@ const letter=x=>typeof x==='string'&&x.length===1&&'ABCDEFGH'.includes(x)
 // Said to the assistant beside the drawing (build.mjs): a courtesy, a fact the visitor tells of themselves, a question about one.
 const courtesies=['greeting','thanks','praise','apology','complaint','farewell']
 const fields=['name','age','city','work','hobby','likes','feeling','goal']
-const told=new Set(['reply','fact','recall'])
+const told=new Set(['reply','fact','recall','assistant-fact','assistant-recall','confirm'])
 let bad=0,n=0;const kinds={},ids=new Set()
 for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,'utf8').trim().split('\n').entries()){
   n++
@@ -76,6 +76,9 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='reply'){if(!courtesies.includes(a))fail(at+'greeting, thanks, praise, apology, complaint or farewell');if(steps.filter(k=>k==='reply').length>1)fail(at+'one courtesy a message')}
       else if(op==='fact'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '));if(typeof b!=='string'||!b||letter(b)||!said.includes(b))fail(at+'the value must be written in the message as it is, without braces')}
       else if(op==='recall'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '))}
+      else if(op==='assistant-fact'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '));if(typeof b!=='string'||!b||letter(b)||!said.includes(b))fail(at+'the value must be written in the message as it is, without braces')}
+      else if(op==='assistant-recall'){if(!fields.includes(a))fail(at+'a field of '+fields.join(' '))}
+      else if(op==='confirm'){if(!['user','assistant','both'].includes(a))fail(at+'user, assistant or both');if(!fields.includes(b))fail(at+'a field of '+fields.join(' '));if(typeof c!=='string'||!c||letter(c)||!said.includes(c))fail(at+'the value must be written in the message as it is, without braces')}
       else if(op==='export'){if(turn.flatMap(x=>x.do).at(-1)!==raw)fail(at+'an export comes last in its message')}
       else if(op==='examples'){}
       else if(op==='reset'){if(!alone||JSON.stringify(snap())===JSON.stringify(begun))fail(at+'a change since the start of the conversation, and nothing else asked');restore(begun)}
@@ -100,7 +103,7 @@ for(const file of process.argv.slice(2))for(const [i,line] of readFileSync(file,
       else if(op==='label'){need(a);need(b);if(!links.has(a+','+b))fail(at+'no arrow from '+a+' to '+b+' yet');if(typeof c!=='string'||!c||!said.includes(c.length===1&&'ABCDEFGH'.includes(c)?'{'+c+'}':c))fail(at+'the label must be written in the message')}
       else fail(at+'unknown operation')
     }
-    if(steps.some(k=>!['undo','redo','list','describe','help','explain','howmany','cannot','missing','select','discussion','answer','reply','fact','recall','export','examples'].includes(k))){past.push(kept);future.length=0}
+    if(steps.some(k=>!['undo','redo','list','describe','help','explain','howmany','cannot','missing','select','discussion','answer','reply','fact','recall','assistant-fact','assistant-recall','confirm','export','examples'].includes(k))){past.push(kept);future.length=0}
   }
 }
 console.log({conversations:n,problems:bad,kinds})

@@ -32,7 +32,8 @@ for await(const line of createInterface({input:process.stdin})){
     active.host.sourceOrder=active.host.discussionFocus=!!row.sourceOrder;active.host.composeKnowledge=!!row.composeKnowledge
     const first=row.openingAxis,bank=policyConfig.bank
     questions.splice(0,questions.length,...(row.bankOrder?row.bankOrder.map(id=>bank.find(b=>b.id===id)):[...bank.filter(b=>b.id===first),...bank.filter(b=>b.id!==first)]))
-    let state={...start(row.scene),focus:row.focus??''};for(const k of ['mentions','namedGroups','story'])if(row[k])state[k]=row[k]
+    let state={...start(row.scene),focus:row.focus??''};for(const k of ['mentions','namedGroups','story','last'])if(row[k])state[k]=row[k]
+    if(row.knowledgeFocus)Object.assign(state,{knowledgeFocus:row.knowledgeFocus,index:row.knowledgeFocus.turn+2})
     if(row.back)Object.assign(state,{back:row.back,forward:row.forward})
     if(row.memory)Object.assign(state,row.memory)
     if(row.initial)state.initial=row.initial

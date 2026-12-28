@@ -141,7 +141,7 @@ async function prepare(row) {
     ...policyConfig.bank.filter(b=>b.id!==first))
   const initial = row.history[0] ?? row
   // The register of the conversation, where the row records it, is part of the state the row starts from.
-  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{}),
+  let state = {...start(initial.scene), focus:initial.focus ?? '', ...(initial.mentions?{mentions:initial.mentions}:{}), ...(initial.namedGroups?{namedGroups:initial.namedGroups}:{}), ...(initial.story?{story:initial.story}:{}), ...(initial.last?{last:initial.last}:{}), ...(initial.knowledgeFocus?{knowledgeFocus:initial.knowledgeFocus,index:initial.knowledgeFocus.turn+2}:{}), ...(initial.lastSet?{lastSet:initial.lastSet}:{}), ...(initial.back?{back:initial.back,forward:initial.forward}:{}),
     // What the visitor told of themselves before, and the drawing a reset goes back to (starts162/build.mjs).
     ...(initial.memory??{}),...(initial.initial?{initial:initial.initial}:{})}
   if(row.initialQuestion){

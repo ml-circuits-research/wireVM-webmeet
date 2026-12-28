@@ -166,6 +166,21 @@ async function lookupBook(write=false){
     'export default '+JSON.stringify(described,null,2)+'\n'
   if(write)await writeFile(describedPath,describedModule)
   assert.equal(await readFile(describedPath,'utf8'),describedModule,'Stale vocabulary of descriptions')
+  // Profiling report additions and knowledge anaphora words (runtime.zip stays frozen).
+  const convWires=parse(await read('worlds/profiling/editor/conversation.sop'))
+  const refWires=parse(await read('worlds/profiling/editor/references.sop'))
+  const slotOf=(w,k)=>w.attrs?.[k]?.[0]!==undefined?JSON.parse(w.attrs[k][0]):undefined
+  const report={}
+  for(const w of convWires)if(w.type==='vm.entry'&&slotOf(w,'category')==='talk-report')report[slotOf(w,'name')]=slotOf(w,'content')
+  const knowledgeRef=refWires.filter(w=>w.type==='vm.entry'&&slotOf(w,'category')==='talk-reference'&&/(?:^| )(?:place|object)(?: |$)/.test(slotOf(w,'content')??'')).map(w=>slotOf(w,'name')).sort()
+  assert(report.unnamed&&knowledgeRef.includes('it'),'Missing profiling report vocabulary')
+  const reportData={report,knowledgeRef}
+  const reportPath=new URL('../wireVMTools/profiling/report-book.mjs',import.meta.url)
+  const reportModule='// Generated from worlds/profiling/editor/{conversation,references}.sop by npm run lookup-book.\n'+
+    'export default '+JSON.stringify(reportData,null,2)+'\n'
+  if(write)await writeFile(reportPath,reportModule)
+  assert.equal(await readFile(reportPath,'utf8'),reportModule,'Stale profiling report vocabulary')
+  assert.deepEqual((await import(reportPath)).default,reportData)
   const expected='// Generated from worlds/diagram/editor/lookup.json by npm run lookup-book.\n'+
     'export default '+JSON.stringify(book,null,2)+'\n'
   if(write)await writeFile(modulePath,expected)

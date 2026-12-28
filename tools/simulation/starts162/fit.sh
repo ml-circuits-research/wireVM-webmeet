@@ -13,6 +13,6 @@ cmd=(node ../external/Ploinky-Worker/bin/pworker.mjs gpu-job submit --kinds tool
   --param "shown=${SHOWN:-none}" --param "layers=${LAYERS:-none}" --param "syntax=${SYNTAX:-none}" --param "names=${NAMES:-none}"
   --param "courtesy=${COURTESY:-none}" --param "chunker=${CHUNKER:-none}" --param "said=${SAID_FROM:-none}" --param "held=${HELD:-none}")
 if [ "${DRY:-0}" = 1 ]; then printf '%s\n' "${cmd[*]}"; exit 0; fi
-mkdir -p "$R"
+mkdir -p "$R/fits"
 "${cmd[@]}" > "$R/submit-$N-$P-$S.txt" 2>&1 < /dev/null
 grep -oE 'gpu-[0-9a-f]{12}' "$R/submit-$N-$P-$S.txt" | head -1

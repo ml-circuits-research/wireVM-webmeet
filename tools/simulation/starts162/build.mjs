@@ -219,7 +219,7 @@ const courtesies={greeting:'speech.greet',thanks:'speech.thanks',praise:'speech.
 // ["fact",FIELD,VALUE] and ["recall",FIELD]: the fields of the profiling tools that a visitor tells of themselves.
 const facts=['name','age','city','work','hobby','likes','feeling','goal']
 // Said to the assistant beside the drawing: a courtesy, a fact about the visitor, a question about one.
-const toAssistant=new Set(['reply','fact','recall'])
+const toAssistant=new Set(['reply','fact','recall','assistant-fact','assistant-recall','confirm'])
 const pointing=['it','that','that one','this','this one','both','them','that box','the last one']
 // The expressions by which a piece can mean a node without its name: the words of the register, of the lookup
 // (what points at the node in focus, order, rank, side, kind, colour, shape, size) and of the reference book.
@@ -367,15 +367,41 @@ async function act(state,input,ops,row,mode){
   // Their calls come before those of the drawing: the reply says them, then the result of the drawing, which a reply
   // after it would push out (committed-replies.mjs). A courtesy first, then a fact told, then a question about one: the
   // lookup of the profile and the report of what it found.
-  const first=[...told].sort((x,y)=>(y[0]==='reply')-(x[0]==='reply')).map(([op,a,b])=>{
+  const existingFact=(subj,field)=>{
+    let hit
+    for(const f of state.world?.journal??[])if(f.subject===subj&&f.field===field&&f.positive)hit=f.value
+    return hit
+  }
+  const first=[...told].sort((x,y)=>(y[0]==='reply')-(x[0]==='reply')).map(([op,a,b,c])=>{
     if(op==='reply'){need(courtesies[a],'unknown courtesy');return {type:'tool.dialog-reply',args:{choice:courtesies[a],source:'user'}}}
+    if(op==='confirm'){
+      need(['user','assistant','both'].includes(a)&&facts.includes(b),'unknown confirm target or field')
+      const said=value(c)??part(c)
+      need(said,'fact not reachable')
+      if(a==='both'){
+        const userVal=existingFact('user',b)
+        const userYes=userVal!==undefined&&low(userVal)===low(c)
+        return userYes
+          ?[{type:'tool.frame-confirm',args:{subject:'party.user',field:'field.'+b,value:said}},
+            {type:'tool.frame-confirm',args:{subject:'party.assistant',field:'field.'+b,value:said}},
+            enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+          :[{type:'tool.frame-confirm',args:{subject:'party.user',field:'field.'+b,value:said}},
+            enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+      }
+      return [{type:'tool.frame-confirm',args:{subject:'party.'+a,field:'field.'+b,value:said}},
+        enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+    }
     need(facts.includes(a),'unknown field')
     if(op==='recall')return [{type:'tool.frame-lookup',args:{subject:'party.user',field:'field.'+a}},enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+    if(op==='assistant-recall')return [{type:'tool.frame-lookup',args:{subject:'party.assistant',field:'field.'+a}},enc=>({type:'tool.dialog-report',args:{finding:last(enc,'tool.dialog-report','finding')}})]
+    const subj=op==='assistant-fact'?'assistant':'user'
     const said=value(b)??part(b)
     need(said,'fact not reachable')
-    return {type:'tool.frame-set',args:{subject:'party.user',field:'field.'+a,act:'act.write',value:said}}
+    const oldVal=existingFact(subj,a)
+    const actName=oldVal!==undefined&&low(oldVal)!==low(b)?'act.correct':'act.write'
+    return {type:'tool.frame-set',args:{subject:'party.'+subj,field:'field.'+a,act:actName,value:said}}
   }).flat()
-  const kept=told.filter(o=>o[0]==='fact').map(([,a,b])=>[a,b]),queried=told.filter(o=>o[0]==='recall').map(o=>o[1])
+  const kept=told.filter(o=>o[0]==='fact').map(([,a,b])=>[a,b]),keptAssistant=told.filter(o=>o[0]==='assistant-fact').map(([,a,b])=>[a,b]),queried=told.filter(o=>o[0]==='recall').map(o=>o[1])
   // A told segment: one that is sketched, or one marked ["answer",labels] because the teller speaks of himself.
   // It is drawn and scored in the same message: each label is a dimension of the profile with a score, a call of
   // profile-infer before the sketch. With a question of the interview open the told segment also closes it and
@@ -886,9 +912,11 @@ async function act(state,input,ops,row,mode){
   // or with not knowing.
   const held=profile(r.session)
   for(const [field,v] of kept)need(held.some(x=>x.field===field&&low(x.value)===low(v)),'editor: the fact was not kept')
+  for(const [field,v] of keptAssistant)need((r.session.world?.journal??[]).some(x=>x.subject==='assistant'&&x.positive&&x.field===field&&low(x.value)===low(v)),'editor: the assistant fact was not kept')
   for(const field of queried){
     const v=held.findLast(x=>x.field===field)?.value
-    need(v===undefined||low(r.response??'').includes(low(v)),'editor: the answer is not what was told')
+    const replied=[r.response??'',...(r.observations??[]).filter(w=>w.type==='vm.result').map(w=>get(w,'text'))].join('\n')
+    need(v===undefined||low(replied).includes(low(v)),'editor: the answer is not what was told')
   }
   if(!ops.some(o=>o[0]==='undo'||o[0]==='redo'||o[0]==='clear'||o[0]==='reset'))sure(isDeepStrictEqual(r.session.scene.bars.map(([k,v])=>[low(k),String(v)]).sort(),[...bars].sort()),'editor: other chart')
   // A tool that decides what it draws: the declared objects are checked, and what it added is its own. A sketch
@@ -961,7 +989,7 @@ async function conversation(frame,labels,key,others){
   let resets=false
   // What the visitor told of themselves stays in the memory of the session for the messages after it, as on the page:
   // carried over in a conversation that tells or asks such a fact, and in no other.
-  const remembers=frame.turns.some(t=>t.some(x=>x.do.some(o=>o[0]==='fact'||o[0]==='recall')))
+  const remembers=frame.turns.some(t=>t.some(x=>x.do.some(o=>toAssistant.has(o[0])&&o[0]!=='reply')))
   // From version 8 every row starts from the state that the encoder rebuilds from it: the drawing, the focus, the
   // register of the conversation, and the interview as the earlier messages of this conversation left it. In one
   // name version of three the assistant has asked a question of the interview before the first message; in the

@@ -10,7 +10,8 @@ import {get} from '../../../wireVMTools/common/wires.mjs'
 import {acknowledgement} from '../../../wireVMTools/misc/acknowledge.mjs'
 import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
 import {installCircuits} from '../../../models/common/circuit-policy.mjs'
-import {openSmallTalk,applyThresholds,directTalkActs,defaultThresholds} from '../../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk,applyThresholds,directTalkActs,defaultThresholds,legacyTalkMenu} from '../../../models/textVSA/smalltalk.mjs'
+import {unpack} from '../../../models/common/archive.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {loadCandidate} from '../load.mjs'
 
@@ -34,6 +35,8 @@ const gold=args.includes('--gold')
 const rollout=args.includes('--rollout')
 // --gated: emit the reply smallTalk would actually show on the page (falling back to today's reply when unsure or generic without {about}).
 const gated=args.includes('--gated')
+// --full-session: run two real full model.run sessions (smallTalk off vs on), keeping only accepted live-chat effects and previous assistant replies in context.
+const fullSession=args.includes('--full-session')
 const sure=Number(opt('--sure',String(defaultThresholds.sure)))
 const sureTopic=Number(opt('--sure-topic',String(defaultThresholds.sureTopic)))
 const sureAbout=Number(opt('--sure-about',String(defaultThresholds.sureAbout)))
@@ -68,12 +71,18 @@ const runCompose=compose??fallbackCompose
 let seen=null
 const saySlots=()=>st.config.slots[st.config.ops.indexOf('tool.dialog-say')]
 const ahead=()=>Object.fromEntries((seen?.scores??[]).map((v,k)=>[saySlots()[k],Object.values(v).sort((a,b)=>b-a)]).filter(([k])=>['act','topic','move','kind','about'].includes(k)).map(([k,s])=>[k,s.length>1?+(s[0]-s[1]).toFixed(3):null]))
+const stArch=await unpack(archiveBuf.slice(0))
+const stMenu=stArch.get('manifest.json')?.dataset==='04f328f1e915b8e4902cdf96d7bc3f91560c274b31f9ae9efe53d146c8b355c6'
+  ?await legacyTalkMenu(labels,axes)
+  :null
 const st=await openSmallTalk({
   item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
+  menu:stMenu,
+  sure,sureTopic,sureAbout,
   load:async name=>{
     if(name==='kernels.wasm')return wasmBuf
     if(name==='smallTalk.zip')return archiveBuf
-    if(name===sharedPath.split('/').at(-1))return sharedBuf
+    if(name.endsWith('.zip'))return sharedBuf
     throw Error('Unexpected asset '+name)
   },
   labels,axes,chunker,compose:runCompose,trace:x=>{seen=x}
@@ -85,6 +94,16 @@ let todayRunner=null
 if(todayArchive){
   todayRunner=await loadCandidate('textVSA',resolve(todayArchive),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
   installCircuits(todayRunner.model)
+}
+if(fullSession&&!todayRunner){
+  throw Error('--full-session requires --today-archive to run real two-session comparison')
+}
+let stRunner=null
+if(fullSession){
+  stRunner=await loadCandidate('textVSA',resolve(todayArchive),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
+  stRunner.runtime.host={...stRunner.runtime.host,smallTalk:true}
+  stRunner.runtime.dialog=[st]
+  installCircuits(stRunner.model)
 }
 
 const lower=s=>String(s??'').trim().toLowerCase()
@@ -113,7 +132,7 @@ function normalizeConv(row){
 
 const lines=readFileSync(dataPath,'utf8').split('\n').filter(Boolean).map(JSON.parse)
 const c={
-  turns:0,dialogSay:0,
+  turns:0,dialogSay:0,spoken:0,spokenActOk:0,
   act:0,topic:0,tone:0,move:0,
   kindRight:0,goldKind:0,
   aboutRight:0,goldAbout:0,aboutWhenBoth:0,bothAbout:0,
@@ -132,6 +151,7 @@ for(const raw of lines){
   let session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
   let todayStory={}
   let todayState=todayRunner?start(initial([])):null
+  let stFullState=stRunner?start(initial([])):null
   let prevMessage='',prevToday='',prevSmallTalk=''
   for(const [ti,turn] of conv.turns.entries()){
     const id=conv.turns.length>1?`${conv.id}-${ti}`:conv.id
@@ -141,6 +161,20 @@ for(const raw of lines){
         if(v!=null&&String(v).trim())j.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
       }
       session={...session,world:{...session.world,journal:j}}
+      if(ti===0&&todayState){
+        const j0=[...todayState.world.journal]
+        for(const [f,v] of Object.entries(turn.known)){
+          if(v!=null&&String(v).trim())j0.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
+        }
+        todayState={...todayState,world:{...todayState.world,journal:j0}}
+      }
+      if(ti===0&&stFullState){
+        const j1=[...stFullState.world.journal]
+        for(const [f,v] of Object.entries(turn.known)){
+          if(v!=null&&String(v).trim())j1.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
+        }
+        stFullState={...stFullState,world:{...stFullState.world,journal:j1}}
+      }
     }
     if(turn.talk!==undefined)session={...session,talk:{...session.talk,sinceDraw:Number(turn.talk)|0}}
     if(!rollout||ti===0)session=applyTurnBefore(session,turn)
@@ -237,8 +271,17 @@ for(const raw of lines){
     }else{
       todayReply=ack.wording
     }
-    let composedRes=null,stReply=todayReply
-    if(gated&&!gold){
+    let composedRes=null,stReply=todayReply,stAccepted=false,stAction='pass'
+    if(fullSession&&stRunner){
+      const rOff=todayRunner.lastResult??null
+      const rOn=await stRunner.model.run(stRunner.runtime,stFullState,pred.reading)
+      const okOn=!rOn.error&&!rOn.cancelled&&!rOn.receipts?.some(x=>Boolean(x?.issue))
+      if(okOn)stFullState=rOn.session
+      stReply=rOn.presentation?.text??rOn.response??rOn.error??''
+      stAccepted=Boolean(okOn&&(rOn.dialog?.some(d=>d.module==='smallTalk'&&d.action!=='pass')||rOn.smallTalk))
+      stAction=rOn.dialog?.find(d=>d.module==='smallTalk')?.action??'pass'
+      if(sayObj)said=sayObj
+    }else if(gated&&!gold){
       const checked=applyThresholds(sayObj,margins,{sure,sureTopic,sureAbout})
       if(checked.sure){
         composedRes=await runCompose({session,say:checked.say,drawn,labels:st.config.labels,facts:worldView(session.world).facts})
@@ -247,16 +290,19 @@ for(const raw of lines){
         if(cand&&(drawn!=='nothing'||isDirect||composedRes?.parts?.template)){
           stReply=cand
           said=checked.say
+          c.spoken++
+          if(checked.say.act===turn.act)c.spokenActOk++
         }
       }
     }else{
       composedRes=said?await runCompose({session,say:said,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
       stReply=composedRes?.text??composedRes?.reply??''
     }
-    const knownObj=Object.fromEntries([...worldView(session.world).facts.values()].filter(f=>f.subject==='user'&&f.positive).map(f=>[f.field,f.value]))
+    const knownObj=Object.fromEntries([...worldView((fullSession&&stFullState?stFullState:session).world).facts.values()].filter(f=>f.subject==='user'&&f.positive).map(f=>[f.field,f.value]))
     pairs.push({
       id,message:sayText,today:todayReply,smallTalk:stReply,say:said,ahead:margins,
-      context:{prevMessage,prevToday,prevSmallTalk,drawn,known:knownObj}
+      ...(fullSession?{smallTalkAccepted:stAccepted,smallTalkAction:stAction}:{}),
+      context:{prevMessage,prevAssistant:prevSmallTalk||prevToday,prevToday,prevSmallTalk,drawn,known:knownObj}
     })
     prevMessage=sayText;prevToday=todayReply;prevSmallTalk=stReply
 
@@ -304,11 +350,13 @@ for(const raw of lines){
 
 const summary={
   archive:archivePath,shared:sharedPath,data:dataPath,composer:composerName,
-  mode:rollout?'rollout':'gold-state',
+  mode:fullSession?'full-session':rollout?'rollout':'gold-state',
   gated,
   todayMode:todayArchive?'textVSA':'acknowledgement',
   ...(todayArchive?{ackDiffFromReal}:{}),
   turns:c.turns,
+  answeredShare:[c.spoken,c.turns,pct(c.spoken,c.turns)],
+  precisionWhenAnswering:[c.spokenActOk,c.spoken,pct(c.spokenActOk,c.spoken)],
   dialogSay:[c.dialogSay,c.turns,pct(c.dialogSay,c.turns)],
   act:[c.act,c.turns,pct(c.act,c.turns)],
   topic:[c.topic,c.turns,pct(c.topic,c.turns)],

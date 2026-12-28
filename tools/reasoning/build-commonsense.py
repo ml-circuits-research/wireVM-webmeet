@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""Build compact sourced commonsense & taxonomic graph for the smallTalk reasoning engine.
+
+Streams from:
+  - external-data/wordnet-3.1/wordnet31.sop.gz
+  - sop-llm-dataset/datasets/knowledge/commons-*-v1/sources-*.csv.gz
+  - external-data/conceptnet-5.7/conceptnet-assertions-5.7.0.csv.gz
+  - external-data/pubchem-elements-2026-12-10/elements.csv
+  - explicit commonsense-core axioms (disjointness, prerequisites, defaults & exceptions)
+
+Output: models/textVSA/weights/commonsense.json.gz (target 300-650 KB gzipped, ~35k-60k triples).
+Run with: nice -n 10 python3 tools/reasoning/build-commonsense.py
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE = ROOT.parent
+
+RELS = [
+    "is_a", "has_prop", "has_part", "capable_of", "at_loc", "made_of",
+    "used_for", "causes", "same_as", "antonym_of", "implies", "before",
+    "after", "during", "until", "moves_to", "holds_at", "sees", "told", "requires",
+]
+REL_IDX = {r: i for i, r in enumerate(RELS)}
+
+SOURCES = [
+    "commonsense-core",
+    "pubchem-elements",
+    "wordnet-3.1",
+    "sop-commons",
+    "conceptnet-5.7",
+]
+SRC_IDX = {s: i for i, s in enumerate(SOURCES)}
+
+DISJOINT_PAIRS = [
+    ["animal", "plant"],
+    ["plant", "machine"],
+    ["animal", "machine"],
+    ["living", "nonliving"],
+    ["solid", "liquid"],
+    ["liquid", "gas"],
+    ["solid", "gas"],
+    ["mammal", "bird"],
+    ["mammal", "reptile"],
+    ["mammal", "fish"],
+    ["bird", "fish"],
+    ["bird", "reptile"],
+    ["fish", "reptile"],
+]
+
+STOP_TERMS = {
+    "a", "an", "the", "this", "that", "these", "those", "one", "two", "someone",
+    "something", "anything", "everything", "nothing", "somebody", "anybody",
+    "everyone", "nobody", "both", "each", "either", "neither", "other", "another",
+    "very", "good", "bad", "be", "have", "do", "make", "get", "go", "it", "they",
+    "we", "you", "i", "he", "she", "me", "us", "them", "him", "her", "my", "your",
+    "its", "our", "their", "entity", "physical entity", "abstract entity",
+    "abstraction", "object", "thing", "unit", "whole", "group",
+}
+
+CLEAN_RE = re.compile(r"^[a-z][a-z' -]{0,30}$")
+WN_LINE_RE = re.compile(
+    r'^@wordnet31\.(\d)(\d{8})(\d{3})\d+\.([a-z_]+)\s+kb\.record\s+'
+    r'label="([^"]+)"\s+relation=([a-z_]+)\s+value="([^"]+)"'
+)
+CN_ASSERT_RE = re.compile(r"^/a/\[/r/([^/,]+)/,/c/en/([^/,]+)/?,/c/en/([^/,]+)/?\]")
+
+CN_REL_MAP = {
+    "IsA": ("is_a", 1, 0),
+    "CapableOf": ("capable_of", 1, 1),
+    "NotCapableOf": ("capable_of", -1, 0),
+    "HasProperty": ("has_prop", 1, 1),
+    "NotHasProperty": ("has_prop", -1, 0),
+    "HasPrerequisite": ("requires", 1, 0),
+    "Causes": ("causes", 1, 0),
+    "PartOf": ("part_of_rev", 1, 0),
+    "HasA": ("has_part", 1, 0),
+    "AtLocation": ("at_loc", 1, 1),
+    "MadeOf": ("made_of", 1, 0),
+    "UsedFor": ("used_for", 1, 1),
+    "Antonym": ("antonym_of", 1, 0),
+}
+
+METAL_GROUPS = {
+    "alkali metal",
+    "alkaline earth metal",
+    "transition metal",
+    "post-transition metal",
+    "lanthanide",
+    "actinide",
+}
+
+# Explicit high-precision axioms (subject, rel, object, polarity, weight, isDefault)
+CORE_AXIOMS = [
+    # Taxonomic spine & living/nonliving
+    ("mammal", "is_a", "animal", 1, 1.0, 0),
+    ("bird", "is_a", "animal", 1, 1.0, 0),
+    ("reptile", "is_a", "animal", 1, 1.0, 0),
+    ("fish", "is_a", "animal", 1, 1.0, 0),
+    ("amphibian", "is_a", "animal", 1, 1.0, 0),
+    ("insect", "is_a", "animal", 1, 1.0, 0),
+    ("animal", "is_a", "living", 1, 1.0, 0),
+    ("plant", "is_a", "living", 1, 1.0, 0),
+    ("tree", "is_a", "plant", 1, 1.0, 0),
+    ("flower", "is_a", "plant", 1, 1.0, 0),
+    ("machine", "is_a", "nonliving", 1, 1.0, 0),
+    ("metal", "is_a", "nonliving", 1, 1.0, 0),
+    ("rock", "is_a", "nonliving", 1, 1.0, 0),
+    ("human", "is_a", "mammal", 1, 1.0, 0),
+    ("person", "is_a", "human", 1, 1.0, 0),
+    ("man", "is_a", "human", 1, 1.0, 0),
+    ("woman", "is_a", "human", 1, 1.0, 0),
+    ("human", "has_prop", "mortal", 1, 1.0, 0),
+    ("living", "has_prop", "mortal", 1, 1.0, 0),
+    ("pig", "is_a", "mammal", 1, 1.0, 0),
+    ("dog", "is_a", "mammal", 1, 1.0, 0),
+    ("cat", "is_a", "mammal", 1, 1.0, 0),
+    ("terrier", "is_a", "dog", 1, 1.0, 0),
+    ("bat", "is_a", "mammal", 1, 1.0, 0),
+    ("whale", "is_a", "mammal", 1, 1.0, 0),
+    ("dolphin", "is_a", "mammal", 1, 1.0, 0),
+    ("penguin", "is_a", "bird", 1, 1.0, 0),
+    ("ostrich", "is_a", "bird", 1, 1.0, 0),
+    ("emu", "is_a", "bird", 1, 1.0, 0),
+    ("kiwi", "is_a", "bird", 1, 1.0, 0),
+    ("sparrow", "is_a", "bird", 1, 1.0, 0),
+    ("eagle", "is_a", "bird", 1, 1.0, 0),
+    ("robin", "is_a", "bird", 1, 1.0, 0),
+    ("salmon", "is_a", "fish", 1, 1.0, 0),
+    ("shark", "is_a", "fish", 1, 1.0, 0),
+    ("trout", "is_a", "fish", 1, 1.0, 0),
+    # Prerequisites
+    ("fly", "requires", "wings", 1, 1.0, 0),
+    ("photosynthesize", "requires", "chlorophyll", 1, 1.0, 0),
+    ("breathe_underwater", "requires", "gills", 1, 1.0, 0),
+    ("rust", "requires", "iron", 1, 1.0, 0),
+    ("swim", "requires", "water", 1, 1.0, 0),
+    # Taxonomic defaults & exceptions
+    ("mammal", "capable_of", "fly", -1, 0.95, 1),
+    ("bat", "capable_of", "fly", 1, 0.99, 0),
+    ("bat", "has_part", "wings", 1, 1.0, 0),
+    ("bird", "capable_of", "fly", 1, 0.90, 1),
+    ("bird", "has_part", "wings", 1, 1.0, 1),
+    ("penguin", "capable_of", "fly", -1, 1.0, 0),
+    ("ostrich", "capable_of", "fly", -1, 1.0, 0),
+    ("emu", "capable_of", "fly", -1, 1.0, 0),
+    ("kiwi", "capable_of", "fly", -1, 1.0, 0),
+    ("penguin", "capable_of", "swim", 1, 1.0, 0),
+    ("fish", "capable_of", "swim", 1, 0.95, 1),
+    ("fish", "capable_of", "breathe_underwater", 1, 0.95, 1),
+    ("fish", "has_part", "gills", 1, 1.0, 1),
+    ("whale", "capable_of", "swim", 1, 1.0, 0),
+    ("whale", "capable_of", "breathe_underwater", -1, 1.0, 0),
+    ("dolphin", "capable_of", "swim", 1, 1.0, 0),
+    ("dolphin", "capable_of", "breathe_underwater", -1, 1.0, 0),
+    ("animal", "capable_of", "photosynthesize", -1, 1.0, 0),
+    ("plant", "capable_of", "photosynthesize", 1, 0.95, 1),
+    ("plant", "has_part", "chlorophyll", 1, 0.95, 1),
+    ("machine", "capable_of", "photosynthesize", -1, 1.0, 0),
+    ("machine", "capable_of", "breathe_underwater", -1, 1.0, 0),
+    ("living", "has_prop", "alive", 1, 1.0, 1),
+    ("nonliving", "has_prop", "alive", -1, 1.0, 0),
+    # Metals & states of matter
+    ("metal", "has_prop", "solid", 1, 0.95, 1),
+    ("metal", "has_prop", "conductive", 1, 0.95, 1),
+    ("mercury", "is_a", "metal", 1, 1.0, 0),
+    ("mercury", "has_prop", "liquid", 1, 1.0, 0),
+    ("bromine", "has_prop", "liquid", 1, 1.0, 0),
+    ("iron", "is_a", "metal", 1, 1.0, 0),
+    ("iron", "capable_of", "rust", 1, 1.0, 0),
+    ("gold", "is_a", "metal", 1, 1.0, 0),
+    ("gold", "capable_of", "rust", -1, 1.0, 0),
+    ("water", "has_prop", "liquid", 1, 1.0, 1),
+    ("ice", "has_prop", "solid", 1, 1.0, 0),
+    ("steam", "has_prop", "gas", 1, 1.0, 0),
+    # Basic antonyms
+    ("alive", "antonym_of", "dead", 1, 1.0, 0),
+    ("living", "antonym_of", "nonliving", 1, 1.0, 0),
+    ("mortal", "antonym_of", "immortal", 1, 1.0, 0),
+    ("hot", "antonym_of", "cold", 1, 1.0, 0),
+    ("fast", "antonym_of", "slow", 1, 1.0, 0),
+    ("big", "antonym_of", "small", 1, 1.0, 0),
+    ("light", "antonym_of", "heavy", 1, 1.0, 0),
+    ("open", "antonym_of", "closed", 1, 1.0, 0),
+    ("wet", "antonym_of", "dry", 1, 1.0, 0),
+    ("true", "antonym_of", "false", 1, 1.0, 0),
+]
+
+
+def clean_term(raw: str) -> str | None:
+    t = raw.strip().lower().replace("_", " ")
+    t = re.sub(r"\s+", " ", t)
+    if not t or t in STOP_TERMS or len(t) > 28:
+        return None
+    if t.count(" ") > 1:
+        return None
+    if not CLEAN_RE.match(t):
+        return None
+    return t
+
+
+def is_clean_pair(s: str | None, r: str, o: str | None) -> bool:
+    if not s or not o or s == o:
+        return False
+    if r == "is_a" and o in {"entity", "physical entity", "abstraction", "object", "thing"}:
+        return False
+    return True
+
+
+def add_triple(
+    store: dict[tuple[str, int, str], list],
+    src_counts: Counter,
+    s: str,
+    rel: str,
+    o: str,
+    pol: int,
+    wt: float,
+    source: str,
+    is_default: int,
+    override: bool = False,
+) -> bool:
+    if not s or not o or s == o:
+        return False
+    ri = REL_IDX[rel]
+    si = SRC_IDX[source]
+    key = (s, ri, o)
+    existing = store.get(key)
+    if existing is not None:
+        if not override and existing[5] <= si:
+            return False
+        # Replace lower-priority source
+        old_src = SOURCES[existing[5]]
+        src_counts[old_src] -= 1
+    store[key] = [s, ri, o, pol, round(float(wt), 2), si, is_default]
+    src_counts[source] += 1
+    return True
+
+
+def load_core(store, src_counts):
+    for s, r, o, pol, wt, is_def in CORE_AXIOMS:
+        add_triple(store, src_counts, s, r, o, pol, wt, "commonsense-core", is_def, override=True)
+
+
+def load_pubchem(path: Path, store, src_counts):
+    with path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            name = clean_term(row["Name"])
+            if not name:
+                continue
+            state_raw = (row["StandardState"] or "").strip().lower()
+            state = None
+            if "solid" in state_raw:
+                state = "solid"
+            elif "liquid" in state_raw:
+                state = "liquid"
+            elif "gas" in state_raw:
+                state = "gas"
+            group = clean_term(row["GroupBlock"])
+            add_triple(store, src_counts, name, "is_a", "element", 1, 1.0, "pubchem-elements", 0, override=True)
+            if group:
+                if group in METAL_GROUPS:
+                    add_triple(store, src_counts, name, "is_a", "metal", 1, 1.0, "pubchem-elements", 0, override=True)
+                else:
+                    add_triple(store, src_counts, name, "is_a", group, 1, 1.0, "pubchem-elements", 0, override=True)
+            if state:
+                is_expected = "expected" in state_raw
+                add_triple(
+                    store, src_counts, name, "has_prop", state, 1,
+                    0.9 if is_expected else 1.0,
+                    "pubchem-elements", 1 if is_expected else 0, override=True,
+                )
+
+
+def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
+    # Track first noun synset per label so we get the dominant sense (e.g. pig -> swine, not ingot).
+    first_noun_synset: dict[str, str] = {}
+    hyper_edges: dict[str, list[str]] = defaultdict(list)
+    extra_edges: list[tuple[str, str, str]] = []
+    seen_hyper: set[tuple[str, str]] = set()
+    kept_extra: set[tuple[str, str, str]] = set()
+
+    with gzip.open(path, "rt", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if not line.startswith("@wordnet31."):
+                continue
+            m = WN_LINE_RE.match(line)
+            if not m:
+                continue
+            pos, synset, _sense, _tag, label_raw, rel, value_raw = m.groups()
+            if rel not in ("hypernym", "instance_of", "part_of", "has_part", "antonym"):
+                continue
+            if pos not in ("1", "2"):  # nouns & verbs
+                continue
+            s = clean_term(label_raw)
+            o = clean_term(value_raw)
+            if not is_clean_pair(s, "is_a" if rel in ("hypernym", "instance_of") else rel, o):
+                continue
+
+            if rel in ("hypernym", "instance_of"):
+                if pos != "1":
+                    continue
+                if s not in first_noun_synset:
+                    first_noun_synset[s] = synset
+                elif first_noun_synset[s] != synset:
+                    continue
+                if (s, o) not in seen_hyper and len(hyper_edges[s]) < 2:
+                    seen_hyper.add((s, o))
+                    hyper_edges[s].append(o)
+            elif rel == "part_of":
+                tup = (o, "has_part", s)
+                if tup not in kept_extra and len(extra_edges) < 5000:
+                    kept_extra.add(tup)
+                    extra_edges.append(tup)
+            elif rel == "has_part":
+                tup = (s, "has_part", o)
+                if tup not in kept_extra and len(extra_edges) < 5000:
+                    kept_extra.add(tup)
+                    extra_edges.append(tup)
+            elif rel == "antonym":
+                if s < o:
+                    tup = (s, "antonym_of", o)
+                    if tup not in kept_extra and len(extra_edges) < 8000:
+                        kept_extra.add(tup)
+                        extra_edges.append(tup)
+
+    # Filter hypernym graph to be acyclic and prefer single-word & depth 2-8 nodes.
+    # Build single-parent map avoiding cycles.
+    parent: dict[str, str] = {}
+
+    def creates_cycle(child: str, cand: str) -> bool:
+        cur = cand
+        steps = 0
+        while cur in parent and steps < 25:
+            if cur == child:
+                return True
+            cur = parent[cur]
+            steps += 1
+        return steps >= 25
+
+    def depth_of(node: str) -> int:
+        d = 0
+        cur = node
+        seen = set()
+        while cur in parent and cur not in seen and d < 20:
+            seen.add(cur)
+            cur = parent[cur]
+            d += 1
+        return d
+
+    # Prioritize single-word labels first
+    ordered_terms = sorted(hyper_edges.keys(), key=lambda t: (" " in t, len(t), t))
+    for s in ordered_terms:
+        for o in hyper_edges[s]:
+            if s not in parent and not creates_cycle(s, o):
+                parent[s] = o
+                break
+
+    # Keep triples within depth 1..8 (root depth=0 is top category) and cap at max_triples.
+    # Always prioritize core animal/plant/food/tool/vehicle/body/material terms.
+    wn_budget = max_triples
+    chosen_isa: list[tuple[str, str]] = []
+    # Keep single-word edges first
+    for s in sorted(parent.keys(), key=lambda t: (" " in t or " " in parent[t], len(t) + len(parent[t]), t)):
+        d = depth_of(s)
+        if 1 <= d <= 9:
+            chosen_isa.append((s, parent[s]))
+    # Ensure bridge nodes along any kept chain remain connected
+    keep_nodes = set()
+    kept_isa_set = set()
+    for s, o in chosen_isa:
+        if len(kept_isa_set) >= int(wn_budget * 0.78):
+            break
+        # Add s -> o and skip overly long chains
+        cur = s
+        steps = 0
+        while cur in parent and steps < 8:
+            p = parent[cur]
+            if (cur, p) not in kept_isa_set:
+                kept_isa_set.add((cur, p))
+                keep_nodes.add(cur)
+                keep_nodes.add(p)
+            cur = p
+            steps += 1
+
+    for s, o in sorted(kept_isa_set):
+        add_triple(store, src_counts, s, "is_a", o, 1, 1.0, "wordnet-3.1", 0)
+
+    added = len(kept_isa_set)
+    for s, rel, o in extra_edges:
+        if added >= wn_budget:
+            break
+        if rel == "antonym_of" or (s in keep_nodes or o in keep_nodes):
+            if add_triple(store, src_counts, s, rel, o, 1, 1.0, "wordnet-3.1", 0):
+                added += 1
+
+
+def load_sop_commons(knowledge_dir: Path, store, src_counts):
+    for d in sorted(knowledge_dir.glob("commons-*-v1")):
+        for sf in sorted(d.glob("sources-*.csv.gz")):
+            with gzip.open(sf, "rt", encoding="utf-8", errors="ignore") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    assertion = row.get("assertion", "")
+                    m = CN_ASSERT_RE.match(assertion)
+                    if not m:
+                        continue
+                    cn_rel, raw_s, raw_o = m.groups()
+                    if cn_rel not in CN_REL_MAP:
+                        continue
+                    s = clean_term(raw_s)
+                    o = clean_term(raw_o)
+                    rel, pol, is_def = CN_REL_MAP[cn_rel]
+                    if rel == "part_of_rev":
+                        s, o, rel = o, s, "has_part"
+                    if not is_clean_pair(s, rel, o):
+                        continue
+                    add_triple(store, src_counts, s, rel, o, pol, 0.85 if is_def else 1.0, "sop-commons", is_def)
+
+
+def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min_weight: float = 2.0):
+    candidates: list[tuple[float, str, str, str, int, int]] = []
+    # Single-pass streaming over ConceptNet 5.7 English assertions
+    with gzip.open(path, "rt", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if "\t/c/en/" not in line:
+                continue
+            parts = line.split("\t")
+            if len(parts) < 5:
+                continue
+            cn_rel_raw, start, end, meta_raw = parts[1], parts[2], parts[3], parts[4]
+            if not cn_rel_raw.startswith("/r/"):
+                continue
+            cn_rel = cn_rel_raw[3:]
+            if cn_rel not in CN_REL_MAP:
+                continue
+            if not start.startswith("/c/en/") or not end.startswith("/c/en/"):
+                continue
+            # Quick pre-filter on weight before json.loads for speed
+            if '"weight": ' not in meta_raw:
+                continue
+            try:
+                meta = json.loads(meta_raw)
+                wt = float(meta.get("weight", 0.0))
+            except Exception:
+                continue
+            if wt < min_weight:
+                continue
+            s_tok = start[6:].split("/", 1)[0]
+            o_tok = end[6:].split("/", 1)[0]
+            s = clean_term(s_tok)
+            o = clean_term(o_tok)
+            rel, pol, is_def = CN_REL_MAP[cn_rel]
+            if rel == "part_of_rev":
+                s, o, rel = o, s, "has_part"
+            if not is_clean_pair(s, rel, o):
+                continue
+            candidates.append((wt, s, rel, o, pol, is_def))
+
+    # Highest weight first, prefer single-word pairs, keep balanced relations.
+    candidates.sort(key=lambda x: (-x[0], " " in x[1] or " " in x[3], x[2], x[1], x[3]))
+    per_rel = Counter()
+    rel_cap = {
+        "is_a": 5500,
+        "capable_of": 4000,
+        "has_prop": 3500,
+        "has_part": 3000,
+        "at_loc": 3500,
+        "used_for": 3000,
+        "causes": 2000,
+        "made_of": 1200,
+        "requires": 2000,
+        "antonym_of": 2000,
+    }
+    added = 0
+    for wt, s, rel, o, pol, is_def in candidates:
+        if added >= max_triples:
+            break
+        if per_rel[rel] >= rel_cap.get(rel, 2000):
+            continue
+        conf = min(0.95, 0.70 + 0.05 * min(wt - 1.0, 5.0)) if is_def else min(1.0, 0.85 + 0.03 * min(wt - 1.0, 5.0))
+        if add_triple(store, src_counts, s, rel, o, pol, conf, "conceptnet-5.7", is_def):
+            per_rel[rel] += 1
+            added += 1
+    return per_rel, len(candidates)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", type=Path, default=ROOT / "models/textVSA/weights/commonsense.json.gz")
+    p.add_argument("--wn-max", type=int, default=20000)
+    p.add_argument("--cn-max", type=int, default=24000)
+    args = p.parse_args()
+
+    store: dict[tuple[str, int, str], list] = {}
+    src_counts: Counter = Counter()
+
+    load_core(store, src_counts)
+    load_pubchem(WORKSPACE / "external-data/pubchem-elements-2026-12-10/elements.csv", store, src_counts)
+    load_wordnet(WORKSPACE / "external-data/wordnet-3.1/wordnet31.sop.gz", store, src_counts, max_triples=args.wn_max)
+    load_sop_commons(WORKSPACE / "sop-llm-dataset/datasets/knowledge", store, src_counts)
+    cn_per_rel, cn_seen = load_conceptnet(
+        WORKSPACE / "external-data/conceptnet-5.7/conceptnet-assertions-5.7.0.csv.gz",
+        store, src_counts, max_triples=args.cn_max,
+    )
+
+    triples = sorted(store.values(), key=lambda t: (t[5], t[1], t[0], t[2]))
+    payload = {
+        "version": 1,
+        "rels": RELS,
+        "sources": SOURCES,
+        "disjoint": DISJOINT_PAIRS,
+        "triples": triples,
+    }
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(args.out, "wb", compresslevel=9) as f:
+        f.write(raw)
+
+    gz_bytes = args.out.stat().st_size
+    rel_counts = Counter(RELS[t[1]] for t in triples)
+    print(json.dumps({
+        "out": str(args.out),
+        "totalTriples": len(triples),
+        "rawBytes": len(raw),
+        "gzBytes": gz_bytes,
+        "gzKB": round(gz_bytes / 1024.0, 1),
+        "bySource": {s: src_counts[s] for s in SOURCES},
+        "byRel": dict(sorted(rel_counts.items())),
+        "conceptnetCandidatesWge2": cn_seen,
+        "conceptnetPerRel": dict(sorted(cn_per_rel.items())),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
