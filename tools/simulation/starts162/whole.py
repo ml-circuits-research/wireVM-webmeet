@@ -9,11 +9,11 @@ when every step is right given the correct steps before it. At the end, OUT_PREF
 sample of 20,000 trained ones that are still wrong, to be read: the policy fails, or the taught steps are wrong."""
 from collections import defaultdict
 from pathlib import Path
-import hashlib, importlib.util, json, os, subprocess, sys, time
+import contextlib, hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX', 'SAID_FROM', 'DEVICE', 'STEPS', 'BATCH'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 # START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
 fresh = os.environ.get('START') == 'new'
@@ -34,36 +34,55 @@ passes = max(passes, 1)
 # NAMES=.5, for textVSA: in half of the rows of a step the names of the message mean other words, drawn by lot (textvsa.py, others).
 # NAMES=holes, a trial: in a nominal group a word that is only ever a name, or was never seen, is one and the same unknown word (textvsa.py, others).
 holes = os.environ.get('NAMES') == 'holes'; swap = 0. if holes else float(os.environ.get('NAMES') or 0)
-packs = sorted(str(p.relative_to(runs)) for folder in folders for p in folder.glob('pack-*') if p.is_dir())
-versions = {int((folder/'execution.txt').read_text()) for folder in folders}
-# One version of execution, or 7 beside the later ones: version 8 is version 7 with tools appended to the menu, so
-# rows packed for 7 mean the same under 8; version 9 is version 8 with another order of the nodes in a layout, which
-# the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
-# stops as before. The check below holds them to that. Version 17 shows the policy more words: folders are packed
-# again for it (repack.sh), and the oldest rows, packed for 7, still show one code for such a word.
-assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}) and not list(out.parent.glob(out.name+'-pass*'))
-execution = max(versions)
-# From version 18 the words the policy is shown are made with the rows (shown-words.mjs): one list for every folder of
-# that version, the one that the data and the books of the tools give today, and it goes into the archive. SHOWN=kept fits
-# on the list of the folders whatever the day, to repeat an earlier fit.
-shown = None
-if execution >= 18:
-    lists = {(folder/'shown-words.json').read_bytes() for folder in folders if int((folder/'execution.txt').read_text()) == execution}
-    assert len(lists) == 1, 'The folders were packed with different lists of words'
-    shown = json.loads(next(iter(lists)))
-    if os.environ.get('SHOWN') != 'kept' and not smoke:   # a trial of thirty steps writes nothing
-        own = next(folder for folder in folders if int((folder/'execution.txt').read_text()) == execution)/'shown-words.json'
-        subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
+device = os.environ.get('DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
+use_cuda = device == 'cuda'
+autocast = lambda: torch.autocast('cuda', dtype=torch.bfloat16) if use_cuda else contextlib.nullcontext()
+max_steps = int(os.environ['STEPS']) if os.environ.get('STEPS') else 0
+pack_dirs = sorted(p for folder in folders for p in folder.glob('pack-*') if p.is_dir())
+packs = [str(p.relative_to(runs)) if p.is_relative_to(runs) else str(p) for p in pack_dirs]
+pack_path = {name: p for name, p in zip(packs, pack_dirs)}
+talk = all(json.loads((pack_path[name]/'input4.json').read_bytes()).get('talk') for name in packs) if packs else False
+if talk:
+    assert packs and not list(out.parent.glob(out.name+'-pass*'))
+    execution, shown = 0, None
+else:
+    versions = {int((folder/'execution.txt').read_text()) for folder in folders}
+    # One version of execution, or 7 beside the later ones: version 8 is version 7 with tools appended to the menu, so
+    # rows packed for 7 mean the same under 8; version 9 is version 8 with another order of the nodes in a layout, which
+    # the policy is not shown; version 10 is version 9 with other words in an acknowledgement, after which the policy
+    # stops as before. The check below holds them to that. Version 17 shows the policy more words: folders are packed
+    # again for it (repack.sh), and the oldest rows, packed for 7, still show one code for such a word.
+    assert packs and (len(versions) == 1 or versions <= {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}) and not list(out.parent.glob(out.name+'-pass*'))
+    execution = max(versions)
+    # From version 18 the words the policy is shown are made with the rows (shown-words.mjs): one list for every folder of
+    # that version, the one that the data and the books of the tools give today, and it goes into the archive. SHOWN=kept fits
+    # on the list of the folders whatever the day, to repeat an earlier fit.
+    shown = None
+    if execution >= 18:
+        lists = {(folder/'shown-words.json').read_bytes() for folder in folders if int((folder/'execution.txt').read_text()) == execution}
+        assert len(lists) == 1, 'The folders were packed with different lists of words'
+        shown = json.loads(next(iter(lists)))
+        if os.environ.get('SHOWN') != 'kept' and not smoke:   # a trial of thirty steps writes nothing
+            own = next(folder for folder in folders if int((folder/'execution.txt').read_text()) == execution)/'shown-words.json'
+            subprocess.run(['node', str(Path(__file__).with_name('shown-words.mjs')), '--check', str(own)], check=True)
 torch.set_num_threads(2)
 parent = here.parents[2]/'models/wireVSS/weights/starting/wireVSS-mass38-repair112-731-joint.zip'
 # The form of the policy is that of the archive the fit continues, START; the starting model gives it only to a fit from the
 # beginning and to the sizes tried with FORM. The kinds of links with a code from 2**32 on are those of the packs, added below.
 if os.environ.get('START') and not os.environ.get('FORM'): parent = Path(os.environ['START']).resolve()
-info, state = f.unpack(parent)
-own = [r for r in info['roles'] if r < 2**32]; assert info['roles'][:len(own)] == own
-info, state = {**info, 'roles': own}, {**state, 'messages.weight': state['messages.weight'][:2*(len(own)+1)]}
-relation, agreement = base.relations(info, state, packs, packs)
-info, state = relation.info, relation.state
+if talk:
+    talk_roles = set()
+    for name in packs:
+        with np.load(pack_path[name]/'input4.npz', allow_pickle=False) as z:
+            if len(z['edges']): talk_roles.update(np.unique(z['edges'][:, 1]).tolist())
+    info = {'roles': sorted(int(r) for r in talk_roles), 'context': 'copied', 'simulation': {}}
+    state, relation, agreement = {}, None, None
+else:
+    info, state = f.unpack(parent)
+    own = [r for r in info['roles'] if r < 2**32]; assert info['roles'][:len(own)] == own
+    info, state = {**info, 'roles': own}, {**state, 'messages.weight': state['messages.weight'][:2*(len(own)+1)]}
+    relation, agreement = base.relations(info, state, packs, packs)
+    info, state = relation.info, relation.state
 
 part = lambda p: int(hashlib.sha256(p.encode()).hexdigest()[:8], 16)
 # WORDINGS=f fits on a share f of the written requests of starts162, a smaller share being a part of a larger
@@ -86,12 +105,12 @@ left_seen = 0
 # REPLACED=ids.txt: conversations built again (unnamed.py), or of an old set and left out of this fit. Their rows are taken only from the folders packed for
 # the latest version of execution among those given; the earlier rows of the same conversations are left out.
 replaced = set(Path(os.environ['REPLACED']).read_text().split()) if os.environ.get('REPLACED') else set()
-latest = {folder for folder in folders if int((folder/'execution.txt').read_text()) == execution}
+latest = {folder for folder in folders if not talk and int((folder/'execution.txt').read_text()) == execution}
 replaced_seen = 0
 # The menu of the fit is the widest one among the packs. A pack of a narrower menu is kept as it is when its
 # operations, slots and pointer domains are the beginning of the widest and its constants are the same: an index then names
 # the same operation and a pointer the same place.
-menus = {name: json.loads((runs/name/'input4.json').read_bytes())['menu'] for name in packs}
+menus = {name: json.loads((pack_path[name]/'input4.json').read_bytes())['menu'] for name in packs}
 menu = max(menus.values(), key=lambda m: len(m['ops']))
 # From version 13 a slot may allow one class more in the widest menu (a row of nodes as the target of an edit): a
 # pack of a menu that allows less is kept, since every pointer it holds is still allowed.
@@ -135,16 +154,19 @@ sets, ids, train, renamed, unseen = [], [], [], [], []
 # wireVSA writes the call as a vector (calls.py): `values` holds what each wire puts in a pair of it.
 values = calls.Values(menu, menu['positions'], wires == 'holes') if mode == 'wireVSA' else None; assert not values or wires and order; assert values or wires != 'holes'
 # textVSA reads the words of the message in place of its syntax, and writes the call as one vector (textvsa.py).
-said = textvsa.Said(menu, 'cuda') if mode == 'textVSA' else None; assert not said or wires == 'keys' and order and not reach; wordless = 0
+said = textvsa.Said(menu, device) if mode == 'textVSA' else None; assert not said or wires == 'keys' and order and not reach; wordless = 0
 for i, name in enumerate(packs):
-    b, meta, _ = f.data(runs/name/'input4', {**info, 'dataset': menus[name]['dataset']})
+    pdir = pack_path[name]
+    b, meta, _ = f.data(pdir/'input4', {**info, 'dataset': menus[name]['dataset']}, device=device)
     b.terms = NoTerms()
     if wires:
-        with np.load(runs/name/'input4.npz', allow_pickle=False) as z:
+        with np.load(pdir/'input4.npz', allow_pickle=False) as z:
             if values: values.add(b, z['atoms'], b.sizes)
-            b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'], references=wires != 'holes')
-    b.vectors = Kept(b.vectors); torch.cuda.empty_cache(); without_words = said.add(b, runs/name) if said else ()
-    rows = [json.loads(l) for l in (runs/name/'input4.jsonl').open()]
+            b.vectors, b.sizes = algebra.bundle(z['atoms'], b.sizes, menu['dim'], device=device, references=wires != 'holes')
+    b.vectors = Kept(b.vectors)
+    if use_cuda: torch.cuda.empty_cache()
+    without_words = said.add(b, pdir) if said else ()
+    rows = [json.loads(l) for l in (pdir/'input4.jsonl').open()]
     assert len(rows) == len(b.actions)
     sets.append(b); ids.append([r['id'] for r in rows])
     for j, r in enumerate(rows):
@@ -152,28 +174,33 @@ for i, name in enumerate(packs):
         if r['id'] in without_words: wordless += 1; continue
         if r['id'] in left or p in left: left_seen += 1; continue
         # Before anything else: until 26 December only conversations of starts162 were looked up in the list.
-        if p in replaced and (runs/name).parent not in latest: replaced_seen += 1; continue
+        if p in replaced and pdir.parent not in latest: replaced_seen += 1; continue
+        if talk:
+            if os.environ.get('HELD', '1') != '0' and part(p) % 12 == 0: unseen.append((i, j))
+            elif kept(p): train.append((i, j))
+            continue
         if not p.startswith('starts162-'): train.append((i, j)); continue
         if any(p.startswith('starts162-'+x) for x in without): continue
         names = int(r['id'][len(p)+1:].split('-')[0])        # which name version of its written request
         if part(p) % 12 == 0: unseen.append((i, j))
         elif names >= 10: renamed.append((i, j))
         elif kept(p): train.append((i, j))
-if values: values.ready(sets, 'cuda')
+if values: values.ready(sets, device)
 if said and holes: said.nominals(ids)
-if said: said.ready(); print(dict(rowsWithoutWords=wordless, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
+if said and not os.environ.get('SAID_FROM'): said.ready()
+if said: print(dict(rowsWithoutWords=wordless, wiresTakenOut=sum(int(b.said['gone'].sum()) for b in sets), of=sum(int(b.lens.sum()) for b in sets)), flush=True)
 others = 0.   # the share of the rows that get other names while the policy is counted, not taught
-if said: print(said.others(menu, train, {w.lower() for w in shown['inside']}, {w.lower() for w in shown['words']}, seed, holes=holes), flush=True)
+if said and shown and (swap or holes or not talk): print(said.others(menu, train, {w.lower() for w in shown['inside']}, {w.lower() for w in shown['words']}, seed, holes=holes), flush=True)
 pick = lambda p, n, s: [p[k] for k in np.random.default_rng(s).permutation(len(p))[:n]]
 check, renamed, unseen = pick(train, 1500, 162), pick(renamed, 3000, 163), pick(unseen, 3000, 164)
 
 def batch(i, js):
     b = sets[i]; a, _ = np.where(np.arange(max(b.actions[js])) < b.actions[js, None])
-    whole = relation.attach(packs[i], js, a, b.batch(js))
+    whole = relation.attach(packs[i], js, a, b.batch(js)) if relation else b.batch(js)
     if order:
         L = whole[2].shape[1]-menu['constants']; places = np.tile(np.arange(L), (len(js), 1))
         for m, j in enumerate(js): o = algebra.by_dependency(b, j, menu['constants'], said and said.hidden(b, j)); places[m, :len(o)] = o
-        model.order, model.now = torch.as_tensor(places[a], device='cuda'), whole[4][:, 1]
+        model.order, model.now = torch.as_tensor(places[a], device=device), whole[4][:, 1]
     if said: said.swapped = swap if model.training else others; whole = said.written(b, js, whole, a); model.gone = said.gone
     if values:
         model.values = values.of(b, js)
@@ -181,13 +208,14 @@ def batch(i, js):
     return a, whole
 
 def right(model, chosen, wrong_rows=None):
+    if not chosen: return [0, 0]
     model.eval(); good = 0; by = defaultdict(list)
     for i, j in chosen: by[i].append(j)
     for i, js in sorted(by.items()):
         js = np.sort(np.array(js))
         for n in range(0, len(js), 24):
             some = js[n:n+24]; a, (enc, inp, types, pos, y) = batch(i, some)
-            with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16):
+            with torch.no_grad(), autocast():
                 o, v = model(model.embed(*enc), inp, types, pos, y[:, 1], y[:, 2], previous=y[:, 3:-1])
             if values: v = model.cleaned()[0]
             bad = (o.argmax(-1) != y[:, 2]) | ((y[:, 3:] >= 0) & (v.argmax(-1) != y[:, 3:])).any(1)
@@ -251,6 +279,7 @@ def seated(head, weights):
 # they point at (models/common/training/policy.py). The page then computes only the new positions of a step.
 marks = os.environ.get('MARKS'); marks = None if marks == 'none' else marks; assert marks in (None, 'keys')
 if marks: model.marks = True
+if said and os.environ.get('SAID_FROM'): said.use_shared(os.environ['SAID_FROM'], model)
 # START=weights.zip continues an earlier fit of this program; RATE sets the step size it resumes with.
 if os.environ.get('START'):
     head, weights = f.unpack(Path(os.environ['START']).resolve()); assert form or head['mode'] == mode or values and head['mode'] == 'wireVSS'
@@ -265,13 +294,22 @@ if os.environ.get('START'):
         assert not missed.unexpected_keys and all(k.startswith(('write.', 'before.', 'key.', 'named.', 'query.')) for k in missed.missing_keys), missed
         print(dict(begunFrom=Path(os.environ['START']).name, numbers=sum(p.numel() for p in model.parameters()), new=sorted({k.split('.')[0] for k in missed.missing_keys})), flush=True)
     elif said:
-        missed = model.load_state_dict(seated(head, weights), strict=False); assert not missed.unexpected_keys and all(k.startswith(textvsa.INSIDE) for k in missed.missing_keys), missed
+        seated_w = seated(head, weights)
+        if talk:
+            cur = model.state_dict()
+            matched = {k: v for k, v in seated_w.items() if k in cur and v.shape == cur[k].shape}
+            skipped_keys = sorted(set(seated_w) - set(matched))
+            missed = model.load_state_dict(matched, strict=False)
+            assert not missed.unexpected_keys, missed
+            print(dict(begunFrom=Path(os.environ['START']).name, loaded=len(matched), skipped=skipped_keys, missing=missed.missing_keys), flush=True)
+        else:
+            missed = model.load_state_dict(seated_w, strict=False); assert not missed.unexpected_keys and all(k.startswith(textvsa.INSIDE) for k in missed.missing_keys), missed
         said.begun(Path(os.environ['START']).resolve(), model)
     else: model.load_state_dict(seated(head, weights) if values else widen(seated(head, weights)), strict=True)
 if wires: model.messages = algebra.Shared(model.messages, info['roles'], held=bool(os.environ.get('START') and head.get('wires')))
 if reach: algebra.links_apart(model, info['roles'], sys.modules[next(c for c in type(model).__mro__ if 'conditioned_roles' in c.__dict__).__module__])
 if order: algebra.read_by_links(model)
-model = model.cuda()
+model = model.to(device)
 if values: model.codes = values.table
 if said: model.said = said
 assert all(p.requires_grad for p in model.parameters()), 'Every part of the policy learns'
@@ -291,7 +329,7 @@ start, n, halved = time.monotonic(), 0, 0
 def unnamed():
     # The unseen requests once more, with other names in every one of them, the same each time.
     global others
-    if not said: return {}
+    if not said or not hasattr(said, 'pool') or not unseen: return {}
     kept, said.lot, others = said.lot, np.random.default_rng(166), 1.; found = right(model, unseen); said.lot, others = kept, 0.; return dict(unseenOtherNames=found)
 report = lambda k: print(dict(passes=k, step=n, seconds=round(time.monotonic()-start), trained=right(model, check),
                               otherNames=right(model, renamed), unseen=right(model, unseen), **unnamed()), flush=True)
@@ -300,12 +338,13 @@ for k in range(1, passes+1):
     plan = []
     for i, js in by.items():
         js = rng.permutation(np.array(js)); js = js[np.argsort(sets[i].lens[js]//48, kind='stable')]
-        # 24 rows in a step. Long rows take memory with the square of their length, so fewer of them: the fit of
+        # 24 rows in a step (or BATCH). Long rows take memory with the square of their length, so fewer of them: the fit of
         # 24 December, 14:36, ran out of memory on story rows of up to 1,452 where the longest had been 1,075.
+        bs = int(os.environ.get('BATCH', 24))
         m = 0
         while m < len(js):
-            longest = int(sets[i].lens[js[min(m+23, len(js)-1)]])
-            size = max(2, min(24, int(24*(700/max(700, longest))**2)))
+            longest = int(sets[i].lens[js[min(m+bs-1, len(js)-1)]])
+            size = max(2, min(bs, int(bs*(700/max(700, longest))**2)))
             # A row is one snapshot of its sequence for each of its decisions, so the decisions count as well: the
             # fit of 25 December, 15:50, ran out of memory on rows of up to 1,118 with 12 to 15 decisions each,
             # nine of them in a step. At most 160 snapshots of 700 positions, fewer with the square of the length.
@@ -316,46 +355,57 @@ for k in range(1, passes+1):
     # A trial takes the fifteen dearest steps first: what does not fit in memory shows in a minute and not in an hour.
     cost = lambda step: int(sets[step[0]].actions[step[1]].sum())*int(sets[step[0]].lens[step[1]].max())
     if smoke and not seconds: plan = sorted(plan, key=cost, reverse=True)[:15]+plan[:15]
-    total = passes*len(plan)
+    total = max_steps or passes*len(plan)
     timed = time.monotonic()
     for i, js in plan:
+        if max_steps and n >= max_steps: break
         # A short rise, then a slow fall to a tenth over the whole fit.
-        for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/200)*(1-.9*n/total)
+        warmup = min(200, max(1, total//4)) if max_steps else 200
+        for g in opt.param_groups: g['lr'] = rate*min(1, (n+1)/warmup)*(1-.9*n/total)
         # A step that does not fit in memory is done again in halves, each weighed by its share of the decisions, so
         # the step stays the same (25 December, 22:24: rows of up to 1,198 positions with marks on keys).
         pieces, whole_step = [js], int(sets[i].actions[js].sum())
         while True:
             opt.zero_grad(set_to_none=True)
+            step_loss = 0.
             try:
                 for piece in pieces:
                     a, b = batch(i, piece)
-                    with torch.autocast('cuda', dtype=torch.bfloat16): value = model.taught(*b) if values or said else f.loss(model, b, torch.ones(len(a), device='cuda'))
+                    with autocast(): value = model.taught(*b) if values or said else f.loss(model, b, torch.ones(len(a), device=device))
                     assert torch.isfinite(value)
-                    (value*(len(a)/whole_step)).backward()
+                    weight = len(a)/whole_step
+                    step_loss += float(value.detach())*weight
+                    (value*weight).backward()
                 break
             except torch.OutOfMemoryError:
-                value = b = None; torch.cuda.empty_cache(); halved += 1
+                value = b = None
+                if use_cuda: torch.cuda.empty_cache()
+                halved += 1
                 if max(map(len, pieces)) == 1: raise
                 pieces = [h for piece in pieces for h in ((piece[:len(piece)//2], piece[len(piece)//2:]) if len(piece) > 1 else (piece,))]
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True); opt.step(); n += 1
+        if max_steps: print(dict(step=n, of=max_steps, loss=round(step_loss, 4), lr=round(opt.param_groups[0]['lr'], 6)), flush=True)
         if seconds and time.monotonic()-timed > seconds:
-            torch.cuda.synchronize(); spent = time.monotonic()-timed
+            if use_cuda: torch.cuda.synchronize()
+            spent = time.monotonic()-timed
             print(dict(timed=n, of=len(plan), seconds=round(spent, 1), passSeconds=round(spent/n*len(plan))), flush=True); break
         if n % 2000 == 0: print(dict(step=n, of=total, seconds=round(time.monotonic()-start)), flush=True)
-    report(k); learned(); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1)), flush=True)
+    report(k); learned(); print(dict(halved=halved, peakGiB=round(torch.cuda.max_memory_allocated()/2**30, 1) if use_cuda else 0.), flush=True)
     if smoke:
         found = []; print('trained rows still wrong, of 200:', 200-right(model, pick(train, 200, 165), found)[0], found[:1], flush=True); break
     if form and not (mode == 'toolVSS' and layers): continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
-    params = {**info['simulation'], **({'shown': shown} if shown else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
-              'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
+    folder_names = [str(p.relative_to(runs)) if p.is_relative_to(runs) else str(p) for p in folders]
+    params = {**info['simulation'], **({'shown': shown} if shown else {}), **({'talk': True} if talk else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent) if parent.exists() else None, 'corpus': 'smallTalk' if talk else 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
+              'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=folder_names, passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith(('messages.', *(textvsa.INSIDE if said else ())))}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,
         dict(mode=mode, dataset=menu['dataset'], variant='twice', roles=info['roles'], context=context, simulation=params, **(said.manifest() if said else {} if values else {'argumentContext': 'prefix'}), **({'marks': marks} if marks else {}), **({'wires': json.loads(algebra.table.read_text())} if wires else {}), **({'holes': True} if wires == 'holes' else {}), **({'links': reach} if reach else {}), **({'order': order} if order else {})))
     if said: said.write(dest, model)
     dest.with_suffix('.json').write_text(json.dumps(dict(name=dest.stem, mode=mode, params=params, sha256=f.digest(dest)))+'\n')
     print('written', dest.name, flush=True)
+    if max_steps and n >= max_steps: break
 # Trained rows the policy still gets wrong. They are read by hand: either the policy fails, or the taught steps are wrong.
 if smoke: sys.exit()
 found = []; sample = pick(train, 20000, 165); good = right(model, sample, found)

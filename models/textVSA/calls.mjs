@@ -20,7 +20,7 @@ export function calls({config,math}){
   // A wire keeps its key, and so its code, while nothing new is linked with it.
   const codes=new WeakMap(),codeOf=key=>{let code=codes.get(key);if(!code)codes.set(key,code=unit(mat('point',key)));return code}
   return (state,keys,rep)=>{
-    const call=unit(ff('write',state)),logits=Float32Array.from(tools,tool=>dot(call,tool)/Math.sqrt(dim)),op=peak(logits),chosen=[],scores=[]
+    const call=unit(ff('write',state)),logits=Float32Array.from(tools,(tool,o)=>rep.disabledOps?.has(config.ops[o])?-Infinity:dot(call,tool)/Math.sqrt(dim)),op=peak(logits),chosen=[],scores=[]
     for(const [i,slot] of slots[op].entries()){
       const asked=bind(call,slot),near={};let best=-1,most=-Infinity
       for(let j=0;j<keys.length-1;j++)if(keys[j]&&allowedPointer(config,op,i,rep.types,j)){

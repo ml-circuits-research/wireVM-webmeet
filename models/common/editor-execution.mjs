@@ -52,7 +52,9 @@ export const executions=Object.freeze({
       adjacentValues:true,saidValues:true,
       // Off by default: when true, textVSA takes requests, vm.value candidates and tool chunks from syntacticChunker
       // instead of a syntax reading (wireVMTools/common/chunker-input.mjs).
-      syntacticChunker:false
+      syntacticChunker:false,
+      // Off by default: when true, dialog-reply runs smallTalk after the drawing part (models/textVSA/smalltalk.mjs).
+      smallTalk:false
     }),
     // Both are read before the menu is compiled: the tools appended to the menu (extension-menu.mjs) and the slots
     // that take a row (selection-menu.mjs).

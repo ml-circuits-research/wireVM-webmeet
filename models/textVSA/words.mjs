@@ -38,8 +38,10 @@ export function pieces(word,vocab){
   }
   return out
 }
-export function words({files,math,manifest}){
-  const {width}=math,{pieces:count,width:wide}=manifest.said??{},body=files.get('said'),vocab=new Map(files.get('vocab.json')?.map((piece,i)=>[piece,i]))
+export function words({files,math,manifest,shared}){
+  const {width}=math,{pieces:count,width:wide}=manifest.said??{}
+  const source=files.has('said')?files:shared
+  const body=source?.get('said'),vocab=new Map(source?.get('vocab.json')?.map((piece,i)=>[piece,i]))
   if(wide!==width||vocab.size!==count||body?.byteLength!==count*(4+width))throw Error('Mismatched table of words')
   const scales=new Float32Array(body,0,count),values=new Int8Array(body,4*count,count*width),known=new Map()
   function meaning(text){

@@ -1,0 +1,265 @@
+// measure-talk.mjs: evaluate a fitted smallTalk archive on a held-out labelled JSONL file.
+// Reports act, topic, tone, move, field, fact accuracy, known-fact-asked rate, and writes
+// a blind judge pairs file (message, reply of today, reply of smallTalk) in random order.
+import {existsSync,readFileSync,writeFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
+import {emptyWorld,view as worldView} from '../../../wireVMTools/profiling/facts.mjs'
+import {get} from '../../../wireVMTools/common/wires.mjs'
+import {acknowledgement} from '../../../wireVMTools/misc/acknowledge.mjs'
+import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
+import {openSmallTalk} from '../../../models/textVSA/smalltalk.mjs'
+import {loadCandidate} from '../load.mjs'
+
+const args=process.argv.slice(2)
+const opt=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fallback}
+const root=resolve(import.meta.dirname,'../../..')
+const archivePath=resolve(opt('--archive'))
+const sharedPath=resolve(opt('--shared',resolve(root,'models/textVSA/weights/starts162.zip')))
+const dataPath=resolve(opt('--data'))
+const labelsPath=resolve(opt('--labels',resolve(root,'runs/v42/talk/labels.json')))
+const chunkerPath=resolve(opt('--chunker',resolve(root,'runs/agy-rows/chunker-third-i8.sc.gz')))
+const axesPath=resolve(opt('--axes',resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')))
+const outMetrics=opt('--out-metrics')
+const outPairs=opt('--out-pairs')
+const todayArchive=opt('--today-archive')
+const composerPath=opt('--composer',resolve(root,'wireVMTools/misc/talk.mjs'))
+const seed=Number(opt('--seed','731'))
+
+const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
+const axes=JSON.parse(readFileSync(axesPath,'utf8'))
+const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+const chunker=await loadChunker(readFileSync(chunkerPath),{wasm})
+
+const toBuf=p=>Uint8Array.from(readFileSync(p)).buffer
+const sharedBuf=toBuf(sharedPath)
+const archiveBuf=toBuf(archivePath)
+const wasmBuf=Uint8Array.from(wasm).buffer
+
+// Optional reply composer (wireVMTools/misc/talk.mjs written in another worktree, if present).
+let compose=null,composerName='fallback'
+if(composerPath&&existsSync(composerPath)){
+  const mod=await import(pathToFileURL(resolve(composerPath)).href)
+  compose=mod.compose??mod.composeReply??mod.talkReply??mod.default??null
+  if(typeof compose==='function')composerName=composerPath
+}
+const fallbackCompose=({say})=>{
+  const parts=[`[${say.act}/${say.tone}]`,`(${say.topic})`]
+  if(say.move==='ask'&&say.field)parts.push(`ask:${say.field}`)
+  else if(say.move!=='none')parts.push(say.move)
+  return {text:parts.join(' ')}
+}
+const runCompose=compose??fallbackCompose
+
+const st=await openSmallTalk({
+  item:{name:'smallTalk',mode:'textVSA',variant:'twice'},
+  load:async name=>{
+    if(name==='kernels.wasm')return wasmBuf
+    if(name==='smallTalk.zip')return archiveBuf
+    if(name===sharedPath.split('/').at(-1))return sharedBuf
+    throw Error('Unexpected asset '+name)
+  },
+  labels,axes,chunker,compose:runCompose
+})
+
+// Optional full today-model reply runner (if --today-archive is given); otherwise uses today's acknowledgement().
+let todayRunner=null
+if(todayArchive){
+  todayRunner=await loadCandidate('textVSA',resolve(todayArchive),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
+}
+
+const lower=s=>String(s??'').trim().toLowerCase()
+const pct=(n,d)=>d?Number((100*n/d).toFixed(2)):0
+
+// Seeded PRNG (mulberry32) for deterministic blind pair shuffling.
+function rng(s){
+  let a=s>>>0
+  return ()=>{a=(a+0x6d2b79f5)>>>0;let t=Math.imul(a^(a>>>15),1|a);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296}
+}
+const rand=rng(seed)
+
+function normalizeConv(row){
+  if(Array.isArray(row.turns))return {id:String(row.id),turns:row.turns}
+  const convertMsg=m=>{
+    const segs=Array.isArray(m.segments)?m.segments:[]
+    const say=m.say??m.text??segs.map(s=>s.text).join('')
+    const facts=Array.isArray(m.facts)?m.facts:segs.flatMap(s=>(s.facts??[]).map(f=>Array.isArray(f)?f:[f.field,f.value]))
+    const traits=Array.isArray(m.traits)?m.traits:segs.flatMap(s=>(s.traits??[]).map(t=>Array.isArray(t)?t:[t.axis,t.score]))
+    const sketch=m.sketch!==undefined?m.sketch:(segs.find(s=>s.sketch)?.sketch??null)
+    return {say,facts,traits,sketch,drawn:m.drawn??m.did??'nothing',act:m.act,topic:m.topic,tone:m.tone,move:m.move,field:m.field??null,known:m.known,talk:m.talk,before:m.before}
+  }
+  if(Array.isArray(row.messages))return {id:String(row.id??row.card),turns:row.messages.map(convertMsg)}
+  return {id:String(row.id??''),turns:[convertMsg(row)]}
+}
+
+const lines=readFileSync(dataPath,'utf8').split('\n').filter(Boolean).map(JSON.parse)
+const c={
+  turns:0,dialogSay:0,
+  act:0,topic:0,tone:0,move:0,
+  fieldRight:0,goldAsk:0,fieldOnBothAsk:0,bothAsk:0,
+  predAsk:0,knownFactAsked:0,
+  factTurnExact:0,factGoldMatched:0,factGoldTotal:0,factPredTotal:0,
+  turnsWithGoldFact:0,factTurnExactNonEmpty:0,
+  traitGoldMatched:0,traitGoldTotal:0,traitPredTotal:0,
+  sketchExact:0,sketchWhenDrawn:0
+}
+const pairs=[]
+
+for(const raw of lines){
+  const conv=normalizeConv(raw)
+  let session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
+  let todayStory={}
+  let todayState=todayRunner?start(initial([])):null
+  for(const [ti,turn] of conv.turns.entries()){
+    const id=conv.turns.length>1?`${conv.id}-${ti}`:conv.id
+    if(turn.known){
+      const j=[...session.world.journal]
+      for(const [f,v] of Object.entries(turn.known)){
+        if(v!=null&&String(v).trim())j.push({subject:'user',category:'person',field:f,value:String(v),turn:0,speaker:'user',positive:true})
+      }
+      session={...session,world:{...session.world,journal:j}}
+    }
+    if(turn.talk!==undefined)session={...session,talk:{...session.talk,sinceDraw:Number(turn.talk)|0}}
+    const sayText=String(turn.say??'').trim()
+    if(!sayText)continue
+    const drawn=turn.drawn??'nothing'
+    c.turns++
+
+    const knownBefore=new Set(
+      [...worldView(session.world).facts.values()].filter(f=>f.subject==='user'&&f.positive).map(f=>f.field)
+    )
+    const goldFacts=(turn.facts??[]).map(p=>Array.isArray(p)?[p[0],lower(p[1])]:[p.field,lower(p.value)])
+    const knownWithCurrent=new Set([...knownBefore,...goldFacts.map(([f])=>f)])
+
+    const pred=st.predict(session,sayText,drawn)
+    const wireText=new Map(pred.wires.filter(w=>w.type==='vm.value').map(w=>[w.id,get(w,'text')]))
+
+    // dialog-say metrics
+    const sayCall=pred.calls.find(x=>x.type==='tool.dialog-say')
+    let sayObj=null
+    if(sayCall){
+      c.dialogSay++
+      sayObj={
+        act:sayCall.args.act.slice(4),
+        topic:sayCall.args.topic.slice(6),
+        tone:sayCall.args.tone.slice(5),
+        move:sayCall.args.move.slice(5),
+        field:sayCall.args.move==='move.ask'&&sayCall.args.field?sayCall.args.field.slice(6):null
+      }
+      if(sayObj.act===turn.act)c.act++
+      if(sayObj.topic===turn.topic)c.topic++
+      if(sayObj.tone===turn.tone)c.tone++
+      if(sayObj.move===turn.move)c.move++
+      if(sayObj.move==='ask'){
+        c.predAsk++
+        if(sayObj.field&&knownWithCurrent.has(sayObj.field))c.knownFactAsked++
+      }
+    }
+    if(turn.move==='ask'){
+      c.goldAsk++
+      if(sayObj?.move==='ask'){
+        c.bothAsk++
+        if(sayObj.field===turn.field){c.fieldRight++;c.fieldOnBothAsk++}
+      }
+    }
+
+    // fact metrics
+    const predFacts=pred.calls.filter(x=>x.type==='tool.frame-set').map(x=>[x.args.field.slice(6),lower(wireText.get(x.args.value)??'')])
+    const keyOf=([f,v])=>f+'='+v
+    const goldSet=new Set(goldFacts.map(keyOf)),predSet=new Set(predFacts.map(keyOf))
+    const exactFacts=goldSet.size===predSet.size&&[...goldSet].every(k=>predSet.has(k))
+    if(exactFacts)c.factTurnExact++
+    if(goldSet.size){c.turnsWithGoldFact++;if(exactFacts)c.factTurnExactNonEmpty++}
+    c.factGoldTotal+=goldSet.size;c.factPredTotal+=predSet.size
+    for(const k of goldSet)if(predSet.has(k))c.factGoldMatched++
+
+    // trait metrics
+    const goldTraits=new Set((turn.traits??[]).map(p=>Array.isArray(p)?`${p[0]}=${p[1]}`:`${p.axis}=${p.score}`))
+    const predTraits=new Set(pred.calls.filter(x=>x.type==='tool.profile-infer').map(x=>`${x.args.axis.slice(5)}=${x.args.score.slice(6)}`))
+    c.traitGoldTotal+=goldTraits.size;c.traitPredTotal+=predTraits.size
+    for(const k of goldTraits)if(predTraits.has(k))c.traitGoldMatched++
+
+    // sketch metrics
+    const sketchCall=pred.calls.find(x=>x.type==='tool.draw-sketch')
+    const predSketch=sketchCall?lower(wireText.get(sketchCall.args.subject)??''):null
+    if(sketchCall&&drawn!=='nothing')c.sketchWhenDrawn++
+    if((turn.sketch?lower(turn.sketch):null)===predSketch)c.sketchExact++
+
+    // Reply of smallTalk vs reply of today for blind judge
+    const stReply=sayObj?((await runCompose({session,say:sayObj,drawn,labels:st.config.labels,facts:worldView(session.world).facts}))?.text??''):''
+    let todayReply=''
+    if(todayRunner){
+      const r=await todayRunner.model.run(todayRunner.runtime,todayState,pred.reading)
+      if(!r.error&&!r.cancelled)todayState=r.session
+      todayReply=r.presentation?.text??r.response??r.error??''
+    }else{
+      const ack=acknowledgement(todayStory,pred.reading)
+      todayStory=ack.story
+      todayReply=ack.wording
+    }
+    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:sayObj})
+
+    // Advance conversation session using gold turn facts/state for consistent per-turn evaluation
+    const nextJournal=[...session.world.journal]
+    for(const pair of (turn.facts??[])){
+      const [f,v]=Array.isArray(pair)?pair:[pair.field,pair.value]
+      if(f&&v)nextJournal.push({subject:'user',category:'person',field:f,value:String(v),turn:session.index,speaker:'user',positive:true})
+    }
+    const sinceDraw=drawn==='changed'?0:(session.talk.sinceDraw+1)
+    session={
+      index:session.index+2,
+      world:{...session.world,journal:nextJournal},
+      talk:{topic:turn.topic,lastAct:turn.act,lastMove:turn.move,lastField:turn.move==='ask'?turn.field:null,lastQuestion:turn.move==='ask'?turn.field:null,sinceDraw}
+    }
+  }
+}
+
+const summary={
+  archive:archivePath,shared:sharedPath,data:dataPath,composer:composerName,
+  todayMode:todayArchive?'textVSA':'acknowledgement',
+  turns:c.turns,
+  dialogSay:[c.dialogSay,c.turns,pct(c.dialogSay,c.turns)],
+  act:[c.act,c.turns,pct(c.act,c.turns)],
+  topic:[c.topic,c.turns,pct(c.topic,c.turns)],
+  tone:[c.tone,c.turns,pct(c.tone,c.turns)],
+  move:[c.move,c.turns,pct(c.move,c.turns)],
+  field:[c.fieldRight,c.goldAsk,pct(c.fieldRight,c.goldAsk)],
+  fieldWhenBothAsk:[c.fieldOnBothAsk,c.bothAsk,pct(c.fieldOnBothAsk,c.bothAsk)],
+  fact:{
+    turnExact:[c.factTurnExact,c.turns,pct(c.factTurnExact,c.turns)],
+    turnExactOnFactTurns:[c.factTurnExactNonEmpty,c.turnsWithGoldFact,pct(c.factTurnExactNonEmpty,c.turnsWithGoldFact)],
+    recall:[c.factGoldMatched,c.factGoldTotal,pct(c.factGoldMatched,c.factGoldTotal)],
+    precision:[c.factGoldMatched,c.factPredTotal,pct(c.factGoldMatched,c.factPredTotal)]
+  },
+  knownFactAsked:{
+    ofPredictedAsk:[c.knownFactAsked,c.predAsk,pct(c.knownFactAsked,c.predAsk)],
+    ofAllTurns:[c.knownFactAsked,c.turns,pct(c.knownFactAsked,c.turns)]
+  },
+  trait:{
+    recall:[c.traitGoldMatched,c.traitGoldTotal,pct(c.traitGoldMatched,c.traitGoldTotal)],
+    precision:[c.traitGoldMatched,c.traitPredTotal,pct(c.traitGoldMatched,c.traitPredTotal)]
+  },
+  sketch:{exact:[c.sketchExact,c.turns,pct(c.sketchExact,c.turns)],whenDrawn:c.sketchWhenDrawn}
+}
+
+if(outMetrics)writeFileSync(resolve(outMetrics),JSON.stringify(summary,null,2)+'\n')
+if(outPairs){
+  // Fisher-Yates shuffle + per-item coin flip for blind judging
+  const shuffled=pairs.slice()
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(rand()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]
+  }
+  const blindLines=[],keyLines=[]
+  for(const item of shuffled){
+    const flip=rand()<0.5
+    blindLines.push(JSON.stringify({id:item.id,message:item.message,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
+    keyLines.push(JSON.stringify({id:item.id,a:flip?'smallTalk':'today',b:flip?'today':'smallTalk',say:item.say}))
+  }
+  const outP=resolve(outPairs)
+  writeFileSync(outP,blindLines.join('\n')+'\n')
+  writeFileSync(outP.replace(/\.jsonl$/,'')+'.key.jsonl',keyLines.join('\n')+'\n')
+}
+console.log(JSON.stringify(summary,null,2))
+await todayRunner?.model?.close?.()
+await todayRunner?.runtime?.lib?.close?.()
