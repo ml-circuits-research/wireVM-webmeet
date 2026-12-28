@@ -9,7 +9,8 @@ import {emptyWorld,view as worldView} from '../../../wireVMTools/profiling/facts
 import {get} from '../../../wireVMTools/common/wires.mjs'
 import {acknowledgement} from '../../../wireVMTools/misc/acknowledge.mjs'
 import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
-import {openSmallTalk} from '../../../models/textVSA/smalltalk.mjs'
+import {installCircuits} from '../../../models/common/circuit-policy.mjs'
+import {openSmallTalk,applyThresholds,directTalkActs,defaultThresholds} from '../../../models/textVSA/smalltalk.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {loadCandidate} from '../load.mjs'
 
@@ -31,6 +32,11 @@ const seed=Number(opt('--seed','731'))
 const gold=args.includes('--gold')
 // --rollout: advance conversation state from smallTalk's own predicted facts/state instead of gold labels.
 const rollout=args.includes('--rollout')
+// --gated: emit the reply smallTalk would actually show on the page (falling back to today's reply when unsure or generic without {about}).
+const gated=args.includes('--gated')
+const sure=Number(opt('--sure',String(defaultThresholds.sure)))
+const sureTopic=Number(opt('--sure-topic',String(defaultThresholds.sureTopic)))
+const sureAbout=Number(opt('--sure-about',String(defaultThresholds.sureAbout)))
 
 const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
 const axes=JSON.parse(readFileSync(axesPath,'utf8'))
@@ -74,9 +80,11 @@ const st=await openSmallTalk({
 })
 
 // Optional full today-model reply runner (if --today-archive is given); otherwise uses today's acknowledgement().
+// Runs with the exact page configuration (installCircuits, syntacticChunker, courtesy).
 let todayRunner=null
 if(todayArchive){
   todayRunner=await loadCandidate('textVSA',resolve(todayArchive),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
+  installCircuits(todayRunner.model)
 }
 
 const lower=s=>String(s??'').trim().toLowerCase()
@@ -118,11 +126,13 @@ const c={
 }
 const pairs=[]
 
+let ackDiffFromReal=0
 for(const raw of lines){
   const conv=normalizeConv(raw)
   let session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
   let todayStory={}
   let todayState=todayRunner?start(initial([])):null
+  let prevMessage='',prevToday='',prevSmallTalk=''
   for(const [ti,turn] of conv.turns.entries()){
     const id=conv.turns.length>1?`${conv.id}-${ti}`:conv.id
     if(turn.known){
@@ -215,20 +225,40 @@ for(const raw of lines){
     if((turn.sketch?lower(turn.sketch):null)===predSketch)c.sketchExact++
 
     // Reply of smallTalk vs reply of today for blind judge
-    const said=gold?{act:turn.act,topic:turn.topic,tone:turn.tone,move:turn.move,field:turn.field??null,kind:turn.kind??'none',about:turn.about??null}:sayObj
-    const composedRes=said?await runCompose({session,say:said,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
-    const stReply=composedRes?.text??composedRes?.reply??''
+    let said=gold?{act:turn.act,topic:turn.topic,tone:turn.tone,move:turn.move,field:turn.field??null,kind:turn.kind??'none',about:turn.about??null}:sayObj
     let todayReply=''
+    const ack=acknowledgement(todayStory,pred.reading)
+    todayStory=ack.story
     if(todayRunner){
       const r=await todayRunner.model.run(todayRunner.runtime,todayState,pred.reading)
       if(!r.error&&!r.cancelled)todayState=r.session
       todayReply=r.presentation?.text??r.response??r.error??''
+      if(todayReply.trim()!==ack.wording.trim())ackDiffFromReal++
     }else{
-      const ack=acknowledgement(todayStory,pred.reading)
-      todayStory=ack.story
       todayReply=ack.wording
     }
-    pairs.push({id,message:sayText,today:todayReply,smallTalk:stReply,say:said,ahead:margins})
+    let composedRes=null,stReply=todayReply
+    if(gated&&!gold){
+      const checked=applyThresholds(sayObj,margins,{sure,sureTopic,sureAbout})
+      if(checked.sure){
+        composedRes=await runCompose({session,say:checked.say,drawn,labels:st.config.labels,facts:worldView(session.world).facts})
+        const cand=composedRes?.text??composedRes?.reply??''
+        const isDirect=directTalkActs.has(checked.say.act)||st.config.labels.sensitive.has(checked.say.topic)
+        if(cand&&(drawn!=='nothing'||isDirect||composedRes?.parts?.template)){
+          stReply=cand
+          said=checked.say
+        }
+      }
+    }else{
+      composedRes=said?await runCompose({session,say:said,drawn,labels:st.config.labels,facts:worldView(session.world).facts}):null
+      stReply=composedRes?.text??composedRes?.reply??''
+    }
+    const knownObj=Object.fromEntries([...worldView(session.world).facts.values()].filter(f=>f.subject==='user'&&f.positive).map(f=>[f.field,f.value]))
+    pairs.push({
+      id,message:sayText,today:todayReply,smallTalk:stReply,say:said,ahead:margins,
+      context:{prevMessage,prevToday,prevSmallTalk,drawn,known:knownObj}
+    })
+    prevMessage=sayText;prevToday=todayReply;prevSmallTalk=stReply
 
     // Advance conversation session: either from smallTalk's own predicted calls (--rollout) or gold labels.
     const nextJournal=[...session.world.journal]
@@ -275,7 +305,9 @@ for(const raw of lines){
 const summary={
   archive:archivePath,shared:sharedPath,data:dataPath,composer:composerName,
   mode:rollout?'rollout':'gold-state',
+  gated,
   todayMode:todayArchive?'textVSA':'acknowledgement',
+  ...(todayArchive?{ackDiffFromReal}:{}),
   turns:c.turns,
   dialogSay:[c.dialogSay,c.turns,pct(c.dialogSay,c.turns)],
   act:[c.act,c.turns,pct(c.act,c.turns)],
@@ -314,7 +346,7 @@ if(outPairs){
   const blindLines=[],keyLines=[]
   for(const item of shuffled){
     const flip=rand()<0.5
-    blindLines.push(JSON.stringify({id:item.id,message:item.message,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
+    blindLines.push(JSON.stringify({id:item.id,message:item.message,context:item.context,a:flip?item.smallTalk:item.today,b:flip?item.today:item.smallTalk}))
     keyLines.push(JSON.stringify({id:item.id,a:flip?'smallTalk':'today',b:flip?'today':'smallTalk',say:item.say,ahead:item.ahead}))
   }
   const outP=resolve(outPairs)

@@ -22,7 +22,7 @@ const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&defaults.ig
 // named first, or the only one that runs between any two of the three.
 function arrowByEnds(c,scene,parts,hits,labels){
   const kinds=defaults.kind
-  const head=hits.find(p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)))
+  const head=hits.find(p=>!p.literal&&!p.symbol&&isEdge(kinds,p))
   if(!head)return
   // What hangs by a marker from its nominal, or from the verb that has it as an argument.
   const arrow=head.chunk,from=[arrow,arrow.role&&arrow.verb]

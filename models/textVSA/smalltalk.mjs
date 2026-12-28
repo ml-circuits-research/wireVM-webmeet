@@ -8,6 +8,7 @@ import {emptyWorld,view as worldView} from '../../wireVMTools/profiling/facts.mj
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
+import {hash} from '../../wireVMTools/misc/acknowledge.mjs'
 import {encodeCircuit} from '../common/encoder.mjs'
 import {chunkReading} from '../common/chunker-reading.mjs'
 import {createStrategy} from './inference.mjs'
@@ -17,6 +18,7 @@ export const defaultThresholds=Object.freeze({sure:.112,sureTopic:.1,sureAbout:.
 export const defaultBesideSure=0.18
 export const defaultProfileSure=0.25
 export const socialBesideActs=new Set(['thanks','praise','greeting','farewell','apology','sympathy','good-news','encouragement'])
+export const directTalkActs=new Set(['greeting','farewell','thanks','praise','apology','complaint','about-assistant','no-answer'])
 export const drawnValues=Object.freeze(['nothing','changed','answered','refused'])
 export const defaultKinds=Object.freeze(['person','animal','place','thing','food','activity','event','work','subject','time','body','none'])
 const chunkerConfig=Object.freeze({
@@ -461,12 +463,15 @@ function factsWithPending(world,calls,wires){
 }
 
 // Build a dialogue module ({name:'smallTalk', start, reply}) from a prediction runner.
-export function smallTalkModule({config,predictReading,compose=composeReply,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure}){
-  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure}
+export function smallTalkModule({config,predictReading,compose=composeReply,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0}){
+  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
+  let convCounter=0
   const runCompose=async(ctx,say,drawn,calls,wires)=>{
+    const initSeed=ctx.talk?.seed!==undefined?ctx.talk.seed:
+      (hash(((ctx.reading??[]).flatMap(rows=>(rows.sourceOrder??[]).map(o=>o.value)).join(' '))+'#'+(++convCounter))+(Number(seedOffset)||0))%1000003
     const composed=typeof compose==='function'?await compose({
       session:{world:ctx.world,talk:ctx.talk,index:ctx.index},
-      say,drawn,labels:config.labels,facts:factsWithPending(ctx.world,calls,wires)
+      say,drawn,labels:config.labels,facts:factsWithPending(ctx.world,calls,wires),seed:initSeed
     }):null
     const reply=typeof composed==='string'?composed:(composed?.text??composed?.reply??'')
     return {reply,composed:typeof composed==='object'?composed:null}
@@ -524,6 +529,9 @@ export function smallTalkModule({config,predictReading,compose=composeReply,sure
     if(!wording){
       return {action:'pass'}
     }
+    if(requireAbout&&ctx.nothing&&!directTalkActs.has(thresholded.say.act)&&!config.labels.sensitive.has(thresholded.say.topic)&&!composed?.parts?.template&&!extraCalls.length){
+      return {action:'pass',doubt:{generic:thresholded.say.act,...(thresholded.doubt??{})}}
+    }
     const talk=nextTalkState(ctx.talk,thresholded.say,drawn,composed,ctx.index)
     return {
       action:'reply',
@@ -544,7 +552,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,sure
 // `sureAbout`: how far the chosen about span must stand ahead of the next best to use an {about} template (otherwise general reply).
 export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,reusePrefix=false,trace,
   sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureAbout=defaultThresholds.sureAbout,
-  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure}={}){
+  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0}={}){
   const config=await talkMenu(labels,axes)
   const talkItem=item??{name:'smallTalk',mode:'textVSA',variant:'twice',dataset:config.dataset}
   let seen=null
@@ -598,8 +606,8 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
   function predictReading(session,reading,drawn='nothing'){
     return decodeEncoded(encodeTalkReading(config,session,reading,drawn))
   }
-  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure}
-  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure})
+  const thresholds={sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
+  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset})
   async function talk(session,message,drawn='nothing'){
     if(!runtime?.host?.smallTalk){
       return {enabled:false,session,calls:[],receipts:[],observations:[],say:null,reply:'',response:'',changed:false,origin:'smallTalk'}

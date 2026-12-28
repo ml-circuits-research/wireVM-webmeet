@@ -14,7 +14,37 @@ import register from '../register-book.mjs'
 import {objectMentions,requestScope} from './scope.mjs'
 
 const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
-export const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)
+// Conservative 1-edit Damerau-Levenshtein check for misspelled long edge nouns ("arraw", "arow", "conection").
+// Requires matching first letter so words like "narrow", "marrow", or "barrow" never match "arrow".
+function oneEdit(a,b){
+  if(Math.abs(a.length-b.length)>1)return false
+  if(a.length===b.length){
+    let diff=0
+    for(let i=0;i<a.length;i++){
+      if(a[i]===b[i])continue
+      if(i+1<a.length&&a[i]===b[i+1]&&a[i+1]===b[i]){diff++;i++}
+      else diff++
+      if(diff>1)return false
+    }
+    return diff===1
+  }
+  const [s,l]=a.length<b.length?[a,b]:[b,a]
+  let i=0,j=0,skip=0
+  while(i<s.length&&j<l.length){
+    if(s[i]===l[j]){i++;j++;continue}
+    if(++skip>1)return false
+    j++
+  }
+  return true
+}
+function nearEdge(kinds,key){
+  if(typeof key!=='string'||key.length<4||kinds[key]||classesOf(key).length||numberOf(key))return false
+  for(const k of Object.keys(kinds))if(kinds[k]==='edge'&&k.length>=5&&key[0]===k[0]&&oneEdit(key,k))return true
+  for(const k of book.nodeWord)if(!book.nodeNoun.includes(k)&&k.length>=5&&key[0]===k[0]&&oneEdit(key,k))return true
+  return false
+}
+export const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)||
+  !p.literal&&!p.symbol&&nearEdge(kinds,p.key)
 
 const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
 // A word that carries meaning of its own: no word of grammar, no number, none of the small words of a description.

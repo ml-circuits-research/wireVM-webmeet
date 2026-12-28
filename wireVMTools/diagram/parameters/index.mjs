@@ -13,6 +13,7 @@ import lookup from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
 import {asksRemoval} from './removal.mjs'
+import {shortId} from './references.mjs'
 import {formAmong} from '../../common/words/index.mjs'
 export {requestScope}
 
@@ -110,6 +111,20 @@ export function parameters(c,scene,op,a,context,ofRow){
       throw Object.assign(Error('An arrow from “'+label(settled.from)+'” to “'+label(settled.to)+'” is already on the drawing.'),
         {resolution:{rule:'arrow',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'the drawing already has this arrow',
           segment:null,consumed:[],used:[],skipped:[]}})
+    // If an opposite arrow already exists and the request asks to reverse/change direction without adding a new arrow, refuse adding a duplicate opposite arrow.
+    const opp=scene.objects.find(o=>o.kind==='edge'&&o.start===settled.to&&o.end===settled.from)
+    if(opp){
+      const all=(context.completeReading?requestScope(context.completeReading).parts:context.parts).filter(p=>!p.literal&&!p.symbol)
+      const hasDir=all.some(p=>book.directionNoun.includes(p.key))
+      const hasRev=all.some(p=>formAmong(p.key,book.reverseVerb)&&(p.key!=='turn'&&p.key!=='turned'&&p.key!=='turning'||hasDir))||
+        (hasDir&&all.some(p=>formAmong(p.key,book.touchWord)))
+      const hasAdd=all.some(p=>formAmong(p.key,book.createArrowVerb))
+      if(hasRev&&!hasAdd)
+        throw Object.assign(Error('That asks to reverse the arrow from “'+label(opp.start)+'” to “'+label(opp.end)+'”, not add a second arrow.'+
+          (shortId(opp)?' Say “reverse '+shortId(opp)+'” to change its direction.':'')),
+          {resolution:{rule:'arrow',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'the request reverses an existing arrow',
+            segment:null,consumed:[],used:[],skipped:[]}})
+    }
   }
   return settled
 }

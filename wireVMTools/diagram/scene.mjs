@@ -332,11 +332,14 @@ function apply(config,scene,op,a){
   }
   if(['redirect','reverse','reconnect'].includes(op)){
     const edge=find(a.edge,'edge')
+    const nextStart=op==='reverse'?edge.end:op==='redirect'?edge.start:node(a.start).id
+    const nextEnd=op==='reverse'?edge.start:op==='redirect'?node(a.to).id:edge.end
+    require(nextStart!==nextEnd,'Self link')
+    if(config.reuseArrows&&objects.some(o=>o.kind==='edge'&&o.id!==edge.id&&o.start===nextStart&&o.end===nextEnd))
+      throw Error('An arrow from “'+node(nextStart).label+'” to “'+node(nextEnd).label+'” is already on the drawing.')
     if(op==='reverse')return change(edge,{start:edge.end,end:edge.start,tail:edge.tip,tip:edge.tail,
       route:edge.route?.split(' ').reverse().join(' ')})
-    const start=op==='redirect'?edge.start:node(a.start).id,end=op==='redirect'?node(a.to).id:edge.end
-    require(start!==end,'Self link')
-    return change(edge,{start,end})
+    return change(edge,{start:nextStart,end:nextEnd})
   }
   if(op==='layout'||op==='group'){
     const seq=a.members.map(node)

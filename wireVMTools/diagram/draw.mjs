@@ -120,9 +120,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     pending=[a.problem,a.anchor||'',nodes]
     put(question(id(),pending))
     // Nothing to choose from: say what was not done and leave no question open.
+    const edges=matches.filter(k=>item(k).kind==='edge')
     if(a.problem==='target'&&matches.missed){
       pending=null
       answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+    }else if(c.fullReplies&&a.problem==='which'&&!nodes.length&&edges.length>1){
+      const choices=edges.map(k=>(shortId(item(k))?shortId(item(k))+' (':'')+item(item(k).start).label+' → '+item(item(k).end).label+(shortId(item(k))?')':''))
+      answer('Which arrow, '+choices.join(' or ')+'?','question')
     }else{
       const custom=(a.problem==='which'&&nodes.length>1)||(a.anchor&&nodes.length>1)
       answer(custom?'Which one, '+nodes.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')

@@ -846,6 +846,26 @@ export default {
     "single",
     "simple"
   ],
+  "reverseVerb": [
+    "reverse",
+    "flip",
+    "invert",
+    "switch",
+    "turn"
+  ],
+  "directionNoun": [
+    "direction",
+    "way",
+    "orientation"
+  ],
+  "createArrowVerb": [
+    "add",
+    "create",
+    "draw",
+    "connect",
+    "link",
+    "make"
+  ],
   "layoutWord": {
     "row": "row",
     "line": "row",

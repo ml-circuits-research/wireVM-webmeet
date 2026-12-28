@@ -10,6 +10,7 @@ import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 import reference from '../reference-book.mjs'
 import {shortId} from './references.mjs'
+import {isEdge} from './described.mjs'
 import {note,requestScope,targetScope} from './scope.mjs'
 
 export function statedDeletion(c,scene,a,context){
@@ -19,7 +20,8 @@ export function statedDeletion(c,scene,a,context){
   const scope=targetScope({...context,parts:all},scene,a.target,[])
   if(!scope.subject.length)return
   const kinds=lookup.kind
-  const arrow=p=>!p.literal&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
+  const arrow=p=>!p.literal&&isEdge(kinds,p)
+  const isEndMarker=m=>{const k=String(m??'').trim().toLowerCase();return k==='between'||Object.hasOwn(book.endRole,k)}
   const nominal=p=>!p.symbol&&p.kind==='nominal'
   const verb=p=>!p.symbol&&p.kind==='verb'
   // removes: the nodes at the ends of an arrow that the request removes. Kept for the calls that follow in this
@@ -53,12 +55,22 @@ export function statedDeletion(c,scene,a,context){
     // It is an arrow, and the node is one of its ends: named after it through "from", "to" or "between".
     const object=line.find(p=>nominal(p)&&(!before||p.index>before.index))
     const head=object&&line.find(p=>p.chunk===object.chunk&&p.index<first.index&&arrow(p))
-    const tips=head&&ends([head.chunk,...before?[before.chunk]:[]])
-    if(head&&tips.has(first.chunk)){
+    // Even if the object of a removal verb is unknown/unrecognized ("remove the xyzzy between Leo and Fog"),
+    // a node attached as an endpoint of that non-node object must not be deleted as if it were the direct target.
+    const nonNodeObject=Boolean(object&&object.index<first.index&&object.chunk!==first.chunk&&
+      !scope.mentions.some(m=>m.span.some(p=>p.chunk===object.chunk))&&
+      !line.some(p=>!p.symbol&&!p.literal&&p.chunk===object.chunk&&
+        (kinds[p.key]==='node'||book.nodeNoun.includes(p.key)||book.universal.includes(p.key)||Object.hasOwn(c.book.shape,p.key))))
+    const anchor=head??(before&&nonNodeObject&&isEndMarker(first.chunk.marker)?object:undefined)
+    const tips=anchor&&ends([anchor.chunk,...before?[before.chunk]:[]])
+    if(anchor&&tips.has(first.chunk)){
       // The arrow itself can go: the reply names it by the short id that the page shows.
-      const at=nodesAt(tips),between=scene.objects.filter(o=>o.kind==='edge'&&at.includes(o.start)&&at.includes(o.end))
-      const how=between.length===1&&shortId(between[0])?' Say “delete '+shortId(between[0])+'” to remove the arrow.':''
-      refuse([head],'the request removes an arrow','That asks to remove an arrow, not “'+item.label+'”, which stays.'+how,at)
+      const at=nodesAt(tips),between=scene.objects.filter(o=>o.kind==='edge'&&
+        (at.length>=2?at.includes(o.start)&&at.includes(o.end):at.includes(o.start)||at.includes(o.end)))
+      const labelOf=id=>scene.objects.find(o=>o.id===id)?.label
+      const how=between.length===1&&shortId(between[0])?' Say “delete '+shortId(between[0])+'” to remove the arrow.':
+        between.length>1&&between.every(shortId)?' Say '+between.map(e=>'“delete '+shortId(e)+'” ('+labelOf(e.start)+' → '+labelOf(e.end)+')').join(' or ')+' to remove the arrow.':''
+      refuse([anchor],'the request removes an arrow','That asks to remove an arrow, not “'+item.label+'”, which stays.'+how,at)
     }
     // A clause that says the node stays, and is not denied.
     for(const p of line){

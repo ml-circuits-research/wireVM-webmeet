@@ -296,9 +296,11 @@ test('smallTalk at reply: replaces courtesy when nothing done, social beside rea
   const {runtime,close}=await openTestRuntime()
   try{
     const config=await talkMenu(sampleLabels,sampleAxes)
-    const makeSt=(margins,{act='sympathy',extra=[]}={})=>smallTalkModule({
+    const makeSt=(margins,{act='sympathy',extra=[],requireAbout=false,seedOffset=0}={})=>smallTalkModule({
       config,
       compose:composeReply,
+      requireAbout,
+      seedOffset,
       predictReading(session,reading){
         const inp=talkInputFromReading(reading,session.index)
         return {
@@ -328,6 +330,22 @@ test('smallTalk at reply: replaces courtesy when nothing done, social beside rea
     assert.equal(rDoubt.presentation.text,'Sure, noted.')
     assert.equal(rDoubt.calls.some(c=>c.origin==='smallTalk'),false)
     assert.ok(rDoubt.smallTalk?.doubt)
+
+    // 2a. With default requireAbout=true, non-direct non-sensitive act WITHOUT {about} template passes so today's reply stays
+    const rNoAbout=await mNothing.run({...runtime,dialog:[makeSt({act:0.25,topic:0.2,about:0.02},{requireAbout:true})]},s0,reading)
+    assert.equal(rNoAbout.dialogReplaced,false)
+    assert.equal(rNoAbout.presentation.text,'Sure, noted.')
+    assert.ok(rNoAbout.smallTalk?.doubt?.generic==='sympathy')
+
+    // 2a2. Two separate greeting conversations get different seeds (never stuck at seed=0)
+    const greetReading=makeReading('Hi there')
+    const stVar=makeSt({act:0.25,topic:0.2,about:0.2},{act:'greeting',requireAbout:true})
+    const g1=await mNothing.run({...runtime,dialog:[stVar]},s0,greetReading)
+    const g2=await mNothing.run({...runtime,dialog:[stVar]},s0,greetReading)
+    assert.equal(g1.dialogReplaced,true)
+    assert.equal(g2.dialogReplaced,true)
+    assert.notEqual(g1.smallTalk.say.act,undefined)
+    assert.notEqual(g1.session.talk?.seed,g2.session.talk?.seed)
 
     // 2b. profile-infer is disabled by default even when sure
     const rNoProf=await mNothing.run({...runtime,dialog:[makeSt({act:0.25,topic:0.2,about:0.2},{extra:[{type:'tool.profile-infer',args:{axis:'axis.social',score:'score.4'},margins:{axis:0.4,score:0.4}}]})]},s0,reading)

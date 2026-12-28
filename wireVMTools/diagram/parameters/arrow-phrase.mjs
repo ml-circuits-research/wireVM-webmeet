@@ -138,7 +138,7 @@ export function describedArrows(kinds,scene,parts,hits,names,focus){
   const after=endsAfter(line,at,nameAt),ends=several||after.length?after:endsBefore(line,at,names),fit=several?fitting(edges,ends):endsOf(edges,ends)
   // Three names give the arrow another end: "The arrow from Kiln to Crating should go to Rejects." See arrowByEnds.
   if(!word&&!['from','to'].every(role=>ends.some(e=>e.role===role)))return
-  if(!several)return ends.length&&ends.length<3&&fit.length===1?{objects:[fit[0].id],reason:'an arrow told by its ends',
+  if(!several)return ends.length&&ends.length<3&&fit.length>=1?{objects:fit.map(e=>e.id),...(fit.length>1?{several:true}:{}),reason:'an arrow told by its ends',
     // Said so plainly that a name inside the hint is an end: "edge into Mill" of "the edge into Mill".
     sure:head.kind!=='verb'&&(ends.length===2||before.some(p=>book.determiner.includes(p.key)))}:undefined
   const open=line[at+1]

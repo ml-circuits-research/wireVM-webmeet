@@ -4,13 +4,14 @@ import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 import {field,note,objectMentions,occurrences,question,requestScope,together,unit} from './scope.mjs'
 import {pairDirection} from './direction.mjs'
+import {isEdge} from './described.mjs'
 
 // "Add a second arrow from Import to Balance", "another arrow", "one more arrow": the request asks for an arrow
 // beside one that is already there. A word of repetition stands in the same nominal as the word for an arrow.
 export function anotherArrow(c,context){
   const kinds=lookup.kind
   const all=context.completeReading?requestScope(context.completeReading).parts:context.parts
-  const arrow=p=>!p.literal&&!p.symbol&&(kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key))
+  const arrow=p=>!p.literal&&!p.symbol&&isEdge(kinds,p)
   return all.some(p=>!p.literal&&!p.symbol&&book.againWord.includes(p.key)&&
     all.some(q=>together(p,q)&&arrow(q)))
 }

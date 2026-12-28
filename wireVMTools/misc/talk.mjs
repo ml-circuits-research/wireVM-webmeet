@@ -289,7 +289,7 @@ export function compose(choice={},state={}){
   }
 }
 
-export function composeReply({session,say,drawn='nothing',facts}={}){
+export function composeReply({session,say,drawn='nothing',facts,seed}={}){
   const known={}
   if(facts instanceof Map){
     for(const f of facts.values())if(f?.subject==='user'&&f.positive&&f.value)known[f.field]=f.value
@@ -297,8 +297,9 @@ export function composeReply({session,say,drawn='nothing',facts}={}){
     Object.assign(known,facts)
   }
   const t=session?.talk??{}
+  const resolvedSeed=t.seed??seed??0
   const res=compose(say,{
-    seed:t.seed??0,turn:t.turn??0,talk:t.sinceDraw??0,did:drawn,known,
+    seed:resolvedSeed,turn:t.turn??0,talk:t.sinceDraw??0,did:drawn,known,
     said:t.said??[],lastQuestion:t.lastQuestion??null,questionStreak:t.questionStreak??0,
     lastFactUse:t.lastFactUse??null,lastMove:t.lastMove??null
   })
