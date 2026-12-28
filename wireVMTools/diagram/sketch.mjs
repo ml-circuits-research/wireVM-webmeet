@@ -15,12 +15,12 @@ const has=(list,word)=>list.includes(fold(word))
 export function told(chunks,value){
   const wanted=fold(value),relations=[]
   let named,subjects=0
+  const capital=v=>/^\p{Lu}/u.test(v)
   // The name of a node: the words of the nominal without its determiners. Where the nominal ends in a name,
   // "my neighbour Ines", "her daughter Mila", the node is the name with the capitalised words before it,
   // "Ines", "Old Pell": the same person is then one node however she is introduced.
-  const label=g=>{
-    const all=g.value.split(' '),words=all.filter((v,i)=>i===all.length-1||!has(book.determiner,v))
-    const capital=v=>/^\p{Lu}/u.test(v)
+  const label=value=>{
+    const all=value.split(' '),words=all.filter((v,i)=>i===all.length-1||!has(book.determiner,v))
     let from=0
     if(words.length>1&&capital(words.at(-1))){
       from=words.length-1
@@ -29,6 +29,13 @@ export function told(chunks,value){
     const name=words.slice(from).join(' ')
     return name.charAt(0).toUpperCase()+name.slice(1)
   }
+  // "My helper Sam" may come as two nominals, the name right after the one it names and hanging from it with nothing
+  // between them. The two are one person.
+  const whole=g=>{
+    const name=g.under.find(c=>c.kind==='nominal'&&!c.marker&&!c.negated&&c.role!=='complement'&&c.parts[0]===g.parts.at(-1)+1&&capital(c.value))
+    return name?g.value+' '+name.value:g.value
+  }
+  const called=g=>label(whole(g))
   // The noun of a nominal: its last word, before a number, "Depot 6".
   const number=v=>/^\p{N}/u.test(v),headOf=g=>g.value.split(' ').findLast((v,i)=>!i||!number(v))
   // acted: the nominal is what the subject acts on. "He" as a subject is the one told about before; "it" or
@@ -38,15 +45,17 @@ export function told(chunks,value){
     if(has(book.firstPerson,head))return {speaker:true}
     if(has(book.thirdPerson,head))return acted?undefined:{back:true}
     if(has(book.emptyHead,head)||number(head))return
-    return {label:label(g)}
+    return {label:called(g)}
   }
   // "I" and "we" are the same speaker: a sketch of either reads every clause the speaker tells of himself.
   // The policy may point at the whole nominal, at its head, or at its last words: "my neighbour Ines",
   // "Ines", "neighbour Ines".
+  // Pointed at as "her daughter Mila", she is also the "Mila" of the next sentence.
+  const pointed=String(value??'').trim(),person=pointed.includes(' ')&&capital(pointed.split(' ').at(-1))?fold(label(pointed)):undefined
   const matches=g=>{
     if(has(book.firstPerson,wanted))return has(book.firstPerson,headOf(g))
-    const words=g.key.split(' ')
-    return fold(label(g))===wanted||words.some((_,i)=>words.slice(i).join(' ')===wanted)
+    const words=fold(whole(g)).split(' '),name=fold(called(g))
+    return name===wanted||name===person||g.key===wanted||words.some((_,i)=>words.slice(i).join(' ')===wanted)
   }
   const same=(a,b)=>a.speaker&&b.speaker||a.back&&b.back||a.label&&fold(a.label)===fold(b.label)
   const relate=(from,groups,verb)=>{

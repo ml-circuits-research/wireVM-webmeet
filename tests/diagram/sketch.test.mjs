@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {told as relate,fitting} from '../../wireVMTools/diagram/sketch.mjs'
 import {requestScope} from '../../wireVMTools/diagram/parameters/scope.mjs'
+import {groupsOf} from '../../wireVMTools/common/chunks.mjs'
 
 const w=(id,type,...slots)=>({id,type,slots:slots.map(([k,v])=>[k,String(v).startsWith('→')?'ref':'str',String(v).replace(/^→/,'')])})
 // The wires stand in the order of the text, and so do the words of each.
@@ -108,4 +109,24 @@ test('the layout that fits: a hub, a flow, a ring',()=>{
   assert.deepEqual(fitting(nodes,[e('a','b'),e('b','c'),e('c','a')]),{axis:'ring'})
   assert.equal(fitting(nodes.slice(0,2),[e('a','b')]),undefined)
   assert.equal(fitting(nodes,[]),undefined)
+})
+
+// "Her daughter Mila fears the bees. Mila hid behind the door." as syntacticChunker may read it: the name is a nominal of its own.
+test('a person and the name right after are one, also in the next sentence',()=>{
+  const groups=(...list)=>{
+    let i=0
+    const sourceOrder=[],chunks=list.map(([id,text,rest])=>({id,text,...rest,parts:text.split(' ').map(value=>(sourceOrder.push({value,wires:[]}),i++))}))
+    return groupsOf(Object.assign([],{chunks,sourceOrder}))
+  }
+  const mila=[
+    groups(['k1','Her daughter',{kind:'nominal',verb:'k3',role:'subject'}],['k2','Mila',{kind:'nominal',verb:'k1',role:'subject'}],['k3','fears',{kind:'verb',form:'declarative'}],['k4','the bees',{kind:'nominal',verb:'k3',role:'complement'}]),
+    groups(['k1','Mila',{kind:'nominal',verb:'k2',role:'subject'}],['k2','hid',{kind:'verb',form:'declarative'}],['k3','behind',{kind:'marker'}],['k4','the door',{kind:'nominal',verb:'k2',marker:'behind'}])
+  ]
+  const both=[{from:{label:'Mila'},to:{label:'Bees'},label:'fears'},{from:{label:'Mila'},to:{label:'Door'},label:'hid behind'}]
+  assert.deepEqual(relate(mila,'Her daughter Mila').relations,both)
+  assert.deepEqual(relate(mila,'Mila').relations,both)
+  assert.deepEqual(relate(mila,'Her daughter').relations,both.slice(0,1))
+  // A nominal after another that is no name of it stays apart: "the bees" of "the box the bees".
+  const apart=[groups(['k1','The box',{kind:'nominal',verb:'k3',role:'subject'}],['k2','the lid',{kind:'nominal',verb:'k1'}],['k3','holds',{kind:'verb',form:'declarative'}],['k4','honey',{kind:'nominal',verb:'k3',role:'complement'}])]
+  assert.deepEqual(relate(apart,'The box').relations,[{from:{label:'Box'},to:{label:'Honey'},label:'holds'}])
 })
