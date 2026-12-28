@@ -7,7 +7,7 @@ import {join} from 'node:path'
 import {words,takenOut} from '../../models/textVSA/words.mjs'
 import {wire,str,ref,atom} from '../../wireVMTools/common/wires.mjs'
 import {sentences} from '../../tools/simulation/starts162/translate.mjs'
-import {chunkReading} from '../../wireVMTools/common/chunker-input.mjs'
+import {chunkReading} from '../../models/common/chunker-reading.mjs'
 import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
 import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
 

@@ -13,7 +13,7 @@ import hashlib, importlib.util, json, os, subprocess, sys, time
 import numpy as np, torch
 here = Path(__file__).resolve().parent
 # MODEL=toolVSS fits the other policy of this menu on the same rows, in the same order and the same steps (compare3).
-for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX'):
+for name in ('FORM', 'MARKS', 'WIRES', 'LINKS', 'ORDER', 'START', 'NAMES', 'LAYERS', 'SYNTAX', 'COURTESY', 'CHUNKER'):
     if os.environ.get(name) == 'none': del os.environ[name]   # a job says none where there is nothing to say
 # START=new: from first numbers by lot, as textVSA begins, and not from the starting model or an earlier fit.
 fresh = os.environ.get('START') == 'new'
@@ -209,6 +209,8 @@ form = os.environ.get('FORM', '').split(':') if os.environ.get('FORM') else None
 start_state = f.unpack(Path(os.environ['START']).resolve())[1] if os.environ.get('START') else {}
 layers = len([k for k in start_state if k.endswith('.attn.weight')]) if not form else int(form[1]) if form[0] == 'blocks' else 0
 reading = 'wireVSS' if layers or values or said else mode; context = info['context'] if mode == 'wireVSS' else 'copied' if layers or values or said else 'sum'
+# Rows made by syntacticChunker go into an archive that says so, with the hash of its weights, and no other rows do.
+if said: assert bool(said.no_live_source) == bool(os.environ.get('CHUNKER')), 'Name in CHUNKER the weights that made the rows, or none for rows of the reader'
 model = (calls.written(f.MODELS[reading]) if values else textvsa.written(f.MODELS[reading]) if said else f.MODELS[reading])({**menu, 'context': context}, info['roles'])
 if layers and mode == 'toolVSS': model.blocks = model.blocks[:layers]
 # LAYERS=2, for textVSA from nothing: as many layers of attention as toolVSS has, in place of five.
@@ -348,7 +350,7 @@ for k in range(1, passes+1):
     if form and not (mode == 'toolVSS' and layers): continue
     dest = out.with_name(f'{out.name}-pass{k}.zip')
     # menu: the menu the archive was fitted with, which is wider than the parent's when tools were appended.
-    params = {**info['simulation'], **({'shown': shown} if shown else {}), **({'courtesy': True} if os.environ.get('COURTESY') else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
+    params = {**info['simulation'], **({'shown': shown} if shown else {}), **({'courtesy': True} if os.environ.get('COURTESY') else {}), **({'syntacticChunker': f.digest(Path(os.environ['CHUNKER']).resolve())} if os.environ.get('CHUNKER') else {}), 'menu': menu['dataset'], 'execution': execution, 'source': f.digest(parent), 'corpus': 'mass38-repair112', 'seed': seed, 'lr': rate, **({'names': swap} if swap else {}),
               'steps': n, 'continues': Path(os.environ['START']).name if os.environ.get('START') else None, 'agreement': agreement, 'starts162': dict(trial=dest.stem, folders=[str(p.relative_to(runs)) for p in folders], passes=k, leftOut=left_seen)}
     weights = {key: v.cpu() for key, v in model.state_dict().items() if not key.startswith(('messages.', *(textvsa.INSIDE if said else ())))}; weights['messages.weight'] = model.messages.weight.detach().cpu().clone()
     f.pack_weights(dest, weights,

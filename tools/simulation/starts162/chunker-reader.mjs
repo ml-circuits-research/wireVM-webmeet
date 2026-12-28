@@ -3,7 +3,7 @@
 // {syntax, sourceOrder, chunks} for JSONL rows.
 import {readFileSync} from 'node:fs'
 import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
-import {chunkReading} from '../../../wireVMTools/common/chunker-input.mjs'
+import {chunkReading} from '../../../models/common/chunker-reading.mjs'
 import {serialize} from '../../../wireVMTools/common/wires.mjs'
 
 const weights=process.env.WEBMEET_CHUNKER
