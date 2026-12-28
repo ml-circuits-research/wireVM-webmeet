@@ -1,4 +1,4 @@
-# Status · 28 December 2026, 00:26
+# Status · 28 December 2026, 01:48
 
 Rewritten each time; earlier states are in git. Next steps, the owner's decisions and questions for the review: [PLAN.md](PLAN.md). The other session's answer: [review.md](review.md).
 
@@ -15,9 +15,13 @@ wireVSS, toolVSS and toolLLM learned from 845,157 rows of 26 December and went o
 
 **wireVSS from nothing on the 884,559 rows of textVSA** (four passes, `runs/v41/fits/wirenew`, measured 28 December, 00:22): with the same data textVSA, which needs no syntax, is as good or better almost everywhere (wireVSS new / textVSA, percent): whole drawings 69.0 / 68.9, changes 92.7 / 94.7, rare operations 78.2 / 86.5, ends of arrows not said by name 64.3 / 69.9, impossible requests 75.0 / 90.0, round 17 65.6 / 70.0, messages kept out 88.9 / 92.2, negations 83.1 / 82.0. textVSA had five passes and other names in the last two. The new wireVSS does not replace the published one (whole drawings 72.8).
 
-**syntacticChunker** (soplang-nlu, 19 MB, words to `syntactic-chunk` wires), first fit, 28 December, 00:19: four passes over 1,185,908 messages in under five minutes. Taught calls of 4,714 requests kept out, executed by the same tools: 95.1% of the drawings right with the wires of the reader, 94.2% with those of syntacticChunker (48 lost, 6 won, most of the lost ones a few story sentences). Labels of the second fit are being settled by Codex terra and Gemini Hydrogen, each message by one of them.
+**syntacticChunker** (soplang-nlu, words to `syntactic-chunk` wires), 28 December. Three fits: 94.2%, 94.3% and 94.3% of the drawings of 4,714 taught calls kept out, executed by the same tools; with the reader 95.1%, but the drawings expected were made with the reader and carry its mistakes. The labels that Codex and Hydrogen settled at night added five drawings, so no more are asked for in bulk. The third fit knows that a courtesy or remark that is a whole sentence is an act of its own; it divides 78.5% of 8,625 messages kept out exactly as their writers did, the cutter of the page 61.6% (messages with one request left whole: 87.6% and 94.2%).
 
-**Being fitted:** three small trials of textVSA (two layers; the syntax beside the words; unknown names as holes).
+**textVSA without a syntactic reader** (`WEBMEET_CHUNKER`, off by default; the published weights, which were fitted with the reader; first fit of syntacticChunker, i8, 9.1 MB), reader / syntacticChunker, percent: messages kept out 92.2 / 89.9, changes 94.7 / 92.3, rare operations 86.5 / 82.2, ends of arrows 69.5 / 67.6, round 17 69.8 / 65.6 (destroyed 1 / 4), impossible requests 90.0 / 90.0, negations 82.0 / 83.1. Reading 25 ms instead of 109 ms a message on one thread. Nine losses in ten come from messages divided elsewhere, so textVSA is to be fitted on rows made with syntacticChunker.
+
+**Small trials of textVSA** (four passes, 3,000 messages kept out; with other names): as published 81.4 (80.9); two layers 80.2 (80.1); the syntax beside the words, names not changed 83.5 (79.2); a word seen only as a name is one common hole 81.0 (74.4). The architecture stays.
+
+**Being made:** round 26 (2,400 conversations: courtesies, facts about the visitor, export, examples, reset), the rows of v42 with syntacticChunker, the page for a textVSA without a reader.
 
 ## Measured, in percent, with the tools of the page
 
