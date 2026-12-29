@@ -194,3 +194,107 @@ test('nonfinite infinitival deletion subclause in the same sentence authorizes d
   const out=parameters(runtime.host,scene,'delete',{target:star.id},scope)
   assert.equal(out.target,star.id)
 })
+
+test('Opus #10 §2a: 12+ multi-node deletion wordings delete all listed nodes on the live page while keeping safety guards intact',async()=>{
+  const {loadCandidate}=await import('../../tools/simulation/load.mjs')
+  const {installCircuits}=await import('../../models/common/circuit-policy.mjs')
+  const cand=await loadCandidate('textVSA',resolve(ROOT,'models/textVSA/weights/starts162.zip'),undefined,undefined,{
+    reusePrefix:false,circuits:false,syntacticChunker:true
+  })
+  installCircuits(cand.model)
+  try{
+    const runPage=async(labels,msg)=>{
+      const s=start(initial(labels.map(l=>[l,'grey'])),'')
+      const rd=messageReading(msg,chunker.read(msg))
+      for(const r of rd)r.fromChunker=true
+      const res=await cand.model.run(cand.runtime,s,rd,msg)
+      const left=(res.session?.scene?.objects??[]).filter(o=>o.kind==='node').map(o=>o.label)
+      return {res,left}
+    }
+
+    const multiCases=[
+      [['Pond','Reed','Heron','Bridge'],'Delete Heron and Bridge.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Remove Reed, Heron and Bridge.',['Pond']],
+      [['Mill','Barn','Well','Pond'],'Erase both Mill and Well.',['Barn','Pond']],
+      [['Pond','Reed','Heron','Bridge'],'Take out Heron and Bridge.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Take Heron and Bridge out.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Throw away Heron and Bridge.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Heron and Bridge have to go.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Heron and Bridge need to go.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Drop Heron and Bridge.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Wipe out Heron and Bridge.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Heron and Bridge must go.',['Pond','Reed']],
+      [['Pond','Reed','Heron','Bridge'],'Heron and Bridge should go.',['Pond','Reed']],
+    ]
+    for(const [board,msg,expectedLeft] of multiCases){
+      const {left,res}=await runPage(board,msg)
+      assert.deepEqual(left,expectedLeft,`${msg}: expected ${JSON.stringify(expectedLeft)}, got ${JSON.stringify(left)} (reply=${res.response})`)
+    }
+
+    // Coordinated denial ("We do not need Heron or Bridge.") authorizes both in explainRemoval
+    {
+      const sc=initial([['Pond','grey'],['Heron','grey'],['Bridge','grey']])
+      const {scope}=scopeOf('We do not need Heron or Bridge.')
+      assert.equal(explainRemoval(scope,sc,sc.objects[1]).allowed,true)
+      assert.equal(explainRemoval(scope,sc,sc.objects[2]).allowed,true)
+    }
+
+    // Safety regression checks required by Opus #10 §2a:
+    // 1) "Copy Mill. It came out nicely." must NEVER delete Mill
+    {
+      const {left}=await runPage(['Mill','Barn'],'Copy Mill. It came out nicely.')
+      assert.ok(left.includes('Mill'),'Copy Mill. It came out nicely. must never delete Mill')
+      assert.ok(left.includes('Barn'))
+    }
+    // 2) "Remove Mill but not Barn." deletes Mill and keeps Barn 100% safe
+    {
+      const {left}=await runPage(['Mill','Barn','Well'],'Remove Mill but not Barn.')
+      assert.deepEqual(left,['Barn','Well'])
+    }
+    // 3) Uncoordinated verbless first clause ("Colour Kiln blue; Star is the item to erase.") must NOT leak rightward to Kiln
+    {
+      const sc=initial([['Kiln','grey'],['Star','grey']])
+      const {scope}=scopeOf('Colour Kiln blue; Star is the item to erase.')
+      assert.equal(explainRemoval(scope,sc,sc.objects[0]).allowed,false)
+      assert.equal(explainRemoval(scope,sc,sc.objects[1]).allowed,true)
+    }
+
+    // Opus #10 §2b: "Clear up..." conversational phrases refuse op === 'clear' while genuine board clears still work!
+    for(const refuseMsg of [
+      'Clear up which one is a bird.',
+      'Clear this up for me please.',
+      'Let me be clear about the board.',
+      'Make it clear which node is red.'
+    ]){
+      const sc=initial([['Pond','grey'],['Reed','grey'],['Heron','grey'],['Bridge','grey']])
+      const {scope}=scopeOf(refuseMsg)
+      assert.throws(()=>parameters(runtime.host,sc,'clear',{source:'user'},scope),/does not ask to clear the drawing/,refuseMsg)
+    }
+    {
+      const {left}=await runPage(['Pond','Reed','Heron','Bridge'],'Clear up which one is a bird.')
+      assert.deepEqual(left,['Pond','Reed','Heron','Bridge'])
+      const {left:left2,res:res2}=await runPage(['Pond','Reed','Heron','Bridge'],'Clear this up for me please.')
+      assert.deepEqual(left2,['Pond','Reed','Heron','Bridge'])
+      assert.equal((res2.session?.scene?.objects??[]).filter(o=>o.kind==='edge').length,0)
+    }
+    for(const allowMsg of [
+      'Clear the board.',
+      'Clear everything.',
+      'Wipe the canvas.',
+      'Clear.',
+      'Clear all.',
+      'Wipe everything.',
+      'Start with a blank slate.'
+    ]){
+      const sc=initial([['Pond','grey'],['Reed','grey']])
+      const {scope}=scopeOf(allowMsg)
+      assert.deepEqual(parameters(runtime.host,sc,'clear',{source:'user'},scope),{source:'user'},allowMsg)
+    }
+    {
+      const {left}=await runPage(['Pond','Reed','Heron','Bridge'],'Clear the board.')
+      assert.deepEqual(left,[])
+    }
+  }finally{
+    await cand.runtime.lib.close()
+  }
+})

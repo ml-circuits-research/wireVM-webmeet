@@ -142,7 +142,45 @@ function resolvedName(c,scene,a,context,isGroup=false){
         }
       }
     }
-    const [i,j]=group[0],r=accept(all.slice(i,j+1),grown?'same words at every mention':'whole name at every mention')
+    if(grown){
+      const [i,j]=group[0],r=accept(all.slice(i,j+1),'same words at every mention')
+      if(r)return r
+    }
+    // When two capitalized multi-word names share a tail/head word (e.g. "Small Island" and "Great Island"),
+    // majority voting across all 4 mentions leaves grown === false. Keep the full capitalized multi-word nominal
+    // of the first unconsumed mention when that full capitalized span repeats in the message.
+    const isAllDigits=v=>{
+      const s=String(v??'')
+      if(!s.length)return false
+      for(let k=0;k<s.length;k++){const ch=s.charCodeAt(k);if(ch<48||ch>57)return false}
+      return true
+    }
+    const joinedCap=(p,q)=>near(p,q)&&p.kind==='nominal'&&p.chunk===q.chunk
+    const followsCap=(p,q)=>!(title(p)&&!title(q))&&!isAllDigits(p.value)
+    const labelsCap=objectMentions(all,scene).map(m=>new Set(m.span.map(p=>p.index)))
+    const scopeIdxs=new Set(scope.parts.map(p=>p.index))
+    const orderedSpans=[
+      ...spans.filter(s=>s.some(p=>scopeIdxs.has(p.index))&&!s.every(p=>scope.used.has(p.index))),
+      ...spans.filter(s=>!s.every(p=>scope.used.has(p.index))),
+      ...spans
+    ]
+    for(const cand of orderedSpans){
+      let [ci,cj]=[cand[0].index,cand.at(-1).index]
+      const [ca0,cb0]=[ci,cj]
+      if(!edge(all[ci])||!edge(all[cj]))continue
+      const otherCap=k=>labelsCap.some(l=>l.has(k)&&![...l].some(x=>x>=ca0&&x<=cb0))
+      while(ci&&joinedCap(all[ci-1],all[ci])&&edge(all[ci-1])&&title(all[ci-1])&&!otherCap(ci-1))ci--
+      while(all[cj+1]&&joinedCap(all[cj],all[cj+1])&&edge(all[cj+1])&&title(all[cj+1])&&followsCap(all[cj],all[cj+1])&&!otherCap(cj+1))cj++
+      if((ci!==ca0||cj!==cb0)&&cj-ci<5){
+        const fullWords=words(all.slice(ci,cj+1))
+        if(!a.target&&taken.has(folded(fullWords)))continue
+        if(occurrences(all,fullWords).length>1){
+          const r=accept(all.slice(ci,cj+1),'same words at every mention')
+          if(r)return r
+        }
+      }
+    }
+    const [i,j]=group[0],r=accept(all.slice(i,j+1),'whole name at every mention')
     if(r)return r
   }
   if(spans.length){

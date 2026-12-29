@@ -26,14 +26,19 @@ const readJsonl = p => {
   return txt.split('\n').filter(l => l.trim()).map(l => JSON.parse(l))
 }
 
-test('solver.mjs: same-turn non-additive rel.at_loc supersedes on same subject while made_of keeps multi-material', () => {
+test('solver.mjs: same-turn rel.at_loc preserves Turn-0 contrast while later-turn rel.at_loc supersedes', () => {
   let rsLoc = emptyReasonState()
   rsLoc = applyReasonAssert(rsLoc, {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: 'otter', object: 'marsh'}, {cs, turn: 0}).reason
-  rsLoc = applyReasonAssert(rsLoc, {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: 'otter', object: 'harbor'}, {cs, turn: 0}).reason
+  rsLoc = applyReasonAssert(rsLoc, {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: 'otter', object: 'lagoon'}, {cs, turn: 0}).reason
+  const sameTurn = solveReasonQuery(rsLoc, {op: 'rop.check', rel: 'rel.at_loc', subject: 'otter', object: ''}, {cs, isWhQuestion: true})
+  assert.equal(sameTurn.verdict, 'yes')
+  assert.deepEqual(sameTurn.values, ['marsh', 'lagoon'])
+
+  rsLoc = applyReasonAssert(rsLoc, {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: 'otter', object: 'harbor'}, {cs, turn: 2}).reason
   const wh = solveReasonQuery(rsLoc, {op: 'rop.check', rel: 'rel.at_loc', subject: 'otter', object: ''}, {cs, isWhQuestion: true})
   assert.equal(wh.verdict, 'yes')
   assert.deepEqual(wh.values, ['harbor'])
-  assert.doesNotMatch(renderReasoning(wh, 'rout.explain').text, /marsh/i)
+  assert.doesNotMatch(renderReasoning(wh, 'rout.explain').text, /marsh|lagoon/i)
 
   let rsMat = emptyReasonState()
   rsMat = applyReasonAssert(rsMat, {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: 'bench', object: 'wood'}, {cs, turn: 0}).reason

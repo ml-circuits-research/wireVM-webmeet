@@ -307,6 +307,41 @@ function lookedUp(c,scene,query,focus,context){
       if(fits)return receipt({status:'missing',objects:[],basis:[]},hits.length?{span:hits}:null,'rule','nothing on the drawing fits the description',!segment)
     }
   }
+  // Coordinated multi-node reference ("both Mill and Well", "Mill and Well", "Reed, Heron and Bridge", or bare "both" before "Mill and Well").
+  if(c.parameterRules?.lookup&&c.setTargets&&direct.status!=='found'){
+    const barred=c.parameterRules.negation?outOfReach(context,scene,true):new Map()
+    const qClean=folded(query)
+    if(qClean==='both'){
+      const bothPart=place[0]??hits[0]
+      if(bothPart){
+        const sentMentions=labels.filter(m=>m.span[0].sentence===bothPart.sentence&&parts.indexOf(m.span[0])>parts.indexOf(bothPart)&&!barred.has(m.id))
+        const distinctIds=[...new Set(sentMentions.map(m=>m.id))]
+        if(distinctIds.length===2){
+          const joinedSpan=[bothPart,...sentMentions.flatMap(m=>m.span)]
+          const result=receipt({status:'found',objects:distinctIds,basis:distinctIds.map(()=>'label')},{span:joinedSpan},'rule','coordinated pair introduced by both',!segment)
+          context.allOfKind=new Set([...(context.allOfKind??[]),...distinctIds])
+          return result
+        }
+      }
+    }else{
+      const stripped=qClean.startsWith('both ')?qClean.slice(5).trim():qClean
+      const rawItems=stripped.replaceAll(',',' and ').split(' and ').map(s=>s.trim()).filter(Boolean)
+      if(rawItems.length>=2){
+        const matchedIds=[]
+        let allUnique=true
+        for(const itemText of rawItems){
+          const nodes=scene.objects.filter(o=>o.kind==='node'&&!barred.has(o.id)&&folded(o.label)===itemText)
+          if(nodes.length!==1){allUnique=false;break}
+          if(!matchedIds.includes(nodes[0].id))matchedIds.push(nodes[0].id)
+        }
+        if(allUnique&&matchedIds.length>=2){
+          const result=receipt({status:'found',objects:matchedIds,basis:matchedIds.map(()=>'label')},hits.length?{span:hits}:null,'rule','coordinated node labels',!segment)
+          context.allOfKind=new Set([...(context.allOfKind??[]),...matchedIds])
+          return result
+        }
+      }
+    }
+  }
   // A name comes first: a node that is labelled "n3" is found by its label.
   if(c.parameterRules?.lookup&&direct.status!=='found'){
     const meant=byShortId(scene,query)

@@ -56,18 +56,103 @@ export function formatFactSentence(subject,relation,values,{polarity='pos',quant
   return s+' ('+label+'): '+vals.join(', ')+'.'
 }
 
-export function groundedReply(wm){
+function joinNatural(items){
+  const list=items.filter(Boolean)
+  if(list.length<=1)return list[0]??''
+  if(list.length===2)return list[0]+' and '+list[1]
+  return list.slice(0,-1).join(', ')+' and '+list.at(-1)
+}
+
+export function formatSetSentence(s){
+  if(!s||!Array.isArray(s.items)||!s.items.length)return ''
+  const items=s.items.filter(Boolean)
+  if(!items.length)return ''
+  if(s.kind==='board.node'){
+    const quoted=items.map(x=>'“'+x+'”')
+    const joined=joinNatural(quoted)
+    const plural=items.length>1
+    const isNeg=s.polarity==='neg'
+    const val=String(s.value??'').trim()
+    if(s.op==='rank'){
+      return (s.summary?stripTrailingDots(s.summary):joined)+'.'
+    }
+    if(s.relation==='is_a'&&val){
+      const valPlural=plural&&!val.endsWith('s')?val+'s':val
+      const cop=plural?(isNeg?' are not ':' are '):(isNeg?' is not a ':' is a ')
+      return joined+cop+(plural?valPlural:val)+' on the drawing.'
+    }
+    if(s.relation==='habitat'&&val){
+      const verb=plural?(isNeg?' do not live in ':' live in '):(isNeg?' does not live in ':' lives in ')
+      return joined+verb+val+'.'
+    }
+    if(s.relation==='can'&&val){
+      return joined+(isNeg?' cannot ':' can ')+val+'.'
+    }
+    if(s.relation==='eats'&&val){
+      const verb=plural?(isNeg?' do not eat ':' eat '):(isNeg?' does not eat ':' eats ')
+      return joined+verb+val+'.'
+    }
+    return 'Matching on the drawing: '+joined+'.'
+  }
+  if(s.op==='count'){
+    return 'There are '+items.length+' '+s.kind+(items.length===1?'':'s')+'.'
+  }
+  return joinNatural(items)+'.'
+}
+
+export function surfaceWorkingMemoryCover(wm){
   if(!wm)return null
   const conclusions=Array.isArray(wm.conclusions)?wm.conclusions:[]
-  const decided=conclusions.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))??
-    conclusions.find(c=>c&&(c.explanation||c.answer))
+  const decided=conclusions.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))
   if(decided){
     const body=String(decided.explanation||decided.answer).trim()
-    if(body)return {kind:'conclusion',reply:body,item:decided}
+    if(body){
+      return {
+        kind:'conclusion',
+        body,
+        citations:[...new Set((decided.sources??[]).filter(Boolean))],
+        item:decided
+      }
+    }
   }
   const nothings=Array.isArray(wm.nothings)?wm.nothings:[]
   const miss=nothings.find(n=>n&&typeof n.detail==='string'&&n.detail.trim())
-  if(miss)return {kind:'nothing',reply:miss.detail.trim(),item:miss}
+  if(miss){
+    return {
+      kind:'nothing',
+      body:miss.detail.trim(),
+      citations:miss.source?[miss.source]:[],
+      item:miss
+    }
+  }
+  const sets=Array.isArray(wm.sets)?wm.sets:[]
+  const matchedSet=sets.find(s=>s&&Array.isArray(s.items)&&s.items.length>0&&(s.kind==='board.node'||s.origin==='public'))
+  if(matchedSet){
+    const body=formatSetSentence(matchedSet)
+    if(body){
+      return {
+        kind:'set',
+        body,
+        citations:matchedSet.source?[matchedSet.source]:[],
+        item:matchedSet
+      }
+    }
+  }
+  return null
+}
+
+export function groundedReply(wm){
+  if(!wm)return null
+  const cover=surfaceWorkingMemoryCover(wm)
+  if(cover){
+    return {kind:cover.kind,reply:cover.body,item:cover.item}
+  }
+  const conclusions=Array.isArray(wm.conclusions)?wm.conclusions:[]
+  const fallbackConc=conclusions.find(c=>c&&(c.explanation||c.answer))
+  if(fallbackConc){
+    const body=String(fallbackConc.explanation||fallbackConc.answer).trim()
+    if(body)return {kind:'conclusion',reply:body,item:fallbackConc}
+  }
   const doubts=Array.isArray(wm.doubts)?wm.doubts:[]
   const doubt=doubts.find(d=>d&&Array.isArray(d.candidates)&&d.candidates.length>1)
   if(doubt){
@@ -80,13 +165,6 @@ export function groundedReply(wm){
     }
   }
   return null
-}
-
-function joinNatural(items){
-  const list=items.filter(Boolean)
-  if(list.length<=1)return list[0]??''
-  if(list.length===2)return list[0]+' and '+list[1]
-  return list.slice(0,-1).join(', ')+' and '+list.at(-1)
 }
 
 function extractNumbers(raw){
@@ -170,15 +248,13 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
       }
     }
 
-    // 4. Ranked/counted public sets (e.g. "two biggest islands of Greece", "three longest rivers in Africa").
-    const rankedSet=sets.find(s=>s&&(s.op==='rank'||s.op==='count')&&s.origin==='public'&&Array.isArray(s.items)&&s.items.length>0)
+    // 4. Ranked/counted/found public sets (e.g. "two biggest islands of Greece", "three longest rivers in Africa").
+    const rankedSet=sets.find(s=>s&&(s.op==='rank'||s.op==='count'||s.op==='find')&&s.origin==='public'&&Array.isArray(s.items)&&s.items.length>0)
     if(rankedSet){
       const names=rankedSet.items
-      const matchScope=!qLow||fold(rankedSet.spanLabel).includes(qLow)||names.some(n=>fold(n)===qLow)
+      const matchScope=!qLow||fold(rankedSet.spanLabel).includes(qLow)||fold(rankedSet.kind)===qLow||names.some(n=>fold(n)===qLow)
       if(matchScope){
-        const body=rankedSet.op==='count'
-          ?'There are '+names.length+' '+rankedSet.kind+(names.length===1?'':'s')+'.'
-          :joinNatural(names)+'.'
+        const body=formatSetSentence(rankedSet)
         return {
           kind:'set',
           body,
@@ -188,7 +264,7 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
       }
     }
 
-    // 5. Verified board keep/question conclusions (e.g. "Which of these are birds?", "Which one is not a musical instrument?").
+    // 5. Verified board keep/question conclusions or sets (e.g. "Which of these are birds?", "Group the birds.", "Which one is not a musical instrument?").
     const boardConc=concs.find(c=>
       c&&c.verdict!=='unknown'&&(c.explanation||c.answer)&&
       ((c.steps??[]).length>0&&sets.some(s=>s.kind==='board.node'))
@@ -201,14 +277,31 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
         item:boardConc
       }
     }
+    const boardSet=sets.find(s=>s&&s.kind==='board.node'&&Array.isArray(s.items)&&s.items.length>0)
+    if(boardSet&&(verdict?.verdict==='unknown'||!relKey||relKey==='other'||relKey===stripNs(boardSet.relation))){
+      const body=formatSetSentence(boardSet)
+      if(body){
+        return {
+          kind:'set',
+          body,
+          citations:boardSet.source?[boardSet.source]:[],
+          item:boardSet,
+          boardSet:true
+        }
+      }
+    }
 
     // 6. Verified birthplace / birth_year / country / biography / duration / quantity conclusions
     // when the tool returned unknown or answered a broad/different field.
     const verifiedConc=concs.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))
     if(verifiedConc&&(verdict?.verdict==='unknown'||relKey==='other'||(relKey&&stripNs(verifiedConc.rel)===relKey))){
+      const rawExpl=String(verifiedConc.explanation??'').trim()
+      const fullSent=(!rawExpl||rawExpl.toLowerCase()===String(verifiedConc.answer??'').trim().toLowerCase()||rawExpl.toLowerCase()===String(verifiedConc.answer??'').trim().toLowerCase()+'.')&&verifiedConc.subject&&verifiedConc.rel&&verifiedConc.answer
+        ?formatFactSentence(verifiedConc.subject,verifiedConc.rel,[String(verifiedConc.answer)])
+        :''
       return {
         kind:'conclusion',
-        body:String(verifiedConc.explanation||verifiedConc.answer).trim(),
+        body:fullSent||String(verifiedConc.explanation||verifiedConc.answer).trim(),
         citations:[...new Set((verifiedConc.sources??[]).filter(Boolean))],
         item:verifiedConc
       }

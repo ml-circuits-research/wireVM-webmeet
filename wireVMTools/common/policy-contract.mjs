@@ -26,7 +26,10 @@ export function compileMenu(config,operations,profile){
 }
 export function checkAction(config,{type,args}){
   const op=config.ops.indexOf(type)
-  if(op<=0||Object.keys(args).length!==config.slots[op].length||!config.slots[op].every(k=>Object.hasOwn(args,k)))
+  if(op<=0)throw Error('Action outside the selected contract '+type)
+  const cleanKeys=Object.keys(args).filter(k=>args[k]!==undefined)
+  const omitBarAmount=type==='tool.draw-bar'&&cleanKeys.length===1&&cleanKeys[0]==='label'&&config.slots[op].includes('label')
+  if(!omitBarAmount&&(cleanKeys.length!==config.slots[op].length||!config.slots[op].every(k=>Object.hasOwn(args,k)&&args[k]!==undefined)))
     throw Error('Action outside the selected contract '+type)
   return op
 }
@@ -39,6 +42,7 @@ export function wireTarget(config,enc,call){
   const op=checkAction(config,call)
   result[1]=op
   for(const [i,key] of config.slots[op].entries()){
+    if(call.type==='tool.draw-bar'&&key==='amount'&&call.args[key]===undefined)continue
     const at=enc.handles.indexOf(call.args[key])
     if(at<0||at>=enc.handles.length-1||!allowedPointer(config,op,i,enc.types,at))
       throw Error('Unreachable pointer '+call.type+'.'+key)

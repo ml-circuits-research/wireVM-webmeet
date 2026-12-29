@@ -62,10 +62,20 @@ export function checkEffect(wires,mem,writes=[],setTargets=false){
     const rule=table.effects['tool.draw-node']
     table={...table,effects:{...table.effects,'tool.draw-node':{...rule,many:[...rule.many,'draw.node']}}}
   }
-  // Verified numeric records from one call: the result holds a bar for each of them.
-  if(wires[0]?.type==='tool.draw-bar'&&wires.filter(w=>w.type==='draw.bar').length>1){
-    const rule=table.effects['tool.draw-bar']
-    table={...table,effects:{...table.effects,'tool.draw-bar':{...rule,many:[...rule.many,'draw.bar']}}}
+  // Verified numeric records from one call: the result holds a bar for each of them, and amount may be omitted when grounded.
+  if(wires[0]?.type==='tool.draw-bar'){
+    const multiBars=wires.filter(w=>w.type==='draw.bar').length>1
+    const omittedAmount=!wires[0].slots.some(([k])=>k==='amount')
+    if(multiBars||omittedAmount){
+      const rule=table.effects['tool.draw-bar']
+      const barFields=omittedAmount
+        ?{...table.profile.fields['tool.draw-bar'],amount:{kind:['ref'],to:['vm.value']}}
+        :table.profile.fields['tool.draw-bar']
+      table={
+        profile:omittedAmount?{...table.profile,fields:{...table.profile.fields,'tool.draw-bar':barFields}}:table.profile,
+        effects:multiBars?{...table.effects,'tool.draw-bar':{...rule,many:[...rule.many,'draw.bar']}}:table.effects
+      }
+    }
   }
   // Drawing what we have talked about from prepared graph wires: same outputs as draw-sketch.
   if(wires[0]?.type==='tool.draw-discussion'&&wires.some(w=>w.type==='draw.revision')){

@@ -80,14 +80,65 @@ function sameClause(a,b){
   return true
 }
 
+function buildClauseOwners(allParts,sent){
+  const sentParts=allParts.filter(p=>p.sentence===sent)
+  const order=[...new Set(sentParts.filter(p=>p.segment!==undefined).map(p=>p.segment))]
+  const owners=new Map()
+  if(!order.length)return owners
+  const hasFiniteVerb=seg=>sentParts.some(p=>p.segment===seg&&p.kind==='verb'&&p.chunk?.form!=='nonfinite')
+  const hasAnyVerb=seg=>sentParts.some(p=>p.segment===seg&&p.kind==='verb')
+  const useFinite=order.some(hasFiniteVerb)
+  const hasVerb=useFinite?hasFiniteVerb:hasAnyVerb
+  const isNegSeg=seg=>sentParts.some(p=>p.segment===seg&&!p.literal&&!p.symbol&&
+    (p.kind==='negation'||classesOf(p.key).includes('negation')||book.exceptWord.includes(p.key)||p.chunk?.negated))
+  const hasCoord=seg=>sentParts.some(p=>p.segment===seg&&!p.literal&&!p.symbol&&
+    (p.kind==='conjunction'||book.listJoin.includes(p.key)))
+  for(let at=0;at<order.length;at++){
+    const seg=order[at]
+    if(hasVerb(seg)){
+      owners.set(seg,seg)
+      continue
+    }
+    const isNonfinite=hasAnyVerb(seg)&&!hasFiniteVerb(seg)
+    if(!isNonfinite&&isNegSeg(seg)){
+      owners.set(seg,seg)
+      continue
+    }
+    let i=at-1
+    while(i>=0&&!hasVerb(order[i]))i--
+    if(i>=0){
+      owners.set(seg,order[i])
+      continue
+    }
+    if(!isNonfinite){
+      i=at+1
+      while(i<order.length&&!hasVerb(order[i]))i++
+      if(i<order.length){
+        let coordinated=false
+        for(let k=at+1;k<=i;k++)if(hasCoord(order[k])){coordinated=true;break}
+        if(coordinated){
+          owners.set(seg,order[i])
+          continue
+        }
+      }
+    }
+    owners.set(seg,seg)
+  }
+  return owners
+}
+
 function compatibleScopes(whole,allParts,scene,targetItem){
+  const ownersBySent=new Map()
+  for(const sent of new Set(allParts.map(p=>p.sentence))){
+    ownersBySent.set(sent,buildClauseOwners(allParts,sent))
+  }
   const allMentions=scene?objectMentions(allParts,scene):[]
   if(!targetItem||!allMentions.length){
-    return {allMentions,sentences:null,segments:null,named:new Set(allMentions.map(m=>m.span[0]))}
+    return {allMentions,sentences:null,segments:null,named:new Set(allMentions.map(m=>m.span[0])),ownersBySent}
   }
   const targetMentions=allMentions.filter(m=>m.id===targetItem.id)
   if(!targetMentions.length){
-    return {allMentions,sentences:null,segments:null,named:new Set(allMentions.map(m=>m.span[0]))}
+    return {allMentions,sentences:null,segments:null,named:new Set(allMentions.map(m=>m.span[0])),ownersBySent}
   }
   const targetSentences=new Set(targetMentions.map(m=>m.span[0].sentence))
   const minTargetSent=Math.min(...targetSentences)
@@ -97,6 +148,18 @@ function compatibleScopes(whole,allParts,scene,targetItem){
   )
   const sentences=new Set(targetSentences)
   const segments=new Set([...targetSegments,...refSegs])
+  // Verbless coordinated target segments and linked nonfinite verb segments share their governing verb segment.
+  for(const sent of targetSentences){
+    const owners=ownersBySent.get(sent)
+    if(!owners?.size)continue
+    const targetOwners=new Set()
+    for(const seg of segments){
+      if(owners.has(seg))targetOwners.add(owners.get(seg))
+    }
+    for(const [seg,owner] of owners.entries()){
+      if(targetOwners.has(owner))segments.add(seg)
+    }
+  }
   // Allow a follow-up sentence referring back to the target via pronoun/anaphor ("Kiln. Delete it.").
   const allSents=new Set(allParts.map(p=>p.sentence))
   for(const sent of allSents){
@@ -113,7 +176,7 @@ function compatibleScopes(whole,allParts,scene,targetItem){
       if(anaphorOrUniversal.has(p.key)||book.thirdPerson.includes(p.key))segments.add(p.segment)
     }
   }
-  return {allMentions,sentences,segments,named:new Set(allMentions.map(m=>m.span[0]))}
+  return {allMentions,sentences,segments,named:new Set(allMentions.map(m=>m.span[0])),ownersBySent}
 }
 
 export function explainRemoval(context,scene,targetItem){
@@ -122,20 +185,30 @@ export function explainRemoval(context,scene,targetItem){
   const parts=allParts.filter(p=>!p.literal&&!p.symbol)
   // "Kiln you must not erase": the verb of a denied clause is no sign. In a question it is, "why don't you delete Kiln?"
   const denied=p=>p.kind==='verb'&&p.chunk?.negated&&p.chunk?.form!=='interrogative'
-  const {allMentions,sentences,segments,named}=compatibleScopes(whole,allParts,scene,targetItem)
+  const {allMentions,sentences,segments,named,ownersBySent}=compatibleScopes(whole,allParts,scene,targetItem)
+  const sameLinkedClause=(a,b)=>{
+    if(a.sentence!==b.sentence)return false
+    if(a.segment===undefined||b.segment===undefined)return true
+    if(a.segment===b.segment)return true
+    const owners=ownersBySent.get(a.sentence)
+    if(!owners)return false
+    const oa=owners.get(a.segment),ob=owners.get(b.segment)
+    return oa!==undefined&&oa===ob
+  }
 
   const inTargetScope=p=>{
     if(sentences&&!sentences.has(p.sentence))return false
     if(segments&&segments.size>0&&p.segment!==undefined&&!segments.has(p.segment)){
-      // Only ignore another segment in the same sentence if that segment mentions a different target node.
-      const otherMentions=allMentions.filter(m=>m.span[0].sentence===p.sentence&&m.span[0].segment===p.segment&&m.id!==targetItem?.id)
-      const sameTargetMention=allMentions.filter(m=>m.span[0].sentence===p.sentence&&m.span[0].segment===p.segment&&m.id===targetItem?.id)
+      const owner=ownersBySent.get(p.sentence)?.get(p.segment)??p.segment
+      // Ignore another segment in the same sentence if that segment (or its governing matrix segment) mentions a different target node.
+      const otherMentions=allMentions.filter(m=>m.span[0].sentence===p.sentence&&(m.span[0].segment===p.segment||m.span[0].segment===owner)&&m.id!==targetItem?.id)
+      const sameTargetMention=allMentions.filter(m=>m.span[0].sentence===p.sentence&&(m.span[0].segment===p.segment||m.span[0].segment===owner)&&m.id===targetItem?.id)
       if(otherMentions.length&&!sameTargetMention.length)return false
       // Also ignore a segment with NO target/anaphor/removal-clause connection when a different segment explicitly names targetItem.
       if(!sameTargetMention.length){
         const segParts=parts.filter(q=>sameClause(q,p))
         const hasRef=segParts.some(q=>anaphorOrUniversal.has(q.key)||book.thirdPerson.includes(q.key))
-        const hasNamed=allMentions.some(m=>m.span[0].sentence===p.sentence&&m.span[0].segment===p.segment)
+        const hasNamed=allMentions.some(m=>m.span[0].sentence===p.sentence&&(m.span[0].segment===p.segment||m.span[0].segment===owner))
         const isNonfiniteSubclause=segParts.some(q=>q.chunk?.form==='nonfinite')
         if(!hasRef&&!hasNamed&&!isNonfiniteSubclause)return false
       }
@@ -173,7 +246,7 @@ export function explainRemoval(context,scene,targetItem){
 
   // 2. Syntactically linked goingWord ("go", "out", "away", "off")
   const hasClauseTarget=p=>{
-    const segAll=allParts.filter(q=>sameClause(q,p))
+    const segAll=allParts.filter(q=>sameLinkedClause(q,p))
     if(!scene||!allMentions.length){
       return segAll.some(q=>q.literal||q.kind==='nominal'||book.thirdPerson.includes(q.key)||anaphorOrUniversal.has(q.key))
     }
@@ -215,7 +288,7 @@ export function explainRemoval(context,scene,targetItem){
 
     // 2b. Merged verb+particle token ("take away", "cut out") or particle verb in same clause ("Take Kiln out", "Throw Kiln away", "Take off Kiln")
     if(isOut||isAway||isOff){
-      const clauseAll=allParts.filter(q=>sameClause(q,p))
+      const clauseAll=allParts.filter(q=>sameLinkedClause(q,p))
       const clauseWords=clauseAll.filter(q=>!q.literal&&!q.symbol)
       // Merged token like "take away"
       if(ws.length>1&&formAmong(ws[0],removalParticleVerbs)&&!denied(p)){
@@ -252,7 +325,7 @@ export function explainRemoval(context,scene,targetItem){
       // "goes to / into / from / through ..." describes a link/movement, not deletion.
       if(nextWord&&directionPreps.has(nextWord))continue
       if(hasClauseTarget(p)){
-        const clauseWords=parts.filter(q=>sameClause(q,p))
+        const clauseWords=parts.filter(q=>sameLinkedClause(q,p))
         const hasModal=clauseWords.some(q=>modalWords.includes(q.key))
         return {allowed:true,cue:particle,link:hasModal?'modal-go':'verb-go',
           reason:hasModal?`modal "${particle}" predicate applied to the target`:`verb "${particle}" applied to the target`}
@@ -263,7 +336,7 @@ export function explainRemoval(context,scene,targetItem){
   // 3. Denial of needing/wanting/staying ("no more Kiln", "we can do without Kiln", "we don't need Kiln", "nothing should remain")
   const denialTarget=parts.filter(p=>inTargetScope(p))
   const denialHit=denialTarget.find(p=>tokenWords(p).some(w=>formAmong(w,book.denialWord)))
-  const negHit=denialHit?denialTarget.find(p=>sameClause(p,denialHit)&&(p.kind==='negation'||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))):null
+  const negHit=denialHit?denialTarget.find(p=>sameLinkedClause(p,denialHit)&&(p.kind==='negation'||classesOf(p.key).includes('negation')||book.negativePronoun.includes(p.key))):null
   if(denialHit&&negHit){
     const dw=tokenWords(denialHit).find(w=>formAmong(w,book.denialWord))
     return {allowed:true,cue:`${negHit.key} ${dw}`,link:'denial',reason:`negated "${dw}" ("${negHit.key}") in a clause compatible with the target`}

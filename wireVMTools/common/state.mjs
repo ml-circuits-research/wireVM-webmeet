@@ -269,14 +269,17 @@ export function sessionStateView(s){
 }
 
 export function recordExchange(history,exchange,prevSeq=null){
-  const prev=Array.isArray(history)?history:[]
-  const maxHistSeq=prev.reduce((m,ex)=>{
+  const rawPrev=Array.isArray(history)?history:[]
+  const maxHistSeq=rawPrev.reduce((m,ex)=>{
     if(Number.isInteger(ex?.seq))return Math.max(m,ex.seq)
     const match=typeof ex?.id==='string'&&ex.id.startsWith('ex.')?Number(ex.id.slice(3)):NaN
     return Number.isInteger(match)?Math.max(m,match):m
   },0)
-  const baseSeq=Number.isInteger(prevSeq)?Math.max(prevSeq,maxHistSeq):Math.max(maxHistSeq,prev.length)
+  const baseSeq=Number.isInteger(prevSeq)?Math.max(prevSeq,maxHistSeq):Math.max(maxHistSeq,rawPrev.length)
   const seq=Number.isInteger(exchange?.seq)?exchange.seq:(baseSeq+1)
+  const prev=exchange?.answersOpenExchange
+    ?rawPrev.map(ex=>(ex?.question&&!ex?.answered)?Object.freeze({...ex,answered:true,answeredAtSeq:seq}):ex)
+    :rawPrev
   const id=exchange?.id??('ex.'+seq)
   const outcomes=Object.freeze(Array.isArray(exchange?.outcomes)?exchange.outcomes.map(o=>Object.freeze({...o})):[])
   const deleted=Object.freeze(
@@ -284,6 +287,7 @@ export function recordExchange(history,exchange,prevSeq=null){
       ?exchange.deleted.map(d=>Object.freeze({...d}))
       :outcomes.filter(o=>o?.op==='delete'&&o?.label).map(o=>Object.freeze({id:o.id??'',kind:o.kind??'node',label:String(o.label)}))
   )
+  const hasQuestion=Boolean(exchange?.question)
   const entry=Object.freeze({
     id,
     seq,
@@ -291,7 +295,9 @@ export function recordExchange(history,exchange,prevSeq=null){
     reading:exchange?.reading??null,
     question:exchange?.question??null,
     offered:Object.freeze(Array.isArray(exchange?.offered)?exchange.offered.map(o=>Object.freeze({...o})):[]),
-    answered:Boolean(exchange?.answered),
+    // Never mark an exchange answered on the turn the assistant itself asks the question;
+    // open questions close only when a subsequent user turn replies.
+    answered:hasQuestion?Boolean(exchange?.questionAnswered):Boolean(exchange?.answered),
     outcomes,
     deleted,
     renames:Object.freeze(Array.isArray(exchange?.renames)?exchange.renames.map(r=>Object.freeze({...r})):[]),

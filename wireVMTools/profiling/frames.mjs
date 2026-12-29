@@ -9,13 +9,154 @@ import {checkDeclaredEffect} from '../common/tool-contract.mjs'
 import {validateWire} from '../common/sop-world-instance.mjs'
 import {constantFeatures} from '../../models/common/encoder.mjs'
 import reportBook from './report-book.mjs'
-import {lookupInferredKnowledge} from '../common/working-memory/replies.mjs'
+import {isNumericNameValue} from './facts.mjs'
+import {lookupInferredKnowledge,surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
 import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
-import {WH_WORDS,CLOSED_CLASS_WORDS} from '../common/knowledge-base/grammar.mjs'
+import {WH_WORDS,CLOSED_CLASS_WORDS,FIRST_PERSON,SECOND_PERSON,THIRD_PERSON_ANAPHORS,ALL_POSSESSIVES,COORD_CONJUNCTIONS,SUBORDINATORS} from '../common/knowledge-base/grammar.mjs'
+
+function extractClauseSegments(sentences){
+  const clauses=[]
+  for(const rows of (Array.isArray(sentences)?sentences:[])){
+    const order=rows?.sourceOrder??[]
+    if(!order.length)continue
+    const chunks=Array.isArray(rows?.chunks)?rows.chunks:[]
+    if(chunks.length){
+      const bySent=new Map()
+      for(let i=0;i<order.length;i++){
+        const s=order[i]?.sent??0
+        if(!bySent.has(s))bySent.set(s,[])
+        bySent.get(s).push(i)
+      }
+      for(const [sid,idxs] of bySent.entries()){
+        const idxSet=new Set(idxs)
+        const sChunks=chunks.filter(c=>(c.parts??[]).some(i=>idxSet.has(i)))
+        const rootVerbs=sChunks.filter(c=>c.kind==='verb'&&(!c.verb||!sChunks.some(p=>p.id===c.verb&&p.kind==='verb')))
+        if(rootVerbs.length<=1){
+          const subjChunk=rootVerbs[0]?sChunks.find(c=>c.kind==='nominal'&&c.verb===rootVerbs[0].id&&c.role==='subject'):null
+          clauses.push({
+            sent:sid,
+            tokens:idxs.map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean),
+            subjTokens:subjChunk?(subjChunk.parts??[]).map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean):[],
+            subjHead:subjChunk?String(order[subjChunk.parts?.at(-1)]?.value??'').trim().toLowerCase():''
+          })
+          continue
+        }
+        // Split coordinated/multi-verb sentence into per-root-verb spans using conjunction/token boundaries.
+        const verbStarts=rootVerbs.map(v=>Math.min(...(v.parts??[0])))
+        let prevSubjTokens=[],prevSubjHead=''
+        for(let vi=0;vi<rootVerbs.length;vi++){
+          const rv=rootVerbs[vi]
+          const subjChunk=sChunks.find(c=>c.kind==='nominal'&&c.verb===rv.id&&c.role==='subject')
+          let startIdx=vi===0?idxs[0]:(subjChunk?Math.min(...subjChunk.parts):verbStarts[vi])
+          if(vi>0){
+            // Include leading conjunction right before startIdx as delimiter, keeping previous tokens in vi-1.
+            while(startIdx>verbStarts[vi-1]+1&&sChunks.some(c=>c.verb===rv.id&&(c.parts??[]).includes(startIdx-1)))startIdx--
+          }
+          let nextStart=idxs.at(-1)+1
+          if(vi+1<rootVerbs.length){
+            const nextRv=rootVerbs[vi+1]
+            const nextSubj=sChunks.find(c=>c.kind==='nominal'&&c.verb===nextRv.id&&c.role==='subject')
+            nextStart=nextSubj?Math.min(...nextSubj.parts):verbStarts[vi+1]
+            while(nextStart>verbStarts[vi]+1&&sChunks.some(c=>c.verb===nextRv.id&&(c.parts??[]).includes(nextStart-1)))nextStart--
+            // Trim trailing coordinating conjunction / subordinator before nextStart
+            while(nextStart>startIdx){
+              const prevTok=String(order[nextStart-1]?.value??'').trim().toLowerCase()
+              if(COORD_CONJUNCTIONS.has(prevTok)||SUBORDINATORS.has(prevTok))nextStart--
+              else break
+            }
+          }
+          const spanIdxs=idxs.filter(i=>i>=startIdx&&i<nextStart)
+          const ownSubjTokens=subjChunk?(subjChunk.parts??[]).map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean):[]
+          const ownSubjHead=subjChunk?String(order[subjChunk.parts?.at(-1)]?.value??'').trim().toLowerCase():''
+          const effSubjTokens=ownSubjTokens.length?ownSubjTokens:prevSubjTokens
+          const effSubjHead=ownSubjHead||prevSubjHead
+          if(ownSubjTokens.length){prevSubjTokens=ownSubjTokens;prevSubjHead=ownSubjHead}
+          clauses.push({
+            sent:sid,
+            tokens:spanIdxs.map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean),
+            subjTokens:effSubjTokens,
+            subjHead:effSubjHead
+          })
+        }
+      }
+      continue
+    }
+    // Traditional syntax.clause fallback when rows.chunks is absent.
+    const byId=new Map((Array.isArray(rows)?rows:[]).map(w=>[w.id,w]))
+    const synClauses=(Array.isArray(rows)?rows:[]).filter(w=>w?.type==='syntax.clause')
+    if(synClauses.length>1){
+      for(const cl of synClauses){
+        const sw=get(cl,'subject')?byId.get(get(cl,'subject')):null
+        const sHead=sw?String(get(sw,'head')??'').trim().toLowerCase():''
+        const sDeps=sw?all(sw,'dependent').map(d=>String(d??'').trim().toLowerCase()):[]
+        const relatedIds=new Set([cl.id])
+        for(const [,t,v] of (cl.slots??[]))if(t==='ref')relatedIds.add(v)
+        for(const w of rows)if(w?.type==='syntax.relation'&&get(w,'from')===cl.id){relatedIds.add(w.id);if(get(w,'to'))relatedIds.add(get(w,'to'))}
+        const toks=order.filter(p=>(p?.wires??[]).some(id=>relatedIds.has(id))).map(p=>String(p?.value??'').trim().toLowerCase()).filter(Boolean)
+        clauses.push({sent:0,tokens:toks.length?toks:order.map(p=>String(p?.value??'').trim().toLowerCase()),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
+      }
+    }else{
+      const cl=synClauses[0]
+      const sw=cl&&get(cl,'subject')?byId.get(get(cl,'subject')):null
+      const sHead=sw?String(get(sw,'head')??'').trim().toLowerCase():''
+      const sDeps=sw?all(sw,'dependent').map(d=>String(d??'').trim().toLowerCase()):[]
+      clauses.push({sent:0,tokens:order.map(p=>String(p?.value??'').trim().toLowerCase()).filter(Boolean),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
+    }
+  }
+  return clauses
+}
+
+function clauseContainsPhrase(tokens,phrase){
+  const parts=String(phrase??'').trim().toLowerCase().split(' ').filter(Boolean)
+  if(!parts.length)return false
+  for(let i=0;i<=tokens.length-parts.length;i++){
+    let ok=true
+    for(let j=0;j<parts.length;j++){
+      if(tokens[i+j]!==parts[j]){ok=false;break}
+    }
+    if(ok)return true
+  }
+  return false
+}
+
+export function valueInSameClauseAsSubject(sentences,{subjectKey='user',roleName='',valueText='',fieldTerms=null}={}){
+  const valLow=String(valueText??'').trim().toLowerCase()
+  if(!valLow||!Array.isArray(sentences)||!sentences.length)return true
+  const clauses=extractClauseSegments(sentences)
+  if(!clauses.length)return true
+  const matching=clauses.filter(cl=>clauseContainsPhrase(cl.tokens,valLow))
+  if(!matching.length)return true
+  const rParts=String(roleName??'').trim().toLowerCase().split(' ').filter(Boolean)
+  const roleHead=rParts.length>1&&ALL_POSSESSIVES.has(rParts[0])?rParts.slice(1).join(' '):rParts.join(' ')
+  const roleAppearsAnywhere=roleHead?clauses.some(cl=>clauseContainsPhrase(cl.tokens,roleHead)):false
+  const isAttrHead=h=>Boolean(h&&(fieldTerms?.has?.(h)||h==='name'||h==='age'||h==='work'||h==='job'||h==='city'||h==='hobby'||h==='goal'||h==='feeling'))
+  for(const cl of matching){
+    if(roleHead){
+      if(clauseContainsPhrase(cl.tokens,roleHead))return true
+      if(!roleAppearsAnywhere&&cl.tokens.some(t=>THIRD_PERSON_ANAPHORS.has(t)))return true
+      if(roleAppearsAnywhere&&cl.tokens.some(t=>THIRD_PERSON_ANAPHORS.has(t))&&(!cl.subjHead||isAttrHead(cl.subjHead)||THIRD_PERSON_ANAPHORS.has(cl.subjHead)))return true
+      continue
+    }
+    if(subjectKey==='assistant'||subjectKey==='party.assistant'){
+      if(cl.tokens.some(t=>SECOND_PERSON.has(t)))return true
+      if(!cl.subjHead&&clauses.length===1)return true
+      continue
+    }
+    // subjectKey === 'user': reject if the clause has an explicit 3rd-person subject head (e.g. "my dad", "my cat", "Tom")
+    // unless that subject head is a 1st-person pronoun or a declared user-attribute head ("my name", "my job", "my city").
+    if(!cl.subjHead)return true
+    if(FIRST_PERSON.has(cl.subjHead))return true
+    if(clauses.length===1&&cl.subjHead===valLow&&cl.subjTokens.some(t=>FIRST_PERSON.has(t)))return true
+    if(isAttrHead(cl.subjHead)&&(!cl.subjTokens.length||cl.subjTokens.some(t=>FIRST_PERSON.has(t))||!cl.subjTokens.some(t=>SECOND_PERSON.has(t))))return true
+  }
+  return false
+}
 
 const isQuestionOrModifierName=(sentences,value)=>{
   const valLow=String(value??'').trim().toLowerCase()
-  if(!valLow||!Array.isArray(sentences)||!sentences.length)return null
+  if(!valLow)return null
+  if(isNumericNameValue(valLow))return 'Numeric value cannot set name'
+  if(!Array.isArray(sentences)||!sentences.length)return null
   for(const rows of sentences){
     const order=rows?.sourceOrder??[]
     const lowAll=order.map(p=>String(p?.value??'').trim().toLowerCase())
@@ -60,7 +201,7 @@ const isQuestionOrModifierName=(sentences,value)=>{
 }
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
-const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))
+const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).filter(([,v])=>v!==undefined).map(([k,v])=>ref(k,v)))
 const retained=new Set(['tool.dialog-ask','tool.dialog-pick','tool.dialog-pending','tool.dialog-resolve',
   'tool.dialog-reply','tool.dialog-report','tool.dialog-owner'])
 export function menu(c,lib){
@@ -277,14 +418,25 @@ export function bindEditor(c,lib,s,vm){
         const found=await lib.library.find(call,findInputs,undefined,compose)
         need(!aborted,'Transaction was cancelled')
         let foundResults=found.results
-        const inferred=vm.inferred??s?.inferred
+        const inferred=txRef?.inferred??vm.inferred??s?.inferred
         const batch=foundResults[0]
         if(inferred&&batch&&Number(get(batch,'total')??0)===0){
+          const reqDomain=String(args.source??'').startsWith('knowledge.')?String(args.source).slice(10):''
           const unified=lookupInferredKnowledge(inferred,termText,'')
+          const domainCompatible=(f)=>{
+            if(!reqDomain||reqDomain==='general')return true
+            const src=String(f?.source??'').toLowerCase()
+            if(!src)return true
+            if(reqDomain==='places')return src.startsWith('places')
+            if(reqDomain==='biography')return src.startsWith('biography')
+            if(reqDomain==='taxonomy')return src.startsWith('taxonomy')
+            if(reqDomain==='basics')return src.startsWith('basics')
+            return true
+          }
           if(unified&&unified.kind==='facts'&&unified.facts?.length){
             const extraFacts=[]
             const fields=(lib.config?.public??[]).filter(w=>w.type==='knowledge.field')
-            for(const f of unified.facts){
+            for(const f of unified.facts.filter(domainCompatible)){
               const rel=String(f?.relation??'').trim().toLowerCase()
               const fieldWire=fields.find(fw=>fold(fw.id)===rel||fold(fw.id)==='kb.'+rel||fold(get(fw,'key'))===rel)
               const val=String(f?.value??'').trim()
@@ -325,7 +477,11 @@ export function bindEditor(c,lib,s,vm){
     need(!snapshots.size||compose&&type.startsWith('tool.draw-'),'Use a library result before committing')
     need(!aborted&&!terminal&&allowed.has(type)&&n<c.limit,'Closed transaction or unsupported operation')
     const call=callWire({type,args},'t'+(++n))
-    validateWire(lib.profile,call,mem)
+    const omittedGroundedBar=type==='tool.draw-bar'&&c.groundedContext===true&&args.amount===undefined
+    const activeProfile=omittedGroundedBar
+      ?{...lib.profile,fields:{...lib.profile.fields,'tool.draw-bar':{...lib.profile.fields['tool.draw-bar'],amount:{kind:['ref'],to:['vm.value']}}}}
+      :lib.profile
+    validateWire(activeProfile,call,mem)
     const start=vm.events.length,previous=vm.circuit
     const step=(op,a)=>vm.step({type:'tool.dialog-'+op,args:a})
     const putAddress=()=>{
@@ -363,10 +519,23 @@ export function bindEditor(c,lib,s,vm){
       if(args.act)need(['write','correct','deny'].includes(act),'Unsupported mutation')
       if(key!=='*'&&key!=='?')supports(target(subject),act)
       if(args.value)literal(args.value)
-      if(p.name==='name'&&(act==='write'||act==='correct')&&args.value&&txRef?.sentences){
+      if((act==='write'||act==='correct')&&args.value){
         const valText=get(mem.get(args.value),'text')
-        const nameErr=isQuestionOrModifierName(txRef.sentences,valText)
-        need(!nameErr,nameErr)
+        if(p.name==='name'){
+          need(!isNumericNameValue(valText),'Numeric value cannot set name')
+          if(txRef?.sentences){
+            const nameErr=isQuestionOrModifierName(txRef.sentences,valText)
+            need(!nameErr,nameErr)
+          }
+        }
+        if(txRef?.sentences){
+          const roleRefId=get(person,'role')
+          const roleWire=roleRefId?mem.get(roleRefId):null
+          const entRow=Array.isArray(s?.world?.entities)?s.world.entities.find(([ek])=>ek===key):null
+          const roleName=roleWire?get(roleWire,'text'):(entRow?.[2]??'')
+          need(valueInSameClauseAsSubject(txRef.sentences,{subjectKey:key,roleName,valueText:valText,fieldTerms:lib?.index}),
+            'Fact value must belong to the same clause as its subject')
+        }
       }
       const before=vm.circuit
       step(act==='value'?'read':act,{address,...(args.value?{value:args.value}:{})})
@@ -393,8 +562,16 @@ export function bindEditor(c,lib,s,vm){
     if(lib.effects[type]){
       const writes=terminal?terminal.writes:previous!==vm.circuit?['memory']:[]
       const available=answer?new Map([...mem,...activeMemory({current:vm.circuit}).map(w=>[w.id,w])]):mem
-      checkDeclaredEffect(lib,[call,...out.map(w=>mem.get(w.id))],available,writes)
-    }else for(const w of out)validateWire(lib.profile,mem.get(w.id),mem)
+      const multiBars=type==='tool.draw-bar'&&out.filter(w=>w.type==='draw.bar').length>1
+      const effLib=(omittedGroundedBar||multiBars)
+        ?{
+          ...lib,
+          profile:activeProfile,
+          effects:multiBars?{...lib.effects,'tool.draw-bar':{...lib.effects['tool.draw-bar'],many:[...lib.effects['tool.draw-bar'].many,'draw.bar']}}:lib.effects
+        }
+        :lib
+      checkDeclaredEffect(effLib,[call,...out.map(w=>mem.get(w.id))],available,writes)
+    }else for(const w of out)validateWire(activeProfile,mem.get(w.id),mem)
     need(mem.size<=c.workingWires,'Working memory exceeded')
     return out.map(w=>mem.get(w.id))
   }
@@ -404,8 +581,13 @@ export function bindEditor(c,lib,s,vm){
     const calls=published.filter(w=>w.type.startsWith('tool.'))
     const used=new Set(calls.filter(w=>w.type==='tool.knowledge-get').map(w=>get(w,'batch')))
     // Nothing on record is an answer too. Before 26 December the reply was "I can't do that".
+    const inferred=txRef?.inferred??vm.inferred??s?.inferred
     const empty=new Map([...snapshots.keys()].map(id=>mem.get(id)).filter(w=>!used.has(w.id)&&!published.some(f=>f.type==='knowledge.fact'&&get(f,'batch')===w.id))
-      .map(w=>[w.id,'I have nothing on record about “'+get(mem.get(get(mem.get(get(w,'by')),'query')),'text')+'”.']))
+      .map(w=>{
+        const qText=get(mem.get(get(mem.get(get(w,'by')),'query')),'text')
+        const cover=inferred?surfaceWorkingMemoryCover(inferred):null
+        return [w.id,cover?.body||('I have nothing on record about “'+qText+'”.')]
+      }))
     const unfinished=[...snapshots.keys()].filter(id=>!used.has(id)&&!empty.has(id))
     need(!unfinished.length||c.partialResults,'A library lookup has no answer')
     const answers=published.filter(w=>w.type==='knowledge.answer')
@@ -437,7 +619,7 @@ export function bindEditor(c,lib,s,vm){
       aborted=false
     }
   }
-  txRef={inputs:vm.inputs,state:vm.state,markers,published,mem,parameterLog:vm.parameterLog,...c.partialResults?{savepoint}:{},
+  txRef={inputs:vm.inputs,state:vm.state,markers,published,mem,parameterLog:vm.parameterLog,attachInferred:vm.attachInferred,...c.partialResults?{savepoint}:{},
     snapshot:id=>snapshots.get(id),
     step(item){try{return execute(item)}catch(e){aborted=true;throw e}},
     finish(){

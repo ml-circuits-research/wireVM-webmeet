@@ -3,6 +3,27 @@ import {wire,atom,str,ref,get} from '../common/wires.mjs'
 import {requireThat as check} from '../diagram/scene.mjs'
 import reportBook from './report-book.mjs'
 import {NUMBER_WORDS} from '../common/knowledge-base/grammar.mjs'
+import {numberOf} from '../common/words/index.mjs'
+
+export function isNumericNameValue(raw){
+  const s=String(raw??'').trim().toLowerCase()
+  if(!s)return false
+  let hasNum=false
+  const parts=s.replaceAll('-',' ').replaceAll(',','').split(' ').filter(Boolean)
+  if(!parts.length)return false
+  for(const p of parts){
+    if(p==='and')continue
+    let digits=p.length>0
+    for(let i=0;i<p.length&&digits;i++){
+      const c=p.charCodeAt(i)
+      if((c<48||c>57)&&c!==46)digits=false
+    }
+    if(digits&&Number.isFinite(Number(p))){hasNum=true;continue}
+    if(p!=='a'&&p!=='an'&&(Object.hasOwn(NUMBER_WORDS,p)||Boolean(numberOf(p)))){hasNum=true;continue}
+    return false
+  }
+  return hasNum
+}
 
 function parsePlausibleAge(raw){
   const s=String(raw??'').trim().toLowerCase()
@@ -209,6 +230,9 @@ export function perform({book,op,args,mem,evidence,id,put,answer,index,associati
     const value=literal('value')
     if(op!=='deny'&&field==='age'){
       check(parsePlausibleAge(value)!==null,'Numeric age required')
+    }
+    if(op!=='deny'&&field==='name'){
+      check(!isNumericNameValue(value),'Numeric value is not a name')
     }
     check(op!=='correct'||old,'A correction needs an earlier statement')
     if(op==='write'&&old?.positive){

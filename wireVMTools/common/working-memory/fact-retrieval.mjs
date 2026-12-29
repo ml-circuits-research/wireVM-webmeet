@@ -3,7 +3,7 @@
 // Enforces Opus §1 literal-name guard, Opus §4.2 surname guard, Opus §4.3 relation-scoped answers,
 // Astra #1 explicit-negative-only semantics, and Astra #4 country area vs population scale.
 // Browser-bundleable: zero node: imports, zero regex literals, zero open-class noun/verb lists.
-import {normKey,stripLeading,singularizeSimple,parseNumberStr,isCapitalized} from './schema.mjs'
+import {normKey,stripLeading,singularizeSimple,parseNumberStr,isCapitalized,humanizeRelation} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {
   NUMBER_WORDS,
@@ -589,6 +589,8 @@ export function retrieveFacts(sessionCtx,kb,reading){
       if(isCollectionKind(singCk,kb)||isCollectionKind(ck,kb))continue
       if(sessionCtx.boardNodes.some(n=>normKey(n.label)===ck))continue
       if(sessionCtx.referents.some(r=>r.kind==='told'&&normKey(r.label)===ck))continue
+      if(sessionCtx.graph?.entities?.some(e=>typeof e?.id==='string'&&e.id.startsWith('told:')&&normKey(e.label)===ck))continue
+      if((sessionCtx.mentionedPeople??[]).some(p=>normKey(p)===ck))continue
 
       // Country entity
       const country=kb.lookupCountry(ck)
@@ -622,8 +624,19 @@ export function retrieveFacts(sessionCtx,kb,reading){
       }
 
       // Biography entity — Opus §4.2: surname allowed ONLY when capitalized & NOT preceded by article/determiner!
+      // Astra #10 §7: verify entity identity and requested biographical relation before matching single-token given names
+      // (so narrative/unknown questions like a note or hummed tune mentioning "Idris" never leak ancient biography facts).
+      const hasBirthCue=msgLow.some(w=>relationKeyOf(w,kb,'person')==='birthplace'||relationKeyOf(w,kb,'person')==='birth_year')
+      const hasOccCue=msgLow.some(w=>relationKeyOf(w,kb,'person')==='occupation')
+      const asksWhereBorn=isQuestion&&msgLow.includes('where')&&hasBirthCue
+      const asksWhenBorn=isQuestion&&msgLow.includes('when')&&hasBirthCue
+      const asksWho=isQuestion&&msgLow.includes('who')&&(msgLow.includes('was')||msgLow.includes('is'))
+      const asksOverview=msgLow.includes('about')&&msgLow.some(w=>w==='tell'||w==='share'||w==='know'||w==='facts')
+      const hasTimelineCue=msgLow.some(w=>w==='timeline'||w==='chronology'||w==='biography')
+      const hasBioRelationCue=hasBirthCue||hasOccCue||asksWho||asksOverview||hasTimelineCue
+      const isSingleGivenName=!ck.includes(' ')&&Boolean(kb.general?.givenNames?.has(ck))
       const allowSurname=canMatchSurname(rawSpan,c.parts?.[0]??0,order)
-      const bios=kb.lookupPerson(ck,{allowSurname})
+      const bios=(isSingleGivenName&&!hasBioRelationCue)?[]:kb.lookupPerson(ck,{allowSurname})
       if(bios.length){
         const best=bios[0]
         addRef({
@@ -632,15 +645,11 @@ export function retrieveFacts(sessionCtx,kb,reading){
           confidence:bios.length===1?'strong':'weak',source:'biography-0',
           support:best.birthYear!==null?['born '+best.birthYear]:[]
         })
-        if(best.birthYear!==null)addFact({subject:best.name,subjectId:best.id,relation:'birth_year',value:String(best.birthYear),numValue:best.birthYear,unit:'year',origin:'public',source:'biography-0'})
-        if(best.birthplace)addFact({subject:best.name,subjectId:best.id,relation:'birthplace',value:best.birthplace,origin:'public',source:'biography-0'})
-        if(best.occupation)addFact({subject:best.name,subjectId:best.id,relation:'occupation',value:best.occupation,origin:'public',source:'biography-0'})
+        if(best.birthYear!==null&&(hasBioRelationCue||ck.includes(' ')))addFact({subject:best.name,subjectId:best.id,relation:'birth_year',value:String(best.birthYear),numValue:best.birthYear,unit:'year',origin:'public',source:'biography-0'})
+        if(best.birthplace&&(hasBioRelationCue||ck.includes(' ')))addFact({subject:best.name,subjectId:best.id,relation:'birthplace',value:best.birthplace,origin:'public',source:'biography-0'})
+        if(best.occupation&&(hasBioRelationCue||ck.includes(' ')))addFact({subject:best.name,subjectId:best.id,relation:'occupation',value:best.occupation,origin:'public',source:'biography-0'})
 
         // Opus §4.3: answer ONLY the queried relation in full sentence form!
-        const hasBirthCue=msgLow.some(w=>relationKeyOf(w,kb,'person')==='birthplace'||relationKeyOf(w,kb,'person')==='birth_year')
-        const asksWhereBorn=isQuestion&&msgLow.includes('where')&&hasBirthCue
-        const asksWhenBorn=isQuestion&&msgLow.includes('when')&&hasBirthCue
-        const asksWho=isQuestion&&msgLow.includes('who')&&(msgLow.includes('was')||msgLow.includes('is'))
         if(asksWhereBorn){
           if(best.birthplace){
             addConclusion({
@@ -932,7 +941,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
             addConclusion({
               verdict:'value',subject:scopeName||headSing,rel:qRes.axis,
               answer:names.join(', '),
-              explanation:names.join(', ')+' (by '+qRes.axis+', from '+(qRes.source||'places-2')+').',
+              explanation:names.join(', ')+' (by '+humanizeRelation(qRes.axis)+', from '+(qRes.source||'places-2')+').',
               sources:[qRes.source||'places-2'],
               steps:chosen.map(x=>x.label+': '+x.measure+(qRes.unit?' '+qRes.unit:''))
             })

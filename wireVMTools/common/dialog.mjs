@@ -10,8 +10,9 @@ import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
 import {buildWorkingMemory,getCachedWorkingMemory} from './working-memory/index.mjs'
-import {FIRST_PERSON} from './knowledge-base/grammar.mjs'
-import {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer} from './working-memory/replies.mjs'
+import {FIRST_PERSON,WH_WORDS,REPORT_VERBS} from './knowledge-base/grammar.mjs'
+import {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer,surfaceWorkingMemoryCover} from './working-memory/replies.mjs'
+import {valueInSameClauseAsSubject} from '../profiling/frames.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -44,7 +45,65 @@ const CHUNKER_HOST=Object.freeze({
 })
 
 const lower=x=>String(x??'').trim().toLowerCase()
-const joinLines=items=>items.filter(Boolean).join('\n')
+const joinLines=items=>{
+  const out=[]
+  for(const raw of items){
+    if(!raw)continue
+    for(const line of String(raw).split('\n')){
+      const trimmed=line.trim()
+      if(!trimmed)continue
+      if(out.length&&out.at(-1).toLowerCase()===trimmed.toLowerCase())continue
+      out.push(trimmed)
+    }
+  }
+  return out.join('\n')
+}
+
+function isDomainCompatibleWithUnified(sourceId,unified){
+  if(!sourceId||!unified)return true
+  const domain=String(sourceId).startsWith('knowledge.')?String(sourceId).slice(10):String(sourceId)
+  if(!domain||domain==='general')return true
+  const cites=(unified.citations??[]).map(c=>lower(c))
+  if(!cites.length)return true
+  if(domain==='places')return cites.some(c=>c.startsWith('places'))
+  if(domain==='biography')return cites.some(c=>c.startsWith('biography'))
+  if(domain==='taxonomy')return cites.some(c=>c.startsWith('taxonomy'))
+  if(domain==='basics')return cites.some(c=>c.startsWith('basics'))
+  return true
+}
+
+function isBroadEntityOverviewQuery(reading,term){
+  const tLow=lower(term)
+  if(!tLow||!Array.isArray(reading)||!reading.length)return true
+  const toks=reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(o?.value)))
+  if(!toks.length)return true
+  if(toks.includes('about')&&toks.some(w=>w==='tell'||w==='share'||w==='know'||w==='facts'||w==='information'))return true
+  if((toks[0]==='who'||toks[0]==='what')&&(toks[1]==='is'||toks[1]==='was'||toks[1]==='are'||toks[1]==='were')){
+    const rest=toks.slice(2).join(' ')
+    if(rest.includes(tLow))return true
+  }
+  // Reject broad biography/entity dump when the question asks about a different head noun or action
+  // ("What did the note say?", "What tune was Idris humming?").
+  if(toks[0]==='what'&&toks[1]&&toks[1]!=='is'&&toks[1]!=='was'&&toks[1]!=='are'&&toks[1]!=='were'&&toks[1]!=='about'){
+    return false
+  }
+  if(toks.some(w=>WH_WORDS.has(w)))return false
+  return true
+}
+
+function formatCoverForReading(cover,reading,chunks){
+  if(!cover?.body)return ''
+  if(cover.kind==='nothing')return cover.body
+  const isQ=readingHasQuestion(reading,chunks)
+  const toks=Array.isArray(reading)?reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(o?.value))):[]
+  const firstImp=(chunks??[]).flatMap(list=>list??[]).find(c=>c?.kind==='verb'&&c.form==='imperative'&&!c.verb)
+  const impWord=firstImp&&Array.isArray(reading?.[0]?.sourceOrder)&&firstImp.parts?.length
+    ?lower(reading[0].sourceOrder[firstImp.parts[0]]?.value)
+    :(toks[0]??'')
+  const isVerbal=isQ||toks.some(w=>WH_WORDS.has(w))||REPORT_VERBS.has(impWord)||impWord==='show'||impWord==='find'||impWord==='point'
+  if(isVerbal)return cover.body
+  return cover.body+' I can’t do that on the drawing yet, so I left it unchanged.'
+}
 
 function validName(name){
   if(typeof name!=='string'||!name.length)return false
@@ -200,20 +259,21 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
   }
   const valRef=valueRef?values.find(x=>x.id===valueRef):null
   const valLow=valRef?lower(get(valRef,'text')):''
-  // Step A: explicit roleRef hint from policy (validated against person/pet role kind, value, and possessive context; falls through on invalid hint).
+  // Step A: explicit roleRef hint from policy (validated against person/pet role kind, value, possessive context, and same-clause check; falls through on invalid hint).
   if(roleRef){
     const w=values.find(x=>x.id===roleRef)
     const rawText=w?get(w,'text'):''
     const head=stripPoss(rawText)
     const headLow=lower(head||rawText)
     const rKind=roleKindOf(headLow)
-    const valid=Boolean(headLow&&rKind&&(!valLow||headLow!==valLow)&&(!Array.isArray(reading)||hasPossessiveBefore(headLow)))
+    const sameCl=!valLow||!Array.isArray(reading)||valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:headLow,valueText:valLow})
+    const valid=Boolean(headLow&&rKind&&sameCl&&(!valLow||headLow!==valLow)&&(!Array.isArray(reading)||hasPossessiveBefore(headLow)))
     if(valid){
       const headWire=head!==rawText?byText(head):null
       return {roleWireId:(headWire??w)?.id??roleRef,roleName:headLow,roleKind:rKind,blocked:false}
     }
   }
-  // Step B: reading-grounded possessive <role> resolution for user-subject frame operations.
+  // Step B: reading-grounded possessive <role> resolution for user-subject frame operations (must match the value's clause!).
   if(isUserSubject&&Array.isArray(reading)&&(roleTypes||extraRoles||roleAdditions)){
     for(const rows of reading){
       if(!Array.isArray(rows))continue
@@ -222,6 +282,7 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
         const head=lower(get(nw,'head'))
         const rKind=roleKindOf(head)
         if(!head||!rKind||(valLow&&head===valLow))continue
+        if(valLow&&!valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:head,valueText:valLow}))continue
         const deps=all(nw,'dependent').map(lower)
         if(deps.some(d=>firstPersonPos.includes(d))||hasPossessiveBefore(head)){
           const hw=byText(head)
@@ -230,6 +291,9 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
         }
       }
     }
+  }
+  if(isUserSet&&valLow&&Array.isArray(reading)&&!valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:'',valueText:valLow})){
+    return {roleWireId:null,roleName:'cross-clause',blocked:true}
   }
   // Step C: 3rd-person human subject guard only when writing a user fact without any 1st-person token.
   if(isUserSet&&Array.isArray(reading)){
@@ -376,7 +440,8 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
   }
   const isChunker=Boolean(reading?.fromChunker||(Array.isArray(reading)&&reading.some(r=>r?.fromChunker)))
-  const execRuntime=isChunker?{...runtime,host:{...runtime.host,...CHUNKER_HOST}}:{...runtime,host:{...runtime.host,composeKnowledge:true,partialResults:true}}
+  const wmCarry=inferred?{workingMemory:inferred,grounded:inferred}:{}
+  const execRuntime=isChunker?{...runtime,...wmCarry,host:{...runtime.host,...CHUNKER_HOST}}:{...runtime,...wmCarry,host:{...runtime.host,composeKnowledge:true,partialResults:true}}
   let current=session,changed=false,sketchResponse='',toolResponse='',knowledgeFocus=null,didFinish=initialHistoryLen!==undefined&&(session?.interviewHistory?.length??0)>initialHistoryLen
   const calls=[],receipts=[],observations=[]
   const seenFacts=new Set()
@@ -418,11 +483,11 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           }else if(inferred&&lastFindQuery){
             const wmFind=matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:lastFindQuery})
             if(wmFind&&wmFind.body){
-              customKbReply=wmFind.body
+              customKbReply=wmFind.boardSet?formatCoverForReading(wmFind,reading,readChunks(reading)):wmFind.body
               citations=[...new Set([...citations,...(wmFind.citations??[])])]
             }else{
               const unifiedFind=lookupInferredKnowledge(inferred,lastFindQuery,'other')
-              if(unifiedFind&&unifiedFind.kind!=='nothing'){
+              if(unifiedFind&&unifiedFind.kind!=='nothing'&&isDomainCompatibleWithUnified(lastSource,unifiedFind)&&isBroadEntityOverviewQuery(reading,lastFindQuery)){
                 customKbReply=unifiedFind.body
                 citations=[...new Set([...citations,...unifiedFind.citations])]
               }
@@ -446,8 +511,17 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               const wmOther=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',call:mapped,queryTerm:matched||qTerm,fieldName:field}):null
               if(wmOther&&wmOther.body){
                 lastGet=mapped;getCalls.push(mapped);getCount++
-                customKbReply=wmOther.body
+                customKbReply=wmOther.boardSet?formatCoverForReading(wmOther,reading,readChunks(reading)):wmOther.body
                 citations=[...new Set([...citations,...(wmOther.citations??[])])]
+                if(matched){
+                  knowledgeFocus={
+                    term:matched,
+                    source:lastSource??get(batchWire,'source'),
+                    field,
+                    direction:dir,
+                    turn:baseIndex
+                  }
+                }
                 calls.push({...mapped,origin})
                 receipts.push({position:calls.length,type:mapped.type,status:wmOther.kind==='nothing'?'missing':'done',field,direction:dir,batch:batchWire.id,proofCount:(wmOther.citations??[]).length,citations:wmOther.citations??[],origin})
                 continue
@@ -456,11 +530,28 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               lastGet=mapped
               getCalls.push(mapped)
               getCount++
-              if(unified&&unified.kind!=='nothing'){
+              if(unified&&unified.kind!=='nothing'&&isDomainCompatibleWithUnified(lastSource,unified)&&isBroadEntityOverviewQuery(reading,matched||qTerm)){
                 customKbReply=unified.body
                 citations=[...new Set([...citations,...unified.citations])]
+                if(matched||unified.matched){
+                  knowledgeFocus={
+                    term:unified.matched||matched,
+                    source:lastSource??get(batchWire,'source'),
+                    field,
+                    direction:dir,
+                    turn:baseIndex
+                  }
+                }
                 calls.push({...mapped,origin})
                 receipts.push({position:calls.length,type:mapped.type,status:'done',field,direction:dir,batch:batchWire.id,proofCount:unified.citations.length,citations:unified.citations,origin})
+                continue
+              }
+              const coverOther=inferred?surfaceWorkingMemoryCover(inferred):null
+              if(coverOther?.body){
+                customKbReply=formatCoverForReading(coverOther,reading,readChunks(reading))
+                citations=[...new Set([...citations,...(coverOther.citations??[])])]
+                calls.push({...mapped,origin})
+                receipts.push({position:calls.length,type:mapped.type,status:coverOther.kind==='nothing'?'missing':'done',field,direction:dir,batch:batchWire.id,proofCount:(coverOther.citations??[]).length,citations:coverOther.citations??[],origin})
                 continue
               }
               const display=matched?capFirst(matched):qTerm
@@ -516,6 +607,15 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               customKbReply=wmAns.body
               citations=[...new Set([...citations,...(wmAns.citations??[])])]
               lastGet=mapped;getCalls.push(mapped);getCount++
+              if(lastBatch){
+                knowledgeFocus={
+                  term:get(lastBatch,'matched')||get(lastBatch,'term')||kbTerm||'',
+                  source:lastSource??get(lastBatch,'source'),
+                  field,
+                  direction:dir,
+                  turn:baseIndex
+                }
+              }
               calls.push({...mapped,origin})
               receipts.push({position:calls.length,type:mapped.type,status:wmAns.kind==='nothing'?'missing':'done',field,direction:dir,batch:lastBatch?.id??batchId,proofCount:(wmAns.citations??[]).length,citations:wmAns.citations??[],origin})
               continue
@@ -574,14 +674,23 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           const total=Number(get(lastBatch,'total')??0)
           const matched=get(lastBatch,'matched')||''
           const qDisplay=lastFindQuery||matched||get(lastBatch,'term')||'that'
-          const wmErr=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:matched||qDisplay}):null
-          const unifiedErr=!wmErr?.body&&inferred?lookupInferredKnowledge(inferred,matched||qDisplay,'other'):null
+          const failedField=raw.type==='tool.knowledge-get'?String(raw.args?.field??''):''
+          const wmErr=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:matched||qDisplay,fieldName:failedField}):null
+          const allowBroadErr=(!failedField||failedField==='kb.other')&&isBroadEntityOverviewQuery(reading,matched||qDisplay)
+          const rawUnifiedErr=!wmErr?.body&&inferred&&(failedField&&failedField!=='kb.other'||allowBroadErr)
+            ?lookupInferredKnowledge(inferred,matched||qDisplay,failedField||'other')
+            :null
+          const unifiedErr=rawUnifiedErr&&isDomainCompatibleWithUnified(lastSource,rawUnifiedErr)?rawUnifiedErr:null
+          const coverErr=!wmErr?.body&&!unifiedErr&&inferred?surfaceWorkingMemoryCover(inferred):null
           if(wmErr&&wmErr.body){
-            toolResponse=wmErr.body
+            toolResponse=wmErr.boardSet?formatCoverForReading(wmErr,reading,readChunks(reading)):wmErr.body
             citations=[...new Set([...citations,...(wmErr.citations??[])])]
           }else if(unifiedErr&&unifiedErr.kind!=='nothing'){
             toolResponse=unifiedErr.body
             citations=[...new Set([...citations,...unifiedErr.citations])]
+          }else if(coverErr?.body){
+            toolResponse=formatCoverForReading(coverErr,reading,readChunks(reading))
+            citations=[...new Set([...citations,...(coverErr.citations??[])])]
           }else{
             toolResponse=total===0
               ?`I don’t know — I have nothing on record about “${qDisplay}”.`
@@ -1096,7 +1205,13 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       }
     }
     if(spoke){
-      response=joinLines(updatedCircuits.map(c=>c.response??''))
+      const hasNonAckAnswer=updatedCircuits.some((c,idx)=>handledPartIndices.has(idx)&&c.origin!=='ack-fallback'&&c.response&&c.response.trim()!=='Noted.')
+      const circuitLines=updatedCircuits.map((c,idx)=>{
+        const txt=c.response??''
+        if(hasNonAckAnswer&&txt.trim()==='Noted.'&&(c.origin==='ack-fallback'||!handledPartIndices.has(idx)))return ''
+        return txt
+      })
+      response=joinLines(circuitLines)
     }
     const allCalls=[...startCalls,...policyCalls,...extraCalls]
     const allReceipts=[...startReceipts,...(result.receipts??[]),...extraReceipts]

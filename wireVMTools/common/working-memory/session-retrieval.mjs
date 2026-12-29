@@ -39,12 +39,22 @@ const JOURNAL_REL_MAP=Object.freeze({
   name:'name'
 })
 
-// Minimal grammatical verb-stem classification (no open-class noun/verb lists).
-const STAY_LEMMAS=new Set(['spend','spent','stay','stayed','visit','visited','remain','remained'])
-const WORK_LEMMAS=new Set(['work','works','worked','working'])
-const LIVE_LEMMAS=new Set(['live','lives','lived','living'])
-const BORN_LEMMAS=new Set(['born'])
-const GROW_LEMMAS=new Set(['grow','grew','grown'])
+function verbPersonRelation(vWords,kb){
+  if(!kb||typeof kb.relationKeyFor!=='function')return ''
+  for(const w of vWords){
+    const pr=kb.relationKeyFor(w,'person')
+    if(pr==='birthplace'||pr==='birth_year')return 'born_in'
+    if(pr==='occupation')return 'work'
+  }
+  for(const w of vWords){
+    const info=typeof kb.wordInfo==='function'?kb.wordInfo(w):null
+    if(info?.supersenses?.includes('verb.motion'))continue
+    const gr=kb.relationKeyFor(w)
+    if(gr==='habitat')return 'residence'
+    if(gr==='grow')return 'grow'
+  }
+  return ''
+}
 
 function stripLeadingWords(raw){
   const parts=String(raw??'').trim().split(' ').filter(Boolean)
@@ -650,10 +660,14 @@ export function retrieveFromSession(state,reading,kb=null){
       if(vl)sentVerbCounts.set(vl,(sentVerbCounts.get(vl)??0)+1)
     }
 
-    // Track shared unit across paired clauses in the same sentence ("Hanna saved 40 euros and Piet saved 65").
+    // Track shared unit and coordinated-VP subject across paired clauses in the same sentence.
     let sentLastUnit=''
+    let sentLastSubjLabel=null
+    let sentLastSubjId=null
+    let prevDeclVerbIdx=-1
 
-    for(const v of chunks){
+    for(let vIdx=0;vIdx<chunks.length;vIdx++){
+      const v=chunks[vIdx]
       if(v.kind!=='verb'||v.form==='interrogative'||v.form==='imperative')continue
       if(sentIsQuestion&&!v.form)continue
       const vWords=chunkWords(v,fullOrder).map(normKey)
@@ -722,18 +736,49 @@ export function retrieveFromSession(state,reading,kb=null){
             else if(!lastObject)lastObject=stripLeading(subjLabel)
           }
         }
+        if(subjLabel){
+          sentLastSubjLabel=subjLabel
+          sentLastSubjId=subjId
+        }
+      }else if(sentLastSubjLabel&&prevDeclVerbIdx>=0&&v.form==='declarative'){
+        let conjIdx=-1
+        for(let k=prevDeclVerbIdx+1;k<vIdx;k++){
+          if(chunks[k].kind==='conjunction')conjIdx=k
+        }
+        if(conjIdx>=0){
+          let hasInterveningNominal=false
+          for(let k=conjIdx+1;k<vIdx;k++){
+            if(chunks[k].kind==='nominal'&&!chunks[k].marker){
+              hasInterveningNominal=true
+              break
+            }
+          }
+          if(!hasInterveningNominal){
+            subjLabel=sentLastSubjLabel
+            subjId=sentLastSubjId
+          }
+        }
       }
+      prevDeclVerbIdx=vIdx
 
-      // Check for "grew up in <place>" (multi-word verb lemma check).
-      const isGrewUp=vWords.some(w=>GROW_LEMMAS.has(w))&&(
+      // Resolve person-relation verbs via knowledgeBase (zero local verb lists: Astra #10 §9).
+      const vRel=verbPersonRelation(vWords,kb)
+      const isBirthVerb=vRel==='born_in'
+      const isWorkVerb=vRel==='work'
+      const isLiveVerb=vRel==='residence'
+      const isGrewUp=vRel==='grow'&&(
         vWords.includes('up')||
         chunks.some(c=>c.kind==='particle'&&c.verb===v.id&&chunkWords(c,fullOrder).some(w=>normKey(w)==='up'))||
         fullOrder.some((p,idx)=>p&&(p.sent??0)===sent.sentId&&normKey(p.value)==='up'&&v.parts?.includes(idx-1))
       )
+      const clauseHasDuration=[...compChunks,...ppChunks].some(ch=>Boolean(parseDurationFromTokens(chunkWords(ch,fullOrder),kb)))
 
-      // Quantitative facts for ANY declarative verb with subject + number (+ unit or inherited unit in paired clause).
-      if(subjLabel&&compChunks.length&&!COPULA_VERBS.has(vLow)&&!STAY_LEMMAS.has(vLow)&&!WORK_LEMMAS.has(vLow)&&!LIVE_LEMMAS.has(vLow)&&!BORN_LEMMAS.has(vLow)&&!isGrewUp){
-        const allowUnknownUnit=(sentVerbCounts.get(vLow)??0)>=2||Boolean(sentLastUnit)
+      // Quantitative facts for declarative clauses with subject + number (+ unit or inherited unit in paired clause).
+      // Copula clauses ("A rope is 4 m long") require an explicit known physical unit from knowledgeBase.
+      const isCopula=COPULA_VERBS.has(vLow)
+      if(subjLabel&&compChunks.length&&!clauseHasDuration){
+        const allowUnknownUnit=!isCopula&&((sentVerbCounts.get(vLow)??0)>=2||Boolean(sentLastUnit))
+        let matchedQuantity=false
         for(const cc of compChunks){
           const ccIdx=chunks.indexOf(cc)
           const adjUnit=ccIdx>=0&&chunks[ccIdx+1]?.kind==='nominal'&&!chunks[ccIdx+1].role&&!chunks[ccIdx+1].marker&&chunks[ccIdx+1].verb===v.id
@@ -741,11 +786,12 @@ export function retrieveFromSession(state,reading,kb=null){
             :[]
           const q=parseNumberUnit([...chunkWords(cc,fullOrder),...adjUnit],kb,{allowUnknownUnit})
           if(!q)continue
-          const unit=q.unit||sentLastUnit||quantities.at(-1)?.unit||''
+          const unit=q.unit||(!isCopula?(sentLastUnit||quantities.at(-1)?.unit||''):'')
           const cleanSubj=stripLeadingWords(subjLabel)
           if(SKIP_GENERIC.has(normKey(cleanSubj)))continue
           if(!unit)continue
           sentLastUnit=unit
+          matchedQuantity=true
           const label=q.value+(unit?' '+unit:'')
           addFact({
             subject:cleanSubj,
@@ -776,6 +822,7 @@ export function retrieveFromSession(state,reading,kb=null){
             })
           }
         }
+        if(matchedQuantity)continue
       }
 
       // Copular facts: "My sister Irina is a nurse.", "Our gardener Wim is a painter too.", "Some otters are shy."
@@ -804,7 +851,7 @@ export function retrieveFromSession(state,reading,kb=null){
       }
 
       // Work / live / born / grew up PP facts — Astra #3: keep occupation, workplace_loc, residence, birthplace separate!
-      if(subjLabel&&(WORK_LEMMAS.has(vLow)||LIVE_LEMMAS.has(vLow)||BORN_LEMMAS.has(vLow)||isGrewUp)){
+      if(subjLabel&&!clauseHasDuration&&(isWorkVerb||isLiveVerb||isBirthVerb||isGrewUp)){
         const allTargetPPs=[...ppChunks]
         // Also pick up immediately following "as <role>" / "in <place>" PP chunks attached to the same verb or clause.
         if(!allTargetPPs.length){
@@ -821,7 +868,7 @@ export function retrieveFromSession(state,reading,kb=null){
           const rawPlace=pws.join(' ').trim()
           if(!rawPlace)continue
           // Astra #3: "works as an audiologist in Brno" -> occupation='audiologist', workplace_loc='Brno'!
-          if(WORK_LEMMAS.has(vLow)&&mk==='as'){
+          if(isWorkVerb&&mk==='as'){
             const roleVal=stripLeading(rawPlace)
             if(roleVal){
               ensureEntity(subjId,subjLabel,'person','')
@@ -842,8 +889,8 @@ export function retrieveFromSession(state,reading,kb=null){
             }
             continue
           }
-          const rel=WORK_LEMMAS.has(vLow)?'workplace_loc'
-            :LIVE_LEMMAS.has(vLow)?'residence'
+          const rel=isWorkVerb?'workplace_loc'
+            :isLiveVerb?'residence'
             :isGrewUp?'grew_up_in'
             :'born_in'
           const pNorm=normKey(rawPlace)
@@ -875,26 +922,48 @@ export function retrieveFromSession(state,reading,kb=null){
         continue
       }
 
-      // Duration + place pairing: "I spent five days in Oslo and a week in Rome."
-      if(STAY_LEMMAS.has(vLow)&&compChunks.length){
+      // Duration + place pairing (backed purely by kb.durationOf & clause syntax — zero local verb lists!):
+      // handles "[five days] [in Oslo]" AND "[Prague] [for four nights]".
+      if(clauseHasDuration&&(compChunks.length||ppChunks.length)){
         const usedPPs=new Set()
         const durPairs=[]
         for(const cc of compChunks){
           const d=parseDurationFromTokens(chunkWords(cc,fullOrder),kb)
-          if(!d)continue
-          const ccIdx=chunks.indexOf(cc)
-          let pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===cc.id&&!usedPPs.has(x.id))
-          if(!pp){
-            for(let j=ccIdx+1;j<chunks.length;j++){
-              const cand=chunks[j]
-              if(cand.kind==='verb')break
-              if(cand.kind==='nominal'&&cand.marker&&!usedPPs.has(cand.id)){pp=cand;break}
+          if(d){
+            const ccIdx=chunks.indexOf(cc)
+            let pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===cc.id&&!usedPPs.has(x.id))
+            if(!pp){
+              for(let j=ccIdx+1;j<chunks.length;j++){
+                const cand=chunks[j]
+                if(cand.kind==='verb')break
+                if(cand.kind==='nominal'&&cand.marker&&!usedPPs.has(cand.id)){pp=cand;break}
+              }
             }
+            if(pp){
+              usedPPs.add(pp.id)
+              const place=chunkWords(pp,fullOrder).join(' ').trim()
+              if(place)durPairs.push({place,duration:d})
+            }
+            continue
           }
-          if(pp){
-            usedPPs.add(pp.id)
-            const place=chunkWords(pp,fullOrder).join(' ').trim()
-            if(place)durPairs.push({place,duration:d})
+          // "[Prague] [for four nights]" where the place is the complement and the duration is in a "for" PP.
+          const placeWords=chunkWords(cc,fullOrder)
+          if(placeWords.length&&isCapitalized(placeWords[0])){
+            const ccIdx=chunks.indexOf(cc)
+            let durPP=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===cc.id&&!usedPPs.has(x.id)&&Boolean(parseDurationFromTokens(chunkWords(x,fullOrder),kb)))
+            if(!durPP){
+              for(let j=ccIdx+1;j<chunks.length;j++){
+                const cand=chunks[j]
+                if(cand.kind==='verb')break
+                if(cand.kind==='nominal'&&cand.marker&&!usedPPs.has(cand.id)&&Boolean(parseDurationFromTokens(chunkWords(cand,fullOrder),kb))){durPP=cand;break}
+              }
+            }
+            if(durPP){
+              usedPPs.add(durPP.id)
+              const dPP=parseDurationFromTokens(chunkWords(durPP,fullOrder),kb)
+              const place=placeWords.join(' ').trim()
+              if(place&&dPP)durPairs.push({place,duration:dPP})
+            }
           }
         }
         for(const {place,duration} of durPairs){

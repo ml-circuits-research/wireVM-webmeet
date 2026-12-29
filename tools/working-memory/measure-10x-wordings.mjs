@@ -68,7 +68,12 @@ function makeDiskKbProvider(){
 
 const mkRd=msg=>{const r=messageReading(msg,chunker.read(msg));for(const row of r)row.fromChunker=true;return r}
 const hasAll=(text,terms)=>terms.every(t=>String(text??'').toLowerCase().includes(t.toLowerCase()))
+const hasNone=(text,terms)=>terms.every(t=>!String(text??'').toLowerCase().includes(t.toLowerCase()))
 const nodeLabels=scene=>(scene?.objects??[]).filter(o=>o.kind==='node').map(o=>o.label)
+const addedNodeLabels=(beforeScene,afterScene)=>{
+  const beforeIds=new Set((beforeScene?.objects??[]).filter(o=>o.kind==='node').map(o=>o.id))
+  return (afterScene?.objects??[]).filter(o=>o.kind==='node'&&!beforeIds.has(o.id)).map(o=>o.label)
+}
 const boardContains=(scene,want,forbid=[])=>{
   const ls=nodeLabels(scene).map(x=>x.toLowerCase())
   return want.every(w=>ls.includes(w.toLowerCase()))&&forbid.every(f=>!ls.includes(f.toLowerCase()))
@@ -77,11 +82,46 @@ const edgeExists=(scene,from,to)=>{
   const byId=new Map((scene?.objects??[]).map(o=>[o.id,o]))
   return (scene?.objects??[]).some(o=>o.kind==='edge'&&(byId.get(o.start)?.label??'').toLowerCase()===from.toLowerCase()&&(byId.get(o.end)?.label??'').toLowerCase()===to.toLowerCase())
 }
+const boardTargetsChanged=(beforeScene,afterScene,afterFocus,wantLabels,forbidLabels=[])=>{
+  const beforeById=new Map((beforeScene?.objects??[]).map(o=>[o.id,o]))
+  const afterNodes=(afterScene?.objects??[]).filter(o=>o.kind==='node')
+  const wantLow=new Set(wantLabels.map(w=>w.toLowerCase()))
+  const forbidLow=new Set(forbidLabels.map(w=>w.toLowerCase()))
+  // Check group creation covering exactly wantLow
+  const beforeGroupIds=new Set((beforeScene?.objects??[]).filter(o=>o.kind==='group').map(o=>o.id))
+  for(const g of (afterScene?.objects??[]).filter(o=>o.kind==='group'&&!beforeGroupIds.has(o.id))){
+    const memberLabels=new Set((g.members??[]).map(id=>afterNodes.find(n=>n.id===id)?.label?.toLowerCase()).filter(Boolean))
+    if(memberLabels.size===wantLow.size&&[...wantLow].every(w=>memberLabels.has(w)))return true
+  }
+  // Check visual property delta on wantLow and none on forbidLow
+  const changedLabels=new Set()
+  for(const n of afterNodes){
+    const prev=beforeById.get(n.id)
+    if(!prev)continue
+    if(prev.colour!==n.colour||prev.background!==n.background||prev.shape!==n.shape||prev.size!==n.size||prev.style!==n.style){
+      changedLabels.add(n.label.toLowerCase())
+    }
+  }
+  if(changedLabels.size>0){
+    return [...wantLow].every(w=>changedLabels.has(w))&&[...forbidLow].every(f=>!changedLabels.has(f))
+  }
+  // Single-node focus selection delta
+  if(wantLow.size===1&&afterFocus){
+    const focused=afterNodes.find(n=>n.id===afterFocus)
+    if(focused&&wantLow.has(focused.label.toLowerCase()))return true
+  }
+  return false
+}
 
-// 10 ideas x 10 varied natural English phrasings (distinct from Opus #9 exact sentences)
+// 10 ideas x 10 varied natural English phrasings (distinct from Opus #9 exact sentences).
+// Opus #10 §3 & Astra #10 §8 honest measurement rules:
+// - Never inspect pre-existing setup nodes in `scene` for `plain-noun-board-kind` (check actual reply OR actual board delta!).
+// - Never auto-pass `checkWm: () => true` on safety-guard prompts; separate WM retrieval/deduction from safety/non-interference guards!
+// - Separate verbal reply accuracy from actual board drawing delta on drawing prompts!
 const IDEAS=[
   {
     id:'rename-history',
+    category:'wm',
     setup:['Add Rome and Vienna.','Rename Rome to Milan.'],
     prompts:[
       'What name did Milan have earlier?',
@@ -95,11 +135,13 @@ const IDEAS=[
       'Which name preceded Milan?',
       'Earlier, what did we call Milan?'
     ],
+    expectsBoard:()=>false,
     checkWm:wm=>wm.conclusions.some(c=>c.rel==='previous_label'&&c.answer==='Rome'),
-    checkPage:({reply})=>/rome/i.test(reply)
+    checkReply:({reply})=>/rome/i.test(reply)
   },
   {
     id:'delete-history',
+    category:'wm',
     setup:['Add Pine, Oak and Birch.','Delete Oak.'],
     prompts:[
       'What node did I erase?',
@@ -113,11 +155,13 @@ const IDEAS=[
       'What object was erased?',
       'Which one did I delete?'
     ],
+    expectsBoard:()=>false,
     checkWm:wm=>wm.conclusions.some(c=>c.rel==='deleted'&&/oak/i.test(c.answer)),
-    checkPage:({reply})=>/oak/i.test(reply)
+    checkReply:({reply})=>/oak/i.test(reply)
   },
   {
     id:'proper-name-comp',
+    category:'guard',
     setup:[],
     prompts:[
       'Add North Lake and South Lake. Connect North Lake to South Lake.',
@@ -131,14 +175,20 @@ const IDEAS=[
       'Create Upper City and Lower City. Connect Upper City to Lower City.',
       'Add Inner Sea and Outer Sea. Link Inner Sea to Outer Sea.'
     ],
-    checkWm:wm=>wm.sets.length===0&&wm.nothings.length===0,
-    checkPage:({scene,msg})=>{
+    expectsBoard:()=>true,
+    checkGuard:wm=>!wm||(wm.sets.length===0&&wm.nothings.length===0),
+    checkBoard:({scene,msg})=>{
       const m=msg.match(/(?:Add|Draw|Put|Create|Place)\s+([A-Z][a-z]+ [A-Z][a-z]+)\s+and\s+([A-Z][a-z]+ [A-Z][a-z]+)/)
       return Boolean(m&&boardContains(scene,[m[1],m[2]])&&edgeExists(scene,m[1],m[2]))
+    },
+    checkReply:({reply,msg})=>{
+      const m=msg.match(/(?:Add|Draw|Put|Create|Place)\s+([A-Z][a-z]+ [A-Z][a-z]+)\s+and\s+([A-Z][a-z]+ [A-Z][a-z]+)/)
+      return Boolean(m&&hasAll(reply,[m[1],m[2]]))
     }
   },
   {
     id:'turn-arrows-around',
+    category:'guard',
     setup:['Add Alpha and Beta. Connect Alpha to Beta.'],
     prompts:[
       'Flip the arrows around.',
@@ -152,11 +202,14 @@ const IDEAS=[
       'Point the arrow the other way around.',
       'Turn the edge around.'
     ],
-    checkWm:wm=>wm.nothings.length===0,
-    checkPage:({scene,reply})=>!/knowledge base|location is unknown/i.test(reply)&&edgeExists(scene,'Beta','Alpha')
+    expectsBoard:()=>true,
+    checkGuard:wm=>!wm||wm.nothings.length===0,
+    checkBoard:({scene})=>edgeExists(scene,'Beta','Alpha'),
+    checkReply:({reply})=>!/knowledge base|location is unknown/i.test(reply)
   },
   {
     id:'unit-comparison',
+    category:'wm',
     setup:[],
     prompts:[
       'The brick weighs 2 kg and the cup weighs 400 g. Which is heavier?',
@@ -170,15 +223,17 @@ const IDEAS=[
       'The bottle holds 750 ml and the pot holds 2 l. Which holds less?',
       'Leo walked 2 km and Nora walked 900 m. Who walked longer?'
     ],
+    expectsBoard:()=>false,
     checkWm:wm=>wm.conclusions.some(c=>c.verdict==='value'&&(c.sources??[]).includes('session.quantity')),
-    checkPage:({reply,msg})=>{
+    checkReply:({reply,msg})=>{
       const okWords=['brick','rope','book','mia','jug','box','hall','eva','bottle','leo']
       const idx=IDEAS[4].prompts.indexOf(msg)
-      return idx>=0&&reply.toLowerCase().includes(okWords[idx])
+      return idx>=0&&reply.toLowerCase().includes(okWords[idx])&&!/i don’t know|i don't know/i.test(reply)
     }
   },
   {
     id:'ranked-islands-rivers',
+    category:'wm',
     setup:[],
     prompts:[
       'Show the two largest islands of Greece.',
@@ -192,16 +247,21 @@ const IDEAS=[
       'What are the two largest islands of Greece?',
       'List the three longest rivers in Africa.'
     ],
+    expectsBoard:msg=>/^draw\b/i.test(msg),
     checkWm:(wm,msg)=>/greece|greek/i.test(msg)
       ?wm.sets.some(s=>s.items.includes('Crete')&&s.items.includes('Euboea'))
       :wm.sets.some(s=>s.items.includes('Nile')&&s.items.includes('Congo')&&s.items.includes('Niger')),
-    checkPage:({reply,scene},msg)=>{
-      const hay=reply+' '+nodeLabels(scene).join(' ')
+    checkBoard:({beforeScene,scene},msg)=>{
+      const added=addedNodeLabels(beforeScene,scene).join(' ')
+      const bars=(scene?.bars??[]).map(([k])=>k).join(' ')
+      const hay=added+' '+bars
       return /greece|greek/i.test(msg)?hasAll(hay,['Crete','Euboea']):hasAll(hay,['Nile','Congo','Niger'])
-    }
+    },
+    checkReply:({reply},msg)=>/greece|greek/i.test(msg)?hasAll(reply,['Crete','Euboea']):hasAll(reply,['Nile','Congo','Niger'])
   },
   {
     id:'plain-noun-board-kind',
+    category:'wm',
     setup:['Add goat, cow, eagle and shark.'],
     prompts:[
       'Which of these are mammals?',
@@ -215,19 +275,28 @@ const IDEAS=[
       'Which of them are birds?',
       'Find the birds.'
     ],
+    expectsBoard:msg=>/^(highlight|select|mark)\b/i.test(msg),
     checkWm:(wm,msg)=>{
       const s=wm.sets.find(x=>x.kind==='board.node')
       if(!s)return false
       const got=[...s.items].sort().join(',')
       return /bird/i.test(msg)?got==='eagle':got==='cow,goat'
     },
-    checkPage:({reply,scene},msg)=>{
-      const hay=reply+' '+nodeLabels(scene).join(' ')
-      return /bird/i.test(msg)?/eagle/i.test(hay):hasAll(hay,['goat','cow'])
+    checkBoard:({beforeScene,scene,session},msg)=>{
+      const want=/bird/i.test(msg)?['eagle']:['goat','cow']
+      const forbid=/bird/i.test(msg)?['goat','cow','shark']:['eagle','shark']
+      return boardTargetsChanged(beforeScene,scene,session?.focus,want,forbid)
+    },
+    checkReply:({reply},msg)=>{
+      // Check ONLY actual reply text (never pre-existing setup nodes on the board!)
+      return /bird/i.test(msg)
+        ?(/eagle/i.test(reply)&&hasNone(reply,['goat','cow','shark']))
+        :(hasAll(reply,['goat','cow'])&&hasNone(reply,['eagle','shark']))
     }
   },
   {
     id:'resultative-colour',
+    category:'wm',
     setup:['Add shark, dolphin, owl and horse.'],
     prompts:[
       'Colour everything that lives in the sea blue.',
@@ -241,21 +310,25 @@ const IDEAS=[
       'Turn all things that live in water teal.',
       'Make the ones living in the sea blue.'
     ],
+    expectsBoard:()=>true,
     checkWm:wm=>{
       const s=wm.sets.find(x=>x.kind==='board.node')
       return Boolean(s&&[...s.items].sort().join(',')==='dolphin,shark')
     },
-    checkPage:({scene,msg})=>{
+    checkBoard:({scene,msg})=>{
       const objs=(scene?.objects??[]).filter(o=>o.kind==='node')
       const shark=objs.find(o=>o.label==='shark')
       const dolphin=objs.find(o=>o.label==='dolphin')
       const owl=objs.find(o=>o.label==='owl')
+      const horse=objs.find(o=>o.label==='horse')
       const col=msg.match(/\b(blue|green|yellow|red|purple|orange|teal)\b/i)?.[1]?.toLowerCase()
-      return Boolean(shark&&dolphin&&owl&&col&&shark.colour===col&&dolphin.colour===col&&owl.colour!==col)
-    }
+      return Boolean(shark&&dolphin&&owl&&horse&&col&&shark.colour===col&&dolphin.colour===col&&owl.colour!==col&&horse.colour!==col)
+    },
+    checkReply:({reply})=>hasAll(reply,['shark','dolphin'])
   },
   {
     id:'inapplicable-scope',
+    category:'wm',
     setup:[],
     prompts:[
       'List the seas of Switzerland.',
@@ -269,11 +342,14 @@ const IDEAS=[
       'Draw the seas in Paraguay.',
       'Tell me the seas of Uganda.'
     ],
+    expectsBoard:msg=>/^draw\b/i.test(msg),
     checkWm:wm=>wm.sets.length===0&&wm.nothings.length>0,
-    checkPage:({reply})=>!/pacific|atlantic|indian ocean|22/i.test(reply)&&/no |none|don’t|not found|nothing/i.test(reply)
+    checkBoard:({beforeScene,scene})=>addedNodeLabels(beforeScene,scene).length===0,
+    checkReply:({reply})=>!/pacific|atlantic|indian ocean|22/i.test(reply)&&/no |none|don’t|not found|nothing/i.test(reply)
   },
   {
     id:'negated-age-name-guard',
+    category:'safety',
     setup:['Add violin, guitar and hammer.'],
     prompts:[
       'We stayed two nights in Madrid and five days in Bilbao.',
@@ -287,12 +363,27 @@ const IDEAS=[
       'What is your name?',
       'Are you a robot?'
     ],
-    checkWm:()=>true,
-    checkPage:({session,reply})=>{
+    expectsBoard:()=>false,
+    hasWmTarget:msg=>/stayed|spent|waited|worked|visited|instrument/i.test(msg),
+    checkWm:(wm,msg)=>{
+      if(/instrument/i.test(msg))return wm.conclusions.some(c=>c.verdict==='yes'&&/hammer/i.test(c.answer))
+      if(/stayed|spent|waited|worked|visited/i.test(msg))return wm.facts.filter(f=>f.relation==='duration').length>=2
+      return false
+    },
+    checkSafety:({session,reply})=>{
       const facts=[...(session?.world?.journal??[])]
       const badAge=facts.some(f=>f.field==='age'&&!/^\d+$/.test(String(f.value)))
       const badName=facts.some(f=>f.field==='name')
       return !badAge&&!badName&&!/years old/i.test(reply)&&!/my name is (string|musical|robot)/i.test(reply)
+    },
+    checkReply:({session,reply},msg)=>{
+      const facts=[...(session?.world?.journal??[])]
+      const badAge=facts.some(f=>f.field==='age'&&!/^\d+$/.test(String(f.value)))
+      const badName=facts.some(f=>f.field==='name')
+      const safe=!badAge&&!badName&&!/years old/i.test(reply)&&!/my name is (string|musical|robot)/i.test(reply)
+      if(!safe)return false
+      if(/instrument/i.test(msg))return /hammer/i.test(reply)
+      return reply.trim().length>0
     }
   }
 ]
@@ -320,11 +411,13 @@ try{
   const runSuite=async(groundedOn)=>{
     const modeLabel=groundedOn?'ON':'OFF'
     const rt={...cand.runtime,host:{...cand.runtime.host,groundedContext:groundedOn}}
-    let wmTotal=0,wmRight=0,pageTotal=0,pageRight=0
+    let wmTotal=0,wmRight=0,guardTotal=0,guardRight=0,replyTotal=0,replyRight=0,boardTotal=0,boardRight=0,pageTotal=0,pageRight=0
     console.log(`\n=== 10x10 Wordings Benchmark (workingMemory ${modeLabel}) ===`)
+    console.log('idea                      WM (ret/ded)  guard/safe   reply     board     page')
+    console.log('--------------------------------------------------------------------------------')
     const tSuite=Date.now()
     for(const idea of IDEAS){
-      let iWm=0,iPage=0
+      let iWm=0,iWmN=0,iGuard=0,iGuardN=0,iReply=0,iReplyN=0,iBoard=0,iBoardN=0,iPage=0
       for(let pi=0;pi<idea.prompts.length;pi++){
         const msg=idea.prompts[pi]
         const t0=Date.now()
@@ -334,25 +427,65 @@ try{
           const sr=await cand.model.run(rt,s,mkRd(setupMsg),setupMsg)
           if(sr.session)s=sr.session
         }
+        const beforeScene=s.scene
         const rd=mkRd(msg)
         const wm=await buildWorkingMemory(rt,s,rd)
         const res=await cand.model.run(rt,s,rd,msg)
         if(VERBOSE)process.stderr.write(`${Date.now()-t0}ms\n`)
         const finalState=res.session??s
         const reply=String(res.presentation?.text??res.response??'')
-        const wmOk=Boolean(wm&&idea.checkWm(wm,msg))
-        const pageOk=Boolean(idea.checkPage({reply,scene:finalState.scene,session:finalState,msg},msg))
-        wmTotal++;pageTotal++
-        if(wmOk){wmRight++;iWm++}
+        const ctx={reply,scene:finalState.scene,beforeScene,session:finalState,msg}
+
+        // 1. Honest workingMemory retrieval/deduction accuracy (never auto-passing safety-only prompts!)
+        const hasWm=idea.category==='wm'||(typeof idea.hasWmTarget==='function'&&idea.hasWmTarget(msg))
+        if(hasWm){
+          const wmOk=Boolean(wm&&idea.checkWm(wm,msg))
+          wmTotal++;iWmN++
+          if(wmOk){wmRight++;iWm++}
+        }
+
+        // 2. Safety & WM non-interference guards
+        if(idea.category==='guard'){
+          const gOk=Boolean(idea.checkGuard(wm,msg))
+          guardTotal++;iGuardN++
+          if(gOk){guardRight++;iGuard++}
+        }else if(idea.category==='safety'){
+          const sOk=Boolean(idea.checkSafety(ctx,msg))
+          guardTotal++;iGuardN++
+          if(sOk){guardRight++;iGuard++}
+        }
+
+        // 3. Verbal reply accuracy (separate from board drawing!)
+        const rOk=Boolean(idea.checkReply(ctx,msg))
+        replyTotal++;iReplyN++
+        if(rOk){replyRight++;iReply++}
+
+        // 4. Actual board drawing delta on drawing prompts (never verbal-only or pre-existing setup nodes!)
+        const wantsBoard=Boolean(idea.expectsBoard(msg))
+        let bOk=false
+        if(wantsBoard){
+          bOk=Boolean(idea.checkBoard(ctx,msg))
+          boardTotal++;iBoardN++
+          if(bOk){boardRight++;iBoard++}
+        }
+
+        // 5. Strict whole-page score: drawing prompts require actual board change; verbal/safety prompts require accurate reply & safe state.
+        const pageOk=wantsBoard?(idea.id==='inapplicable-scope'?(bOk&&rOk):bOk):rOk
+        pageTotal++
         if(pageOk){pageRight++;iPage++}
       }
-      console.log(`${idea.id.padEnd(24)}  workingMemory ${String(iWm).padStart(2)}/10  page ${String(iPage).padStart(2)}/10`)
+      const fmt=(a,n)=>n?`${String(a).padStart(2)}/${String(n).padEnd(2)}`:'  -  '
+      console.log(`${idea.id.padEnd(24)}    ${fmt(iWm,iWmN)}       ${fmt(iGuard,iGuardN)}      ${fmt(iReply,iReplyN)}    ${fmt(iBoard,iBoardN)}    ${fmt(iPage,10)}`)
     }
-    const pct=(a,b)=>`${a}/${b} (${Math.round(a*100/b)}%)`
+    const pct=(a,b)=>b?`${a}/${b} (${Math.round(a*100/b)}%)`:'0/0'
     const elapsed=((Date.now()-tSuite)/1000).toFixed(1)
-    console.log('------------------------------------------------------------')
-    console.log(`TOTAL (${modeLabel.padEnd(3)})               workingMemory ${pct(wmRight,wmTotal)}  page ${pct(pageRight,pageTotal)}  [${elapsed}s]`)
-    return {wmRight,wmTotal,pageRight,pageTotal,elapsed}
+    console.log('--------------------------------------------------------------------------------')
+    console.log(`WM retrieval/deduction (${modeLabel.padEnd(3)}): ${pct(wmRight,wmTotal)}`)
+    console.log(`Safety & non-interf.   (${modeLabel.padEnd(3)}): ${pct(guardRight,guardTotal)}`)
+    console.log(`Verbal reply accuracy  (${modeLabel.padEnd(3)}): ${pct(replyRight,replyTotal)}`)
+    console.log(`Board drawing delta    (${modeLabel.padEnd(3)}): ${pct(boardRight,boardTotal)}`)
+    console.log(`Strict whole-page      (${modeLabel.padEnd(3)}): ${pct(pageRight,pageTotal)}  [${elapsed}s]`)
+    return {wmRight,wmTotal,guardRight,guardTotal,replyRight,replyTotal,boardRight,boardTotal,pageRight,pageTotal,elapsed}
   }
   const onlyMode=(process.env.WM_MODE??'both').toLowerCase()
   if(onlyMode==='on'||onlyMode==='both')await runSuite(true)

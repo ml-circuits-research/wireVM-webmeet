@@ -3,6 +3,7 @@
 // aggregate once, after its normal gesture and reset approval checks.
 import {syntaxCircuits} from './circuits.mjs'
 import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
+import {get} from '../../wireVMTools/common/wires.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 import {activeModules,dialogStart,dialogStartPart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {changeState,recordExchange} from '../../wireVMTools/common/state.mjs'
@@ -211,7 +212,18 @@ function withExchangeHistory(runtime,state,reading,result){
   }))
   const outcomes=[...diffOutcomes,...receiptOutcomes]
   const reply=String(result.presentation?.text??result.response??'')
-  const question=result.interviewQuestion??null
+  const obs=Array.isArray(result.observations)?result.observations:[]
+  const recs=Array.isArray(result.receipts)?result.receipts:[]
+  const askedStatus=Boolean(!state?.pending&&finalSession?.pending)||
+    Boolean(!(state?.world?.waiting?.length)&&finalSession?.world?.waiting?.length)||
+    obs.some(w=>(w?.type==='draw.result'||w?.type==='vm.result')&&get(w,'status')==='question')||
+    recs.some(r=>r?.status==='question'||r?.resolution?.decision==='ask')||
+    Boolean(result.smallTalk?.say?.move==='ask'||(finalSession?.talk?.askedQuestion&&
+      finalSession?.talk?.askedTurn!==state?.talk?.askedTurn&&
+      (finalSession?.talk?.askedTurn===(state?.index??0)||finalSession?.talk?.askedTurn===finalSession?.index)))
+  const question=result.interviewQuestion??(askedStatus?(finalSession?.talk?.lastQuestion||reply||'question'):null)
+  const hadOpenQuestion=Array.isArray(state?.history)&&state.history.some(ex=>ex?.question&&!ex?.answered)
+  const answersOpenExchange=Boolean(hadOpenQuestion&&!result.error)
   const offered=collectOffered(result)
   const origin=result.origin??result.dialog?.findLast(d=>d?.replaced||d?.action==='reply')?.origin??''
   const history=recordExchange(state?.history,{
@@ -220,7 +232,8 @@ function withExchangeHistory(runtime,state,reading,result){
     reading:Array.isArray(reading)?reading:null,
     question,
     offered,
-    answered:Boolean(!result.error&&(result.changed||result.reply||reply)),
+    answersOpenExchange,
+    answered:question?false:Boolean(!result.error&&(result.changed||result.reply||reply)),
     outcomes,
     renames,
     reply,

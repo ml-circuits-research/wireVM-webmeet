@@ -16,6 +16,7 @@ import {explainRemoval,hasRepeatCue} from './removal.mjs'
 import {asksFor} from './request.mjs'
 import {shortId} from './references.mjs'
 import {formAmong} from '../../common/words/index.mjs'
+import {WH_WORDS} from '../../common/knowledge-base/grammar.mjs'
 export {requestScope}
 
 // A node that the message puts under a negation is not changed: see negation.mjs.
@@ -146,6 +147,17 @@ function resolved(c,scene,op,a,context,ofRow){
   // beside an arrow in the text, and the names that stand beside a row are not its ends: "all but Mill to Kiln".
   if(ofRow&&op==='arrow')return a
   if(rules.arrow&&op==='arrow'){
+    if(context.refusals?.some(n=>n.clearedRefused)){
+      const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
+      const hasBoardMention=objectMentions(said,scene).length>0
+      const hasArrowCue=said.some(p=>!p.literal&&(Object.hasOwn(book.arrowSymbol,p.value)||
+        (!p.symbol&&(formAmong(p.key,book.createArrowVerb)||lookup.kind[p.key]==='edge'))))
+      if(!hasBoardMention&&!hasArrowCue){
+        throw Object.assign(Error('The message does not ask for an arrow, so nothing was drawn.'),
+          {resolution:{rule:'arrow',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'the request does not ask for an arrow',segment:null,consumed:[],used:[],skipped:[]}})
+      }
+    }
     const stated=rules.pairs&&statedArrow(scene,a,context)
     if(stated){
       // Not consumed here: the orientation below reads the same marker again.
@@ -186,10 +198,51 @@ function resolved(c,scene,op,a,context,ofRow){
   // are none: they stand in requests to remove one node (review of 26 December, 03:45). Any form of the word counts: "Could the page be wiped?", "Clearing everything would be lovely."
   if(rules.clear&&op==='clear'){
     const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
-    if(!said.some(p=>!p.literal&&!p.symbol&&formAmong(p.key,book.clearWord)))
+    const words=said.filter(p=>!p.literal&&!p.symbol)
+    const isClearTarget=k=>book.thing.includes(k)||book.discussionWord.includes(k)&&k==='drawing'||
+      book.nodeWord.includes(k)||book.universal.includes(k)||Object.hasOwn(lookup.kind,k)||
+      lookup.ignore.includes(k)&&(k==='items'||k==='objects'||k==='elements')||
+      k==='slate'||k==='lot'||k==='screen'||k==='sheet'||k==='workspace'||k==='chart'||k==='graph'
+    const isEpistemicComp=k=>WH_WORDS.has(k)||k==='whether'||k==='if'
+    const validClear=words.some((p,idx)=>{
+      if(!formAmong(p.key,book.clearWord))return false
+      const sent=words.filter(q=>q.sentence===p.sentence)
+      const sIdx=sent.indexOf(p)
+      const prev=sIdx>0?sent[sIdx-1]:null
+      const next=sIdx+1<sent.length?sent[sIdx+1]:null
+      const next2=sIdx+2<sent.length?sent[sIdx+2]:null
+      const after=sent.slice(sIdx+1)
+      const seg=p.segment!==undefined?sent.filter(q=>q.segment===p.segment):sent
+      const isClearForm=formAmong(p.key,['clear'])
+      const isClearUp=isClearForm&&(next?.key==='up'||next2?.key==='up')
+      if(isClearUp){
+        // Phrasal "clear up" / "clear ... up" governing a question/wh-clause ("Clear up which one is a bird.")
+        // or abstract pronoun/topic ("Clear this up for me please.") never clears the drawing.
+        if(after.some(q=>isEpistemicComp(q.key)))return false
+        return seg.some(q=>q!==p&&isClearTarget(q.key))
+      }
+      if(isClearForm){
+        // Adjectival/copular/cognitive "clear" ("Let me be clear", "Is that clear?", "Make it clear which...")
+        if(after.some(q=>isEpistemicComp(q.key)))return false
+        if(prev&&book.copula.includes(prev.key)&&p.key!=='cleared')return false
+        if(prev&&(prev.key==='it'||prev.key==='this'||prev.key==='that')&&sIdx>=2&&formAmong(sent[sIdx-2].key,['make']))return false
+      }
+      if(p.key==='blank'&&prev&&(prev.key==='a'||prev.key==='completely')&&sent.slice(0,sIdx).some(q=>formAmong(q.key,['draw']))&&!sent.some(q=>q!==p&&isClearTarget(q.key))){
+        return false
+      }
+      if(p.key==='scratch'||formAmong(p.key,['reset'])||formAmong(p.key,['restart']))return true
+      if(seg.some(q=>q!==p&&isClearTarget(q.key)))return true
+      if(sent.some(q=>q!==p&&isClearTarget(q.key))&&!after.some(q=>isEpistemicComp(q.key)))return true
+      // Standalone imperative ("Clear.", "Please clear.", "Wipe.") with no non-drawing nominal complement.
+      const nonTargetNoms=sent.filter(q=>q!==p&&q.kind==='nominal'&&!book.speaker.includes(q.key)&&q.key!=='please'&&q.key!=='thanks'&&q.key!=='now')
+      return nonTargetNoms.length===0&&(p.kind==='verb'||sent.length<=3)
+    })
+    if(!validClear){
+      context.refusals?.push({clearedRefused:true,removes:[]})
       throw Object.assign(Error('The message does not ask to clear the drawing, so nothing was removed.'),
         {resolution:{rule:'clear',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'no word of clearing in the request',
           segment:null,consumed:[],used:[],skipped:[]}})
+    }
     // "Apart from Kiln, wipe the lot": a clearing takes every node, also the one that the message leaves out.
     const whole=context.completeReading?{...context,...requestScope(context.completeReading)}:context
     for(const [id,entry] of outOfReach(whole,scene))if(entry.how==='excepted'||entry.how==='kept'||entry.how==='spared'&&entry.removes){

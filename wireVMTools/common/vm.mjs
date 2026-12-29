@@ -153,11 +153,14 @@ export function begin(c,parse,s,sentences,provided=[]){
     const previous={scene,focus,pending,world,names}
     const i=c.ops.indexOf(type)
     check(i>0&&calls.length<c.limit,'Unknown tool or too many calls')
-    check(same(Object.keys(args).sort(),[...c.slots[i]].sort()),'Wrong arguments')
+    const cleanArgs=Object.fromEntries(Object.entries(args).filter(([,v])=>v!==undefined))
+    const omitGroundedBarAmount=type==='tool.draw-bar'&&c.groundedContext===true&&cleanArgs.amount===undefined&&cleanArgs.label!==undefined&&Object.keys(cleanArgs).length===1
+    check(omitGroundedBarAmount||same(Object.keys(cleanArgs).sort(),[...c.slots[i]].sort()),'Wrong arguments')
     const a=Object.create(null)
-    for(const [k,v] of Object.entries(args)){
+    for(const [k,v] of Object.entries(cleanArgs)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)||
+        (type==='tool.draw-bar'&&k==='amount'&&c.groundedContext===true&&w.type==='inferred.summary')||
         c.setTargets&&selectionValue(type,k,w)),'Missing or incompatible reference '+v)
       if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
@@ -167,10 +170,10 @@ export function begin(c,parse,s,sentences,provided=[]){
     }
     // A slot that the contract opens to a set has received one. The loop over its members is the machine's
     // (sets.mjs): the tool is handed it and edits one member at a time, by its rules for one.
-    const setSlot=Object.keys(args).find(k=>mem.get(args[k]).type===setClass&&c.types[i][k]!==setClass)
+    const setSlot=Object.keys(cleanArgs).find(k=>mem.get(cleanArgs[k]).type===setClass&&c.types[i][k]!==setClass)
     const row=setSlot?{slot:setSlot,members:a[setSlot],each:one=>over(a[setSlot],one,parameterLog)}:undefined
     const from=events.length
-    const by=call(type,args)
+    const by=call(type,cleanArgs)
     const op=type.slice(type.indexOf('-')+1)
     function answer(text,status='answer'){
       check(text,'Empty response')

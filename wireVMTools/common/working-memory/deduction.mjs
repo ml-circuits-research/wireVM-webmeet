@@ -118,9 +118,7 @@ export function deriveConclusions(sessionCtx,retrieved,kb,reading,{round=1,unres
   }
 
   const partsList=getReadingsParts(reading)
-  const compPartsList=Array.isArray(reading?.completeReading)&&reading.completeReading.length>1
-    ?[...partsList,...getReadingsParts(reading.completeReading)]
-    :partsList
+  const compPartsList=partsList
 
   // 0. History conclusions: previous labels (renames) and recent deletions (Opus #9 §2a).
   const renames=Array.isArray(sessionCtx.renames)?sessionCtx.renames:[]

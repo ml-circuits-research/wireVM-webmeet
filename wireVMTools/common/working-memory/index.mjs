@@ -13,7 +13,7 @@ export {summarizeWorkingMemory,summaryWires,freezeWorkingMemory,freezeInferred} 
 export {retrieveFromSession,extractLocalContext} from './session-retrieval.mjs'
 export {retrieveFacts} from './fact-retrieval.mjs'
 export {deriveConclusions} from './deduction.mjs'
-export {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer,formatFactSentence,sourcePhrase} from './replies.mjs'
+export {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer,surfaceWorkingMemoryCover,formatSetSentence,formatFactSentence,sourcePhrase} from './replies.mjs'
 
 const MAX_ROUNDS=3
 const CACHE=new WeakMap() // WeakMap<reading, WeakMap<state, workingMemory>>

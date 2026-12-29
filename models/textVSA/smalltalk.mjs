@@ -4,7 +4,8 @@ import {wire,str,atom,ref,get,all,handle} from '../../wireVMTools/common/wires.m
 import {compileMenu,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {chunkCandidates} from '../../wireVMTools/common/chunker-input.mjs'
 import {chunksOf} from '../../wireVMTools/common/chunks.mjs'
-import {emptyWorld,view as worldView} from '../../wireVMTools/profiling/facts.mjs'
+import {emptyWorld,view as worldView,isNumericNameValue} from '../../wireVMTools/profiling/facts.mjs'
+import {valueInSameClauseAsSubject} from '../../wireVMTools/profiling/frames.mjs'
 import reportBook from '../../wireVMTools/profiling/report-book.mjs'
 import {
   emptyReasonState,ensureReasonState,applyReasonScope,applyReasonAssert,
@@ -12,8 +13,8 @@ import {
   CALC_OPS,computeReasonCalc
 } from '../../wireVMTools/misc/reasoning/index.mjs'
 import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
-import {FIRST_PERSON,SECOND_PERSON} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
-import {getCachedWorkingMemory,summarizeWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
+import {FIRST_PERSON,SECOND_PERSON,WH_WORDS,COPULA_VERBS} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
+import {getCachedWorkingMemory,summarizeWorkingMemory,surfaceWorkingMemoryCover} from '../../wireVMTools/common/working-memory/index.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
@@ -969,6 +970,16 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
       }
       const fieldName=call.args.field.slice(6)
       const subjectKey=call.args.subject?.startsWith('party.')?call.args.subject.slice(6):'user'
+      if(fieldName==='name'&&isNumericNameValue(val)){
+        held.push({type:call.type,field:call.args.field,reason:'numeric-name',value:val})
+        continue
+      }
+      const roleLit=call.args.role?wires.find(w=>w.id===call.args.role&&w.type==='vm.value'):null
+      const roleRaw=roleLit?get(roleLit,'text'):''
+      if(Array.isArray(ctx.reading)&&ctx.reading.length&&!valueInSameClauseAsSubject(ctx.reading,{subjectKey,roleName:roleRaw,valueText:val})){
+        held.push({type:call.type,field:call.args.field,reason:'cross-clause-subject',value:val})
+        continue
+      }
       if(fieldName==='work'&&!call.args.role&&subjectKey==='user'&&isNonOccupationWorkValue(ctx.reading,val,cs)){
         held.push({type:call.type,field:call.args.field,reason:'non-occupation-work',value:val})
         continue
@@ -980,8 +991,7 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
           continue
         }
       }
-      const roleLit=call.args.role?wires.find(w=>w.id===call.args.role&&w.type==='vm.value'):null
-      const roleKey=roleLit?lower(get(roleLit,'text')):''
+      const roleKey=lower(roleRaw)
       const key=subjectKey+(roleKey?':'+roleKey:'')+'.'+fieldName+'='+lower(val)
       if(seenFacts.has(key)){held.push({type:call.type,field:call.args.field,reason:'duplicate-in-turn',value:val});continue}
       seenFacts.add(key)
@@ -1204,9 +1214,15 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       reason={...reason,lastVerdict:res,...(subj&&!isPronounSubj?{lastSubject:subj}:{})}
       executed.push({...call,origin:'smallTalk',verdictId:vid,verdict:res.verdict,...(res.rejectedProof?{rejected:'proof-mismatch'}:{})})
     }else if(call.type==='tool.reason-calc'){
-      if(isSelectQuestion){
+      const hasCalcPrompt=!Array.isArray(reading)||!reading.length||reading.some(rows=>{
+        const order=rows?.sourceOrder??[]
+        const chunks=Array.isArray(rows?.chunks)?rows.chunks:[]
+        if(order.some(o=>o?.ask||o?.value==='?'||o?.symbol||WH_WORDS.has(lower(String(o?.value??'')))))return true
+        return chunks.some(c=>c?.kind==='verb'&&(c.form==='interrogative'||c.form==='imperative'))
+      })
+      if(isSelectQuestion||!hasCalcPrompt){
         calcFailed=true
-        executed.push({...call,origin:'smallTalk',ok:false,error:'entity-selection-question'})
+        executed.push({...call,origin:'smallTalk',ok:false,error:isSelectQuestion?'entity-selection-question':'declarative-non-query'})
         continue
       }
       const calcRes=computeReasonCalc(call.args.op,textOf(call.args.a),textOf(call.args.b))
@@ -1449,7 +1465,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         }
         return true
       }
-      const directFrameOps=calls.filter(c=>((c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm')&&allowLookup&&groundedLookup(c))||(c.type==='tool.frame-set'&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
+      const directFrameOps=calls.filter(c=>((c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm')&&allowLookup&&groundedLookup(c))||(c.type==='tool.frame-set'&&extraCalls.includes(c)&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
       if(directFrameOps.length){
         const siblingFacts=extraCalls.filter(c=>c.type==='tool.frame-set'&&!directFrameOps.includes(c))
         const frameDirectCalls=[...directFrameOps,...siblingFacts]
@@ -2021,12 +2037,41 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
 // in runtime.dialog = [reasoning, smallTalk]. It only handles tool.knowledge-*, tool.reason-*, frame-lookup,
 // frame-confirm, and assistant frame-set calls (origin: 'reasoning') when confident above `sure`,
 // passing uncertain turns and all social/user-fact/drawing turns through to smallTalk untouched.
+export function isAssistantQuestion(reading){
+  if(!Array.isArray(reading)||!reading.length)return false
+  if(!hasPersonToken(reading,2)||hasPersonToken(reading,1))return false
+  for(const rows of reading){
+    const order=rows?.sourceOrder??[]
+    const toks=order.map(o=>o?.literal?'':lower(String(o?.value??'').replaceAll('’',"'")))
+    // Indirect questions ("Can you tell whether...?", "Do you know what...?", "Could you check if...?")
+    // ask for world/fact knowledge, not about the assistant.
+    for(let i=1;i<toks.length;i++){
+      const t=toks[i]
+      if(t==='whether'||t==='if'||t==='that'||WH_WORDS.has(t))return false
+    }
+    const chunks=Array.isArray(rows?.chunks)?rows.chunks:[]
+    for(const vc of chunks){
+      if(vc?.kind!=='verb')continue
+      const vw=(vc.parts??[]).map(i=>toks[i]).filter(Boolean).join(' ')
+      if(!vw||COPULA_VERBS.has(vw)||vw==='doing'||vw==='going'||vw==='feeling')continue
+      const comps=chunks.filter(c=>c?.kind==='nominal'&&c.verb===vc.id&&c.role==='complement')
+      for(const cc of comps){
+        const cToks=(cc.parts??[]).map(i=>toks[i]).filter(Boolean)
+        if(cToks.length&&!cToks.some(t=>SECOND_PERSON.has(t)))return false
+      }
+    }
+  }
+  return true
+}
+
 export function wrapReasoningModule(mod,{sure=defaultReasonSure,allowQuestionAbstention=true}={}){
   const handlesCall=c=>Boolean(c&&(isKnowledgeOp(c.type)||isReasonOp(c.type)||c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm'||(c.type==='tool.frame-set'&&c.args?.subject==='party.assistant')))
   const isCourtesyOrAssistantMetaQuestion=(ctx,res)=>{
     if((ctx?.policyCalls??[]).some(c=>c?.type==='tool.dialog-reply'&&c.args?.choice&&c.args.choice!=='speech.ack'))return true
-    if(res?.say?.topic==='assistant'||res?.sayCall?.args?.topic==='topic.assistant')return true
-    if(Array.isArray(ctx?.reading)&&ctx.reading.length&&hasPersonToken(ctx.reading,2)&&!hasPersonToken(ctx.reading,1))return true
+    const sayCall=res?.sayCall??res?.doubt?.call
+    if(res?.say?.topic==='assistant'||sayCall?.args?.topic==='topic.assistant')return true
+    if(res?.say?.act==='about-assistant'||sayCall?.args?.act==='act.about-assistant')return true
+    if(isAssistantQuestion(ctx?.reading))return true
     return false
   }
   const retag=(res,ctx)=>{
@@ -2046,17 +2091,20 @@ export function wrapReasoningModule(mod,{sure=defaultReasonSure,allowQuestionAbs
         const opMargin=m?.op
         const actMargin=m?.act
         const minAct=Math.max(sure,defaultThresholds.sure)
-        if((opMargin===undefined||opMargin>=sure)&&(actMargin===undefined||actMargin>=minAct)){
+        if(Number.isFinite(opMargin)&&opMargin>=sure&&Number.isFinite(actMargin)&&actMargin>=minAct){
+          const wm=ctx?.groundedContext!==false?(ctx?.workingMemory??ctx?.inferred??null):null
+          const wmCover=wm?surfaceWorkingMemoryCover(wm):null
           const bumpSince=(Number(ctx?.talk?.sinceDraw??0)|0)+1
           const say=res.say??{act:'no-answer',topic:'other',tone:'neutral',move:'none',field:null,kind:'none',about:null}
           return {
             action:'reply',
             calls:[],
-            reply:'I don’t know.',
+            reply:wmCover?.body||'I don’t know.',
             replace:Boolean((ctx?.nothing??true)&&!ctx?.protectedReply),
             say:{...say,move:'none',field:null,kind:'none',about:null},
             talk:{...(ctx?.talk??{}),sinceDraw:bumpSince,lastAct:'no-answer',lastMove:'none',lastField:null,lastQuestion:null,askedQuestion:false,askedTurn:null},
-            ...(m?{margins:m}:{})
+            ...(m?{margins:m}:{}),
+            ...(wmCover?.citations?.length?{citations:wmCover.citations}:{})
           }
         }
       }

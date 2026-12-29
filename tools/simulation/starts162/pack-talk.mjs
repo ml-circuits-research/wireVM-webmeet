@@ -15,13 +15,15 @@ import {emptyWorld,view as worldView} from '../../../wireVMTools/profiling/facts
 import reportBook from '../../../wireVMTools/profiling/report-book.mjs'
 import {PLURAL_KNOWLEDGE_REFS} from '../../../wireVMTools/misc/reasoning/explain.mjs'
 import {
-  drawnValues,talkMenu,encodeTalkTurn,encodeTalkReading,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,
+  drawnValues,talkMenu,talkInputWires,encodeTalkTurn,encodeTalkReading,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,
   computeTalkStepOutcome,isStatedInDeclarativeSentence,
   isReasonOp,isKnowledgeOp,knowledgeSources,knowledgeFields,knowledgeDirections,
   reasonRels,reasonModalities,reasonWeights,reasonScopes,reasonKbDomains,reasonOps,reasonOutputs,reasonCalcOps
 } from '../../../models/textVSA/smalltalk.mjs'
 import {ensureReasonState,applyReasonAssert,applyReasonScope,applyReasonKb} from '../../../wireVMTools/misc/reasoning/solver.mjs'
-import {loadCommonsense} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
+import {loadCommonsense,setDefaultCommonsense} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
+import {buildWorkingMemory} from '../../../wireVMTools/common/working-memory/index.mjs'
+import {initial,start} from '../../../wireVMTools/diagram/scene.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {encoder} from '../../context/encode.mjs'
 
@@ -51,13 +53,14 @@ const axes=JSON.parse(readFileSync(axesPath,'utf8'))
 const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
 const chunker=await loadChunker(readFileSync(chunkerPath),{wasm})
 const cs=await loadCommonsense(readFileSync(csPath))
+setDefaultCommonsense(cs)
 const config=await talkMenu(labels,axes,{inferredSummary})
 const codec=encoder({lib:{config}})
 
-// Real SQLite catalog.json validator for tool.knowledge-find parity in advanceSession & step outcomes.
+// Real SQLite catalog.json validator & workingMemory KB provider for parity with Live Chat.
 function openCatalogFinder(dir){
   const catPath=join(dir,'catalog.json')
-  if(!existsSync(catPath))return {lookup:()=>({total:0,matched:''}),close(){}}
+  if(!existsSync(catPath))return {lookup:()=>({total:0,matched:''}),provider:null,close(){}}
   const catalog=JSON.parse(readFileSync(catPath,'utf8'))
   const labelMap=new Map()
   for(const [domain,form,lemma,id] of (catalog.labels??[])){
@@ -111,8 +114,24 @@ function openCatalogFinder(dir){
     memo.set(cacheKey,res)
     return res
   }
+  const provider={
+    domains:Object.keys(catalog.domains??{}),
+    lemmatiseWord,
+    async queryDomain(domain,sql,params=[],shardIndex=null){
+      const items=catalog.domains?.[domain]
+      if(!items?.length)return []
+      const slice=shardIndex===null?items:(items[shardIndex]?[items[shardIndex]]:[])
+      const out=[]
+      for(const item of slice){
+        if(!existsSync(join(dir,item.file)))continue
+        out.push(...getDb(item.file).prepare(sql).all(...params))
+      }
+      return out
+    }
+  }
   return {
     lookup,
+    provider,
     close(){
       for(const db of dbs.values())try{db.close()}catch{}
       dbs.clear();stmts.clear()
@@ -121,6 +140,12 @@ function openCatalogFinder(dir){
   }
 }
 const catalogFinder=openCatalogFinder(catalogDir)
+const wmRuntime=inferredSummary?{
+  commonsense:cs,
+  host:{groundedContext:true,kbProvider:catalogFinder.provider},
+  lib:{knowledgeProvider:catalogFinder.provider,lemmatiseWord}
+}:null
+const baseEmptyScene=start(initial([]),'').scene
 
 const validActs=new Set(config.labels.act)
 const validTopics=new Set(config.labels.topic)
@@ -270,7 +295,7 @@ function seedKnown(session,known,subjectKey='user'){
   return {...session,world:{...session.world,journal}}
 }
 
-function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
+function advanceSession(session,turn,{reasonAlreadyAdvanced=false,reading=null}={}){
   const journal=[...session.world.journal]
   const entities=[...(session.world.entities??[])]
   const ensureEntity=roleName=>{
@@ -371,7 +396,8 @@ function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
       lastQuestion:askedField,
       askedQuestion:Boolean(askedField),
       askedTurn:askedField?nextIndex:null,
-      sinceDraw
+      sinceDraw,
+      ...(inferredSummary&&Array.isArray(reading)&&reading.length?{historyReadings:[...(Array.isArray(prev.historyReadings)?prev.historyReadings:[]),reading].slice(-12)}:{})
     }
   }
 }
@@ -384,7 +410,7 @@ const readingIsQuestion=sRead=>sRead.some(rows=>
 // Partition a multi-sentence reasoning turn across sentenceReadings() in exact sequential order
 // matching live smalltalk.mjs:1354 (advancing subWorld after each sentence). Returns null if calls
 // span sentences elliptically and cannot be cleanly partitioned (falling back to whole-turn encoding).
-function buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn){
+function buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn,workingMemory=null){
   let subWorld=session.world
   let cursor=0
   const subTurns=[]
@@ -393,7 +419,8 @@ function buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn){
     const sEnc=encodeTalkReading(config,{...session,world:subWorld},sRead,drawn,{
       scene:turn.scene??null,
       mentionsBoardNode:Boolean(turn.mentionsBoardNode),
-      turnInvariant
+      turnInvariant,
+      ...(workingMemory?{workingMemory}:{})
     })
     const isQ=readingIsQuestion(sRead)
     const isLast=si===sents.length-1
@@ -453,25 +480,19 @@ function buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn){
   return subTurns
 }
 
-async function emitPackedSample({sampleId,parentId,turnIdx,say,drawn,encoded,calls,sampleSession}){
+async function emitPackedSample({sampleId,parentId,turnIdx,say,drawn,encoded,calls,sampleSession,workingMemory=null}){
   const liveFacts=worldView(sampleSession.world??emptyWorld()).facts
   let liveReason=ensureReasonState(sampleSession.world)
+  const rawKbFacts=workingMemory&&typeof workingMemory.knowledgeFacts==='function'?workingMemory.knowledgeFacts():[]
+  const knowledgeFacts=Array.isArray(rawKbFacts)?rawKbFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity})):[]
   const targets=[]
   for(const [ci,call] of calls.entries()){
     targets.push(talkTarget(config,encoded.enc,call))
-    let stepOutcome=undefined
-    if(call.type==='tool.knowledge-find'){
-      const qWire=encoded.wires.find(w=>w.id===call.args?.query&&w.type==='vm.value')
-      const qText=qWire?String(qWire.slots?.find(sl=>sl[0]==='text')?.[2]??''):String(call.args?.query??'')
-      const found=catalogFinder.lookup(qText,String(call.args?.source??''))
-      stepOutcome={status:found.total>0?'answer':'empty',total:found.total}
-      encoded.enc.add(talkCallWires(ci+1,call,undefined,stepOutcome))
-      continue
-    }
     const stepRes=computeTalkStepOutcome(call,{facts:liveFacts,reason:liveReason},{
       wires:encoded.wires,
       reading:encoded.reading,
       cs,
+      knowledgeFacts,
       turn:sampleSession.turnIndex??sampleSession.index??0,
       checkDeclarative:true
     })
@@ -552,14 +573,27 @@ try{
       else if(drawn!=='nothing'&&(turn.sketch||turn.sketches?.length))dropReason='sketchWhenDrawn'
       if(dropReason){dropped[dropReason]++;break}
 
-      const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{scene:turn.scene??null,mentionsBoardNode:Boolean(turn.mentionsBoardNode),turnInvariant})
+      let turnWm=null
+      if(inferredSummary&&wmRuntime){
+        const preview=talkInputWires(say,chunker,session?.turnIndex??session?.index??0)
+        if(preview.reading?.length){
+          const wmState={...session,scene:turn.scene??baseEmptyScene}
+          turnWm=await buildWorkingMemory(wmRuntime,wmState,preview.reading)
+        }
+      }
+      const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{
+        scene:turn.scene??null,
+        mentionsBoardNode:Boolean(turn.mentionsBoardNode),
+        turnInvariant,
+        ...(turnWm?{workingMemory:turnWm}:{})
+      })
       const canSplitPerSentence=perSentence&&hasReason&&!hasKbCalls&&!hasFrameCalls&&!hasSayLabel&&
         !(turn.facts?.length)&&!(turn.traits?.length)&&!turn.sketch&&!(turn.sketches?.length)&&
         !rawReason.some(c=>c?.type==='tool.reason-calc')
       if(canSplitPerSentence){
         const sents=sentenceReadings(encoded.reading)
         if(sents.length>1){
-          const subTurns=buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn)
+          const subTurns=buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn,turnWm)
           if(subTurns){
             for(const sub of subTurns){
               const packed=await emitPackedSample({
@@ -570,14 +604,15 @@ try{
                 drawn,
                 encoded:sub.encoded,
                 calls:sub.calls,
-                sampleSession:sub.sessionBefore
+                sampleSession:sub.sessionBefore,
+                workingMemory:turnWm
               })
               kept.push({enc:packed.enc,targets:packed.targets})
               memories.push(packed.worldCount)
             }
             const finalReason=subTurns.at(-1)?.worldAfter?.reason??session.world?.reason
             if(finalReason)session={...session,world:{...session.world,reason:finalReason}}
-            session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(finalReason)})
+            session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(finalReason),reading:encoded.reading})
             continue
           }
         }
@@ -697,12 +732,13 @@ try{
         drawn,
         encoded,
         calls,
-        sampleSession:session
+        sampleSession:session,
+        workingMemory:turnWm
       })
       kept.push({enc:packed.enc,targets:packed.targets})
       memories.push(packed.worldCount)
       if(nextReasonState)session={...session,world:{...session.world,reason:nextReasonState}}
-      session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(nextReasonState)})
+      session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(nextReasonState),reading:encoded.reading})
     }
     if(kept.length){
       output({...codec.encode(kept),memory:memories,dropped,turns:conv.turns.length})

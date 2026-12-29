@@ -14,6 +14,8 @@ import {shortId} from './parameters/references.mjs'
 import {outOfReach} from './parameters/negation.mjs'
 import {groundedNode,appendProvenance} from './grounded-step1.mjs'
 import {materializeDiscussion,enrichSketch,groundedBars,formatBarReply,groundedArrows,isNumericAmount} from './grounded-step2.mjs'
+import {surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
+import {WH_WORDS,REPORT_VERBS} from '../common/knowledge-base/grammar.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 import {bound} from '../common/register.mjs'
@@ -98,6 +100,28 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // With a question open it is taken back. With none open the policy found nothing to do for a request.
     const open=pending
     pending=null
+    if(!open&&c.groundedContext===true&&scope?.inferred){
+      const cover=surfaceWorkingMemoryCover(scope.inferred)
+      if(cover?.body){
+        const parts=(scope.parts??[]).filter(p=>!p.literal&&!p.symbol)
+        const isAsk=(scope.chunks??[]).some(gs=>gs.some(g=>g.kind==='verb'&&g.form==='interrogative'))||
+          (scope.parts??[]).some(p=>p.ask)||parts.some(p=>WH_WORDS.has(p.key))
+        const firstVerb=parts.find(p=>p.kind==='verb')
+        const fv=firstVerb?.key??''
+        const lead=parts[0]?.key??''
+        const isReportWord=w=>Boolean(w&&(REPORT_VERBS.has(w)||w==='name'||w==='list'||w==='give'||w==='remind'||w==='show'||w==='find'||w==='point'))
+        const isVerbalImp=isReportWord(fv)||(!fv&&isReportWord(lead))
+        const refuseLine=c.saidAnswers?cannot[Math.floor(s.index/2)%cannot.length]:'I left the drawing unchanged.'
+        if(isAsk||isVerbalImp){
+          answer(cover.body,'unchanged')
+        }else if(cover.kind==='nothing'){
+          answer(cover.body+' I left the drawing unchanged.','unchanged')
+        }else{
+          answer(cover.body+' '+refuseLine,'unchanged')
+        }
+        return {scene,focus,pending,revision,matches,history,response,svg,story}
+      }
+    }
     answer(c.saidAnswers&&!open?cannot[Math.floor(s.index/2)%cannot.length]:'I left the drawing unchanged.','unchanged')
   }else if(op==='export'){
     svg=render(c,scene)
@@ -256,10 +280,12 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       ;[scene,focus]=direction(s,op)
     }else{
       if(op==='bar'){
-        const explicitNumeric=Object.values(args).every(k=>evidence.has(k))&&isNumericAmount(a.amount)
+        const presentArgs=Object.values(args).filter(v=>v!==undefined&&v!==null&&v!=='')
+        const hasExplicitAmount=args.amount!==undefined&&args.amount!==null&&args.amount!==''
+        const explicitNumeric=hasExplicitAmount&&presentArgs.every(k=>evidence.has(k))&&isNumericAmount(a.amount)
         const gBar=!explicitNumeric&&c.groundedContext===true&&scope?.inferred?groundedBars(scope.inferred,a):null
         if(gBar)barPlan=gBar
-        else check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
+        else check(hasExplicitAmount&&presentArgs.every(k=>evidence.has(k))&&isNumericAmount(a.amount),'Bar chart needs explicit values.')
       }
       // Switched off, nothing is drawn from what the visitor tells, by any tool: a node or an arrow is added only
       // where the message asks for one. Owner, 25 December: with the Auto-draw box unticked the page still drew

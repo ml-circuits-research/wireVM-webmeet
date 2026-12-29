@@ -281,21 +281,54 @@ export function groundedBars(inferred,a){
     const numeric=inferred.sets.filter(s=>Array.isArray(s?.items)&&Array.isArray(s?.measures)&&s.items.length>0&&s.items.length===s.measures.length)
     if(numeric.length===1)chosen=numeric[0]
   }
-  if(!chosen)return null
+  if(chosen){
+    const entries=[]
+    for(let i=0;i<chosen.items.length;i++){
+      const label=String(chosen.items[i]??'').trim()
+      const amount=Number(chosen.measures[i])
+      if(!label||!Number.isFinite(amount)||amount<0||amount>1e9)continue
+      entries.push({label,amount})
+    }
+    if(entries.length){
+      return {
+        entries,
+        unit:chosen.unit||'',
+        axis:chosen.axis||'',
+        provenance:setProvenance(chosen),
+        set:chosen
+      }
+    }
+  }
+  // Also accept numeric facts in workingMemory when amount is omitted (Astra #10 §4).
+  const numFacts=(Array.isArray(inferred.facts)?inferred.facts:[]).filter(f=>
+    f&&f.polarity!=='neg'&&Number.isFinite(f.numValue)&&f.numValue>=0&&f.numValue<=1e9
+  )
+  if(!numFacts.length)return null
+  const hintLow=fold(labelHint)
+  const matchedFacts=hintLow
+    ?numFacts.filter(f=>fold(f.subject)===hintLow||fold(f.relation)===hintLow||hintLow.includes(fold(f.subject)))
+    :[]
+  const picked=matchedFacts.length?matchedFacts:(()=>{
+    const rels=[...new Set(numFacts.map(f=>fold(f.relation)).filter(Boolean))]
+    return rels.length===1?numFacts:[]
+  })()
+  if(!picked.length)return null
   const entries=[]
-  for(let i=0;i<chosen.items.length;i++){
-    const label=String(chosen.items[i]??'').trim()
-    const amount=Number(chosen.measures[i])
-    if(!label||!Number.isFinite(amount)||amount<0||amount>1e9)continue
-    entries.push({label,amount})
+  const seenLabels=new Set()
+  for(const f of picked){
+    const label=String(f.subject??'').trim()
+    if(!label||seenLabels.has(fold(label)))continue
+    seenLabels.add(fold(label))
+    entries.push({label,amount:Number(f.numValue)})
   }
   if(!entries.length)return null
+  const first=picked[0]
   return {
     entries,
-    unit:chosen.unit||'',
-    axis:chosen.axis||'',
-    provenance:setProvenance(chosen),
-    set:chosen
+    unit:first.unit||'',
+    axis:first.relation||'',
+    provenance:first.source?'from '+first.source:'',
+    set:null
   }
 }
 

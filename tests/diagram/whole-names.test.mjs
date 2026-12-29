@@ -222,3 +222,19 @@ test('a rename is refused when its new name is not written as one',()=>{
   assert.equal(rename(is('cementing'),'obj3','cementing').name,'cementing')
   assert.throws(()=>rename(is('circles'),'obj3','circles'),/nothing was renamed/)
 })
+
+test('Opus #10 §2d: first name of a repeated capitalised multi-word pair keeps its first word',()=>{
+  const pairs=[
+    [['Small','Island'],['Great','Island'],'Island','Small Island'],
+    [['East','Lake'],['West','Lake'],'Lake','East Lake'],
+    [['Upper','City'],['Lower','City'],'City','Upper City'],
+    [['Little','River'],['Big','River'],'River','Little River'],
+  ]
+  for(const [first,second,tailHint,expectedFirst] of pairs){
+    const ctx=read('Add',first,'and',second,'.','Connect',first,'to',second)
+    assert.equal(name(ctx,tailHint),expectedFirst,`${expectedFirst} vs ${second.join(' ')}`)
+    // Once the first node is on the board, a second unconsumed tail hint resolves to the second name.
+    const withFirst=initial([[expectedFirst,'red']])
+    assert.equal(name(read('Add',first,'and',second,'.','Connect',first,'to',second),tailHint,withFirst),second.join(' '))
+  }
+})

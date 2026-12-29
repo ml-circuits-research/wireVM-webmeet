@@ -159,7 +159,11 @@ export const sentences=(sop,order,chunks,say)=>{
     if(typeof say==='string'&&say.trim()){
       restoreSentAskFromText(list,say)
     }else{
-      for(const rows of list)restoreSentAskStructural(rows)
+      for(const rows of list){
+        restoreSentAskStructural(rows)
+        Object.defineProperty(rows,'reconstructedSentAsk',{value:true,enumerable:false,configurable:true,writable:true})
+      }
+      Object.defineProperty(list,'reconstructedSentAsk',{value:true,enumerable:false,configurable:true,writable:true})
     }
     list.fromChunker=true
   }

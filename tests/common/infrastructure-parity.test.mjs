@@ -9,7 +9,7 @@ import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunk
 import {chunkReading,messageReading,sentenceReadings} from '../../models/common/chunker-reading.mjs'
 import {unpack} from '../../models/common/archive.mjs'
 import {
-  talkMenu,legacyV9TalkMenu,resolveTalkMenu,talkInputWires,encodeTalkReading,wrapReasoningModule
+  talkMenu,legacyV9TalkMenu,resolveTalkMenu,talkInputWires,encodeTalkTurn,encodeTalkReading,talkCallWires,talkTarget,computeTalkStepOutcome,isAssistantQuestion,wrapReasoningModule
 } from '../../models/textVSA/smalltalk.mjs'
 import {loadCandidate} from '../../tools/simulation/load.mjs'
 import {sentences} from '../../tools/simulation/starts162/translate.mjs'
@@ -128,8 +128,11 @@ test('A3: translate.mjs preserves sent and ask across JSONL serialization 100% (
 
     // 1. Reload with `say`
     const fromSay=sentences(syntax,JSON.parse(JSON.stringify(rawOrder)),JSON.parse(JSON.stringify(rawChunks)),text)
-    // 2. Reload without `say` (uses chunk.meta.sent / chunk.meta.ask)
+    // 2. Reload without `say` (uses chunk.meta.sent / chunk.meta.ask and flags reconstructedSentAsk: true)
     const fromMeta=sentences(syntax,JSON.parse(JSON.stringify(rawOrder)),JSON.parse(JSON.stringify(rawChunks)))
+    assert.equal(Boolean(fromSay.reconstructedSentAsk),false,'sentences() with say must not set reconstructedSentAsk')
+    assert.equal(fromMeta.reconstructedSentAsk,true,'sentences() without say must set reconstructedSentAsk: true')
+    for(const r of fromMeta)assert.equal(r.reconstructedSentAsk,true)
 
     for(const rebuilt of [fromSay,fromMeta]){
       assert.equal(rebuilt.length,live.length,`part count mismatch on: ${text}`)
@@ -157,6 +160,7 @@ test('A3: translate.mjs preserves sent and ask across JSONL serialization 100% (
     return c
   })
   const rebLeg=sentences(legSyntax,legOrder,legChunks)
+  assert.equal(rebLeg.reconstructedSentAsk,true,'legacy structural sent/ask reconstruction must set reconstructedSentAsk: true')
   assert.deepEqual(
     rebLeg[0].sourceOrder.map(p=>({v:p.value,sent:p.sent,ask:Boolean(p.ask)})),
     liveLeg[0].sourceOrder.map(p=>({v:p.value,sent:p.sent,ask:Boolean(p.ask)}))
@@ -294,8 +298,148 @@ test('C1.2: wrapReasoningModule honors explicit act.no-answer on non-courtesy qu
 
   // 2nd-person assistant/courtesy meta question -> passes to smallTalk
   const metaRd=messageReading('How are you doing today?',chunker.read('How are you doing today?'))
+  assert.equal(isAssistantQuestion(metaRd),true)
   const metaRes=await wrapped.reply({reading:metaRd,chunks:metaRd.map(r=>r.chunks),nothing:true,protectedReply:false,talk:{sinceDraw:0}})
   assert.equal(metaRes.action,'pass')
+
+  // Astra #10 §7: indirect 2nd-person question ("Can you tell whether...?") is NOT an assistant question
+  const indirectRd=messageReading('Can you tell whether Toma is dax?',chunker.read('Can you tell whether Toma is dax?'))
+  assert.equal(isAssistantQuestion(indirectRd),false)
+  const indirectRes=await wrapped.reply({reading:indirectRd,chunks:indirectRd.map(r=>r.chunks),nothing:true,protectedReply:false,talk:{sinceDraw:0}})
+  assert.equal(indirectRes.action,'reply')
+  assert.equal(indirectRes.reply,'I don’t know.')
+
+  // Astra #10 §7: missing / non-finite margins must NOT pass C1.2 abstention
+  const fakeNoMargins=()=>({
+    async reply(){
+      return {
+        action:'pass',
+        doubt:{
+          call:{type:'tool.dialog-say',args:{act:'act.no-answer',topic:'topic.other',tone:'tone.neutral',move:'move.none'}},
+          margins:{}
+        }
+      }
+    }
+  })
+  const wrappedNoMargins=wrapReasoningModule(fakeNoMargins(),{sure:0.03,allowQuestionAbstention:true})
+  const noMarginRes=await wrappedNoMargins.reply({reading:indirectRd,chunks:indirectRd.map(r=>r.chunks),nothing:true,protectedReply:false,talk:{sinceDraw:0}})
+  assert.equal(noMarginRes.action,'pass','missing op/act margins must not abstain')
+})
+
+test('Astra #10 §1: pack-talk.mjs (--inferred-summary) has 100% identical encoded input wires before every step and STOP as Live Chat for both catalog hit and catalog miss',async()=>{
+  const {encoder}=await import('../../tools/context/encode.mjs')
+  const {loadCommonsense,setDefaultCommonsense}=await import('../../wireVMTools/misc/reasoning/commonsense.mjs')
+  const {lemmatiseWord}=await import('../../models/common/assets/nlu/morph.mjs')
+  const {DatabaseSync}=await import('node:sqlite')
+  const {gunzipSync}=await import('node:zlib')
+
+  const cs=await loadCommonsense(readFileSync(join(ROOT,'models/textVSA/weights/commonsense.json.gz')))
+  setDefaultCommonsense(cs)
+  const catalogDir=join(WS,'sop-llm-dataset/worlds/common/catalog')
+  const catalog=JSON.parse(readFileSync(join(catalogDir,'catalog.json'),'utf8'))
+  const dir=mkdtempSync(join(tmpdir(),'wvm-astra1-parity-'))
+  const dbs=new Map()
+  const getDb=file=>{
+    if(dbs.has(file))return dbs.get(file)
+    const dst=join(dir,file.replaceAll('/','_').replace(/\.gz$/,''))
+    writeFileSync(dst,gunzipSync(readFileSync(join(catalogDir,file))))
+    const db=new DatabaseSync(dst,{readOnly:true})
+    dbs.set(file,db)
+    return db
+  }
+  const kbProvider={
+    domains:Object.keys(catalog.domains),
+    lemmatiseWord,
+    async queryDomain(domain,sql,params=[],shardIndex=null){
+      const items=catalog.domains[domain]
+      if(!items?.length)return []
+      const slice=shardIndex===null?items:(items[shardIndex]?[items[shardIndex]]:[])
+      const out=[]
+      for(const item of slice)out.push(...getDb(item.file).prepare(sql).all(...params))
+      return out
+    }
+  }
+  try{
+    const cfgSum=await talkMenu(labels,axes,{inferredSummary:true})
+    const codec=encoder({lib:{config:cfgSum}})
+    const wmRt={commonsense:cs,host:{groundedContext:true,kbProvider},lib:{knowledgeProvider:kbProvider,lemmatiseWord}}
+
+    // Case 1: catalog HIT ("Peru" in knowledge.places -> step 1 find, step 2 get capital, step 3 STOP)
+    const convHit={
+      id:'parity-hit',
+      turns:[{
+        say:'What is the capital of Peru?',
+        drawn:'nothing',
+        calls:[
+          {type:'tool.knowledge-find',args:{query:'Peru',source:'knowledge.places'}},
+          {type:'tool.knowledge-get',args:{batch:'batch.t1',field:'kb.capital',direction:'direction.out'}}
+        ]
+      }]
+    }
+    // Case 2: catalog MISS ("zxqvkblort" in knowledge.places -> step 1 find, step 2 get capital, step 3 STOP)
+    const convMiss={
+      id:'parity-miss',
+      turns:[{
+        say:'What is the capital of zxqvkblort?',
+        drawn:'nothing',
+        calls:[
+          {type:'tool.knowledge-find',args:{query:'zxqvkblort',source:'knowledge.places'}},
+          {type:'tool.knowledge-get',args:{batch:'batch.t1',field:'kb.capital',direction:'direction.out'}}
+        ]
+      }]
+    }
+
+    const audit=join(dir,'audit.jsonl'),words=join(dir,'words.jsonl')
+    const out=execFileSync('node',[
+      'tools/simulation/starts162/pack-talk.mjs',
+      '--inferred-summary','--turn-invariant','true',
+      '--audit',audit,'--words',words
+    ],{cwd:ROOT,input:[convHit,convMiss].map(x=>JSON.stringify(x)).join('\n')+'\n',encoding:'utf8'})
+    const packedLines=out.trim().split('\n').map(JSON.parse)
+    const packedHit=packedLines[1]
+    const packedMiss=packedLines[2]
+    const wordRows=readFileSync(words,'utf8').trim().split('\n').map(JSON.parse)
+    assert.ok(wordRows[0].wires.some(([,kind])=>kind==='inferred.summary'),'pack-talk.mjs --inferred-summary must emit inferred.summary wires on Peru')
+
+    // Build Live Chat step-by-step encoding for the exact same two turns (mirroring openSmallTalk decodeEncoded)
+    const buildLivePacked=async(conv)=>{
+      const turn=conv.turns[0]
+      const session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
+      const preview=talkInputWires(turn.say,chunker,0)
+      const wm=await buildWorkingMemory(wmRt,{...session,scene:start(initial([]),'').scene},preview.reading)
+      const encoded=encodeTalkTurn(cfgSum,session,turn.say,'nothing',chunker,{turnInvariant:true,workingMemory:wm})
+      const rawKbFacts=wm?wm.knowledgeFacts():[]
+      const knowledgeFacts=rawKbFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity}))
+      const auditRow=JSON.parse(readFileSync(audit,'utf8').trim().split('\n').find(l=>JSON.parse(l).id===conv.id))
+      const targets=[]
+      for(const [ci,call] of auditRow.calls.entries()){
+        targets.push(talkTarget(cfgSum,encoded.enc,call))
+        const stepRes=computeTalkStepOutcome(call,{facts:null,reason:null},{
+          wires:encoded.wires,reading:encoded.reading,cs,knowledgeFacts,turn:0,checkDeclarative:true
+        })
+        encoded.enc.add(talkCallWires(ci+1,call,undefined,stepRes.outcome))
+      }
+      targets.push(talkTarget(cfgSum,encoded.enc,null))
+      return codec.encode([{enc:encoded.enc,targets}])
+    }
+
+    for(const [label,packed,conv] of [['catalog-hit',packedHit,convHit],['catalog-miss',packedMiss,convMiss]]){
+      const live=await buildLivePacked(conv)
+      assert.equal(packed.gold.length,live.gold.length,`${label}: step+STOP count mismatch`)
+      for(let stepIdx=0;stepIdx<live.gold.length;stepIdx++){
+        const pStepEnd=packed.gold[stepIdx][1]
+        const lStepEnd=live.gold[stepIdx][1]
+        assert.equal(pStepEnd,lStepEnd,`${label} step ${stepIdx}: visible wire length mismatch`)
+        const pWiresBeforeStep=packed.ids.slice(0,pStepEnd+1).map(id=>packed.symbols[id])
+        const lWiresBeforeStep=live.ids.slice(0,lStepEnd+1).map(id=>live.symbols[id])
+        assert.deepEqual(pWiresBeforeStep,lWiresBeforeStep,`${label} step ${stepIdx}: encoded input wires differ between pack-talk.mjs and Live Chat`)
+        assert.deepEqual(packed.gold[stepIdx],live.gold[stepIdx],`${label} step ${stepIdx}: target vector mismatch`)
+      }
+    }
+  }finally{
+    for(const db of dbs.values())try{db.close()}catch{}
+    rmSync(dir,{recursive:true,force:true})
+  }
 })
 
 test('A1 + A2: network.mjs auto-activation, fit31/encode & vsa-calls/words historyReadings + quoteParity + inferred.summary, and paired-endpoint live arrow',async()=>{
