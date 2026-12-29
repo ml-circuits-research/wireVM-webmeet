@@ -774,6 +774,28 @@ async function main() {
             fileChanged = true
           }
         }
+        // Astra #10 §2: Upgrade bare Turn-0 knowledge-find on sc186-b-its-* follow-on rows to canonical find+get
+        if (fn === 'type-b-followon-register.jsonl' && turns.length >= 2) {
+          const t0Calls = Array.isArray(turns[0]?.calls) ? turns[0].calls : []
+          if (t0Calls.length === 1 && t0Calls[0]?.type === 'tool.knowledge-find') {
+            const src = t0Calls[0].args?.source
+            const t1Get = (turns[1]?.calls ?? []).find(c => c.type === 'tool.knowledge-get')
+            const getArgs = src === 'knowledge.general'
+              ? {batch: 'batch.1', field: 'kb.habitat', direction: 'direction.value'}
+              : (t1Get?.args?.field === 'kb.country'
+                ? {batch: 'batch.1', field: 'kb.country', direction: 'direction.out'}
+                : {batch: 'batch.1', field: 'kb.capital', direction: 'direction.out'})
+            turns[0] = {
+              ...turns[0],
+              calls: [
+                {type: 'tool.knowledge-find', args: {query: t0Calls[0].args.query, source: src}},
+                {type: 'tool.knowledge-get', args: getArgs}
+              ]
+            }
+            ledger.record(batch, relFile, 'turn0_kb_anaphora_missing_get', 'repaired', r.id, rows.length)
+            fileChanged = true
+          }
+        }
         turns = turns.map(t => {
           const st = stripSpuriousSayOnToolTurn(t)
           if (st.stripped) {
@@ -828,9 +850,57 @@ async function main() {
               gets.find(g => g.args?.field === 'kb.country') ??
               gets.find(g => g.args?.field === 'kb.habitat') ??
               gets[0]
-            t = {...t, calls: [...finds, chosenGet]}
+            t = {...t, calls: [...finds, {...chosenGet, args: {...chosenGet.args, batch: 'batch.1'}}]}
             ledger.record(batch, relFile, 'E_multi_knowledge_get_single_turn', 'repaired', r.id, rows.length)
             fileChanged = true
+          } else if (gets.length === 1 && gets[0].args?.batch === 'batch.t1') {
+            t = {
+              ...t,
+              calls: calls.map(c => c.type === 'tool.knowledge-get' && c.args?.batch === 'batch.t1'
+                ? {...c, args: {...c.args, batch: 'batch.1'}}
+                : c)
+            }
+            ledger.record(batch, relFile, 'canonicalize_kb_batch_handle', 'repaired', r.id, rows.length)
+            fileChanged = true
+          }
+          // Astra #10 §2: Canonicalize reasoning185 Turn-0 call plans that collide with v9 / coherence186
+          if (fn === 'cold-knowledge.jsonl') {
+            const rArr = Array.isArray(t.reason) ? t.reason : null
+            const cArr = Array.isArray(t.calls) ? t.calls : null
+            if (rArr?.some(c => c.type === 'tool.reason-kb' && c.args?.domain === 'kbdom.general')) {
+              t = {
+                ...t,
+                reason: rArr.map(c => c.type === 'tool.reason-kb' && c.args?.domain === 'kbdom.general'
+                  ? {...c, args: {...c.args, domain: 'kbdom.taxonomy'}}
+                  : c)
+              }
+              ledger.record(batch, relFile, 'canonicalize_cold_kbdom_taxonomy', 'repaired', r.id, rows.length)
+              fileChanged = true
+            } else if (cArr?.some(c => c.type === 'tool.reason-kb' && c.args?.domain === 'kbdom.general')) {
+              t = {
+                ...t,
+                calls: cArr.map(c => c.type === 'tool.reason-kb' && c.args?.domain === 'kbdom.general'
+                  ? {...c, args: {...c.args, domain: 'kbdom.taxonomy'}}
+                  : c)
+              }
+              ledger.record(batch, relFile, 'canonicalize_cold_kbdom_taxonomy', 'repaired', r.id, rows.length)
+              fileChanged = true
+            }
+          }
+          if (fn === 'identity-and-anaphora.jsonl' && ti === 0 && String(r.id ?? '').startsWith('s2-id-kb_place-')) {
+            const rkb = [...(t.calls ?? []), ...(t.reason ?? [])].find(c => c.type === 'tool.reason-kb' && c.args?.domain === 'kbdom.places')
+            if (rkb?.args?.subject) {
+              const place = rkb.args.subject
+              const nextT = {...t}
+              delete nextT.reason
+              nextT.calls = [
+                {type: 'tool.knowledge-find', args: {query: place, source: 'knowledge.places'}},
+                {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: 'kb.country', direction: 'direction.out'}}
+              ]
+              t = nextT
+              ledger.record(batch, relFile, 'canonicalize_kb_place_to_knowledge_find_get', 'repaired', r.id, rows.length)
+              fileChanged = true
+            }
           }
           if (fn === 'identity-and-anaphora.jsonl' && ti === 0) {
             const lk = calls.find(c => c.type === 'tool.frame-lookup' && c.args?.subject === 'party.user' && !c.args?.role)
@@ -1098,13 +1168,13 @@ async function main() {
   const rng = makeRng(731)
   const pool = []
 
-  // 7a. reasoning-v9-188 (all clean v9 rows)
+  // 7a. reasoning-v9-188 (all clean v9 rows — priority 0)
   const rv9 = readJsonl(join(BATCHES_DIR, 'reasoning-v9-188/authored/train.jsonl'))
-  pool.push(...rv9)
+  for (const r of rv9) pool.push({...r, _srcPriority: 0})
 
-  // 7b. smalltalk-coherence186: coherence-s8-supplements + cleaned types A-G (including repaired type-g & catalog-clean type-c!)
+  // 7b. smalltalk-coherence186: coherence-s8-supplements + cleaned types A-G (priority 1)
   const cohDir = join(BATCHES_DIR, 'smalltalk-coherence186/authored')
-  pool.push(...readJsonl(join(cohDir, 'coherence-s8-supplements.jsonl')))
+  for (const r of readJsonl(join(cohDir, 'coherence-s8-supplements.jsonl'))) pool.push({...r, _srcPriority: 1})
   for (const fn of readdirSync(cohDir).sort()) {
     if (!fn.startsWith('type-') || !fn.endsWith('.jsonl')) continue
     let rows = readJsonl(join(cohDir, fn))
@@ -1112,30 +1182,30 @@ async function main() {
       rows = rng.shuffle(rows).slice(0, 2500)
     } else if (fn.startsWith('type-f-')) {
       rows = rows.filter(r => !(r.turns ?? []).some(t =>
-        (t.calls ?? []).some(c => c.type === 'tool.reason-calc' && String(c.args?.op ?? '').endswith?.('time_add') || String(c.args?.op ?? '').endsWith('time_add'))
+        (t.calls ?? []).some(c => c.type === 'tool.reason-calc' && (String(c.args?.op ?? '').endsWith('time_add')))
       ))
       rows = rng.shuffle(rows).slice(0, 2500)
     }
-    pool.push(...rows)
+    for (const r of rows) pool.push({...r, _srcPriority: 1})
   }
 
-  // 7c. reasoning185/authored (single-get v42-knowledge + core Slice 1 & 2 skills; x1 on cold-knowledge so reason-kb stays balanced with knowledge-find!)
+  // 7c. reasoning185/authored (single-get v42-knowledge + core Slice 1 & 2 skills; priority 2)
   const r185Dir = join(BATCHES_DIR, 'reasoning185/authored')
   for (const fn of readdirSync(r185Dir).sort()) {
     if (!fn.endsWith('.jsonl')) continue
     const rows = readJsonl(join(r185Dir, fn))
     const mult = (fn === 'identity-and-anaphora.jsonl' || fn === 'dialogue-board-safety.jsonl') ? 2 : 1
     for (let k = 0; k < mult; k++) {
-      for (const r of rows) pool.push({...r, id: `${r.id ?? fn}-m${k}`})
+      for (const r of rows) pool.push({...r, id: `${r.id ?? fn}-m${k}`, _srcPriority: 2})
     }
   }
 
-  // 7d. Pure social pass-through negatives from smalltalk181/fit/train.jsonl.gz + balanced-r2 greetings/courtesies
+  // 7d. Pure social pass-through negatives from smalltalk181/fit/train.jsonl.gz + balanced-r2 greetings/courtesies (priority 3)
   const social = []
   for (const r of readJsonl(join(BATCHES_DIR, 'smalltalk181/fit/train.jsonl.gz'))) {
     const turns = r.turns ?? []
     if (turns.length && !turns.some(t => (t.facts?.length) || (t.calls?.length) || (t.reason?.length) || t.sketch)) {
-      social.push(r)
+      social.push({...r, _srcPriority: 3})
     }
   }
   const b2Social = []
@@ -1144,14 +1214,14 @@ async function main() {
     for (const r of readJsonl(b2Path)) {
       const turns = r.turns ?? []
       if (turns.length && !turns.some(t => (t.facts?.length) || (t.calls?.length) || (t.reason?.length) || t.sketch)) {
-        b2Social.push(r)
+        b2Social.push({...r, _srcPriority: 3})
       }
     }
   }
   pool.push(...b2Social, ...rng.shuffle(social).slice(0, 5000))
 
   // Final pass over candidate pool: enforce zero leaks, align verdict pointers, and guarantee 0 spurious dialog-say on tool turns!
-  const s16Clean = []
+  const s16PreCanon = []
   let s16LeaksDropped = 0
   let s16BadVerdictDropped = 0
   let s16ToolSayStripped = 0
@@ -1182,10 +1252,183 @@ async function main() {
       s16BadVerdictDropped++
       continue
     }
-    s16Clean.push({...r, turns: cleanTurns})
+    s16PreCanon.push({...r, turns: cleanTurns})
   }
 
+  // Astra #10 §2: Global (say, known, drawn) Turn-0 call-sequence collision detector & canonicalizer!
+  const canonKnownObj = k => {
+    const base = {name: null, age: null, city: null, work: null, hobby: null, likes: null, feeling: null, goal: null}
+    const merged = {...base, ...(k ?? {})}
+    return Object.fromEntries(ALL_VISITOR_FIELDS.slice().sort().map(f => [f, merged[f] ?? null]))
+  }
+  const canonSingleCall = c => {
+    const a = {...(c?.args ?? {})}
+    if (c?.type === 'tool.knowledge-get' && (!a.batch || a.batch === 'batch.t1')) a.batch = 'batch.1'
+    return {
+      type: c?.type ?? '',
+      args: Object.fromEntries(Object.keys(a).sort().map(k => [k, a[k]]))
+    }
+  }
+  const canonToolPlan = t => {
+    const list = [...(t.calls ?? []), ...(t.reason ?? [])].map(canonSingleCall)
+    const seenFs = new Set(
+      list
+        .filter(c => c.type === 'tool.frame-set')
+        .map(c => `${c.args.subject ?? 'party.user'}|${String(c.args.role ?? '').toLowerCase()}|${String(c.args.field ?? '').replace(/^field\./, '')}|${String(c.args.value ?? '').trim().toLowerCase()}`)
+    )
+    for (const pair of (t.facts ?? [])) {
+      const [fld, val, role] = Array.isArray(pair) ? pair : [pair?.field, pair?.value, pair?.role]
+      if (!fld || val == null) continue
+      const fk = `party.user|${String(role ?? '').toLowerCase()}|${fld}|${String(val).trim().toLowerCase()}`
+      if (seenFs.has(fk)) continue
+      seenFs.add(fk)
+      const a = {field: 'field.' + fld, subject: 'party.user', value: String(val)}
+      if (role) a.role = String(role)
+      list.push(canonSingleCall({type: 'tool.frame-set', args: a}))
+    }
+    for (const pair of (t.traits ?? [])) {
+      const [axis, score] = Array.isArray(pair) ? pair : [pair?.axis, pair?.score]
+      if (axis != null && score != null) {
+        list.push(canonSingleCall({type: 'tool.profile-infer', args: {axis: 'axis.' + axis, score: 'score.' + Number(score)}}))
+      }
+    }
+    const skList = Array.isArray(t.sketches) ? t.sketches : (t.sketch ? [t.sketch] : [])
+    for (const sk of skList) {
+      if (sk && String(sk).trim()) list.push(canonSingleCall({type: 'tool.draw-sketch', args: {subject: String(sk).trim()}}))
+    }
+    return JSON.stringify(list)
+  }
+  const canonFullPlan = t => JSON.stringify({
+    tools: JSON.parse(canonToolPlan(t)),
+    say: t.act != null ? {
+      act: t.act ?? null,
+      topic: t.topic ?? null,
+      tone: t.tone ?? null,
+      move: t.move ?? null,
+      field: t.move === 'ask' ? (t.field ?? null) : null,
+      kind: t.about ? (t.kind ?? 'none') : 'none',
+      about: t.about ?? null
+    } : null
+  })
+  const turn0KeyOf = t => JSON.stringify([checkBatchClean(t.say), canonKnownObj(t.known), t.drawn ?? 'nothing'])
+
+  // Group all Turn-0 inputs across the full candidate pool
+  const t0Groups = new Map()
+  for (let idx = 0; idx < s16PreCanon.length; idx++) {
+    const r = s16PreCanon[idx]
+    const t0 = r.turns[0]
+    const key = turn0KeyOf(t0)
+    if (!t0Groups.has(key)) t0Groups.set(key, [])
+    t0Groups.get(key).push(idx)
+  }
+
+  let turn0ToolCollisionsBefore = 0
+  let turn0FullCollisionsBefore = 0
+  let turn0RowsCanonicalized = 0
+  const turn0CollisionSamples = []
+
+  for (const [key, indices] of t0Groups.entries()) {
+    if (indices.length <= 1) continue
+    const toolPlans = new Set(indices.map(i => canonToolPlan(s16PreCanon[i].turns[0])))
+    const fullPlans = new Set(indices.map(i => canonFullPlan(s16PreCanon[i].turns[0])))
+    if (toolPlans.size > 1) turn0ToolCollisionsBefore++
+    if (fullPlans.size <= 1) continue
+    turn0FullCollisionsBefore++
+
+    // Pick authoritative canonical Turn-0 plan: lowest _srcPriority (rv9 > coherence186 > r185 > st181), then majority count, then longer tool plan
+    const planStats = new Map()
+    for (const i of indices) {
+      const r = s16PreCanon[i]
+      const t0 = r.turns[0]
+      const fp = canonFullPlan(t0)
+      const prio = r._srcPriority ?? 9
+      const toolLen = JSON.parse(canonToolPlan(t0)).length
+      if (!planStats.has(fp)) {
+        planStats.set(fp, {minPrio: prio, count: 0, toolLen, templateTurn: t0, sampleId: r.id})
+      }
+      const st = planStats.get(fp)
+      if (prio < st.minPrio) {
+        st.minPrio = prio
+        st.templateTurn = t0
+        st.sampleId = r.id
+      }
+      st.count++
+    }
+    const rankedPlans = [...planStats.entries()].sort((a, b) =>
+      (a[1].minPrio - b[1].minPrio) ||
+      (b[1].count - a[1].count) ||
+      (b[1].toolLen - a[1].toolLen) ||
+      a[0].localeCompare(b[0])
+    )
+    const [winnerPlanStr, winnerMeta] = rankedPlans[0]
+    const winT0 = winnerMeta.templateTurn
+    if (turn0CollisionSamples.length < 15) {
+      turn0CollisionSamples.push({key, plansBefore: rankedPlans.length, chosenFrom: winnerMeta.sampleId})
+    }
+
+    for (const i of indices) {
+      const r = s16PreCanon[i]
+      const curT0 = r.turns[0]
+      if (canonFullPlan(curT0) === winnerPlanStr) continue
+      // Canonicalize Turn-0 action labels while keeping downstream Turn 1..K intact
+      const nextT0 = {...curT0}
+      delete nextT0.calls
+      delete nextT0.reason
+      delete nextT0.act
+      delete nextT0.topic
+      delete nextT0.tone
+      delete nextT0.move
+      delete nextT0.field
+      delete nextT0.kind
+      delete nextT0.about
+      if (Array.isArray(winT0.calls)) nextT0.calls = structuredClone(winT0.calls)
+      if (Array.isArray(winT0.reason)) nextT0.reason = structuredClone(winT0.reason)
+      nextT0.facts = structuredClone(winT0.facts ?? [])
+      nextT0.traits = structuredClone(winT0.traits ?? [])
+      nextT0.sketch = winT0.sketch ?? null
+      if (Array.isArray(winT0.sketches)) nextT0.sketches = structuredClone(winT0.sketches)
+      else delete nextT0.sketches
+      if (winT0.act != null) {
+        nextT0.act = winT0.act
+        nextT0.topic = winT0.topic
+        nextT0.tone = winT0.tone
+        nextT0.move = winT0.move
+        nextT0.field = winT0.field ?? null
+        nextT0.kind = winT0.kind ?? 'none'
+        nextT0.about = winT0.about ?? null
+      }
+      const nextTurns = [...r.turns]
+      nextTurns[0] = nextT0
+      s16PreCanon[i] = {...r, turns: nextTurns}
+      turn0RowsCanonicalized++
+    }
+  }
+
+  const s16Clean = s16PreCanon.map(({_srcPriority, ...rest}) => rest)
   const s16Shuffled = rng.shuffle(s16Clean)
+
+  // Strict post-canonicalization assertion: ZERO conflicting Turn-0 call plans for identical (say, known, drawn)!
+  let turn0ToolCollisionsAfter = 0
+  let turn0FullCollisionsAfter = 0
+  {
+    const verifyMap = new Map()
+    for (const r of s16Shuffled) {
+      const t0 = r.turns[0]
+      const key = turn0KeyOf(t0)
+      if (!verifyMap.has(key)) verifyMap.set(key, {tools: new Set(), full: new Set()})
+      const entry = verifyMap.get(key)
+      entry.tools.add(canonToolPlan(t0))
+      entry.full.add(canonFullPlan(t0))
+    }
+    for (const entry of verifyMap.values()) {
+      if (entry.tools.size > 1) turn0ToolCollisionsAfter++
+      if (entry.full.size > 1) turn0FullCollisionsAfter++
+    }
+    if (turn0ToolCollisionsAfter !== 0 || turn0FullCollisionsAfter !== 0) {
+      throw Error(`Astra #10 §2 assertion failed: Turn-0 collisions remaining (tool=${turn0ToolCollisionsAfter}, full=${turn0FullCollisionsAfter})`)
+    }
+  }
+
   const s16OutPath = join(OUT_DIR, 'reason-s16-train.jsonl')
   writeJsonl(s16OutPath, s16Shuffled)
 
@@ -1282,6 +1525,14 @@ async function main() {
       multiKnowledgeGetTurns: multiGetTurns,
       questionWritesFactTurns: qWritesFactTurns,
       doubleSameSubjectAtLocTurns: doubleSameSubjAtLoc,
+      turn0Collisions: {
+        toolCollisionsBefore: turn0ToolCollisionsBefore,
+        fullCollisionsBefore: turn0FullCollisionsBefore,
+        rowsCanonicalized: turn0RowsCanonicalized,
+        toolCollisionsAfter: turn0ToolCollisionsAfter,
+        fullCollisionsAfter: turn0FullCollisionsAfter,
+        samples: turn0CollisionSamples
+      },
       actBalance: actCounts,
       plainToGreetingRatio: actCounts.greeting ? +(Number(actCounts.plain ?? 0) / actCounts.greeting).toFixed(2) : null,
       opCounts,

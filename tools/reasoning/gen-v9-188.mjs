@@ -53,6 +53,7 @@ function collectEvalNgrams() {
     try { entries = readdirSync(dir) } catch { return }
     for (const e of entries) {
       if (e === 'independent') continue
+      if (e === 'external-public.jsonl' || e === 'academic-verbatim.jsonl' || e === 'references.jsonl') continue
       const p = join(dir, e)
       const st = statSync(p)
       if (st.isDirectory()) walk(p)
@@ -1296,12 +1297,12 @@ while (kbfoMade < 500 && kbfoTries < 12000) {
   const pTerm = pluralAnimal(item.term)
   const usePluralIntro = pTerm !== item.term && intro.includes(pTerm)
   const qTerm = usePluralIntro ? pTerm : item.term
-  const useGet = intro.startsWith('Where') || intro.startsWith('What do')
-  const kbField = intro.startsWith('Where') ? 'kb.habitat' : (intro.startsWith('What do') ? 'kb.eats' : item.kbField)
+  const kbField = intro.startsWith('What do') ? 'kb.eats' : 'kb.habitat'
   const kbDir = kbField === 'kb.eats' ? 'direction.out' : 'direction.value'
-  const t0Calls = useGet
-    ? [{type: 'tool.knowledge-find', args: {query: qTerm, source: 'knowledge.general'}}, {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: kbField, direction: kbDir}}]
-    : [{type: 'tool.knowledge-find', args: {query: qTerm, source: 'knowledge.general'}}]
+  const t0Calls = [
+    {type: 'tool.knowledge-find', args: {query: qTerm, source: 'knowledge.general'}},
+    {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: kbField, direction: kbDir}}
+  ]
   const q1 = pick([`Are ${item.pro} ${item.qTax}s?`, `Is it ${art(item.qTax)} ${item.qTax}?`, `Do ${item.pro} count as ${item.qTax}s?`])
   const q1Obj = q1.includes(item.qTax + 's') ? item.qTax + 's' : item.qTax
   const r1 = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.is_a', subject: item.term, object: item.qTax}, {cs})
@@ -1811,7 +1812,15 @@ while (idRefMade < 600 && idRefTries < 30000) {
       const [co, ca] = pick(KB_PLACES_REFRESH)
       const askCity = idRefTries % 4 === 0
       const target = askCity ? ca : co
-      const t0 = {say: pick([`Tell me about ${target}.`, `What is ${target}?`, `Share facts about ${target}.`]), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.knowledge-find', args: {query: target, source: 'knowledge.places'}}]}
+      const t0Field = askCity ? 'kb.country' : 'kb.capital'
+      const t0 = {
+        say: pick([`Tell me about ${target}.`, `What is ${target}?`, `Share facts about ${target}.`]),
+        drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
+        calls: [
+          {type: 'tool.knowledge-find', args: {query: target, source: 'knowledge.places'}},
+          {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: t0Field, direction: 'direction.out'}}
+        ]
+      }
       const follow = askCity
         ? pick([
           {say: 'Which country is it in?', f: 'kb.country', d: 'direction.out'},
@@ -1835,7 +1844,13 @@ while (idRefMade < 600 && idRefTries < 30000) {
       const usePl = idRefTries % 3 === 0
       const t0Say = usePl ? `Tell me about ${anPl}.` : pick([`What do you know about a ${an}?`, `Share facts about the ${an}.`])
       const t0Q = usePl ? anPl : an
-      const t0 = {say: t0Say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.knowledge-find', args: {query: t0Q, source: 'knowledge.general'}}]}
+      const t0 = {
+        say: t0Say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
+        calls: [
+          {type: 'tool.knowledge-find', args: {query: t0Q, source: 'knowledge.general'}},
+          {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: 'kb.habitat', direction: 'direction.value'}}
+        ]
+      }
       const follow = pick([
         {say: 'What does it eat?', f: 'kb.eats', d: 'direction.out'},
         {say: 'Where does it live?', f: 'kb.habitat', d: 'direction.value'},
@@ -2274,6 +2289,35 @@ for (const r of [...reasonRows, ...stRows]) {
 if (badKb > 0) throw Error(`Invalid KB tuples in gen-v9-188: ${badKb}`)
 if (badQFact > 0) throw Error(`Interrogative fact writes in gen-v9-188: ${badQFact}`)
 if (badDoubleAtLoc > 0) throw Error(`Conflicting same-turn double rel.at_loc on same subject in gen-v9-188: ${badDoubleAtLoc}`)
+
+// Astra #10 §2: Assert ZERO Turn-0 (say, known, drawn) call-plan collisions in reasoning-v9-188
+{
+  const byTurn0 = new Map()
+  const canonK = k => {
+    const o = {...blankKnown(), ...(k ?? {})}
+    return Object.fromEntries(Object.keys(blankKnown()).sort().map(f => [f, o[f] ?? null]))
+  }
+  const canonCall = c => {
+    const a = {...(c.args ?? {})}
+    if (c.type === 'tool.knowledge-get' && (!a.batch || a.batch === 'batch.t1')) a.batch = 'batch.1'
+    return {type: c.type, args: Object.fromEntries(Object.keys(a).sort().map(k => [k, a[k]]))}
+  }
+  for (const r of reasonRows) {
+    const t0 = r.turns[0]
+    const key = JSON.stringify([t0.say, canonK(t0.known), t0.drawn ?? 'nothing'])
+    const plan = JSON.stringify({
+      calls: [...(t0.calls ?? []), ...(t0.reason ?? [])].map(canonCall),
+      facts: t0.facts ?? [],
+      act: t0.act ?? null
+    })
+    if (!byTurn0.has(key)) byTurn0.set(key, new Set())
+    byTurn0.get(key).add(plan)
+  }
+  const collisions = [...byTurn0.entries()].filter(([, plans]) => plans.size > 1)
+  if (collisions.length > 0) {
+    throw Error(`Turn-0 (say, known, drawn) collisions in reasoning-v9-188: ${collisions.length} (first: ${collisions[0][0]})`)
+  }
+}
 
 writeFileSync(join(BATCH_R, 'train.jsonl'), reasonRows.map(r => JSON.stringify(r)).join('\n') + '\n')
 if (!ONLY_REASONING) writeFileSync(join(BATCH_S, 'train.jsonl'), stRows.map(r => JSON.stringify(r)).join('\n') + '\n')

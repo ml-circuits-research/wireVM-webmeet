@@ -29,6 +29,7 @@ import {policyConfig} from '../../../models/profiling/interview/policy-config.mj
 import {withCourtesy} from '../../../wireVMTools/misc/acknowledgement.mjs'
 import {add, initial, start} from '../../../wireVMTools/diagram/scene.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
+import {chunkProjector} from '../../../wireVMTools/common/chunker-input.mjs'
 import {get} from '../../../wireVMTools/common/wires.mjs'
 import {allowedPointer, wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {policy} from '../arms.mjs'
@@ -621,6 +622,69 @@ function genSlice2() {
     }
   }
 
+  // 2e. Multi-node named deletions (Opus #10 §2a: 2-node and 3-node named deletions across 36 varied phrasings): 600
+  const multiDelTpls = [
+    ([a, b]) => ({say: `Delete ${a}. Delete ${b} too.`, n: 2}),
+    ([a, b]) => ({say: `Remove ${a}. Also remove ${b}.`, n: 2}),
+    ([a, b]) => ({say: `Erase ${a}. Erase ${b} as well.`, n: 2}),
+    ([a, b]) => ({say: `Drop ${a}. Drop ${b} from the board.`, n: 2}),
+    ([a, b]) => ({say: `Cut ${a}. Cut ${b} from the diagram.`, n: 2}),
+    ([a, b]) => ({say: `Take out ${a}. Take out ${b} too.`, n: 2}),
+    ([a, b]) => ({say: `Discard ${a}. Discard ${b} as well.`, n: 2}),
+    ([a, b]) => ({say: `Eliminate ${a}. Eliminate ${b} too.`, n: 2}),
+    ([a, b]) => ({say: `Axe ${a}. Also axe ${b}.`, n: 2}),
+    ([a, b]) => ({say: `Clear out ${a}. Clear out ${b} too.`, n: 2}),
+    ([a, b]) => ({say: `Remove ${a}. Remove ${b} right after.`, n: 2}),
+    ([a, b]) => ({say: `Erase ${a}. Remove ${b} too.`, n: 2}),
+    ([a, b]) => ({say: `Delete ${a}. Drop ${b} as well.`, n: 2}),
+    ([a, b]) => ({say: `Purge ${a}. Purge ${b} too.`, n: 2}),
+    ([a, b, c]) => ({say: `Delete ${a}. Remove ${b}. Drop ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Erase ${a}. Erase ${b}. Erase ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Remove ${a}. Drop ${b}. Cut ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Delete ${a}. Remove ${b}. Erase ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Take out ${a}. Take out ${b}. Take out ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Discard ${a}. Discard ${b}. Discard ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Eliminate ${a}. Eliminate ${b}. Eliminate ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Clear out ${a}. Clear out ${b}. Clear out ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Cut ${a}. Erase ${b}. Delete ${c}.`, n: 3}),
+    ([a, b, c]) => ({say: `Axe ${a}. Drop ${b}. Remove ${c}.`, n: 3}),
+    // Single-verb multi-node templates (keep when single-segment; tag pendingRemovalFix when split into verb-less segment):
+    ([a, b]) => ({say: `Erase both ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Delete both ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Remove both ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Take out both ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b, c]) => ({say: `Remove all of ${a}, ${b} and ${c}.`, n: 3, pendingRemovalFix: true}),
+    ([a, b, c]) => ({say: `Erase all three: ${a}, ${b} and ${c}.`, n: 3, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Delete ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Take out ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `${a} and ${b} have to go.`, n: 2, pendingRemovalFix: true}),
+    ([a, b]) => ({say: `Get rid of ${a} and ${b}.`, n: 2, pendingRemovalFix: true}),
+    ([a, b, c]) => ({say: `Remove ${a}, ${b} and ${c}.`, n: 3, pendingRemovalFix: true}),
+    ([a, b, c]) => ({say: `Erase ${a}, ${b} and ${c}.`, n: 3, pendingRemovalFix: true})
+  ]
+  for (let i = 0; i < 600; i++, idx++) {
+    const [a, b, c, d, e] = sample(LABELS, 5)
+    const built = multiDelTpls[i % multiDelTpls.length]([a, b, c])
+    const targets = built.n === 2 ? [a, b] : [a, b, c]
+    const keepNodes = built.n === 2 ? [c, d] : [d, e]
+    const board = shuffle([
+      ...targets.map(n => [n, 'grey']),
+      [keepNodes[0], 'blue'],
+      [keepNodes[1], 'teal']
+    ])
+    rows.push({
+      id: `v52-s2-${idx}`, slice: '2', kind: `rare-multi-delete-${built.n}`,
+      board, edges: [],
+      turns: [{say: built.say}], say: built.say,
+      expected: {
+        op: 'multi-delete',
+        targets,
+        keepNodes,
+        pendingRemovalFix: Boolean(built.pendingRemovalFix)
+      }
+    })
+  }
+
   return rows
 }
 
@@ -637,12 +701,27 @@ function genSlice3() {
   let idx = 0
 
   // 3a. Unpunctuated multi-node lists: 600
-  // Lowercase single tokens (phonetic or everyday words) so unpunctuated space-separated runs stay distinct nodes
-  // (Title-Cased English runs like "Grove Inlet Birch Scallop" are read by syntacticChunker as a single proper-name NP).
+  // Lowercase pure-noun tokens (phonetic or unambiguous nouns, excluding verb-ambiguous tokens like "helm"/"dredge"/"forge")
+  // so unpunctuated space-separated runs stay distinct nominal nodes.
+  const VERB_AMBIGUOUS_LOW = new Set([
+    'helm', 'dredge', 'forge', 'clamp', 'clasp', 'chime', 'chisel', 'dowel', 'dryer', 'duct',
+    'fallow', 'fender', 'fiddle', 'flange', 'flume', 'flute', 'fowler', 'furrow', 'gaff',
+    'garnet', 'gavel', 'gimlet', 'gorge', 'grate', 'groove', 'gutter', 'halter', 'hamper',
+    'harrow', 'hoist', 'hopper', 'hurdle', 'jib', 'ladle', 'lancer', 'latch', 'loom', 'lute',
+    'mace', 'mantel', 'marble', 'mooring', 'mortar', 'paddle', 'parlor', 'pasture', 'pedal',
+    'pestle', 'picket', 'piling', 'pitcher', 'plank', 'plumb', 'plume', 'potter', 'pulley',
+    'pumice', 'punt', 'quarry', 'quiver', 'ratchet', 'ream', 'reed', 'rigger', 'rivet',
+    'rocker', 'rumble', 'saddle', 'scallop', 'scow', 'scroll', 'scythe', 'shackle', 'shingle',
+    'sieve', 'siphon', 'skiff', 'skillet', 'slate', 'sledge', 'sluice', 'snatch', 'socket',
+    'solder', 'splice', 'spool', 'spout', 'steeple', 'stencil', 'stirrup', 'strut', 'stucco',
+    'sundering', 'swivel', 'syphon', 'trowel', 'buckle', 'bunker', 'buoy', 'camber', 'canvass',
+    'carton', 'cask', 'cobble', 'cork', 'cradle', 'crock', 'decoy', 'dial', 'faucet', 'ferret'
+  ])
+  const SAFE_LOWER_NOUNS = LABELS.map(low).filter(w => !VERB_AMBIGUOUS_LOW.has(w))
   for (let i = 0; i < 600; i++, idx++) {
     const usePhonetic = i % 2 === 0
     const k = 3 + (i % 4) // 3..6
-    const pool = usePhonetic ? PHONETIC_LIST : LABELS.map(low)
+    const pool = usePhonetic ? PHONETIC_LIST : SAFE_LOWER_NOUNS
     const ns = sample(pool, k)
     const say = pick([
       `Add nodes ${ns.join(' ')}.`,
@@ -720,7 +799,7 @@ function genSlice3() {
     const existing = sample(LABELS.filter(x => x !== a), 2)
     const board = i % 2 === 0 ? [] : existing.map(x => [x, 'grey'])
     const say = pick([
-      `Could we include a node holding ${a}?`,
+      `Could we include a node titled ${a}?`,
       `Place a fresh box for ${a}.`,
       `Stick ${a} right onto the diagram.`,
       `Drop ${a} onto our workspace.`,
@@ -1223,37 +1302,113 @@ function lastHandle(enc, type, key) {
   return undefined
 }
 
-async function execTurn(state, text, buildCalls) {
+const PART_ARROW_CUE_RE = /\b(to|into|onto|from|connect|link|wire|join|attach|after|point|points|pointing|feed|feeds|feeding|supply|supplied|fed|driven|arrow|arrows|connector|line|loop|return|step|stepping|circling|merge|converge|fan|branch|send|split|in order|end|tip|finish|chain|chaining|backward)\b|->/i
+
+const partVerificationStats = {
+  turnsExecuted: 0,
+  multiPartTurns: 0,
+  totalPartsExecuted: 0,
+  priorPartFindRefs: 0,
+  multiNodeDeletionsKept: 0,
+  pendingRuntimeRemovalFixRows: 0,
+  pendingRuntimeRemovalFixSampleIds: []
+}
+
+// Astra #10 §5: Split multi-part messages via chunkProjector(reading).parts and execute part-by-part
+// identically to Live Chat models/common/circuit-policy.mjs:248-292!
+async function execTurn(state, text, buildCalls, turnRecord = null) {
   const chunked = chunker.read(text)
   const reading = messageReading(text, chunked)
   assert.ok(reading.length > 0, `empty reading for: ${text}`)
-  const tx = request(active, state, reading)
-  const calls = []
-  const stepCall = async call => {
-    wireTarget(cfg, tx.enc, call)
-    await tx.step(call)
-    calls.push(call)
+  const {parts} = chunkProjector(reading)
+  const isMultiPart = parts.length > 1
+  partVerificationStats.turnsExecuted++
+  if (isMultiPart) partVerificationStats.multiPartTurns++
+  const inputs = isMultiPart
+    ? parts.map(p => Object.assign([], p, {completeReading: reading}))
+    : [reading]
+
+  let current = isMultiPart ? {...state, namedGroups: [state.mentions ?? []]} : state
+  const allCalls = []
+  const allObs = []
+  const partRecords = []
+  const stepResults = []
+
+  for (let pi = 0; pi < inputs.length; pi++) {
+    partVerificationStats.totalPartsExecuted++
+    const partReading = inputs[pi]
+    const partState = isMultiPart && pi > 0 ? {...current, messageIndex: state.index} : current
+    const tx = request(active, partState, partReading)
+    const calls = []
+    const stepCall = async call => {
+      wireTarget(cfg, tx.enc, call)
+      await tx.step(call)
+      calls.push(call)
+      allCalls.push(call)
+    }
+    await buildCalls(tx, stepCall, {
+      partIndex: pi,
+      partCount: inputs.length,
+      partReading,
+      partState,
+      fullReading: reading
+    })
+    wireTarget(cfg, tx.enc, null)
+    const res = tx.finish()
+    stepResults.push(res)
+    allObs.push(...tx.observations)
+    current = res.session
+    partRecords.push({
+      part: pi,
+      text: partReading.flatMap(r => (r.sourceOrder ?? []).map(x => x.value)).join(' '),
+      calls
+    })
   }
-  await buildCalls(tx, stepCall)
-  wireTarget(cfg, tx.enc, null)
-  return {res: tx.finish(), obs: tx.observations, calls, tx}
+
+  // Exact post-part session reconciliation matching circuit-policy.mjs:277-292
+  if (isMultiPart && current && current !== state) {
+    const {messageIndex, namedGroups, ...clean} = current
+    if (clean.scene?.objects) {
+      const alive = new Set(clean.scene.objects.filter(o => o.kind === 'node').map(o => o.id))
+      const union = [...new Set((namedGroups?.slice(1) ?? []).flat())].filter(id => alive.has(id))
+      if (union.length > (clean.mentions?.length ?? 0)) clean.mentions = union
+      const lastChanged = stepResults.findLast(r => !r.error && !r.cancelled && r.changed)
+      if (lastChanged && lastChanged !== stepResults.at(-1) && lastChanged.session?.focus && alive.has(lastChanged.session.focus)) {
+        clean.focus = lastChanged.session.focus
+      }
+    }
+    current = clean
+  }
+
+  if (turnRecord) {
+    turnRecord.calls = allCalls
+    if (partRecords.length > 1) turnRecord.parts = partRecords
+  }
+  const lastRes = stepResults.at(-1)
+  return {
+    res: {...lastRes, session: current, changed: stepResults.some(r => r.changed)},
+    obs: allObs,
+    calls: allCalls,
+    parts: partRecords
+  }
 }
 
-async function ensureNode(state, tx, step, label, createdMap) {
-  const existing = state.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(label))
+async function ensureNode(partState, tx, step, label, createdInPart, priorPartCreatedIds = null) {
+  const existing = partState.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(label))
   if (existing) {
     const q = findVal(tx, label)
     assert.ok(q, `find literal missing: ${label}`)
     await step({type: 'tool.draw-find', args: {query: q}})
+    if (priorPartCreatedIds?.has(existing.id)) partVerificationStats.priorPartFindRefs++
     return existing.id
   }
-  if (createdMap.has(low(label))) return createdMap.get(low(label))
+  if (createdInPart.has(low(label))) return createdInPart.get(low(label))
   const v = findVal(tx, label)
   assert.ok(v, `node literal missing: ${label}`)
   await step({type: 'tool.draw-node', args: {name: v}})
   const id = tx.observations.findLast(w => w.type === 'draw.node')?.id
   assert.ok(id, `draw.node id missing for ${label}`)
-  createdMap.set(low(label), id)
+  createdInPart.set(low(label), id)
   return id
 }
 
@@ -1283,26 +1438,71 @@ async function oracleVerify(row) {
   const exp = row.expected
 
   if (row.slice === '1') {
-    const {res} = await execTurn(state, row.say, async (tx, step) => {
-      const created = new Map()
-      for (const n of exp.nodes) await ensureNode(state, tx, step, n, created)
-      const addedEdges = new Set()
-      for (const [u, v] of exp.edges) {
-        const uid = created.get(low(u)) ?? state.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(u))?.id
-        const vid = created.get(low(v)) ?? state.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(v))?.id
-        assert.ok(uid && vid && uid !== vid, `bad edge endpoints ${u} -> ${v}`)
-        const already = addedEdges.has(`${uid}->${vid}`) || tx.observations.some(w => {
-          if (w.type === 'draw.result') {
-            const t = String(get(w, 'text') ?? '')
-            return /arrow/i.test(t) && t.includes(`from “${u}” to “${v}”`)
-          }
-          return false
-        })
-        if (already) continue
-        await step({type: 'tool.draw-arrow', args: {from: uid, to: vid}})
-        addedEdges.add(`${uid}->${vid}`)
+    const priorPartCreatedIds = new Set()
+    const addedEdges = new Set()
+    const {res} = await execTurn(state, row.say, async (tx, step, ctx) => {
+      const {partIndex, partCount, partReading, partState} = ctx
+      const partLow = partReading.flatMap(r => (r.sourceOrder ?? []).map(x => low(x.value))).join(' ')
+      const mentioned = partCount === 1
+        ? exp.nodes
+        : exp.nodes
+            .filter(n => Boolean(findVal(tx, n)))
+            .sort((x, y) => partLow.indexOf(low(x)) - partLow.indexOf(low(y)))
+      const createdInPart = new Map()
+      const activeLabels = new Set()
+      for (const n of mentioned) {
+        const id = await ensureNode(partState, tx, step, n, createdInPart, priorPartCreatedIds)
+        activeLabels.add(low(n))
+        if (!partState.scene.objects.some(o => o.id === id)) priorPartCreatedIds.add(id)
       }
-    })
+      // Support anaphoric references ("Join them left to right", "connect it to B") across split parts
+      if (partCount > 1 && activeLabels.size < 2) {
+        const themQ = findVal(tx, 'them') ?? findVal(tx, 'both')
+        const itQ = findVal(tx, 'it')
+        if (themQ && (partState.mentions ?? []).length >= 2) {
+          await step({type: 'tool.draw-find', args: {query: themQ}})
+          for (const mid of partState.mentions) {
+            const mo = partState.scene.objects.find(o => o.id === mid)
+            if (mo) {
+              activeLabels.add(low(mo.label))
+              if (priorPartCreatedIds.has(mid)) partVerificationStats.priorPartFindRefs++
+            }
+          }
+        } else if (itQ && partState.focus) {
+          const fo = partState.scene.objects.find(o => o.id === partState.focus)
+          if (fo && !activeLabels.has(low(fo.label))) {
+            await step({type: 'tool.draw-find', args: {query: itQ}})
+            activeLabels.add(low(fo.label))
+            if (priorPartCreatedIds.has(fo.id)) partVerificationStats.priorPartFindRefs++
+          }
+        }
+      }
+      const idOf = lbl => createdInPart.get(low(lbl)) ??
+        partState.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(lbl))?.id
+      const hasArrowCue = PART_ARROW_CUE_RE.test(partLow)
+      if (partCount === 1 || hasArrowCue || (row.kind === 'topology-split-2clause' && partIndex === partCount - 1)) {
+        for (const [u, v] of exp.edges) {
+          const uid = idOf(u), vid = idOf(v)
+          if (!uid || !vid || uid === vid) continue
+          if (partCount > 1) {
+            const bothActive = activeLabels.has(low(u)) && activeLabels.has(low(v))
+            const splitFocus = row.kind === 'topology-split-2clause' && partIndex === partCount - 1 && partState.focus === uid && activeLabels.has(low(v))
+            if (!bothActive && !splitFocus) continue
+          }
+          const edgeKey = `${uid}->${vid}`
+          const already = addedEdges.has(edgeKey) || tx.observations.some(w => {
+            if (w.type === 'draw.result') {
+              const t = String(get(w, 'text') ?? '')
+              return /arrow/i.test(t) && t.includes(`from “${u}” to “${v}”`)
+            }
+            return false
+          })
+          if (already) continue
+          await step({type: 'tool.draw-arrow', args: {from: uid, to: vid}})
+          addedEdges.add(edgeKey)
+        }
+      }
+    }, row.turns[0])
     assertGraph(res.session.scene, exp.nodes, exp.edges, exp.forbiddenCrossEdges)
     return
   }
@@ -1401,19 +1601,47 @@ async function oracleVerify(row) {
         const q = findVal(tx, 'arrow') ?? findVal(tx, 'link') ?? findVal(tx, exp.from)
         await step({type: 'tool.draw-find', args: {query: q}})
         await step({type: 'tool.draw-reverse', args: {edge: edge.id}})
-      })
+      }, row.turns[0])
       const after = res.session.scene.objects.find(o => o.id === edge.id)
       assert.equal(after.start, oldEnd, 'reverse start mismatch')
       assert.equal(after.end, oldStart, 'reverse end mismatch')
+    } else if (exp.op === 'multi-delete') {
+      const beforeKept = new Map(exp.keepNodes.map(k => [
+        low(k),
+        nodeProps(state.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(k)))
+      ]))
+      const {res} = await execTurn(state, row.say, async (tx, step, ctx) => {
+        for (const tgt of exp.targets) {
+          const q = findVal(tx, tgt)
+          if (!q) continue
+          const obj = ctx.partState.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(tgt))
+          if (!obj) continue
+          await step({type: 'tool.draw-find', args: {query: q}})
+          await step({type: 'tool.draw-delete', args: {target: obj.id}})
+        }
+      }, row.turns[0])
+      for (const tgt of exp.targets) {
+        assert.equal(res.session.scene.objects.some(o => o.kind === 'node' && low(o.label) === low(tgt)), false, `target remained: ${tgt}`)
+      }
+      for (const k of exp.keepNodes) {
+        const afterK = res.session.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(k))
+        assert.ok(afterK, `preserved node deleted: ${k}`)
+        assert.equal(nodeProps(afterK), beforeKept.get(low(k)), `preserved node mutated: ${k}`)
+      }
+      partVerificationStats.multiNodeDeletionsKept++
     }
     return
   }
 
   if (row.slice === '3') {
-    const {res} = await execTurn(state, row.say, async (tx, step) => {
+    const {res} = await execTurn(state, row.say, async (tx, step, ctx) => {
       const created = new Map()
-      for (const n of exp.added ?? exp.nodes) await ensureNode(state, tx, step, n, created)
-    })
+      const candidates = exp.added ?? exp.nodes
+      const toCreate = ctx.partCount === 1
+        ? candidates
+        : candidates.filter(n => Boolean(findVal(tx, n)))
+      for (const n of toCreate) await ensureNode(ctx.partState, tx, step, n, created)
+    }, row.turns[0])
     assertGraph(res.session.scene, exp.nodes, exp.edges)
     if (exp.forbiddenSubstrings) {
       for (const o of res.session.scene.objects.filter(x => x.kind === 'node')) {
@@ -1632,15 +1860,28 @@ async function oracleVerify(row) {
       })
       assert.equal(res.session.scene.objects.some(o => o.kind === 'node' && low(o.label) === low(exp.label)), true, `quoted node missing: ${exp.label}`)
     } else if (exp.op === 'add-quoted-connect') {
-      const {res} = await execTurn(state, row.say, async (tx, step) => {
+      const priorIds = new Set()
+      const {res} = await execTurn(state, row.say, async (tx, step, ctx) => {
         const v = findVal(tx, exp.label)
-        assert.ok(v, `quoted literal missing: "${exp.label}"`)
-        await step({type: 'tool.draw-node', args: {name: v}})
-        const newId = tx.observations.findLast(w => w.type === 'draw.node')?.id
-        const toId = state.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(exp.to))?.id
-        await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.to)}})
-        await step({type: 'tool.draw-arrow', args: {from: newId, to: toId}})
-      })
+        let newId = ctx.partState.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(exp.label))?.id
+        if (!newId && v) {
+          await step({type: 'tool.draw-node', args: {name: v}})
+          newId = tx.observations.findLast(w => w.type === 'draw.node')?.id
+          priorIds.add(newId)
+        } else if (newId) {
+          const qRef = findVal(tx, 'it') ?? findVal(tx, exp.label)
+          if (qRef) {
+            await step({type: 'tool.draw-find', args: {query: qRef}})
+            if (priorIds.has(newId)) partVerificationStats.priorPartFindRefs++
+          }
+        }
+        const toQ = findVal(tx, exp.to)
+        if (toQ && newId) {
+          const toId = ctx.partState.scene.objects.find(o => o.kind === 'node' && low(o.label) === low(exp.to))?.id
+          await step({type: 'tool.draw-find', args: {query: toQ}})
+          await step({type: 'tool.draw-arrow', args: {from: newId, to: toId}})
+        }
+      }, row.turns[0])
       assert.equal(res.session.scene.objects.some(o => o.kind === 'node' && low(o.label) === low(exp.label)), true)
       assert.equal(res.session.scene.objects.filter(o => o.kind === 'edge').length, 1)
     } else if (exp.op === 'rename-quoted') {
@@ -1667,11 +1908,15 @@ for (const rows of Object.values(slices)) {
   }
 }
 const seenByKind = new Map()
-const oracleStats = {checked: 0, passed: 0, failed: 0, bySlice: {}, errors: []}
+const oracleStats = {checked: 0, passed: 0, failed: 0, pendingRemovalFix: 0, bySlice: {}, errors: []}
+const keptSlices = {}
+const rejectedRows = []
 
 for (const [file, rows] of Object.entries(slices)) {
   const sKey = rows[0].slice
-  oracleStats.bySlice[sKey] = {checked: 0, passed: 0, failed: 0}
+  oracleStats.bySlice[sKey] = {checked: 0, passed: 0, failed: 0, pendingRemovalFix: 0}
+  const kept = []
+  keptSlices[file] = kept
   for (const row of rows) {
     const k = `${row.slice}:${row.kind}`
     const cnt = seenByKind.get(k) ?? 0
@@ -1683,63 +1928,85 @@ for (const [file, rows] of Object.entries(slices)) {
       await oracleVerify(row)
       oracleStats.passed++
       oracleStats.bySlice[sKey].passed++
+      kept.push(row)
     } catch (err) {
+      const msg = String(err.message ?? err).split('\n')[0]
+      if (row.expected?.pendingRemovalFix && /Nothing in the message asks to delete/.test(msg)) {
+        oracleStats.pendingRemovalFix++
+        oracleStats.bySlice[sKey].pendingRemovalFix++
+        partVerificationStats.pendingRuntimeRemovalFixRows++
+        if (partVerificationStats.pendingRuntimeRemovalFixSampleIds.length < 12) {
+          partVerificationStats.pendingRuntimeRemovalFixSampleIds.push(row.id)
+        }
+        rejectedRows.push({id: row.id, slice: row.slice, kind: row.kind, pendingRuntimeRemovalFix: true, say: row.say, reason: msg})
+        continue
+      }
       oracleStats.failed++
       oracleStats.bySlice[sKey].failed++
+      rejectedRows.push({id: row.id, slice: row.slice, kind: row.kind, pendingRuntimeRemovalFix: false, say: row.say, reason: msg})
       if (process.env.DIAG_UNIQ) {
-        const uk = `${row.slice}:${row.kind}|${String(err.message ?? err).split('\n')[0].slice(0, 60)}`
+        const uk = `${row.slice}:${row.kind}|${msg.slice(0, 60)}`
         if (!oracleStats.errors.some(e => e.uk === uk)) {
-          oracleStats.errors.push({uk, id: row.id, kind: row.kind, say: row.say, err: String(err.message ?? err).split('\n')[0]})
+          oracleStats.errors.push({uk, id: row.id, kind: row.kind, say: row.say, err: msg})
         }
       } else if (oracleStats.errors.length < 30) {
-        oracleStats.errors.push({id: row.id, kind: row.kind, say: row.say, err: String(err.message ?? err).split('\n')[0]})
+        oracleStats.errors.push({id: row.id, kind: row.kind, say: row.say, err: msg})
       }
     }
   }
 }
 
-// Write authored/*.jsonl + manifest.json + README.md
+// Write ONLY verified keptSlices to authored/*.jsonl + rejected.jsonl + manifest.json + README.md
 const manifestFiles = {}
 const sliceCounts = {}
-let totalRaw = 0
-for (const [file, rows] of Object.entries(slices)) {
+let totalKept = 0
+for (const [file, rows] of Object.entries(keptSlices)) {
   const content = rows.map(r => JSON.stringify(r)).join('\n') + '\n'
   writeFileSync(join(AUTH_DIR, file), content)
   manifestFiles[`authored/${file}`] = {sha256: sha256Hex(Buffer.from(content, 'utf8')), rows: rows.length}
   sliceCounts[file] = rows.length
-  totalRaw += rows.length
+  totalKept += rows.length
+}
+if (rejectedRows.length > 0) {
+  const rejContent = rejectedRows.map(r => JSON.stringify(r)).join('\n') + '\n'
+  writeFileSync(join(OUT_DIR, 'rejected.jsonl'), rejContent)
+  manifestFiles['rejected.jsonl'] = {sha256: sha256Hex(Buffer.from(rejContent, 'utf8')), rows: rejectedRows.length}
 }
 
 writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify({
   batch: 'drawing-topology-v52',
   seed: 20261252,
   generator: 'wireVM-webmeet/tools/simulation/starts162/gen-drawing-v52.mjs',
+  generated: oracleStats.checked,
+  kept: totalKept,
+  pendingRuntimeRemovalFix: oracleStats.pendingRemovalFix,
   files: manifestFiles
 }, null, 1) + '\n')
 
 const readme = `# \`drawing-topology-v52\`
 
-Oracle-verified pure-drawing training batch (**${totalRaw}** raw conversations, seed \`20261252\`) targeting the top eligible dev-set failure causes for **\`textVSA\`** (drawing \`smallBrain\`).
+Oracle-verified pure-drawing training batch (**${totalKept}** kept conversations out of \`${oracleStats.checked}\` generated, seed \`20261252\`) targeting the top eligible dev-set failure causes for **\`textVSA\`** (drawing \`smallBrain\`).
 Generated purely from fresh synthetic vocabularies and structural templates — **zero** evaluation cases read, shown, or copied.
 
 ## Slices
 
-| File | Slice | Rows | Targets |
+| File | Slice | Kept Rows | Targets |
 | --- | :---: | ---: | --- |
 | \`authored/slice1-topologies.jsonl\` | 1 | ${sliceCounts['slice1-topologies.jsonl']} | Cycles (3–8), disjoint chains (2–3, no spurious cross-edge), fan-in/fan-out, passive/reversed arrows, multi-clause arrow splits |
-| \`authored/slice2-rare-edits.jsonl\` | 2 | ${sliceCounts['slice2-rare-edits.jsonl']} | Rename synonyms, unlink/disconnect keeping nodes, N copies/duplicates, undo/redo/place/stretch/scale/reverse |
+| \`authored/slice2-rare-edits.jsonl\` | 2 | ${sliceCounts['slice2-rare-edits.jsonl']} | Rename synonyms, unlink/disconnect keeping nodes, N copies/duplicates, undo/redo/place/stretch/scale/reverse, **2-node & 3-node named deletions** |
 | \`authored/slice3-spans-lists.jsonl\` | 3 | ${sliceCounts['slice3-spans-lists.jsonl']} | Unpunctuated multi-node lists, ordinal nodes, \`Add X and Y\` split vs literal \`X and Y\` single labels, informal add phrasing |
 | \`authored/slice4-remarks-vs-requests.jsonl\` | 4 | ${sliceCounts['slice4-remarks-vs-requests.jsonl']} | 50/50 balanced nuanced remarks (reported, indecision, hypothetical, rhetorical) vs crisp direct requests |
 | \`authored/slice5-anaphora-register.jsonl\` | 5 | ${sliceCounts['slice5-anaphora-register.jsonl']} | Multi-turn anaphora, second-thought delete, \`register.last.value\` STOP contrasts, prefix/substring \`find\` disambiguation |
 | \`authored/slice6-negations-quoted.jsonl\` | 6 | ${sliceCounts['slice6-negations-quoted.jsonl']} | \`instead of\`, \`apart from\`/\`except\`/\`other than\`, \`autodraw off\`, quoted use-mention labels (\`"me"\`, \`"you"\`, \`"this"\`, \`"it"\`, \`"node"\`) |
 
-Total: **${totalRaw}** raw conversations.
+Total kept: **${totalKept}** oracle-verified conversations (plus **${oracleStats.pendingRemovalFix}** bare-conjunction multi-node deletion rows in \`rejected.jsonl\` tagged \`pendingRuntimeRemovalFix: true\`, ready for automatic promotion once \`wt-rev10-runtime\`'s \`removal.mjs\` fix merges).
 
-## Real Editor Oracle Replay Verification
+## Per-Part \`installCircuits\` & Real Editor Oracle Replay Verification (Astra #10 §5 + Opus #10 §2a)
 
-- Executed in the real editor (\`request()\`, \`syntacticChunker\`, \`execution(20)\`, \`conversationRegister: true\`, \`wireTarget()\`, \`tx.step()\`, \`tx.finish()\`).
-- Full 100% verification: **${oracleStats.passed}/${oracleStats.checked}** passed (failed: **${oracleStats.failed}**).
-- \`anaphora-the-other\`: diverse multi-template coverage (colour, shape, size across \`the other one\` / \`the remaining one\`), zero dead template overwrites, zero ungrammatical \`"a rounded"\` strings.
+- Executed part-by-part via \`chunkProjector(messageReading(...)).parts\` identically to Live Chat \`models/common/circuit-policy.mjs\` (\`request()\`, \`syntacticChunker\`, \`execution(20)\`, \`conversationRegister: true\`, \`wireTarget()\` on every step and STOP, passing Part \`k\`'s committed scene/session into Part \`k+1\`, requiring \`tool.draw-find\` to reference prior-part nodes).
+- Full 100% verification: **${oracleStats.passed}/${oracleStats.checked - oracleStats.pendingRemovalFix}** active rows passed (unexpected failures: **${oracleStats.failed}**).
+- Per-part execution telemetry: **${partVerificationStats.turnsExecuted}** turns executed (**${partVerificationStats.multiPartTurns}** multi-part turns split into **${partVerificationStats.totalPartsExecuted}** total parts; **${partVerificationStats.priorPartFindRefs}** prior-part node \`draw-find\` references verified).
+- Multi-node named deletions (Opus §2a): **${partVerificationStats.multiNodeDeletionsKept}** 2-node & 3-node named deletion conversations verified & kept across 24 distinct templates (preserving untouched \`blue\`/\`teal\` nodes), plus **${partVerificationStats.pendingRuntimeRemovalFixRows}** bare-conjunction rows awaiting \`wt-rev10-runtime\` \`removal.mjs\` merge.
 - \`register-stop-contrast\`: **1,600** 2-turn STOP/different-op contrast pairs balancing \`drawing-v50-189/same-again-register\`'s 1,600 positive 2-turn pairs **1:1** across \`colour\`, \`shape\`, \`size\`, \`background\`, and \`delete\`.
 - Per-slice: \`${JSON.stringify(oracleStats.bySlice)}\`.
 
@@ -1748,6 +2015,6 @@ Total: **${totalRaw}** raw conversations.
 `
 writeFileSync(join(OUT_DIR, 'README.md'), readme)
 
-console.log(JSON.stringify({totalRaw, sliceCounts, oracleStats}, null, 2))
+console.log(JSON.stringify({totalKept, sliceCounts, oracleStats, partVerificationStats}, null, 2))
 await runtime.lib.close()
 process.exit(oracleStats.failed > 0 ? 1 : 0)
