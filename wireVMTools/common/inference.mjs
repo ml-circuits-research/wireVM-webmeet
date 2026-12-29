@@ -5,6 +5,7 @@ import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
 import {rejection,record,summarize,failedLines} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
+import {getCachedGroundedContext} from './grounded-context/index.mjs'
 
 const sameCall=(a,b)=>a.type===b.type&&Object.keys(a.args).length===Object.keys(b.args).length&&
   Object.entries(b.args).every(([k,v])=>Object.hasOwn(a.args,k)&&a.args[k]===v)
@@ -13,6 +14,8 @@ export function request(runtime,state,reading,text){
   const {host,lib}=runtime
   const base=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
   const tx=runtime.decorate?runtime.decorate(base,state):base
+  const inferred=host?.groundedContext===true?(runtime.grounded??getCachedGroundedContext(state,reading)):null
+  if(inferred){tx.inferred=inferred;tx.attachInferred?.(inferred)}
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
   // Lazily encode the current typed reading only for archives requesting this layer.
@@ -160,7 +163,7 @@ export function request(runtime,state,reading,text){
       return refused
     }
   }
-  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,step,predict,observations,finish:tx.finish}
+  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,...(inferred?{inferred}:{}),step,predict,observations,finish:tx.finish}
 }
 
 export function evidence(result){

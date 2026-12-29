@@ -105,6 +105,8 @@ function boxName(c,a){
 
 export function parameters(c,scene,op,a,context,ofRow){
   if(!context)return a
+  const inferred=context.inferred??null
+  void inferred
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context,ofRow)
   if(changing.includes(op))context.changes=[...new Set([...(context.changes??[]),changeOf(op,a)])]

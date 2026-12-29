@@ -186,7 +186,18 @@ export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=2,lemmatiseWord}=
     tail=job.catch(()=>{})
     return job
   }
-  return {sources,run,async close(){await tail;for(const db of cache.values())db.close();cache.clear()}}
+  async function queryDomain(domain,sql,params=[],shardIndex=null){
+    const items=catalog.domains[domain]
+    if(!items?.length)return []
+    const slice=shardIndex===null?items:(items[shardIndex]?[items[shardIndex]]:[])
+    const out=[]
+    for(const item of slice){
+      const db=await load(item)
+      out.push(...query(db,sql,params))
+    }
+    return out
+  }
+  return {sources,run,queryDomain,domains:Object.keys(catalog.domains),async close(){await tail;for(const db of cache.values())db.close();cache.clear()}}
 }
 
 // On a failing shard, isolate undirected reference components so that losing a

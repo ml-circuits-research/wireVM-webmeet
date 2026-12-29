@@ -7,6 +7,97 @@ const QUOTES=/“[^”\n]+”|«[^»\n]+»|"(?:\\.|[^"\\\n])+"|‘(?:[^’\n]|�
 const COMPOUND=/[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
 const SYMBOL=/^[\p{Sm}\u2190-\u21ff]+$/u
 const CLAUSE_SLOT=new Set(['auxiliary','modifier','negation','discourse'])
+const PP_MARKERS=new Set(['of','in','on','at','from','to','with','without','for','by','about','under','over','between','among','near','through','into','onto','before','after','during','except','besides','beyond','like','around','across'])
+const NOMINAL_PP_MARKERS=new Set(['of','without','besides','among'])
+const REL_MARKERS=new Set(['that','which','who','whom','whose'])
+const REL_ADVERB_MARKERS=new Set(['where','when','why'])
+const EXCLUSIVE_WORDS=new Set(['only','just','solely','merely','exclusively'])
+const NEG_WORDS=new Set(['not',"n't",'no','none','neither','never'])
+const QUANT_WORDS=Object.freeze({
+  a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,
+  thirty:30,forty:40,fifty:50,hundred:100
+})
+const COMPARATIVE_KNOWN=new Set(['more','less','better','worse','further','farther','greater','fewer'])
+const SUPERLATIVE_KNOWN=new Set(['most','least','best','worst','furthest','farthest','greatest','fewest','largest','smallest','biggest','longest','shortest','tallest','highest','lowest','oldest','youngest','earliest','latest','fastest','slowest','heaviest','lightest','widest','narrowest','deepest','richest','poorest','strongest','weakest','hottest','coldest','warmest','coolest'])
+
+// Repair nominal PP attachment when a preposition like "of" introduces a nominal or
+// nominalised clause ("capitals of Europe", "rivers of Malta", "timeline of when ... were born")
+// and the chunker either left .verb unset or fell back to an earlier verb ("Draw").
+// Never changes chunk array order so x0..xN wire order stays 100% invariant.
+function repairNominalPP(chunks){
+  const byId=new Map(chunks.map(c=>[c.id,c]))
+  for(let i=0;i<chunks.length;i++){
+    const c=chunks[i]
+    if(!c.marker||c.role)continue
+    const mLow=String(c.marker).trim().toLowerCase()
+    const isNominalPP=NOMINAL_PP_MARKERS.has(mLow)
+    if(!isNominalPP)continue
+    if(c.kind!=='nominal'&&c.kind!=='verb')continue
+    const above=c.verb?byId.get(c.verb):undefined
+    if(above?.kind==='nominal')continue
+    // Walk back across marker/modifier/conjunction/auxiliary chunks to find the immediately preceding nominal head.
+    let j=i-1
+    while(j>=0){
+      const prev=chunks[j]
+      if(prev.request!==c.request)break
+      if(prev.kind==='nominal'){
+        c.verb=prev.id
+        break
+      }
+      if(prev.kind==='verb')break
+      j--
+    }
+  }
+}
+
+// Attach structured chunk.meta on rows.chunks without modifying x0..xN wire slots.
+function annotateChunkMeta(chunks,parts){
+  const kids=new Map()
+  for(const c of chunks){
+    if(c.verb){
+      if(!kids.has(c.verb))kids.set(c.verb,[])
+      kids.get(c.verb).push(c)
+    }
+  }
+  for(const c of chunks){
+    const words=c.parts.map(i=>String(parts[i]?.value??'').toLowerCase())
+    const meta={}
+    const mLow=c.marker?String(c.marker).trim().toLowerCase():''
+    const childMods=(kids.get(c.id)??[]).filter(k=>k.kind==='modifier').flatMap(k=>k.parts.map(i=>String(parts[i]?.value??'').toLowerCase()))
+    if(mLow){
+      if(REL_ADVERB_MARKERS.has(mLow)||childMods.some(w=>REL_ADVERB_MARKERS.has(w)))meta.clauseKind='rel-adverb'
+      else if(REL_MARKERS.has(mLow))meta.clauseKind='relative'
+      else if(PP_MARKERS.has(mLow))meta.clauseKind='pp'
+    }else if(c.kind==='verb'&&c.verb){
+      const headW=words.at(-1)??''
+      if(childMods.some(w=>REL_ADVERB_MARKERS.has(w)))meta.clauseKind='rel-adverb'
+      else if(!c.form&&(headW.endsWith('ing')||headW.endsWith('ed')))meta.clauseKind='participial'
+    }
+    if(c.kind==='nominal'){
+      let q=null
+      for(const w of words){
+        if(/^\d+$/u.test(w)){q=Number(w);break}
+        if(Object.hasOwn(QUANT_WORDS,w)&&w!=='a'&&w!=='an'){q=QUANT_WORDS[w];break}
+      }
+      if(q===null&&(words[0]==='a'||words[0]==='an')&&words.length>1)q=1
+      if(q!==null)meta.quantifier=q
+      if(words.some(w=>EXCLUSIVE_WORDS.has(w)))meta.exclusive=true
+    }
+    if(c.negated||words.some(w=>NEG_WORDS.has(w)))meta.negated=true
+    for(const w of words){
+      if(SUPERLATIVE_KNOWN.has(w)||(w.length>4&&w.endsWith('est')&&w!=='forest'&&w!=='interest'&&w!=='request'&&w!=='honest'&&w!=='modest'&&w!=='contest'&&w!=='protest'&&w!=='harvest'&&w!=='suggest'&&w!=='digest'&&w!=='invest')){
+        meta.comparative={label:w,degree:'superlative'}
+        break
+      }
+      if(COMPARATIVE_KNOWN.has(w)||(w.length>4&&w.endsWith('er')&&(w==='longer'||w==='shorter'||w==='larger'||w==='smaller'||w==='bigger'||w==='higher'||w==='lower'||w==='older'||w==='younger'||w==='faster'||w==='slower'||w==='earlier'||w==='later'||w==='deeper'||w==='wider'||w==='richer'||w==='poorer'||w==='hotter'||w==='colder'||w==='warmer'||w==='cooler'||w==='taller'||w==='heavier'||w==='lighter'||w==='stronger'||w==='weaker'))){
+        meta.comparative={label:w,degree:'comparative'}
+        break
+      }
+    }
+    if(Object.keys(meta).length)c.meta=meta
+  }
+}
 
 // Exact literal-span detection (quotes and hyphenated compounds), matching soplang-nlu/lib/literal-spans.mjs.
 function literalSpans(text,words){
@@ -80,6 +171,7 @@ function buildSourceOrder(text,words,spans){
 // matches training; appends syntax.coordination (lN), verb complement refs and syntax.relation (rN) so tools such as
 // acknowledgement/reflected() keep full clause structure and continuous sourceOrder wire coverage.
 function anchorWires(chunks,parts){
+  repairNominalPP(chunks)
   const byId=new Map(chunks.map(c=>[c.id,c]))
   const attached=new Map()
   for(const c of chunks){
@@ -268,6 +360,8 @@ export function chunkReading(text,chunked){
     // Break any cycle in local verb pointers.
     const byId=new Map(localChunks.map(c=>[c.id,c]))
     for(const c of localChunks)for(let g=byId.get(c.verb),n=localChunks.length;g&&n--;g=byId.get(g.verb))if(g===c)delete c.verb
+    repairNominalPP(localChunks)
+    annotateChunkMeta(localChunks,localParts)
     const {wires:rows,wireId}=anchorWires(localChunks,localParts)
     for(const c of localChunks){
       c.wire=wireId.get(c.id)
@@ -326,6 +420,8 @@ export function sentenceReadings(reading){
       for(const c of localChunks){
         if(c.verb&&!localIds.has(c.verb))delete c.verb
       }
+      repairNominalPP(localChunks)
+      annotateChunkMeta(localChunks,localParts)
       const {wires:subRows,wireId}=anchorWires(localChunks,localParts)
       for(const c of localChunks){
         c.wire=wireId.get(c.id)

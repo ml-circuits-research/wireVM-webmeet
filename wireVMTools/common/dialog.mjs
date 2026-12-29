@@ -9,6 +9,7 @@ import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
+import {getCachedGroundedContext} from './grounded-context/index.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -82,7 +83,8 @@ function readingHasQuestion(reading,chunks){
   return false
 }
 
-function buildContext(state,reading,chunks,extra){
+function buildContext(state,reading,chunks,extra,inferred=null){
+  const resolved=inferred??getCachedGroundedContext(state,reading)??null
   return {
     reading,
     chunks,
@@ -92,6 +94,8 @@ function buildContext(state,reading,chunks,extra){
     interview:state?.interviewView??null,
     knowledgeFocus:state?.knowledgeFocus??null,
     pending:Boolean(state?.pending||state?.world?.waiting?.length),
+    inferred:resolved,
+    knowledgeFacts:resolved?resolved.knowledgeFacts():[],
     ...extra
   }
 }
@@ -686,7 +690,7 @@ export async function dialogStart(runtime,state,reading){
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
     if(typeof mod.start!=='function')continue
-    const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length)})
+    const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length)},runtime?.grounded??null)
     const decision=await mod.start(ctx)
     if(!decision||decision.action==='pass'){
       if(decision?.talk)current={...current,talk:decision.talk}
@@ -762,7 +766,7 @@ export async function dialogStartPart(runtime,state,reading,meta={}){
       partIndex:meta.partIndex??0,
       partCount:meta.partCount??1,
       mentionsBoardNode:meta.mentionsBoardNode
-    })
+    },runtime?.grounded??null)
     const decision=await hook(ctx)
     if(!decision||decision.action==='pass'){
       if(decision?.world)current={...current,world:decision.world}
@@ -870,7 +874,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
           replyState:current?.story?.reply??null,
           outcome:'nothing',changed:false,answered:false,refused:false,nothing:true,
           unchanged:false,question:false,error:false,protectedReply:false
-        })
+        },runtime?.grounded??null)
         const decision=await mod.reply(pCtx)
         if(!decision||decision.action==='pass'){
           if(decision?.world)current={...current,world:decision.world}
@@ -970,7 +974,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       hasReply:Boolean(response.trim()),
       replyState:current?.story?.reply??null,
       ...status
-    })
+    },runtime?.grounded??null)
     const decision=await mod.reply(ctx)
     if(!decision||decision.action==='pass'){
       if(decision?.world)current={...current,world:decision.world}

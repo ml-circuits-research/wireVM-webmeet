@@ -97,6 +97,7 @@ export function chunkCandidates(sentences,config={}){
       while(stack.length)for(const k of kids.get(stack.pop().id)??[])if(!seen.has(k)){seen.add(k);stack.push(k)}
       return [...seen]
     }
+    const spanLimit=config.groundedContext===true?18:8
     for(const c of chunks){
       const subVerb=c.kind==='verb'&&c.verb
       const relNom=c.kind==='nominal'&&(kids.get(c.id)??[]).some(k=>k.kind==='verb')
@@ -104,15 +105,23 @@ export function chunkCandidates(sentences,config={}){
       const tree=subtree(c)
       let lo=Infinity,hi=-1
       for(const k of tree)for(const i of k.parts){if(i<lo)lo=i;if(i>hi)hi=i}
-      if(hi<=lo||hi-lo>=8)continue
+      if(hi<=lo||hi-lo>=spanLimit)continue
       let ok=true
-      for(let i=lo+1;i<=hi;i++)if(parts[i].boundary||parts[i].symbol){ok=false;break}
+      for(let i=lo+1;i<=hi;i++){
+        if(parts[i].symbol){ok=false;break}
+        if(parts[i].boundary){
+          const sameSent=(parts[i].sent??0)===(parts[lo].sent??0)
+          if(!(config.groundedContext===true&&sameSent&&chunkOf[i]?.kind==='nominal'&&chunkOf[i-1]?.kind==='nominal')){
+            ok=false;break
+          }
+        }
+      }
       if(!ok)continue
       const spanIds=new Set()
       for(let i=lo;i<=hi;i++)spanIds.add(wid(chunkOf[i]))
       add(parts.slice(lo,hi+1).map(p=>p.value).join(' '),spanIds)
       // Also include a trailing stranded preposition/marker ("the one X points to") if adjacent without boundary.
-      if(hi+1<parts.length&&!parts[hi+1].boundary&&!parts[hi+1].symbol&&chunkOf[hi+1].kind==='marker'&&hi+1-lo<8){
+      if(hi+1<parts.length&&!parts[hi+1].boundary&&!parts[hi+1].symbol&&chunkOf[hi+1].kind==='marker'&&hi+1-lo<spanLimit){
         const ext=new Set(spanIds);ext.add(wid(chunkOf[hi+1]))
         add(parts.slice(lo,hi+2).map(p=>p.value).join(' '),ext)
       }
