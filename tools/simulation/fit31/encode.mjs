@@ -15,6 +15,7 @@ import {editorExecution} from '../../../models/common/editor-execution.mjs'
 import {execution,encoder as versionEncoder} from '../execution.mjs'
 import {space} from '../../../models/common/space.mjs'
 import {start} from '../../../wireVMTools/diagram/scene.mjs'
+import {recordExchange} from '../../../wireVMTools/common/state.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
 import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {encoder} from '../../context/encode.mjs'
@@ -128,6 +129,29 @@ async function execute(state, reading, calls, expectedStart, expectedInput, word
   return {enc:tx.enc, targets, ...tx.finish(), observations:tx.observations, calls, wordsEntry}
 }
 
+function diffHistoryScene(beforeScene,afterScene){
+  const beforeObjs=Array.isArray(beforeScene?.objects)?beforeScene.objects:[]
+  const afterObjs=Array.isArray(afterScene?.objects)?afterScene.objects:[]
+  const beforeById=new Map(beforeObjs.filter(o=>o?.id).map(o=>[o.id,o]))
+  const afterById=new Map(afterObjs.filter(o=>o?.id).map(o=>[o.id,o]))
+  const renames=[]
+  const outcomes=[]
+  for(const [id,oldObj] of beforeById.entries()){
+    const newObj=afterById.get(id)
+    if(!newObj){
+      outcomes.push({op:'delete',id,kind:oldObj.kind??'node',label:String(oldObj.label??id)})
+    }else if(String(oldObj.label??'')!==String(newObj.label??'')){
+      renames.push({id,kind:newObj.kind??oldObj.kind??'node',from:String(oldObj.label??''),to:String(newObj.label??'')})
+    }
+  }
+  for(const [id,newObj] of afterById.entries()){
+    if(!beforeById.has(id)){
+      outcomes.push({op:'add',id,kind:newObj.kind??'node',label:String(newObj.label??id)})
+    }
+  }
+  return {renames,outcomes}
+}
+
 const recorded1=run?editorExecution():null
 function asRecorded(on){
   for(const host of new Set([runtime.host,active.host])){
@@ -182,30 +206,56 @@ async function prepare(row) {
     state=withInterviewLog(active,state,row.interviewLog)
   }
   // The turns before a row are replayed as they were recorded: the view, the words and the tool options of 23 December.
-  // The row itself is then run and encoded for its own version.
-  if(run&&row.history.length)asRecorded(true)
+  // Turns explicitly encoded under execution>=20 + syntacticChunker + groundedContext carry groundedHistory===true
+  // and replay under the current execution while recording renames, additions and deletions into state.history.
+  const groundedHistory=row.history.length>0&&row.history.every(p=>p.groundedHistory===true)
+  if(run&&row.history.length&&!groundedHistory)asRecorded(true)
   for (const past of row.history) {
-    if(run){
+    if(run&&!groundedHistory){
       // A turn recorded without a note of the parameter rules was run without those rules.
       const rules=past.receipts&&!past.receipts.some(r=>r.resolution)?{}:recorded1.parameterRules
       for(const host of new Set([runtime.host,active.host]))host.parameterRules=structuredClone(rules)
     }
     assert.deepEqual(past.scene,state.scene)
     assert.equal(past.focus ?? '',state.focus)
+    const pastReading=sentences(past.syntax,past.sourceOrder,past.chunks,past.say)
     // A recorded multi-edit reply includes the committed summaries of all
     // operations. The legacy path kept only the last return from finish().
     // Turns recorded with their committed replies carry an id and the hash of their input; earlier batches
     // recorded the last reply only.
     const result = !useChunker&&process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id&&past.expectedStart||!run)
       ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
-      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder,past.chunks,past.say),past.calls,useChunker?undefined:past.expectedStart,undefined,null,true))
+      : await active.remember(await execute(state,pastReading,past.calls,useChunker?undefined:past.expectedStart,undefined,null,!groundedHistory))
     assert.deepEqual(past.after,result.session.scene)
     if(ordered&&past.afterDigest)assert.equal(sha(result.session.scene),past.afterDigest)
     if(!useChunker)assert(past.reply === result.presentation.text || past.reply === result.response)
-    state = result.session
+    let nextState = result.session
+    if(groundedHistory){
+      const prevSeq=Number.isInteger(state?.exchangeSeq)?state.exchangeSeq:(Array.isArray(state?.history)?state.history.length:0)
+      const nextSeq=prevSeq+1
+      const {renames,outcomes}=diffHistoryScene(state.scene,nextState.scene)
+      const reply=String(result.presentation?.text??result.response??past.reply??'')
+      const history=recordExchange(state?.history,{
+        seq:nextSeq,
+        turn:nextState?.index??((state?.index??0)+2),
+        reading:pastReading,
+        answered:Boolean(!result.error&&(result.changed||reply)),
+        outcomes,
+        renames,
+        reply
+      },prevSeq)
+      const prevReadings=Array.isArray(state?.talk?.historyReadings)?state.talk.historyReadings:[]
+      nextState={
+        ...nextState,
+        history,
+        exchangeSeq:nextSeq,
+        talk:{...(nextState.talk??{}),historyReadings:[...prevReadings,pastReading].slice(-12)}
+      }
+    }
+    state = nextState
   }
-  if(run&&row.history.length)asRecorded(false)
-  if(row.history.length){
+  if(run&&row.history.length&&!groundedHistory)asRecorded(false)
+  if(row.history.length&&!groundedHistory){
     const histReadings=row.history.slice(-12).map(p=>sentences(p.syntax,p.sourceOrder,p.chunks,p.say))
     state={...state,talk:{...(state.talk??{}),historyReadings:histReadings}}
   }

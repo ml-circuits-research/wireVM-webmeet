@@ -1039,7 +1039,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
   }
 }
 
-function solveTemporal(subject,rel,object,facts,cs){
+function solveTemporal(subject,rel,object,facts,cs,isWhQuestion=false){
   const s=canonicalTerm(subject,cs?.terms)
   const o=canonicalTerm(object,cs?.terms)
   const temporalEdges=facts.sessionFacts.filter(f=>['before','after','during','until'].includes(f.rel)&&f.polarity>0)
@@ -1053,10 +1053,14 @@ function solveTemporal(subject,rel,object,facts,cs){
       return (a.order??0)-(b.order??0)
     })
     const state=new Map()
+    const history=new Map()
     const trace=[]
     for(const e of sorted){
       if(e.polarity>0){
         state.set(e.subject,{loc:e.object,edge:e})
+        const seq=history.get(e.subject)??[]
+        if(!seq.length||!sameTerm(seq.at(-1).loc,e.object,cs))seq.push({loc:e.object,edge:e})
+        history.set(e.subject,seq)
         trace.push(edgeText(e))
       }else{
         const cur=state.get(e.subject)
@@ -1066,30 +1070,48 @@ function solveTemporal(subject,rel,object,facts,cs){
         }
       }
     }
-    const found=state.get(s)
+    const seq=history.get(s)??[]
+    let found=state.get(s)
+    let checkObj=o
+    if(rel==='before'){
+      const prior=seq.length>1?seq.slice(0,-1):seq
+      if(!prior.length){
+        found=undefined
+      }else if(isWhQuestion&&o&&!sameTerm(s,o,cs)){
+        const idx=seq.findIndex(x=>sameTerm(x.loc,o,cs))
+        found=idx>0?seq[idx-1]:prior.at(-1)
+        checkObj=''
+      }else if(!isWhQuestion&&o&&!sameTerm(s,o,cs)){
+        const hit=prior.find(x=>sameTerm(x.loc,o,cs))
+        found=hit??prior[0]
+      }else{
+        found=prior[0]
+      }
+    }
     if(!found){
-      return {verdict:'unknown',polarity:0,confidence:0,op:'temporal',rel,subject:s,object:o,
+      return {verdict:'unknown',polarity:0,confidence:0,op:'temporal',rel,subject:s,object:checkObj,
         checked:['session'],steps:trace,sources:['session']}
     }
-    if(o&&!sameTerm(s,o,cs)){
-      const match=sameTerm(found.loc,o,cs)
+    if(checkObj&&!sameTerm(s,checkObj,cs)){
+      const match=sameTerm(found.loc,checkObj,cs)
       if(match){
         return {
           verdict:'yes',polarity:1,confidence:1.0,
-          op:'temporal',rel,subject:s,object:o,location:found.loc,
+          op:'temporal',rel,subject:s,object:checkObj,location:found.loc,
           steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
         }
       }
-      if(sameLeafPlaceKind(found.loc,o,cs)){
+      const knownSessionPlace=sorted.some(e=>e.polarity>0&&sameTerm(e.object,checkObj,cs))
+      if(knownSessionPlace||sameLeafPlaceKind(found.loc,checkObj,cs)){
         return {
           verdict:'no',polarity:-1,confidence:1.0,
-          op:'temporal',rel,subject:s,object:o,location:found.loc,
+          op:'temporal',rel,subject:s,object:checkObj,location:found.loc,
           steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
         }
       }
       return {
         verdict:'unknown',polarity:0,confidence:0,
-        op:'temporal',rel,subject:s,object:o,knownRel:'at_loc',knownValues:[found.loc],
+        op:'temporal',rel,subject:s,object:checkObj,knownRel:'at_loc',knownValues:[found.loc],
         steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
       }
     }
@@ -1451,7 +1473,7 @@ export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowled
 
   let result
   if(rel==='more_than'||rel==='less_than')result=solveComparative(subject,rel,object,prop,facts,cs)
-  else if(op==='temporal')result={...solveTemporal(subject,rel,object,facts,cs),isWhQuestion:Boolean(isWhQuestion)}
+  else if(op==='temporal')result={...solveTemporal(subject,rel,object,facts,cs,Boolean(isWhQuestion)),isWhQuestion:Boolean(isWhQuestion)}
   else if(op==='deontic')result=solveDeontic(subject,rel,object,facts,cs)
   else if(op==='alethic')result=solveAlethic(subject,rel,object,facts,cs)
   else if(op==='belief')result=solveBelief(subject,rel,object,reasonState,facts,cs)

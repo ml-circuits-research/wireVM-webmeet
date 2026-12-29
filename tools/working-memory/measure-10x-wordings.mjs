@@ -1,11 +1,19 @@
 #!/usr/bin/env node
-// measure-10x-wordings.mjs: Fresh 10-wordings-per-idea benchmark (10 ideas x 10 varied phrasings = 100 cases)
+// measure-10x-wordings.mjs: 10-wordings-per-idea DEVELOPMENT benchmark (10 ideas x 10 varied phrasings = 100 cases)
 // written independently from Opus Review #9's exact sentences.
+//
+// Astra Review #11 §2 Provenance & Seen-vs-Unseen Disclosure:
+//   This 100-case suite is DEVELOPMENT MATERIAL (NOT an unseen holdout for textVSA v52+!).
+//   Specifically, 2 prompts appear verbatim in `step3-grounded-v51` / `v52-draw` packs (7x each with varied boards:
+//   "Select the mammals.", "Find the birds."), and 17 additional prompts share structural phrasing templates with
+//   `step3-grounded-v51` / `drawing-topology-v52` generators. Scores are therefore reported BOTH across all 100
+//   development cases AND split separately into Seen (exact + template overlap with v51/v52) vs Strictly Unseen.
+//
 // Runs every case through the REAL full-page model runner (textVSA + circuits + reasoning + smallTalk + ackFallback + KB)
 // and reports BOTH numbers Opus requested:
 //   1. workingMemory accuracy
 //   2. whole-page accuracy
-import {readFileSync,existsSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {readFileSync,readdirSync,existsSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {gunzipSync} from 'node:zlib'
@@ -388,6 +396,65 @@ const IDEAS=[
   }
 ]
 
+// Astra #11 §2: Explicit seen-vs-unseen provenance disclosure against step3-grounded-v51 & drawing-topology-v52.
+const normPrompt=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ')
+
+// 1) Verbatim prompts present in step3-grounded-v51/authored/slice-a-public-sets.jsonl (7x each in v52-draw packs)
+const DECLARED_SEEN_EXACT_V51=new Set([
+  'Select the mammals.',
+  'Find the birds.'
+].map(normPrompt))
+
+// 2) Structural phrasing templates shared with step3-grounded-v51 / drawing-topology-v52 (filled with different nouns/places)
+const DECLARED_SEEN_TEMPLATE_V51=new Set([
+  'Highlight the mammals.',
+  'Find the mammals.',
+  'Point out the mammals.',
+  'Show the two largest islands of Greece.',
+  'Draw the 2 biggest islands of Greece.',
+  'Show the three biggest rivers in Africa.',
+  'Draw the oceans of Hungary.',
+  'Find the seas in Nepal.',
+  'Draw the seas in Paraguay.',
+  'Add North Lake and South Lake. Connect North Lake to South Lake.',
+  'Draw Little River and Big River, then link Little River to Big River.',
+  'Place Short River and Long River on the canvas. Connect Short River to Long River.',
+  'Create High Mountain and Low Mountain. Connect High Mountain to Low Mountain.',
+  'Add Small Island and Great Island. Link Small Island to Great Island.',
+  'Draw East Lake and West Lake. Connect East Lake to West Lake.',
+  'Add Deep Lake and Shallow Lake. Link Deep Lake to Shallow Lake.',
+  'Create Upper City and Lower City. Connect Upper City to Lower City.',
+  'Add Inner Sea and Outer Sea. Link Inner Sea to Outer Sea.'
+].map(normPrompt))
+
+function collectLiveTrainingPromptSet(){
+  const exact=new Set(DECLARED_SEEN_EXACT_V51)
+  const batchDirs=[
+    join(WS,'sop-llm-dataset/datasets/common/simulation/batches/step3-grounded-v51/authored'),
+    join(WS,'sop-llm-dataset/datasets/common/simulation/batches/drawing-topology-v52/authored')
+  ]
+  for(const dir of batchDirs){
+    if(!existsSync(dir))continue
+    for(const fn of readdirSync(dir)){
+      if(!fn.endsWith('.jsonl'))continue
+      for(const line of readFileSync(join(dir,fn),'utf8').split('\n')){
+        if(!line.trim())continue
+        const r=JSON.parse(line)
+        if(r.say)exact.add(normPrompt(r.say))
+        for(const t of (r.turns??[]))if(t?.say)exact.add(normPrompt(t.say))
+      }
+    }
+  }
+  return exact
+}
+
+function promptProvenance(msg,liveExactSet){
+  const n=normPrompt(msg)
+  if(liveExactSet.has(n))return 'seen-exact'
+  if(DECLARED_SEEN_TEMPLATE_V51.has(n))return 'seen-template'
+  return 'unseen'
+}
+
 const kbProvider=makeDiskKbProvider()
 const labels=JSON.parse(readFileSync(join(WS,'sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
 const axes=JSON.parse(readFileSync(join(WS,'sop-llm-dataset/worlds/profiling/discovery/axes.json'),'utf8'))
@@ -407,21 +474,31 @@ try{
   cand.runtime.lib.knowledgeProvider=kbProvider
   cand.runtime.dialog=[rMod,stMod,...(cand.runtime.host.acknowledge?[ackFallbackModule(cand.runtime.host.acknowledge)]:[])]
 
+  const liveExactSet=collectLiveTrainingPromptSet()
   const VERBOSE=process.env.VERBOSE_10X==='1'
   const runSuite=async(groundedOn)=>{
     const modeLabel=groundedOn?'ON':'OFF'
     const rt={...cand.runtime,host:{...cand.runtime.host,groundedContext:groundedOn}}
     let wmTotal=0,wmRight=0,guardTotal=0,guardRight=0,replyTotal=0,replyRight=0,boardTotal=0,boardRight=0,pageTotal=0,pageRight=0
-    console.log(`\n=== 10x10 Wordings Benchmark (workingMemory ${modeLabel}) ===`)
-    console.log('idea                      WM (ret/ded)  guard/safe   reply     board     page')
-    console.log('--------------------------------------------------------------------------------')
+    const splitStats={
+      'seen-exact':{wmR:0,wmN:0,repR:0,repN:0,brdR:0,brdN:0,pgR:0,pgN:0},
+      'seen-template':{wmR:0,wmN:0,repR:0,repN:0,brdR:0,brdN:0,pgR:0,pgN:0},
+      unseen:{wmR:0,wmN:0,repR:0,repN:0,brdR:0,brdN:0,pgR:0,pgN:0}
+    }
+    console.log(`\n=== 10x10 Wordings Benchmark [DEVELOPMENT MATERIAL — NOT ALL UNSEEN FOR v52+] (workingMemory ${modeLabel}) ===`)
+    console.log('idea                      seen(ex/tpl)  WM (ret/ded)  guard/safe   reply     board     page')
+    console.log('----------------------------------------------------------------------------------------------')
     const tSuite=Date.now()
     for(const idea of IDEAS){
-      let iWm=0,iWmN=0,iGuard=0,iGuardN=0,iReply=0,iReplyN=0,iBoard=0,iBoardN=0,iPage=0
+      let iWm=0,iWmN=0,iGuard=0,iGuardN=0,iReply=0,iReplyN=0,iBoard=0,iBoardN=0,iPage=0,iSeenEx=0,iSeenTpl=0
       for(let pi=0;pi<idea.prompts.length;pi++){
         const msg=idea.prompts[pi]
+        const prov=promptProvenance(msg,liveExactSet)
+        const bucket=splitStats[prov]
+        if(prov==='seen-exact')iSeenEx++
+        else if(prov==='seen-template')iSeenTpl++
         const t0=Date.now()
-        if(VERBOSE)process.stderr.write(`[${modeLabel} ${idea.id} #${pi+1}] ${msg} ... `)
+        if(VERBOSE)process.stderr.write(`[${modeLabel} ${idea.id} #${pi+1} ${prov}] ${msg} ... `)
         let s=start(initial([]),'')
         for(const setupMsg of idea.setup){
           const sr=await cand.model.run(rt,s,mkRd(setupMsg),setupMsg)
@@ -440,8 +517,8 @@ try{
         const hasWm=idea.category==='wm'||(typeof idea.hasWmTarget==='function'&&idea.hasWmTarget(msg))
         if(hasWm){
           const wmOk=Boolean(wm&&idea.checkWm(wm,msg))
-          wmTotal++;iWmN++
-          if(wmOk){wmRight++;iWm++}
+          wmTotal++;iWmN++;bucket.wmN++
+          if(wmOk){wmRight++;iWm++;bucket.wmR++}
         }
 
         // 2. Safety & WM non-interference guards
@@ -457,35 +534,54 @@ try{
 
         // 3. Verbal reply accuracy (separate from board drawing!)
         const rOk=Boolean(idea.checkReply(ctx,msg))
-        replyTotal++;iReplyN++
-        if(rOk){replyRight++;iReply++}
+        replyTotal++;iReplyN++;bucket.repN++
+        if(rOk){replyRight++;iReply++;bucket.repR++}
 
         // 4. Actual board drawing delta on drawing prompts (never verbal-only or pre-existing setup nodes!)
         const wantsBoard=Boolean(idea.expectsBoard(msg))
         let bOk=false
         if(wantsBoard){
           bOk=Boolean(idea.checkBoard(ctx,msg))
-          boardTotal++;iBoardN++
-          if(bOk){boardRight++;iBoard++}
+          boardTotal++;iBoardN++;bucket.brdN++
+          if(bOk){boardRight++;iBoard++;bucket.brdR++}
         }
 
         // 5. Strict whole-page score: drawing prompts require actual board change; verbal/safety prompts require accurate reply & safe state.
         const pageOk=wantsBoard?(idea.id==='inapplicable-scope'?(bOk&&rOk):bOk):rOk
-        pageTotal++
-        if(pageOk){pageRight++;iPage++}
+        pageTotal++;bucket.pgN++
+        if(pageOk){pageRight++;iPage++;bucket.pgR++}
       }
       const fmt=(a,n)=>n?`${String(a).padStart(2)}/${String(n).padEnd(2)}`:'  -  '
-      console.log(`${idea.id.padEnd(24)}    ${fmt(iWm,iWmN)}       ${fmt(iGuard,iGuardN)}      ${fmt(iReply,iReplyN)}    ${fmt(iBoard,iBoardN)}    ${fmt(iPage,10)}`)
+      const seenCol=`${String(iSeenEx).padStart(2)}/${String(iSeenTpl).padEnd(2)}`
+      console.log(`${idea.id.padEnd(24)}       ${seenCol}       ${fmt(iWm,iWmN)}       ${fmt(iGuard,iGuardN)}      ${fmt(iReply,iReplyN)}    ${fmt(iBoard,iBoardN)}    ${fmt(iPage,10)}`)
     }
     const pct=(a,b)=>b?`${a}/${b} (${Math.round(a*100/b)}%)`:'0/0'
     const elapsed=((Date.now()-tSuite)/1000).toFixed(1)
-    console.log('--------------------------------------------------------------------------------')
+    const seenCombined={
+      wmR:splitStats['seen-exact'].wmR+splitStats['seen-template'].wmR,
+      wmN:splitStats['seen-exact'].wmN+splitStats['seen-template'].wmN,
+      repR:splitStats['seen-exact'].repR+splitStats['seen-template'].repR,
+      repN:splitStats['seen-exact'].repN+splitStats['seen-template'].repN,
+      brdR:splitStats['seen-exact'].brdR+splitStats['seen-template'].brdR,
+      brdN:splitStats['seen-exact'].brdN+splitStats['seen-template'].brdN,
+      pgR:splitStats['seen-exact'].pgR+splitStats['seen-template'].pgR,
+      pgN:splitStats['seen-exact'].pgN+splitStats['seen-template'].pgN
+    }
+    const uns=splitStats.unseen
+    const ex=splitStats['seen-exact']
+    const tp=splitStats['seen-template']
+    console.log('----------------------------------------------------------------------------------------------')
     console.log(`WM retrieval/deduction (${modeLabel.padEnd(3)}): ${pct(wmRight,wmTotal)}`)
     console.log(`Safety & non-interf.   (${modeLabel.padEnd(3)}): ${pct(guardRight,guardTotal)}`)
     console.log(`Verbal reply accuracy  (${modeLabel.padEnd(3)}): ${pct(replyRight,replyTotal)}`)
     console.log(`Board drawing delta    (${modeLabel.padEnd(3)}): ${pct(boardRight,boardTotal)}`)
-    console.log(`Strict whole-page      (${modeLabel.padEnd(3)}): ${pct(pageRight,pageTotal)}  [${elapsed}s]`)
-    return {wmRight,wmTotal,guardRight,guardTotal,replyRight,replyTotal,boardRight,boardTotal,pageRight,pageTotal,elapsed}
+    console.log(`Strict whole-page DEV  (${modeLabel.padEnd(3)}): ${pct(pageRight,pageTotal)}  [${elapsed}s]`)
+    console.log(`--- Honest Seen-vs-Unseen Breakdown vs step3-grounded-v51 / v52 (Astra #11 §2) ---`)
+    console.log(`  Seen verbatim in v51 (${modeLabel.padEnd(3)}): page ${pct(ex.pgR,ex.pgN)} | reply ${pct(ex.repR,ex.repN)} | board ${pct(ex.brdR,ex.brdN)} | WM ${pct(ex.wmR,ex.wmN)}`)
+    console.log(`  Seen template in v51 (${modeLabel.padEnd(3)}): page ${pct(tp.pgR,tp.pgN)} | reply ${pct(tp.repR,tp.repN)} | board ${pct(tp.brdR,tp.brdN)} | WM ${pct(tp.wmR,tp.wmN)}`)
+    console.log(`  All seen (ex + tpl)  (${modeLabel.padEnd(3)}): page ${pct(seenCombined.pgR,seenCombined.pgN)} | reply ${pct(seenCombined.repR,seenCombined.repN)} | board ${pct(seenCombined.brdR,seenCombined.brdN)} | WM ${pct(seenCombined.wmR,seenCombined.wmN)}`)
+    console.log(`  Strictly UNSEEN      (${modeLabel.padEnd(3)}): page ${pct(uns.pgR,uns.pgN)} | reply ${pct(uns.repR,uns.repN)} | board ${pct(uns.brdR,uns.brdN)} | WM ${pct(uns.wmR,uns.wmN)}`)
+    return {wmRight,wmTotal,guardRight,guardTotal,replyRight,replyTotal,boardRight,boardTotal,pageRight,pageTotal,splitStats,elapsed}
   }
   const onlyMode=(process.env.WM_MODE??'both').toLowerCase()
   if(onlyMode==='on'||onlyMode==='both')await runSuite(true)
