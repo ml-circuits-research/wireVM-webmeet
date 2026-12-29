@@ -1644,11 +1644,14 @@ while ((tagSylTrue < 250 || tagSylFalse < 250) && tagSylTries < 15000) {
   const qPhrase = wantTrue ? sp.posPhrase : sp.altPhrase
   const qObj = wantTrue ? sp.posObj : sp.altObj
   const p1 = `All ${sp.clsPl} ${sp.posPhrase}.`
-  const p2 = pick([`${cap(memPl)} are ${sp.clsPl}.`, `A ${mem} is ${art(sp.cls)} ${sp.cls}.`])
+  const useSingularP2 = tagSylTries % 3 === 0
+  const p2 = useSingularP2 ? `A ${mem} is ${art(sp.cls)} ${sp.cls}.` : `${cap(memPl)} are ${sp.clsPl}.`
+  const p2Sub = useSingularP2 ? mem : memPl
+  const p2Obj = useSingularP2 ? sp.cls : sp.clsPl
   const qSay = `${cap(memPl)} ${qPhrase}, ${tail}`
   const p1Calls = [
     {type: 'tool.reason-assert', args: {rel: 'rel.' + sp.rel, polarity: 'mod.pos', weight: 'wt.all', subject: sp.clsPl, object: sp.posObj}},
-    {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: memPl, object: sp.clsPl}}
+    {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: p2Sub, object: p2Obj}}
   ]
   const qCalls = [
     {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.' + sp.rel, subject: memPl, object: qObj}},
@@ -1753,7 +1756,11 @@ while (idRefMade < 600 && idRefTries < 30000) {
       turns = [t0, t1]
     } else {
       const an = pick(KB_ANIMALS_REFRESH)
-      const t0 = {say: pick([`Tell me about ${an}s.`, `What do you know about a ${an}?`, `Share facts about the ${an}.`]), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.knowledge-find', args: {query: an, source: 'knowledge.general'}}]}
+      const anPl = an === 'goose' ? 'geese' : an === 'moose' || an === 'sheep' || an === 'deer' || an === 'bison' || an === 'elk' ? an : an + 's'
+      const usePl = idRefTries % 3 === 0
+      const t0Say = usePl ? `Tell me about ${anPl}.` : pick([`What do you know about a ${an}?`, `Share facts about the ${an}.`])
+      const t0Q = usePl ? anPl : an
+      const t0 = {say: t0Say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.knowledge-find', args: {query: t0Q, source: 'knowledge.general'}}]}
       const follow = pick([
         {say: 'What does it eat?', f: 'kb.eats', d: 'direction.out'},
         {say: 'Where does it live?', f: 'kb.habitat', d: 'direction.value'},
