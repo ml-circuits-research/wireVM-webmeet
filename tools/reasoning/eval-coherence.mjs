@@ -59,15 +59,6 @@ function makeDiskKbProvider() {
   const getDb = file => {
     if (openDbs.has(file)) return openDbs.get(file)
     const raw = gunzipSync(readFileSync(join(dir, file)))
-    const p = join(tmp, file.replace(/\.gz$/, ''))
-    writeFileSync(p, raw)
-    const db = new DatabaseSync(p, {readOnly: true})
-    openDbs.set(file, db)
-    return db
-  }
-  const getDb = file => {
-    if (openDbs.has(file)) return openDbs.get(file)
-    const raw = gunzipSync(readFileSync(join(dir, file)))
     const p = join(tmp, file.replaceAll('/', '_').replace(/\.gz$/, ''))
     writeFileSync(p, raw)
     const db = new DatabaseSync(p, {readOnly: true})
