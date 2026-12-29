@@ -79,3 +79,12 @@ Before any new toolVSS or wireVSS fit, including a continuation or a learned arg
 - Assign each verified plan to a single writer, including subscription writers. Dispatch 100 distinct plans in a batch. Only the last batch may be smaller. Check uniqueness before sending, preserve successful work and prevent resubmission after an interrupted run.
 - Count plans, authored messages, accepted replays and generated decisions separately. Do not multiply one assignment by the number of authors. The old composition60 and mixed72 campaigns are archived for evaluation and reuse.
 - Quality target (owner, 28 December 2026): Drive every core drawing and reasoning benchmark row above **95%** (including whole drawings, unnamed arrow ends, rare operations, negations, remarks, round-17 holdout, and reasoning slices) strictly through principled engineering — never shortcuts or bypasses: (1) enriching `syntactic-chunk` wires so prepositions, modifiers, exceptions, and nominal attachments survive cleanly; (2) stronger parameter and reference resolution inside the policy-selected tool within Review 79 rules; (3) oracle-verified long-tail training data and label de-noising; and (4) cleaner VSA argument binding/unbinding with pure-drawing specialization.
+
+## Cognitive architecture & communication vocabulary
+
+Owner decision (29 December 2026, `docs/cognitive-architecture.md`): use this exact vocabulary across all discussions, reviews, documentation, and owner updates.
+
+- **Four kinds of information:** **`knowledgeBase`**, **`sessionState`**, **`history`**, **`workingMemory`**.
+- **Six-step path per message part:** **Reading** → **Retrieval** ↔ **Deduction** (`buildWorkingMemory`) → **Decision / Inference** (`smallBrains`) → **Execution** → **Update**.
+- **`smallBrains`:** specialized small learned VSA policies sharing one word table: **`textVSA`** (drawing), **`reasoning`** (reasoning, knowledge, identity lookups), and **`smallTalk`** (conversation, visitor facts, profile, story sketches). All `smallBrains` (via compact `summarizeWorkingMemory` wires) and all tools (via full sourced `workingMemory`) share the same `workingMemory`.
+- **High-level communication with the owner:** explain work, trade-offs, and progress in terms of the Cognitive Architecture components, **which `smallBrain`** is affected, **how components connect**, and **what semantic capability improves** — avoid cluttering replies with internal file paths or low-level code identifiers unless explicitly requested.
