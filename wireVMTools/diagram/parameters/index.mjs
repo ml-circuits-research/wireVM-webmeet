@@ -235,9 +235,13 @@ function resolved(c,scene,op,a,context,ofRow){
       // Refuse deletion when the target came from an unresolved ambiguous lookup (multiple matches / low-confidence
       // ambiguous fallback without uniquely identifying the node in the deletion clause).
       const targetMentions=objectMentions(whole.parts,scene).filter(m=>m.id===a.target)
+      const foldLabel=s=>String(s??'').trim().toLowerCase()
+      const uniquelyNamed=targetMentions.length>0&&
+        scene.objects.filter(o=>o.kind==='node'&&foldLabel(o.label).includes(foldLabel(item.label))).length===1
       const lookups=(context.notes??[]).filter(n=>n.rule==='lookup')
       const targetAmbiguous=lookups.findLast(n=>n.resolved?.status==='ambiguous'&&
-        ((n.resolved?.objects??[]).includes(a.target)||(n.hint?.objects??[]).includes(a.target)))
+        ((n.resolved?.objects??[]).includes(a.target)||(n.hint?.objects??[]).includes(a.target))&&
+        (!uniquelyNamed||foldLabel(n.resolved?.query??n.hint?.query)===foldLabel(item.label)))
       const latestLookup=lookups.at(-1)
       const latestAmbiguous=latestLookup?.resolved?.status==='ambiguous'&&!targetMentions.length&&
         !lookups.some(n=>n.resolved?.status==='found'&&(n.resolved?.objects??[]).length===1&&n.resolved.objects[0]===a.target&&!n.guessed)

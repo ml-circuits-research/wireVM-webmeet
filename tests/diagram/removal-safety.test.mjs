@@ -183,3 +183,14 @@ test('deleting in one clause does not block legitimate cross-sentence pronoun de
   assert.equal(exp.allowed,true,JSON.stringify(exp))
   assert.equal(exp.cue,'delete')
 })
+
+test('nonfinite infinitival deletion subclause in the same sentence authorizes deleting its matrix target',()=>{
+  const scene=initial([['Kiln','grey'],['Star','grey'],['Oven','grey']])
+  const star=scene.objects.find(o=>o.label==='Star')
+  const {scope}=scopeOf('Leave Kiln intact; Star is the item to erase.')
+  const exp=explainRemoval(scope,scene,star)
+  assert.equal(exp.allowed,true,JSON.stringify(exp))
+  assert.equal(exp.cue,'erase')
+  const out=parameters(runtime.host,scene,'delete',{target:star.id},scope)
+  assert.equal(out.target,star.id)
+})

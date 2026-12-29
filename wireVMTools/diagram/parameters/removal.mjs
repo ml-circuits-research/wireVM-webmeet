@@ -136,7 +136,8 @@ export function explainRemoval(context,scene,targetItem){
         const segParts=parts.filter(q=>sameClause(q,p))
         const hasRef=segParts.some(q=>anaphorOrUniversal.has(q.key)||book.thirdPerson.includes(q.key))
         const hasNamed=allMentions.some(m=>m.span[0].sentence===p.sentence&&m.span[0].segment===p.segment)
-        if(!hasRef&&!hasNamed)return false
+        const isNonfiniteSubclause=segParts.some(q=>q.chunk?.form==='nonfinite')
+        if(!hasRef&&!hasNamed&&!isNonfiniteSubclause)return false
       }
     }
     return true
