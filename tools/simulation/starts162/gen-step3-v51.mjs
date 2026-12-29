@@ -39,6 +39,7 @@ import {buildWorkingMemory, summaryWires} from '../../../wireVMTools/common/work
 import {loadCommonsense, setDefaultCommonsense} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {policy} from '../arms.mjs'
+import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {get, handle, wire, str, ref, perception} from '../../../wireVMTools/common/wires.mjs'
 
 const ROOT = resolve(import.meta.dirname, '../../..')
@@ -194,12 +195,12 @@ function genSliceA(count = 3000) {
         board, say
       })
     } else if (mode === 5) {
-      // Projected country with its capital -> draw-node + draw-node(capital) + draw-arrow
+      // Projected country linked to its capital -> 2x draw-node + draw-find + draw-arrow
       const c = pick(COUNTRIES_SINGLE)
       const say = pick([
-        `Draw ${c} with its capital.`,
-        `Add ${c} and its capital.`,
-        `Put ${c} with its capital on the canvas.`,
+        `Draw ${c} linked to its capital.`,
+        `Add ${c} connected to its capital.`,
+        `Put ${c} on the canvas pointing to its capital.`,
         `Show ${c} linked to its capital.`
       ])
       rows.push({
@@ -207,7 +208,9 @@ function genSliceA(count = 3000) {
         targetTool: 'tool.draw-arrow', meta: {country: c},
         goldCalls: [
           {type: 'tool.draw-node', args: {name: lit(c)}},
-          {type: 'tool.draw-arrow', args: {from: '$COUNTRY', to: '$CAPITAL'}}
+          {type: 'tool.draw-node', args: {name: lit('its capital')}},
+          {type: 'tool.draw-find', args: {query: lit(c)}},
+          {type: 'tool.draw-arrow', args: {from: 'obj1', to: 'obj2'}}
         ],
         goal: {type: 'project-capital', country: c},
         say
@@ -284,27 +287,34 @@ function genSliceA(count = 3000) {
         say
       })
     } else {
-      // Relational draw-arrow from public/commonsense relation: ALWAYS 3x draw-node + draw-find + draw-arrow!
-      const items = sample(WATER_ANIMALS.concat(LAND_ANIMALS).concat(BIRDS), 3)
-      const relRoll = Math.floor(i / 10) % 3
-      const relKind = relRoll === 0 ? 'eats' : relRoll === 1 ? 'habitat' : 'size-order'
-      const say = relKind === 'eats'
-        ? `Draw ${joinAnd(items)} and connect each one to what it eats.`
-        : relKind === 'habitat'
-          ? `Add ${joinAnd(items)} and draw arrows along their habitat.`
-          : `Link ${joinAnd(items)} from largest to smallest.`
+      // Relational draw-arrow from public/commonsense eats relation where BOTH predator and prey are named in the prompt
+      // (so every draw-node literal is 100% reachable in tx.enc.handles under wireTarget!).
+      const FOOD_CHAINS = [
+        ['wolf', 'deer'], ['wolf', 'rabbit'], ['fox', 'rabbit'], ['bear', 'salmon'],
+        ['shark', 'tuna'], ['shark', 'salmon'], ['shark', 'squid'], ['dolphin', 'squid'],
+        ['dolphin', 'salmon'], ['owl', 'rabbit'], ['falcon', 'sparrow'], ['octopus', 'squid']
+      ]
+      const [pred, prey] = FOOD_CHAINS[Math.floor(i / 10) % FOOD_CHAINS.length]
+      const allAnimals = WATER_ANIMALS.concat(LAND_ANIMALS).concat(BIRDS).filter(x => x !== pred && x !== prey)
+      const extra = pick(allAnimals)
+      const items = [pred, prey, extra].sort(() => rand() - 0.5)
+      const say = pick([
+        `Draw ${joinAnd(items)} and connect each one to what it eats.`,
+        `Add ${joinAnd(items)} and link any predator to what it eats.`,
+        `Put ${joinAnd(items)} on the board and draw arrows to what each one eats.`
+      ])
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-relation-arrow',
         targetTool: 'tool.draw-arrow',
-        meta: {items, relation: relKind},
+        meta: {items, relation: 'eats'},
         goldCalls: [
           {type: 'tool.draw-node', args: {name: lit(items[0])}},
           {type: 'tool.draw-node', args: {name: lit(items[1])}},
           {type: 'tool.draw-node', args: {name: lit(items[2])}},
-          {type: 'tool.draw-find', args: {query: lit(items[0])}},
-          {type: 'tool.draw-arrow', args: {from: '$SRC', to: '$DST'}}
+          {type: 'tool.draw-find', args: {query: lit(pred)}},
+          {type: 'tool.draw-arrow', args: {from: 'obj1', to: 'obj2'}}
         ],
-        goal: {type: 'relation-arrows', items, relation: relKind},
+        goal: {type: 'relation-arrows', items, relation: 'eats'},
         say
       })
     }
@@ -875,6 +885,8 @@ const active = await policy(runtime, 'frozen', [...policyConfig.bank])
 active.host.groundedContext = true
 active.host.inferredSummary = true
 active.host.kbProvider = kbProvider
+const cfg = active.lib.config
+cfg.words = new Set()
 // Pre-warm all knowledgeBase index domains in memory once so 16,000 rows verify fast.
 await openKnowledgeBase(active)
 
@@ -911,6 +923,10 @@ const stats = {
     compareEditTotal: 0,
     groupWithGroup: 0,
     groupTotal: 0,
+    projectCapitalWithFindArrow: 0,
+    projectCapitalTotal: 0,
+    publicRankNonEmpty: 0,
+    publicRankTotal: 0,
     unreplacedPlaceholders: 0,
     sliceGRareOps: {}
   },
@@ -967,18 +983,32 @@ function buildProvidedLiterals(host, state, reading, extraLits = []) {
   return added
 }
 
-async function execSteps(state, text, steps, attachWm = undefined, extraLits = []) {
+async function execSteps(state, text, steps, attachWm = undefined) {
   const reading = messageReading(text, chunker.read(text))
   if (!reading.length) return {error: 'empty-reading'}
   const wm = attachWm === undefined ? await buildWorkingMemory(active, state, reading) : attachWm
-  const provided = buildProvidedLiterals(active.host, state, reading, extraLits)
-  const tx = begin(active.host, active.parse, state, reading, provided)
+  // Verify zero fake/unreachable literal.* arguments: every literal.* arg MUST exist in real perception() wires!
+  const realLitIds = new Set(
+    perception(active.host, reading, state.index, state.lastEdit)
+      .filter(w => w.type === 'vm.value')
+      .map(w => w.id)
+  )
+  const tx = begin(active.host, active.parse, state, reading, [])
   if (wm && typeof tx.attachInferred === 'function') tx.attachInferred(wm)
+  // Also verify first step against policy-contract wireTarget(cfg, encTx.enc, firstStep)
+  const encTx = request(active, state, reading)
   try {
     const stepEvents = []
-    for (const st of steps) {
+    for (let si = 0; si < steps.length; si++) {
+      const st = steps[si]
       if (st.type === 'tool.halt') break
       const nextStep = typeof st === 'function' ? st(stepEvents, tx) : st
+      for (const v of Object.values(nextStep.args ?? {})) {
+        if (typeof v === 'string' && v.startsWith('literal.') && !realLitIds.has(v)) {
+          throw Error(`unreachable-literal-wire: ${nextStep.type} -> ${v}`)
+        }
+      }
+      if (si === 0) wireTarget(cfg, encTx.enc, nextStep)
       stepEvents.push(tx.step(nextStep))
     }
     const r = tx.finish()
@@ -1166,57 +1196,67 @@ for (const [file, rows] of Object.entries(slices)) {
           if (!winnerObj) throw Error(`winner-not-on-board: ${winnerLabel}`)
           const loserObj = s1.scene.objects.find(o => o.kind === 'node' && o.id !== winnerObj.id)
           const qPhrase = `the ${row.meta.dirWord} one`
-          const editRes = await execSteps(s1, row.meta.editClause, [
-            {type: 'tool.draw-find', args: {query: lit(qPhrase)}},
-            {type: 'tool.draw-set', args: {target: winnerObj.id, property: 'p.' + row.meta.property, value: lit(row.meta.value)}}
-          ], wm2, [qPhrase, row.meta.value])
-          if (editRes.error || editRes.r.error) throw Error(editRes.error ?? editRes.r.error)
-          const afterW = editRes.r.session.scene.objects.find(o => o.id === winnerObj.id)
-          const afterL = editRes.r.session.scene.objects.find(o => o.id === loserObj.id)
-          if (fold(afterW?.[row.meta.property]) !== fold(row.meta.value))
-            throw Error(`compare-winner-not-updated: ${winnerLabel}.${row.meta.property}=${afterW?.[row.meta.property]}`)
-          if (fold(afterL?.[row.meta.property]) === fold(row.meta.value))
-            throw Error(`compare-loser-unwanted-edit: ${loserObj.label}`)
-          row.goldCalls = [
+          const fullCalls = [
             {type: 'tool.draw-node', args: {name: lit(row.meta.a)}},
             {type: 'tool.draw-node', args: {name: lit(row.meta.b)}},
             {type: 'tool.draw-find', args: {query: lit(qPhrase)}},
             {type: 'tool.draw-set', args: {target: winnerObj.id, property: 'p.' + row.meta.property, value: lit(row.meta.value)}}
           ]
+          const fullRes = await execSteps(state, text, fullCalls, inf)
+          if (fullRes.error || fullRes.r.error) throw Error(fullRes.error ?? fullRes.r.error)
+          const afterW = fullRes.r.session.scene.objects.find(o => o.id === winnerObj.id)
+          const afterL = fullRes.r.session.scene.objects.find(o => o.id === loserObj.id)
+          if (fold(afterW?.[row.meta.property]) !== fold(row.meta.value))
+            throw Error(`compare-winner-not-updated: ${winnerLabel}.${row.meta.property}=${afterW?.[row.meta.property]}`)
+          if (fold(afterL?.[row.meta.property]) === fold(row.meta.value))
+            throw Error(`compare-loser-unwanted-edit: ${loserObj.label}`)
+          row.goldCalls = fullCalls
           stats.editorChecks.passed++
           stats.editorChecks.boardVerified++
           kept.push(row)
         } else if (row.kind === 'public-relation-arrow') {
-          if (row.meta.relation !== 'eats' && row.meta.relation !== 'habitat') {
+          if (row.meta.relation !== 'eats') {
             throw Error(`unsupported-working-memory-relation: ${row.meta.relation}`)
           }
-          const relFacts = []
+          const itemByStem = new Map()
+          for (const it of row.meta.items) {
+            itemByStem.set(fold(it), it)
+            itemByStem.set(fold(it) + 's', it)
+          }
+          const relEdges = []
+          const seenEdge = new Set()
           for (const item of row.meta.items) {
-            const f = (inf?.facts ?? []).find(x => fold(x.subject) === fold(item) && fold(x.relation) === row.meta.relation && x.polarity !== 'neg' && x.value)
-            if (f) relFacts.push({from: item, to: String(f.value).trim()})
+            for (const f of (inf?.facts ?? [])) {
+              if (fold(f.subject) !== fold(item) || fold(f.relation) !== 'eats' || f.polarity === 'neg' || !f.value) continue
+              const targetItem = itemByStem.get(fold(f.value))
+              if (targetItem && fold(targetItem) !== fold(item)) {
+                const ek = `${fold(item)}->${fold(targetItem)}`
+                if (!seenEdge.has(ek)) {
+                  seenEdge.add(ek)
+                  relEdges.push({from: item, to: targetItem})
+                }
+              }
+            }
           }
-          if (relFacts.length < row.meta.items.length) {
-            throw Error(`incomplete-working-memory-relation-facts: ${row.meta.relation} (${relFacts.length}/${row.meta.items.length})`)
+          if (!relEdges.length) {
+            throw Error('incomplete-working-memory-relation-facts: no in-prompt predator->prey pair')
           }
-          const allLabels = []
-          for (const n of row.meta.items) if (!allLabels.some(x => fold(x) === fold(n))) allLabels.push(n)
-          for (const rf of relFacts) if (!allLabels.some(x => fold(x) === fold(rf.to))) allLabels.push(rf.to)
-          const idByFold = new Map(allLabels.map((lbl, idx) => [fold(lbl), 'obj' + (idx + 1)]))
+          const idByFold = new Map(row.meta.items.map((lbl, idx) => [fold(lbl), 'obj' + (idx + 1)]))
           const concreteCalls = [
-            ...allLabels.map(lbl => ({type: 'tool.draw-node', args: {name: lit(lbl)}})),
-            {type: 'tool.draw-find', args: {query: lit(relFacts[0].from)}},
-            ...relFacts.map(rf => ({
+            ...row.meta.items.map(lbl => ({type: 'tool.draw-node', args: {name: lit(lbl)}})),
+            {type: 'tool.draw-find', args: {query: lit(relEdges[0].from)}},
+            ...relEdges.map(rf => ({
               type: 'tool.draw-arrow',
               args: {from: idByFold.get(fold(rf.from)), to: idByFold.get(fold(rf.to))}
             }))
           ]
-          const res = await execSteps(state, text, concreteCalls, inf, allLabels)
+          const res = await execSteps(state, text, concreteCalls, inf)
           if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
           const afterScene = res.r.session.scene
           const afterNodes = afterScene.objects.filter(o => o.kind === 'node')
           const afterEdges = afterScene.objects.filter(o => o.kind === 'edge')
-          if (afterNodes.length < allLabels.length || afterEdges.length < relFacts.length)
-            throw Error(`relation-arrow-board-incomplete: nodes=${afterNodes.length}/${allLabels.length} edges=${afterEdges.length}/${relFacts.length}`)
+          if (afterNodes.length < row.meta.items.length || afterEdges.length < relEdges.length)
+            throw Error(`relation-arrow-board-incomplete: nodes=${afterNodes.length}/${row.meta.items.length} edges=${afterEdges.length}/${relEdges.length}`)
           row.goldCalls = concreteCalls
           stats.editorChecks.passed++
           stats.editorChecks.boardVerified++
@@ -1228,9 +1268,10 @@ for (const [file, rows] of Object.entries(slices)) {
           const concreteCalls = [
             {type: 'tool.draw-node', args: {name: lit(p0.from)}},
             {type: 'tool.draw-node', args: {name: lit('its capital')}},
+            {type: 'tool.draw-find', args: {query: lit(p0.from)}},
             {type: 'tool.draw-arrow', args: {from: 'obj1', to: 'obj2'}}
           ]
-          const r1 = await execSteps(state, text, concreteCalls, inf, [p0.from, 'its capital'])
+          const r1 = await execSteps(state, text, concreteCalls, inf)
           if (r1.error || r1.r.error) throw Error(r1.error ?? r1.r.error)
           const after = r1.r.session.scene
           const afterNodes = after.objects.filter(o => o.kind === 'node')
@@ -1443,6 +1484,16 @@ for (const row of keptSlices['slice-a-public-sets.jsonl']) {
     stats.labelIntegrity.groupTotal++
     if (row.goldCalls?.some(c => c.type === 'tool.draw-group'))
       stats.labelIntegrity.groupWithGroup++
+  } else if (row.kind === 'public-project-capital') {
+    stats.labelIntegrity.projectCapitalTotal++
+    if (row.goldCalls?.filter(c => c.type === 'tool.draw-node').length === 2 &&
+        row.goldCalls?.some(c => c.type === 'tool.draw-find') &&
+        row.goldCalls?.some(c => c.type === 'tool.draw-arrow'))
+      stats.labelIntegrity.projectCapitalWithFindArrow++
+  } else if (row.kind === 'public-rank-draw-node' || row.kind === 'public-rank-draw-bar') {
+    stats.labelIntegrity.publicRankTotal++
+    if (!row.goldCalls?.some(c => c.type === 'tool.dialog-reply'))
+      stats.labelIntegrity.publicRankNonEmpty++
   }
 }
 for (const row of keptSlices['slice-g-negation-remarks-rare-quoted.jsonl']) {
@@ -1500,7 +1551,9 @@ Total kept: **${stats.totalKept}** verified conversations (**${stats.totalReject
 
 ## Label Integrity (Opus §5 + Astra §2)
 
-- \`public-relation-arrow\` with \`draw-node\` + \`draw-find\` + \`draw-arrow\`: **${stats.labelIntegrity.relationArrowWithArrow}/${stats.labelIntegrity.relationArrowTotal}** (0 truncated)
+- \`public-relation-arrow\` with \`draw-node\` + \`draw-find\` + \`draw-arrow\`: **${stats.labelIntegrity.relationArrowWithArrow}/${stats.labelIntegrity.relationArrowTotal}** (0 truncated, 100% \`wireTarget\`-verified)
+- \`public-project-capital\` with 2× \`draw-node\` + \`draw-find\` + \`draw-arrow\`: **${stats.labelIntegrity.projectCapitalWithFindArrow}/${stats.labelIntegrity.projectCapitalTotal}** (0 truncated, 100% \`wireTarget\`-verified)
+- \`public-rank-*\` non-empty in \`knowledgeBase\` (0 \`dialog-reply\` refusals): **${stats.labelIntegrity.publicRankNonEmpty}/${stats.labelIntegrity.publicRankTotal}**
 - \`public-compare-edit\` with 2× \`draw-node\` + \`draw-find\` + \`draw-set\`: **${stats.labelIntegrity.compareEditWithSet}/${stats.labelIntegrity.compareEditTotal}** (0 truncated)
 - \`board-filter-draw-group\` with \`draw-group\`: **${stats.labelIntegrity.groupWithGroup}/${stats.labelIntegrity.groupTotal}** (0 truncated)
 - Unreplaced \`$\` placeholders in kept rows: **${stats.labelIntegrity.unreplacedPlaceholders}**

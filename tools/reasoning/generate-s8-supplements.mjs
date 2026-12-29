@@ -395,10 +395,16 @@ function buildTypeAAndIdentity(count = 5000) {
   for (let i = 0; i < count; i++) {
     const mode = i % 10
     if (mode < 6) {
-      // Multi-turn 8-field frame-lookup across talk=0..12
+      // Multi-turn 8-field frame-lookup across talk=0..12 with 2..4 distractor known fields (breaks single-known shortcut!)
       const f = fields[i % fields.length]
       const v = valOf[f]()
       const k = emptyKnown(); k[f] = v
+      const others = fields.filter(x => x !== f)
+      const nDist = 2 + (i % 3) // 2..4 distractor known fields
+      for (let d = 0; d < nDist; d++) {
+        const df = others[(i + d * 3) % others.length]
+        if (!k[df]) k[df] = valOf[df]()
+      }
       const talk = pick([0, 1, 2, 4, 6, 9, 12])
       const say = pick(askTmpls[f])
       rows.push({
@@ -586,7 +592,6 @@ function buildTypeBCAndAbout(count = 5000) {
                 ]
               : [
                   {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: place}},
-                  {type: 'tool.knowledge-get', args: {field: 'kb.population', direction: 'direction.value'}},
                   {type: 'tool.knowledge-get', args: {field: 'kb.capital', direction: 'direction.out'}}
                 ]
           })]
@@ -607,8 +612,6 @@ function buildTypeBCAndAbout(count = 5000) {
             topic: 'science',
             calls: [
               {type: 'tool.knowledge-find', args: {source: 'knowledge.general', query: an}},
-              {type: 'tool.knowledge-get', args: {field: 'kb.legs', direction: 'direction.value'}},
-              {type: 'tool.knowledge-get', args: {field: 'kb.eats', direction: 'direction.out'}},
               {type: 'tool.knowledge-get', args: {field: 'kb.habitat', direction: 'direction.value'}}
             ]
           })]

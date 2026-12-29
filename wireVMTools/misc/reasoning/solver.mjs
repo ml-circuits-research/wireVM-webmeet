@@ -226,9 +226,10 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
   let baseKeys=rs.premiseKeys
   // Single-valued world properties updated on a later turn supersede older values cleanly
   // (e.g. "The kiosk is made of steel." -> "Correction, the kiosk is made of stone.").
-  // Same-turn or explicitly additive clauses ("made of wood and glass") keep both values.
+  // Same-turn non-additive rel.at_loc updates on the same subject also supersede cleanly so two
+  // sentences in Turn 0 do not concatenate conflicting locations, while same-turn/additive made_of keeps both.
   if(!additive&&polarity>0&&scope.mode==='world'&&(rel==='made_of'||rel==='at_loc')){
-    const filtered=basePremises.filter(p=>!(p.turn<premise.turn&&p.polarity>0&&p.scope?.mode==='world'&&p.rel===rel&&p.subject===subject))
+    const filtered=basePremises.filter(p=>!((rel==='at_loc'?p.turn<=premise.turn:p.turn<premise.turn)&&p.polarity>0&&p.scope?.mode==='world'&&p.rel===rel&&p.subject===subject))
     if(filtered.length!==basePremises.length){
       basePremises=filtered
       baseKeys=filtered.map(p=>p.key)
