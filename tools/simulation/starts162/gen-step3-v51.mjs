@@ -235,31 +235,61 @@ const GROUP_TPLS = [
   p => `Lump ${p} into a group.`
 ]
 
-const FIND_TPLS = [
+// Pure non-mutating search templates (Astra #11 §2: separated strictly from selection!)
+const SEARCH_TPLS = [
   p => `Find ${p}.`,
-  p => `Highlight ${p}.`,
-  p => `Select ${p}.`,
   p => `Locate ${p} on the board.`,
   p => `Spot ${p}.`,
   p => `Identify ${p} on the diagram.`,
   p => `Point out ${p}.`,
-  p => `Pick out ${p} on the canvas.`,
   p => `Look up ${p} on the board.`,
-  p => `Single out ${p}.`,
-  p => `Mark out ${p} on the drawing.`,
   p => `Show me ${p} on the board.`,
   p => `Find ${p} among the nodes.`,
-  p => `Select ${p} from the board.`,
-  p => `Highlight ${p} on the canvas.`,
   p => `Locate ${p} in my drawing.`,
   p => `Search the board for ${p}.`,
   p => `Spot ${p} on the sheet.`,
   p => `Identify ${p} among these boxes.`,
-  p => `Pick ${p} from the diagram.`,
   p => `Point to ${p} on the board.`,
   p => `Find all of ${p} here.`,
+  p => `List ${p} on the board.`,
+  p => `Report ${p} on the diagram.`,
+  p => `Search my canvas for ${p}.`,
+  p => `Tell me which nodes are ${p}.`,
+  p => `Find every one of ${p} on the board.`,
+  p => `Locate all of ${p} on the canvas.`,
+  p => `Identify every match for ${p}.`,
+  p => `Show which boxes are ${p}.`,
+  p => `Look for ${p} on the drawing.`,
+  p => `Spot all of ${p} on the diagram.`
+]
+
+// Explicit selection templates (Astra #11 §2: never mapped to draw-inspect; never invents unrequested groups or colours;
+// verifies visible focus selection, keeps all matched objects in mentions, and declares single-selection limit when >1 match)
+const SELECT_TPLS = [
+  p => `Select ${p}.`,
+  p => `Select ${p} from the board.`,
   p => `Select only ${p} on the canvas.`,
-  p => `Highlight just ${p} on the board.`
+  p => `Single out ${p}.`,
+  p => `Pick ${p} from the diagram.`,
+  p => `Pick out ${p} on the canvas.`,
+  p => `Focus on ${p}.`,
+  p => `Choose ${p} on the board.`,
+  p => `Select ${p} on my drawing.`,
+  p => `Pick ${p} on the board.`,
+  p => `Make ${p} the active selection.`,
+  p => `Select ${p} among these nodes.`,
+  p => `Put focus on ${p}.`,
+  p => `Choose ${p} from the canvas.`,
+  p => `Single out ${p} on the board.`,
+  p => `Select ${p} in my diagram.`,
+  p => `Pick just ${p} on the sheet.`,
+  p => `Focus the selection on ${p}.`,
+  p => `Choose only ${p} on the diagram.`,
+  p => `Select ${p} out of the boxes.`,
+  p => `Pick ${p} among the nodes.`,
+  p => `Set focus to ${p} on the board.`,
+  p => `Select ${p} here on the canvas.`,
+  p => `Single out ${p} in the drawing.`
 ]
 
 const PROJECT_CAPITAL_TPLS = [
@@ -601,21 +631,28 @@ function genSliceA(count = 3200) {
         say
       })
     } else if (mode === 3 || mode === 4) {
-      // Board filter: mode === 3 -> draw-group (24 templates); mode === 4 -> draw-find (24 templates)
-      // 50% plain nouns ("the birds", "the mammals", "the fruit", "the tools", ...) + 50% "the ones that..."!
-      const isGroup = mode === 3
+      // Board filter (Astra #11 §2: strictly separate grouping, non-mutating search, and selection):
+      //   - mode === 3 -> board-filter-draw-group (GROUP_TPLS, 24 templates)
+      //   - mode === 4, even subIdx -> board-filter-draw-find (SEARCH_TPLS, 24 templates: draw-find + verbal report of ALL matched objects)
+      //   - mode === 4, odd subIdx  -> board-filter-draw-select (SELECT_TPLS, 24 templates: draw-find + draw-select with visible focus,
+      //     preserving all matched objects in mentions and declaring explicit single-selection limit when >1 match; zero unrequested groups/colours)
       const subIdx = Math.floor(i / 10)
-      const usePlainNoun = subIdx % 2 === 0
+      const isGroup = mode === 3
+      const isSelect = !isGroup && (subIdx % 2 === 1)
+      const localIdx = isGroup ? subIdx : Math.floor(subIdx / 2)
+      const usePlainNoun = localIdx % 2 === 0
+      // For selection, test both 1-match boards (unambiguous single visible selection) and 2-match boards (explicit single-selection limit)
+      const matchCount = isSelect && (Math.floor(localIdx / 2) % 2 === 1) ? 1 : 2
       let pred, groupNoun, ins, outs
       if (usePlainNoun) {
-        const spec = PLAIN_NOUN_SPECS[Math.floor(subIdx / 2) % PLAIN_NOUN_SPECS.length]
+        const spec = PLAIN_NOUN_SPECS[Math.floor(localIdx / 2) % PLAIN_NOUN_SPECS.length]
         pred = spec.phrase
         groupNoun = spec.noun
-        ins = sample(spec.ins, 2)
+        ins = sample(spec.ins, matchCount)
         outs = sample(spec.outs, 2)
       } else {
-        const useWater = Math.floor(subIdx / 2) % 2 === 0
-        ins = sample(useWater ? WATER_ANIMALS : BIRDS, 2)
+        const useWater = Math.floor(localIdx / 2) % 2 === 0
+        ins = sample(useWater ? WATER_ANIMALS : BIRDS, matchCount)
         outs = sample(LAND_ANIMALS, 2)
         const cond = useWater ? pick(['that live in water', 'that swim']) : pick(['that can fly', 'that have wings'])
         pred = `the ones ${cond}`
@@ -626,21 +663,32 @@ function genSliceA(count = 3200) {
         [outs[0], 'blue'],
         [outs[1], 'grey']
       ].sort(() => rand() - 0.5)
-      const tplIdx = subIdx % (isGroup ? GROUP_TPLS.length : FIND_TPLS.length)
-      const say = isGroup ? GROUP_TPLS[tplIdx](pred) : FIND_TPLS[tplIdx](pred)
+      const tpls = isGroup ? GROUP_TPLS : isSelect ? SELECT_TPLS : SEARCH_TPLS
+      const tplIdx = localIdx % tpls.length
+      const say = tpls[tplIdx](pred)
+      const filterKind = isGroup ? 'board-filter-draw-group' : isSelect ? 'board-filter-draw-select' : 'board-filter-draw-find'
+      const tag = isGroup ? 'group' : isSelect ? 'select' : 'find'
       rows.push({
         id: `v51-a-${i}`, slice: 'A',
-        kind: isGroup ? 'board-filter-draw-group' : 'board-filter-draw-find',
-        patternId: `${isGroup ? 'group' : 'find'}-${usePlainNoun ? 'plain' : 'rel'}-${tplIdx}`,
-        targetTool: isGroup ? 'tool.draw-group' : 'tool.draw-find',
+        kind: filterKind,
+        patternId: `${tag}-${usePlainNoun ? 'plain' : 'rel'}-${tplIdx}`,
+        targetTool: isGroup ? 'tool.draw-group' : isSelect ? 'tool.draw-select' : 'tool.draw-find',
         meta: {predicate: pred, groupNoun, plainNoun: usePlainNoun, expectedMembers: ins, untouchedMembers: outs},
         goldCalls: isGroup
           ? [
               {type: 'tool.draw-find', args: {query: lit(pred)}},
               {type: 'tool.draw-group', args: {members: 'd2', name: lit(groupNoun)}}
             ]
-          : [{type: 'tool.draw-find', args: {query: lit(pred)}}],
-        goal: {type: isGroup ? 'group' : 'find', members: ins},
+          : isSelect
+            ? [
+                {type: 'tool.draw-find', args: {query: lit(pred)}},
+                {type: 'tool.draw-select', args: {target: 'obj1'}}
+              ]
+            : [
+                {type: 'tool.draw-find', args: {query: lit(pred)}},
+                {type: 'tool.draw-inspect', args: {target: 'obj1'}}
+              ],
+        goal: {type: tag, members: ins},
         board, say
       })
     } else if (mode === 5) {
@@ -2148,7 +2196,7 @@ for (const [file, fullRows] of Object.entries(slices)) {
           if (!afterNodes.some(n => fold(n.label) === fold(p0.from)) || !afterNodes.some(n => fold(n.label) === fold(p0.to)) || !afterEdges.length)
             throw Error('missing-projected-capital-or-arrow-on-board')
           row.goldCalls = r1.calls
-        } else if (row.kind === 'board-filter-draw-group' || row.kind === 'board-filter-draw-find') {
+        } else if (row.kind === 'board-filter-draw-group' || row.kind === 'board-filter-draw-find' || row.kind === 'board-filter-draw-select') {
           const wmSet = (inf?.sets ?? []).find(x => x.kind === 'board.node' && Array.isArray(x.items) && x.items.length > 0)
           if (!wmSet) throw Error(`empty-working-memory-for-filter: ${row.meta.predicate}`)
           const gotMembers = [...wmSet.items].map(fold).sort().join(',')
@@ -2171,7 +2219,47 @@ for (const [file, fullRows] of Object.entries(slices)) {
             assertPreservedObjects(state.scene, res.r.session.scene, row.meta.untouchedMembers)
             stats.editorChecks.preservedObjectsVerified++
             row.goldCalls = res.calls
+          } else if (row.kind === 'board-filter-draw-select') {
+            // Astra #11 §2: Selection uses tool.draw-select (never draw-inspect, never unrequested groups/colours),
+            // verifies visible selection (session.focus), preserves ALL matched objects in session.mentions,
+            // and explicitly declares the single-selection limit when >1 object matches!
+            let matchedObjIds = []
+            const res = await execSteps(state, row.say, [
+              {type: 'tool.draw-find', args: {query: lit(row.meta.predicate)}},
+              obs => {
+                const outWire = obs.findLast(w => w.type === 'draw.outcome')
+                if (!outWire || get(outWire, 'status') !== 'found') throw Error('filter-select-not-found')
+                matchedObjIds = outWire.slots.filter(([k]) => k === 'object').map(([,, v]) => v)
+                if (matchedObjIds.length !== row.meta.expectedMembers.length) {
+                  throw Error(`filter-select-count-mismatch: ${matchedObjIds.length}`)
+                }
+                return {type: 'tool.draw-select', args: {target: matchedObjIds[0]}}
+              }
+            ], inf, read)
+            if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+            const nextSess = res.r.session
+            if (nextSess.focus !== matchedObjIds[0]) {
+              throw Error(`filter-select-missing-visible-focus: got=${nextSess.focus} want=${matchedObjIds[0]}`)
+            }
+            const mentionSet = new Set(nextSess.mentions ?? [])
+            if (!matchedObjIds.every(id => mentionSet.has(id))) {
+              throw Error('filter-select-dropped-matched-mentions')
+            }
+            if (nextSess.scene.objects.some(o => o.kind === 'group')) {
+              throw Error('filter-select-invented-unrequested-group')
+            }
+            const replyLow = String(res.r.response ?? '').toLowerCase()
+            for (const m of row.meta.expectedMembers) {
+              if (!replyLow.includes(fold(m))) throw Error(`filter-select-reply-missing-member: ${m}`)
+            }
+            if (matchedObjIds.length > 1 && !/only one object can be selected/i.test(res.r.response ?? '')) {
+              throw Error('filter-select-missing-single-selection-limit-disclosure')
+            }
+            assertPreservedObjects(state.scene, nextSess.scene, [...row.meta.expectedMembers, ...row.meta.untouchedMembers])
+            stats.editorChecks.preservedObjectsVerified++
+            row.goldCalls = res.calls
           } else {
+            // Astra #11 §2: Non-mutating search ("Find the birds.") reports ALL matched objects verbally and none of the distractors.
             const res = await execSteps(state, row.say, [
               {type: 'tool.draw-find', args: {query: lit(row.meta.predicate)}},
               obs => {
@@ -2183,6 +2271,13 @@ for (const [file, fullRows] of Object.entries(slices)) {
               }
             ], inf, read)
             if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+            const replyLow = String(res.r.response ?? '').toLowerCase()
+            for (const m of row.meta.expectedMembers) {
+              if (!replyLow.includes(fold(m))) throw Error(`filter-find-reply-missing-matched-member: ${m}`)
+            }
+            for (const u of row.meta.untouchedMembers) {
+              if (replyLow.includes(fold(u))) throw Error(`filter-find-reply-leaked-unmatched-member: ${u}`)
+            }
             assertPreservedObjects(state.scene, res.r.session.scene, [...row.meta.expectedMembers, ...row.meta.untouchedMembers])
             stats.editorChecks.preservedObjectsVerified++
             row.goldCalls = res.calls
@@ -2696,6 +2791,7 @@ for (const [sk, sv] of Object.entries(stats.patternCountsBySlice)) {
 const REQUIRED_20_KINDS = [
   'board-filter-draw-group',
   'board-filter-draw-find',
+  'board-filter-draw-select',
   'delegate-board-neg-taxonomy',
   'public-project-capital',
   'public-bio-timeline',

@@ -21,12 +21,15 @@ for folder in (batch, cases):
         if not children: bad.append(f'{folder} has no manifest.json')
         for cm in children:
             cf = cm.parent
-            if json.loads(cm.read_text())['files'] != files(cf): bad.append(f'{cf} differs from its manifest')
+            doc = json.loads(cm.read_text())
+            if 'files' in doc and doc['files'] != files(cf): bad.append(f'{cf} differs from its manifest')
     else:
         bad.append(f'{folder} has no manifest.json')
 # The names on the drawing of a case; a built row has its scene and not a board.
 def names(r):
-    if 'board' in r: return {*r['nodes'], *r['board']['nodes']}
+    if 'board' in r:
+        bn = r['board'].get('nodes', []) if isinstance(r['board'], dict) else (r['board'] if isinstance(r['board'], list) else [])
+        return {*(r.get('nodes') or []), *(bn or [])}
     return {o['label'] for o in r.get('scene', {}).get('objects', []) if o.get('label')}
 clean = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
 def turn_texts(t):

@@ -265,9 +265,10 @@ function verdictSentence(res){
       const cyc=Array.isArray(res.cycle)&&res.cycle.length?res.cycle.join(' before '):reason
       return `That contradicts what you said earlier: ${cyc}.`
     }
-    if(res.location&&(!o||(res.isWhQuestion&&res.verdict==='yes')))return `${cap(s)} is at ${res.location}.`
-    if(res.verdict==='yes'&&res.location)return `Yes — ${s} is at ${res.location}.`
-    if(res.verdict==='no'&&res.location)return `No — ${s} is at ${res.location}, not ${o}.`
+    const cop=res.rel==='before'?'was':'is'
+    if(res.location&&(!o||(res.isWhQuestion&&res.verdict==='yes')))return `${cap(s)} ${cop} at ${res.location}.`
+    if(res.verdict==='yes'&&res.location)return `Yes — ${s} ${cop} at ${res.location}.`
+    if(res.verdict==='no'&&res.location)return `No — ${s} ${cop} at ${res.location}, not ${o}.`
     if(res.verdict==='unknown'&&Array.isArray(res.knownValues)&&res.knownValues.length){
       const subj=articleThe(s)
       if(res.knownRel==='at_loc')return `I don’t know — you told me ${subj} is in ${res.knownValues.join(' and ')}.`

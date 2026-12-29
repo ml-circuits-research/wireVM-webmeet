@@ -208,9 +208,12 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       answer(custom?'Which one, '+nodes.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
     }
   }else if(op==='select'){
+    const multi=matches.length>1&&matches.includes(a.target)?matches.filter(k=>item(k).kind==='node'):null
     focus=a.target
     add('focus',ref('object',focus))
-    answer('Selected '+describe(item(focus))+'.')
+    answer(multi&&multi.length>1
+      ?'Matched '+multi.map(k=>'“'+item(k).label+'”').join(', ')+'; only one object can be selected at a time, so I selected '+describe(item(focus))+'.'
+      :'Selected '+describe(item(focus))+'.')
   }else if(op==='count'){
     check(Object.hasOwn(c.book.category,a.kind),'Unknown kind')
     const list=scene.objects.filter(o=>a.kind==='object'||o.kind===a.kind||a.kind==='box'&&o.kind==='node'&&c.book.primitives[o.shape]==='box')
@@ -262,7 +265,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         }
       }
     }
-    const list=op==='inspect'?[item(a.target)]:scene.objects
+    const list=op==='inspect'?(matches.length>1&&matches.includes(a.target)?matches.map(item):[item(a.target)]):scene.objects
     const lines=list.map(o=>{
       let line=describe(o)
       if(o.kind==='edge')line+=' '+item(o.start).label+' → '+item(o.end).label
@@ -275,7 +278,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     })
     if(op==='inventory')for(const [k,v] of scene.bars)lines.push(k+' = '+v)
     // From version 14 a question about the drawing is answered in sentences.
-    answer(c.saidAnswers?op==='inspect'?saidThing(scene,list[0]):saidDrawing(scene):lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
+    answer(c.saidAnswers?op==='inspect'?list.map(o=>saidThing(scene,o)).join(' '):saidDrawing(scene):lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
   }else{
     check(!history,'Use history commands separately.')
     const old=scene
