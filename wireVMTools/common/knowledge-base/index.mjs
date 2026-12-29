@@ -41,6 +41,11 @@ const DOMAIN_SHARD=Object.freeze({
 })
 
 const PROVIDER_CACHE=new WeakMap()
+let activeKb=null
+
+export function getActiveKnowledgeBase(){
+  return activeKb
+}
 
 function getProviderState(provider){
   let st=PROVIDER_CACHE.get(provider)
@@ -49,6 +54,7 @@ function getProviderState(provider){
       availableDomains:new Set(provider?.domains??[]),
       loaded:{places:null,bio:null,general:null,taxonomy:null,basics:null,design:null,langCache:new Map()},
       attempted:new Set(),
+      probedTokens:new Set(),
       inflight:new Map()
     }
     PROVIDER_CACHE.set(provider,st)
@@ -140,6 +146,7 @@ async function detectDomainsForTokens(provider,tokens){
   if(!keys.length)return []
   // Check indexed term tables cheaply (no full shard decompression into JS objects) for unloaded domains.
   const slice=keys.slice(0,120)
+  for(const k of slice)st.probedTokens.add(k)
   const placeholders=slice.map(()=>'?').join(',')
   const sql='SELECT 1 AS hit FROM term WHERE key IN ('+placeholders+') LIMIT 1'
   const properNames=midSentenceProperNames(tokens)
@@ -221,8 +228,95 @@ function buildKb({provider,indexes,commonsense,lemmaFn}){
     (Array.isArray(provider?.domains)&&provider.domains.length>0)
   )
 
+  function probeKnowledgeFind(queryRaw,sourceId){
+    const q=normKey(queryRaw)
+    if(!q)return {known:true,hit:false,total:0}
+    const rawSrc=String(sourceId??'')
+    const domain=rawSrc.startsWith('knowledge.')?rawSrc.slice(10):rawSrc
+    const idx=getIdx()
+    const sk=view.lexical.singularOf(q)
+    const countLoaded=()=>{
+      if(domain==='places'){
+        if(!idx.places)return null
+        let n=0
+        if(view.entities.lookupCountry(q))n++
+        n+=view.entities.lookupCity(q).length
+        n+=(idx.places.countries??[]).filter(c=>normKey(c.capital)===q).length
+        for(const list of [idx.places.rivers,idx.places.islands,idx.places.mountains,idx.places.lakes,idx.places.seas,idx.places.deserts,idx.places.regions]){
+          n+=(list??[]).filter(x=>normKey(x.name)===q).length
+        }
+        if(idx.places.continents?.has(q))n++
+        if(idx.places.groups?.has(q))n++
+        return n
+      }
+      if(domain==='general'){
+        if(!idx.general)return null
+        let n=0
+        if(view.entities.lookupAnimal(q)||view.entities.lookupAnimal(sk))n++
+        if(idx.general.foods?.has(q)||idx.general.foods?.has(sk))n++
+        if(idx.general.wearables?.has(q)||idx.general.wearables?.has(sk))n++
+        if(idx.general.things?.has(q)||idx.general.things?.has(sk))n++
+        if(idx.general.roles?.has(q)||idx.general.roles?.has(sk))n++
+        if(idx.general.givenNames?.has(q))n++
+        n+=(idx.general.partsByName?.get(q)?.length??idx.general.partsByName?.get(sk)?.length??0)
+        if(idx.general.livesIn?.has(q))n++
+        if(n===0&&idx.general.animals){
+          for(const a of idx.general.animals.values()){
+            if(normKey(a.baby)===q||a.sound.some(s=>normKey(s)===q))n++
+          }
+        }
+        return n
+      }
+      if(domain==='biography'){
+        if(!idx.bio)return null
+        return view.entities.lookupPerson(q,{allowSurname:true}).length
+      }
+      if(domain==='basics'){
+        if(!idx.basics)return null
+        let n=view.entities.lookupCurrency(q,'any').length
+        if(idx.basics.colours?.has(q))n++
+        if(idx.basics.comparatives?.has(q))n++
+        n+=(idx.basics.stepsByName?.get(q)?.length??0)
+        if(idx.basics.units?.has(q)||idx.basics.units?.has(sk))n++
+        n+=(idx.basics.durations?.get(q)?.length??idx.basics.durations?.get(sk)?.length??0)
+        return n
+      }
+      if(domain==='taxonomy'){
+        if(!idx.taxonomy)return null
+        return (idx.taxonomy.parents?.get(q)?.length??idx.taxonomy.parents?.get(sk)?.length??0)+
+          (idx.taxonomy.relationsByKey?.get(q)?.length??0)+
+          (idx.taxonomy.attributes?.has(q)?1:0)
+      }
+      if(domain==='language'){
+        if(idx.langCache?.has(q)){
+          const e=idx.langCache.get(q)
+          return e?Math.max(1,e.senses?.length??1):0
+        }
+        return null
+      }
+      if(domain==='design'){
+        if(!idx.design)return null
+        return (idx.design.diagramKinds??[]).filter(d=>normKey(d.name)===q||normKey(d.name)===sk).length+
+          (idx.design.chartRules??[]).filter(r=>normKey(r.kind)===q).length
+      }
+      return null
+    }
+    const loadedCount=countLoaded()
+    if(loadedCount!==null){
+      return {known:true,hit:loadedCount>0,total:loadedCount}
+    }
+    if(stateRef){
+      if(!stateRef.availableDomains.has(domain))return {known:true,hit:false,total:0}
+      if(stateRef.attempted.has(domain))return {known:true,hit:false,total:0}
+      if(stateRef.probedTokens.has(q))return {known:true,hit:false,total:0}
+    }
+    return {known:false,hit:false,total:undefined}
+  }
+
   return {
     available,
+    hasProvider:Boolean(provider),
+    probeKnowledgeFind,
     get places(){return getIdx().places},
     get bio(){return getIdx().bio},
     get general(){return getIdx().general},
@@ -314,7 +408,9 @@ export async function openKnowledgeBase(runtime,options={}){
     await ensureProviderDomains(provider,ALL_INDEX_DOMAINS)
   }
   const indexes=getProviderState(provider).loaded
-  return buildKb({provider,indexes,commonsense,lemmaFn})
+  const kb=buildKb({provider,indexes,commonsense,lemmaFn})
+  activeKb=kb
+  return kb
 }
 
 export const loadKbContext=openKnowledgeBase

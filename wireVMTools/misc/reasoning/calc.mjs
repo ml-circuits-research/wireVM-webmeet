@@ -3,6 +3,10 @@
 // This tool performs exact arithmetic, comparison, or clock-time difference with zero raw-text routing.
 
 import {matchWorkingMemoryAnswer} from '../../common/working-memory/replies.mjs'
+import {normKey,parseNumberStr,singularizeSimple} from '../../common/working-memory/schema.mjs'
+import {NUMBER_WORDS} from '../../common/knowledge-base/grammar.mjs'
+import {getActiveKnowledgeBase} from '../../common/knowledge-base/index.mjs'
+import {lookupDefaultMeasure,lookupDefaultComparative} from '../../common/knowledge-base/lexical.mjs'
 
 export const CALC_OPS = Object.freeze(['add', 'sub', 'mul', 'div', 'compare', 'time_diff', 'time_add'])
 
@@ -10,6 +14,147 @@ const fmtNum = n => {
   if (!Number.isFinite(n)) return String(n)
   const rounded = Math.round(n * 1e6) / 1e6
   return Number.isInteger(rounded) ? String(rounded) : String(rounded)
+}
+
+function hasAsciiLetter(raw) {
+  const s = String(raw ?? '')
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i)
+    if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) return true
+  }
+  return false
+}
+
+function numOfCalcToken(raw) {
+  const k = normKey(raw)
+  if (!k) return null
+  if (Object.hasOwn(NUMBER_WORDS, k)) return NUMBER_WORDS[k]
+  if (hasAsciiLetter(k)) return null
+  return parseNumberStr(k)
+}
+
+function resolveUnitMeasure(num, unitRaw, kb) {
+  const uKey = normKey(unitRaw)
+  if (!uKey || !Number.isFinite(num)) return null
+  const m = (typeof kb?.measureOf === 'function' ? kb.measureOf(num, uKey) : null) ?? lookupDefaultMeasure(num, uKey)
+  if (m) {
+    return {
+      value: num,
+      rawUnit: String(unitRaw).trim(),
+      unit: m.unit || uKey,
+      canonicalValue: m.canonicalValue,
+      quantity: m.quantity,
+      scale: m.scale,
+      factor: m.factor || 1,
+      offset: m.offset ?? 0
+    }
+  }
+  if (typeof kb?.durationOf === 'function') {
+    const d = kb.durationOf(num, uKey)
+    if (d) {
+      const sec = d.days * 86400
+      return {
+        value: num,
+        rawUnit: String(unitRaw).trim(),
+        unit: d.unit || uKey,
+        canonicalValue: sec,
+        quantity: 'time',
+        scale: 'duration',
+        factor: num ? (sec / num) : 86400,
+        offset: 0
+      }
+    }
+  }
+  // Cold-start fallback for time units when KB has not been opened yet (excluding bare 'm' which is metres).
+  if (uKey !== 'm') {
+    const tp = parseTemporalOperand(fmtNum(num) + ' ' + uKey)
+    if (tp?.kind === 'duration') {
+      const sec = tp.minutes * 60
+      return {
+        value: num,
+        rawUnit: String(unitRaw).trim(),
+        unit: uKey,
+        canonicalValue: sec,
+        quantity: 'time',
+        scale: 'duration',
+        factor: num ? (sec / num) : 60,
+        offset: 0
+      }
+    }
+  }
+  return null
+}
+
+function extractReadingOrders(reading) {
+  const out = []
+  for (const rows of (Array.isArray(reading) ? reading : [])) {
+    if (Array.isArray(rows?.sourceOrder) && rows.sourceOrder.length) out.push(rows.sourceOrder)
+  }
+  return out
+}
+
+function parseOperandWithUnit(rawOperand, kb, readingOrders, usedTokenSlots) {
+  const clean = String(rawOperand ?? '').trim()
+  if (!clean) return null
+  const parts = clean.split(' ').map(t => t.trim()).filter(Boolean)
+  if (parts.length === 2) {
+    const num = numOfCalcToken(parts[0])
+    if (num !== null) {
+      const m = resolveUnitMeasure(num, parts[1], kb)
+      if (m) return {hasUnit: true, rawLabel: clean, ...m}
+      if (hasAsciiLetter(parts[1])) {
+        return {hasUnit: true, unknownUnit: normKey(parts[1]), rawLabel: clean, value: num}
+      }
+    }
+  }
+  if (parts.length === 1 && !hasAsciiLetter(parts[0])) {
+    const num = numOfCalcToken(parts[0])
+    if (num !== null && readingOrders.length) {
+      for (let rIdx = 0; rIdx < readingOrders.length; rIdx++) {
+        const order = readingOrders[rIdx]
+        for (let i = 0; i + 1 < order.length; i++) {
+          const slotKey = rIdx + ':' + i
+          if (usedTokenSlots.has(slotKey)) continue
+          const tokNum = numOfCalcToken(order[i]?.value)
+          if (tokNum !== num) continue
+          const nextRaw = String(order[i + 1]?.value ?? '').trim()
+          const m = resolveUnitMeasure(num, nextRaw, kb)
+          if (m) {
+            usedTokenSlots.add(slotKey)
+            return {hasUnit: true, rawLabel: String(order[i].value) + ' ' + nextRaw, ...m}
+          }
+        }
+      }
+    }
+    if (num !== null) return {hasUnit: false, value: num, rawLabel: clean}
+  }
+  return null
+}
+
+function describeConvertedUnit(q, common) {
+  if (!common || q.unit === common.unit || normKey(q.rawUnit) === normKey(common.unit)) return q.rawLabel
+  const conv = (common.offset === 0 && q.offset === 0 && common.factor > 0)
+    ? (q.canonicalValue / common.factor)
+    : q.canonicalValue
+  return q.rawLabel + ' (' + fmtNum(conv) + ' ' + common.unit + ')'
+}
+
+function readingComparativeInfo(readingOrders, kb) {
+  let comp = null
+  let isSelect = false
+  let isAsk = false
+  for (const order of readingOrders) {
+    for (const tok of order) {
+      if (tok?.ask || tok?.value === '?') isAsk = true
+      const w = normKey(tok?.value)
+      if (!w) continue
+      if (w === 'which' || w === 'what') isSelect = true
+      if (!comp) {
+        comp = (typeof kb?.comparativeOf === 'function' ? kb.comparativeOf(w) : null) ?? lookupDefaultComparative(w)
+      }
+    }
+  }
+  return {comp, isSelect, isAsk}
 }
 
 export function parseNumberValue(raw) {
@@ -117,6 +262,13 @@ export function computeReasonCalc(opRaw, aRaw, bRaw, options = {}) {
       operandTexts: [String(aRaw ?? ''), String(bRaw ?? '')]
     })
     if (wmHit?.body) {
+      if (wmHit.item?.verdict === 'incompatible') {
+        return {
+          ok: false, incompatible: true, op, a: aRaw, b: bRaw,
+          error: wmHit.body,
+          text: wmHit.body
+        }
+      }
       return {
         ok: true, op, a: aRaw, b: bRaw,
         value: wmHit.item?.answer ?? wmHit.body,
@@ -125,6 +277,67 @@ export function computeReasonCalc(opRaw, aRaw, bRaw, options = {}) {
         fromWorkingMemory: true
       }
     }
+  }
+  const kb = options?.kb ?? getActiveKnowledgeBase() ?? null
+  const readingOrders = extractReadingOrders(options?.reading)
+  const usedSlots = new Set()
+  const qa = parseOperandWithUnit(aRaw, kb, readingOrders, usedSlots)
+  const qb = parseOperandWithUnit(bRaw, kb, readingOrders, usedSlots)
+  if (op === 'compare' && (qa?.hasUnit || qb?.hasUnit)) {
+    if (!qa?.hasUnit || !qb?.hasUnit) {
+      const errMsg = 'Cannot compare a unit quantity with a bare number.'
+      return {ok: false, incompatible: true, error: errMsg}
+    }
+    if (qa.unknownUnit || qb.unknownUnit) {
+      if (qa.unknownUnit && qb.unknownUnit && singularizeSimple(qa.unknownUnit) === singularizeSimple(qb.unknownUnit)) {
+        const cA = qa.value, cB = qb.value
+        const relation = cA < cB ? 'less' : cA > cB ? 'greater' : 'equal'
+        const text = relation === 'less'
+          ? `${qa.rawLabel} is less than ${qb.rawLabel}.`
+          : relation === 'greater'
+            ? `${qa.rawLabel} is greater than ${qb.rawLabel}.`
+            : `${qa.rawLabel} equals ${qb.rawLabel}.`
+        return {ok: true, op, a: cA, b: cB, unit: qa.unknownUnit, value: cA - cB, relation, text}
+      }
+      const errMsg = 'Unrecognized unit in quantity comparison.'
+      return {ok: false, incompatible: true, error: errMsg}
+    }
+    if (qa.quantity !== qb.quantity) {
+      const errBody = 'Cannot compare ' + qa.rawLabel + ' (' + qa.quantity + ') and ' + qb.rawLabel + ' (' + qb.quantity + ') because they measure different physical quantities.'
+      return {ok: false, incompatible: true, error: errBody, text: errBody}
+    }
+    const common = (qa.offset === 0 && qb.offset === 0)
+      ? (qa.factor <= qb.factor ? qa : qb)
+      : {unit: qa.unit, factor: 1, offset: 0}
+    const cA = qa.canonicalValue
+    const cB = qb.canonicalValue
+    const dispA = describeConvertedUnit(qa, common)
+    const dispB = describeConvertedUnit(qb, common)
+    const relation = cA < cB ? 'less' : cA > cB ? 'greater' : 'equal'
+    const {comp, isSelect, isAsk} = readingComparativeInfo(readingOrders, kb)
+    let text
+    if (comp && !isSelect && (isAsk || readingOrders.length > 0)) {
+      const holds = comp.way === 'down' ? (cA < cB) : (cA > cB)
+      text = holds
+        ? 'Yes — ' + dispA + ' is ' + comp.label + ' than ' + dispB + '.'
+        : (cA === cB
+          ? 'No — ' + dispA + ' is equal to ' + dispB + '.'
+          : 'No — ' + dispA + ' is not ' + comp.label + ' than ' + dispB + '.')
+    } else if (comp && isSelect) {
+      if (cA === cB) {
+        text = 'It is a tie — ' + dispA + ' equals ' + dispB + '.'
+      } else {
+        const aWins = comp.way === 'down' ? (cA < cB) : (cA > cB)
+        text = (aWins ? dispA : dispB) + ' is ' + comp.label + ' than ' + (aWins ? dispB : dispA) + '.'
+      }
+    } else {
+      text = relation === 'less'
+        ? `${dispA} is less than ${dispB}.`
+        : relation === 'greater'
+          ? `${dispA} is greater than ${dispB}.`
+          : `${dispA} equals ${dispB}.`
+    }
+    return {ok: true, op, a: cA, b: cB, unit: common.unit, value: cA - cB, relation, text}
   }
   if (op === 'time_diff') {
     const oa = parseTemporalOperand(aRaw), ob = parseTemporalOperand(bRaw)
@@ -160,6 +373,28 @@ export function computeReasonCalc(opRaw, aRaw, bRaw, options = {}) {
     const total = ((Math.round(clockOp.minutes + durMins) % 1440) + 1440) % 1440
     const text = fmtClock(total, clockOp.use12h)
     return {ok: true, op, a: clockOp.minutes, b: durMins, value: total, unit: 'clock', text}
+  }
+  if ((op === 'add' || op === 'sub') && qa?.hasUnit && qb?.hasUnit) {
+    if (qa.unknownUnit || qb.unknownUnit) {
+      if (qa.unknownUnit && qb.unknownUnit && singularizeSimple(qa.unknownUnit) === singularizeSimple(qb.unknownUnit)) {
+        const value = op === 'add' ? (qa.value + qb.value) : (qa.value - qb.value)
+        return {ok: true, op, a: qa.value, b: qb.value, unit: qa.unknownUnit, value, text: fmtNum(value)}
+      }
+      return {ok: false, incompatible: true, error: 'Incompatible units in arithmetic operation.'}
+    }
+    if (qa.quantity !== qb.quantity) {
+      return {ok: false, incompatible: true, error: 'Incompatible units in arithmetic operation.'}
+    }
+    const common = (qa.offset === 0 && qb.offset === 0)
+      ? (qa.factor <= qb.factor ? qa : qb)
+      : {unit: qa.unit, factor: 1, offset: 0}
+    const vA = common.factor > 0 ? (qa.canonicalValue / common.factor) : qa.canonicalValue
+    const vB = common.factor > 0 ? (qb.canonicalValue / common.factor) : qb.canonicalValue
+    const value = op === 'add' ? (vA + vB) : (vA - vB)
+    return {ok: true, op, a: vA, b: vB, unit: common.unit, value, text: fmtNum(value)}
+  }
+  if (op === 'compare' && (hasAsciiLetter(aRaw) || hasAsciiLetter(bRaw))) {
+    return {ok: false, incompatible: true, error: 'Invalid numeric operand'}
   }
   const a = parseNumberValue(aRaw), b = parseNumberValue(bRaw)
   if (a === null || b === null) return {ok: false, error: 'Invalid numeric operand'}

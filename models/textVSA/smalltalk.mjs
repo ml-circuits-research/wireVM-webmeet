@@ -14,6 +14,7 @@ import {
 } from '../../wireVMTools/misc/reasoning/index.mjs'
 import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
 import {FIRST_PERSON,SECOND_PERSON,WH_WORDS,COPULA_VERBS} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
+import {getActiveKnowledgeBase} from '../../wireVMTools/common/knowledge-base/index.mjs'
 import {getCachedWorkingMemory,summarizeWorkingMemory,surfaceWorkingMemoryCover} from '../../wireVMTools/common/working-memory/index.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
@@ -623,8 +624,8 @@ export function encodeTalkTurn(config,session,message,drawn,chunker,extra={}){
 }
 
 // Shared step-outcome helper used by BOTH pack-talk.mjs and runtime decodeEncoded()
-// so intermediate vm.result / reason.verdict wires match exactly with the real commonsense index.
-export function computeTalkStepOutcome(call,state,{wires=[],reading=null,cs=null,knowledgeFacts=[],turn=0,textOfWire=null,checkDeclarative=false}={}){
+// so intermediate vm.result / reason.verdict / knowledge.batch wires reflect real KB/WM hits.
+export function computeTalkStepOutcome(call,state,{wires=[],reading=null,cs=null,kb=undefined,workingMemory=null,knowledgeFocus=null,knowledgeFacts=[],turn=0,textOfWire=null,checkDeclarative=false,legacyFindOutcome=false}={}){
   if(!call)return {outcome:undefined,reason:state?.reason??null,rejected:null}
   const facts=state?.facts??null
   let reason=state?.reason??null
@@ -634,6 +635,35 @@ export function computeTalkStepOutcome(call,state,{wires=[],reading=null,cs=null
     const w=wires?.find(x=>x.id===id&&x.type==='vm.value')
     return w?String(get(w,'text')??''):String(id)
   })
+  if(call.type==='tool.knowledge-find'){
+    if(legacyFindOutcome){
+      return {outcome:undefined,reason,rejected:null}
+    }
+    const rawQ=readText(call.args?.query).trim()
+    const qLow=lower(rawQ)
+    const resolvedQ=(isKnowledgeAnaphor(qLow)&&(knowledgeFocus?.term||reason?.lastSubject))
+      ?String(knowledgeFocus?.term||reason?.lastSubject)
+      :rawQ
+    const activeKb=kb===undefined?getActiveKnowledgeBase():kb
+    const probe=activeKb&&typeof activeKb.probeKnowledgeFind==='function'
+      ?activeKb.probeKnowledgeFind(resolvedQ,call.args?.source)
+      :null
+    if(probe?.known){
+      if(probe.total>0){
+        return {outcome:{status:'found',total:probe.total},reason,rejected:null}
+      }
+      return {outcome:{status:'empty',total:0},reason,rejected:null}
+    }
+    const wm=workingMemory
+    if(wm){
+      const hitSubj=typeof wm.forSubject==='function'?wm.forSubject(resolvedQ):null
+      const publicFacts=(hitSubj?.facts??[]).filter(f=>f?.origin==='public')
+      if(publicFacts.length>0){
+        return {outcome:{status:'found',total:publicFacts.length},reason,rejected:null}
+      }
+    }
+    return {outcome:{status:'unavailable'},reason,rejected:null}
+  }
   if(call.type==='tool.frame-lookup'&&facts){
     const subj=String(call.args?.subject??'party.user').replace(/^party\./,'')
     const fld=String(call.args?.field??'').replace(/^field\./,'')
@@ -1128,7 +1158,7 @@ function hasLookupSyntax(ctx){
 
 // Execute a sequence of tool.reason-* calls against world.reason + commonsense.
 // Never reads raw text; resolves vm.value handles only from inputWires (and session.knowledgeFocus for anaphora).
-export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonsense(),turn=0,mentionsBoardNode='no',sceneEmpty=false,knowledgeFacts=[],knowledgeFocus=null,reading=null}={}){
+export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonsense(),turn=0,mentionsBoardNode='no',sceneEmpty=false,knowledgeFacts=[],knowledgeFocus=null,reading=null,workingMemory=null}={}){
   const baseWorld=world??emptyWorld()
   let reason=ensureReasonState(baseWorld)
   const textOf=id=>{
@@ -1225,13 +1255,18 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
         executed.push({...call,origin:'smallTalk',ok:false,error:isSelectQuestion?'entity-selection-question':'declarative-non-query'})
         continue
       }
-      const calcRes=computeReasonCalc(call.args.op,textOf(call.args.a),textOf(call.args.b))
+      const calcRes=computeReasonCalc(call.args.op,textOf(call.args.a),textOf(call.args.b),{
+        reading:targetSent,
+        workingMemory
+      })
       if(calcRes.ok){
+        reply=calcRes.text
+      }else if(calcRes.incompatible&&calcRes.text){
         reply=calcRes.text
       }else{
         calcFailed=true
       }
-      executed.push({...call,origin:'smallTalk',ok:calcRes.ok,...(calcRes.ok?{value:calcRes.value}:{error:calcRes.error})})
+      executed.push({...call,origin:'smallTalk',ok:Boolean(calcRes.ok||calcRes.incompatible),...(calcRes.ok?{value:calcRes.value}:{error:calcRes.error})})
     }else if(call.type==='tool.reason-render'){
       const target=verdicts.get(call.args.verdict)??lastVerdict
       const rendered=renderReasoning(target,call.args.format,{mentionsBoardNode,sceneEmpty,reading:targetSent})
@@ -1368,7 +1403,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
       const wholeRan=reasonCalls.length?executeReasonPlan(ctx.world,reasonCalls,wires,{
         cs:csForReason,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-        knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
+        knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading,workingMemory:ctx.workingMemory??ctx.inferred??null
       }):null
       const wholeDecided=Boolean(wholeRan&&((wholeRan.lastVerdict&&wholeRan.lastVerdict.verdict!=='unknown')||wholeRan.calls.some(c=>c.type==='tool.reason-calc'&&c.ok)))
       const wholeAdded=wholeRan?wholeRan.calls.filter(c=>c.added).length:0
@@ -1387,7 +1422,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           if(!sReason.length)continue
           const ran=executeReasonPlan(workWorld,sReason,sPred.wires,{
             cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead
+            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead,workingMemory:ctx.workingMemory??ctx.inferred??null
           })
           workWorld=ran.world
           allReasonCalls.push(...ran.calls)
@@ -1401,7 +1436,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           const tailQuery=reasonCalls.filter(c=>c.type!=='tool.reason-assert'&&c.type!=='tool.reason-scope')
           const tailRan=executeReasonPlan(workWorld,tailQuery,wires,{
             cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
+            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading,workingMemory:ctx.workingMemory??ctx.inferred??null
           })
           workWorld=tailRan.world
           allReasonCalls.push(...tailRan.calls)
@@ -1830,7 +1865,7 @@ export function extractRoleAdditions(pack){
 
 export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,commonsense=null,reusePrefix=false,trace,menu=null,
   sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,
-  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,useTurnIndex=true,turnInvariant=false,roleAdditions=null}={}){
+  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,useTurnIndex=true,turnInvariant=false,roleAdditions=null,realFindOutcome=undefined}={}){
   let csIndex=commonsense??getDefaultCommonsense()??null
   if(!csIndex){
     csIndex=await loadDefaultCommonsense().catch(()=>emptyCommonsense())
@@ -1847,16 +1882,21 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     }
   }
   let config=menu
-  if(!config&&typeof load==='function'){
+  let archiveHead=null
+  if(typeof load==='function'){
     try{
       const archName=(item?.name??'smallTalk')+'.zip'
       const buf=await load(archName)
-      const head=(await unpack(buf.slice(0))).get('manifest.json')
-      if(head?.dataset)config=await resolveTalkMenu(labels,axes,head.dataset)
-      if(config&&head?.said?.inferredSummary===true&&!config.inferredSummary)config={...config,inferredSummary:true}
+      archiveHead=(await unpack(buf.slice(0))).get('manifest.json')
+      if(!config&&archiveHead?.dataset)config=await resolveTalkMenu(labels,axes,archiveHead.dataset)
+      if(config&&archiveHead?.said?.inferredSummary===true&&!config.inferredSummary)config={...config,inferredSummary:true}
     }catch{}
   }
   if(!config)config=await talkMenu(labels,axes)
+  if(config.legacyFindOutcome===undefined){
+    const useRealFind=realFindOutcome!==undefined?Boolean(realFindOutcome):Boolean(config.realFindOutcome??archiveHead?.said?.realFindOutcome)
+    config={...config,legacyFindOutcome:!useRealFind}
+  }
   const talkItem=item??{name:'smallTalk',mode:'textVSA',variant:'twice',dataset:config.dataset}
   let seen=null
   const {model}=await createStrategy({
@@ -1948,10 +1988,13 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
         wires:encoded.wires,
         reading:encoded.reading,
         cs:getCS(),
+        workingMemory:encoded.workingMemory??session?.workingMemory??session?.inferred??null,
+        knowledgeFocus:session?.knowledgeFocus??null,
         knowledgeFacts:encoded.knowledgeFacts??session?.inferred?.knowledgeFacts?.()??[],
         turn:session?.turnIndex??session?.index??0,
         textOfWire,
-        checkDeclarative:true
+        checkDeclarative:true,
+        legacyFindOutcome:Boolean(config?.legacyFindOutcome)
       })
       if(stepRes.rejected){
         encoded.enc.add(talkCallWires(k,next,stepRes.rejected))

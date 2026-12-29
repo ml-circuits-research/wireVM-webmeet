@@ -47,6 +47,7 @@ export const INDEFINITES=freezeSet(classes.indefinite)
 
 // Verbs of grammar: copula, auxiliaries, modals, light reporting verbs
 export const COPULA_VERBS=freezeSet(auxiliaries.be)
+export const HAVE_VERBS=freezeSet(auxiliaries.have)
 export const AUXILIARIES=freezeSet([
   ...auxiliaries.be,
   ...auxiliaries.have,
@@ -169,6 +170,7 @@ export const GRAMMAR=Object.freeze({
   QUANTIFIERS,
   INDEFINITES,
   COPULA_VERBS,
+  HAVE_VERBS,
   AUXILIARIES,
   MODALS,
   NEGATIONS,

@@ -2,7 +2,7 @@
 // Moved out of wireVMTools/diagram/grounded-step2.mjs so wireVMTools/common/dialog.mjs
 // has ZERO imports from wireVMTools/diagram/.
 // Browser-bundleable: zero node: imports, zero regex literals.
-import {normKey,GRAPHIC_RELATIONS,humanizeRelation} from './schema.mjs'
+import {normKey,stripSubjectKey,GRAPHIC_RELATIONS,humanizeRelation} from './schema.mjs'
 
 const fold=v=>String(v??'').trim().toLowerCase()
 const capFirst=v=>{const t=String(v??'').trim();return t?t[0].toUpperCase()+t.slice(1):''}
@@ -25,7 +25,14 @@ function spanHit(wm,spanLabel){
   return wm.forSpan(spanLabel)??null
 }
 
-export function formatFactSentence(subject,relation,values,{polarity='pos',quantifier='all'}={}){
+function withIndefArticle(val,art){
+  const v=String(val??'').trim()
+  if(!v)return ''
+  if(art==='a'||art==='an')return art+' '+v
+  return v
+}
+
+export function formatFactSentence(subject,relation,values,{polarity='pos',quantifier='all',prep=''}={}){
   const vals=values.filter(Boolean)
   if(!vals.length)return ''
   const s=capFirst(subject)
@@ -34,6 +41,18 @@ export function formatFactSentence(subject,relation,values,{polarity='pos',quant
   const qPrefix=quantifier&&quantifier!=='all'&&quantifier!=='no'?capFirst(quantifier)+' ':''
   if(rel==='previous_label')return '“'+subject+'” was called “'+vals[0]+'” before.'
   if(rel==='deleted')return 'You deleted '+vals.map(v=>'“'+v+'”').join(', ')+'.'
+  if(rel==='event_time'){
+    const p=prep?prep+' ':''
+    return s+(isNeg?' is not ':' is ')+p+vals.join(', ')+'.'
+  }
+  if(rel==='event_place'){
+    const p=prep?prep+' ':'in '
+    return s+(isNeg?' is not ':' is ')+p+vals.join(', ')+'.'
+  }
+  if(rel==='has_part'||rel==='has'){
+    const formattedVals=vals.map((v,idx)=>idx===0?withIndefArticle(v,prep):v)
+    return s+(isNeg?' does not have ':' has ')+formattedVals.join(', ')+'.'
+  }
   if(rel==='can'||rel==='capable_of'){
     const verb=isNeg?'cannot':'can'
     return qPrefix+(qPrefix?fold(subject):s)+' '+verb+' '+vals.join(', ')+'.'
@@ -45,13 +64,16 @@ export function formatFactSentence(subject,relation,values,{polarity='pos',quant
   if(rel==='continent')return s+(isNeg?' is not in ':' is in ')+vals.join(', ')+'.'
   if(rel==='population')return 'The population of '+s+' is '+vals.join(', ')+'.'
   if(rel==='area')return 'The area of '+s+' is '+vals.join(', ')+'.'
-  if(rel==='occupation')return s+(isNeg?' does not work as ':' works as ')+vals.join(', ')+'.'
+  if(rel==='occupation')return s+(isNeg?' does not work as ':' works as ')+vals.map((v,idx)=>idx===0?withIndefArticle(v,prep):v).join(', ')+'.'
   if(rel==='works_in'||rel==='workplace_loc')return s+(isNeg?' does not work in ':' works in ')+vals.join(', ')+'.'
   if(rel==='lives_in'||rel==='residence')return s+(isNeg?' does not live in ':' lives in ')+vals.join(', ')+'.'
   if(rel==='grew_up_in')return s+(isNeg?' did not grow up in ':' grew up in ')+vals.join(', ')+'.'
   if(rel==='habitat')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' does not live in ':' lives in ')+vals.join(', ')+'.'
   if(rel==='eats')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' does not eat ':' eats ')+vals.join(', ')+'.'
-  if(rel==='is_a'||rel==='role')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' is not ':' is ')+vals.join(', ')+'.'
+  if(rel==='is_a'||rel==='role'){
+    const formattedVals=vals.map((v,idx)=>idx===0&&!qPrefix?withIndefArticle(v,prep):v)
+    return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' is not ':' is ')+formattedVals.join(', ')+'.'
+  }
   const label=isNeg?'not '+humanizeRelation(rel):humanizeRelation(rel)
   return s+' ('+label+'): '+vals.join(', ')+'.'
 }
@@ -196,8 +218,8 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
   // 1. tool.reason-calc: prefer verified unit-aware/duration comparison conclusions matching operands.
   if(hasTool('tool.reason-calc')){
     const calcConc=concs.find(c=>
-      c&&(c.verdict==='value'||c.verdict==='tie')&&
-      (c.sources??[]).some(s=>s==='session.quantity'||s==='session.duration')
+      c&&(c.verdict==='value'||c.verdict==='tie'||c.verdict==='yes'||c.verdict==='no'||c.verdict==='incompatible')&&
+      (c.sources??[]).some(s=>s==='session.quantity'||s==='session.duration'||s==='basics-0')
     )
     if(calcConc){
       const body=String(calcConc.explanation||calcConc.answer||'').trim()
@@ -291,10 +313,13 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
       }
     }
 
-    // 6. Verified birthplace / birth_year / country / biography / duration / quantity conclusions
-    // when the tool returned unknown or answered a broad/different field.
+    // 6. Verified session (told/profile) or birthplace / birth_year / country / biography / duration / quantity conclusions
+    // Session conclusions about named visitor people, things, or events always answer questions about that subject.
+    const isSessionSource=s=>s==='session.clause'||s==='world.journal'||s==='world.reason'||s==='told'||s==='profile'
     const verifiedConc=concs.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))
-    if(verifiedConc&&(verdict?.verdict==='unknown'||relKey==='other'||(relKey&&stripNs(verifiedConc.rel)===relKey))){
+    const isSessionConc=Boolean(verifiedConc&&(verifiedConc.sources??[]).some(isSessionSource)&&
+      (!qLow||stripSubjectKey(verifiedConc.subject)===stripSubjectKey(qLow)||fold(verifiedConc.subject)===qLow))
+    if(verifiedConc&&(isSessionConc||verdict?.verdict==='unknown'||relKey==='other'||(relKey&&stripNs(verifiedConc.rel)===relKey))){
       const rawExpl=String(verifiedConc.explanation??'').trim()
       const fullSent=(!rawExpl||rawExpl.toLowerCase()===String(verifiedConc.answer??'').trim().toLowerCase()||rawExpl.toLowerCase()===String(verifiedConc.answer??'').trim().toLowerCase()+'.')&&verifiedConc.subject&&verifiedConc.rel&&verifiedConc.answer
         ?formatFactSentence(verifiedConc.subject,verifiedConc.rel,[String(verifiedConc.answer)])
@@ -316,11 +341,12 @@ export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,op
 export function lookupInferredKnowledge(wm,term,fieldName){
   if(!wm||typeof term!=='string'||!term.trim())return null
   const key=fold(term)
+  const sKey=stripSubjectKey(term)
   const relKey=stripNs(fieldName).replaceAll(' ','_')
   const isBroad=!relKey||relKey==='other'
   if(isBroad){
     const conc=(Array.isArray(wm.conclusions)?wm.conclusions:[]).find(c=>
-      c&&c.verdict!=='unknown'&&(fold(c?.subject)===key||c.rel==='previous_label'||c.rel==='deleted')&&(c.explanation||c.answer))
+      c&&c.verdict!=='unknown'&&(fold(c?.subject)===key||(sKey&&stripSubjectKey(c?.subject)===sKey)||c.rel==='previous_label'||c.rel==='deleted')&&(c.explanation||c.answer))
     if(conc){
       const body=String(conc.explanation||conc.answer||'').trim()
       if(body){
@@ -335,12 +361,13 @@ export function lookupInferredKnowledge(wm,term,fieldName){
     }
   }
   const facts=(Array.isArray(wm.facts)?wm.facts:[]).filter(f=>{
-    const subjMatch=fold(f?.subject)===key||fold(f?.subjectId)===key
+    const subjMatch=fold(f?.subject)===key||fold(f?.subjectId)===key||(sKey&&stripSubjectKey(f?.subject)===sKey)
     if(!subjMatch)return false
     const rel=stripNs(f?.relation).replaceAll(' ','_')
     // Never leak graphic board properties (shape, colour, background, size, style) into kb.other.
     if(GRAPHIC_RELATIONS.has(rel))return false
     if(isBroad)return f?.origin!=='board'
+    if(relKey==='habitat'&&(f?.origin==='told'||f?.origin==='profile')&&(rel==='residence'||rel==='lives_in'||rel==='event_place'))return true
     return rel===relKey
   })
   if(facts.length){
@@ -442,11 +469,21 @@ export function lookupInferredKnowledge(wm,term,fieldName){
 export function lookupInferredFrame(wm,subjectKey,fieldName){
   if(!wm)return null
   const key=fold(subjectKey)
-  const relKey=stripNs(fieldName).replaceAll(' ','_')
-  const facts=(Array.isArray(wm.facts)?wm.facts:[]).filter(f=>{
-    const sMatch=!key||fold(f?.subject)===key||fold(f?.subjectId)===key
+  const sKey=stripSubjectKey(subjectKey)
+  const rawRel=stripNs(fieldName).replaceAll(' ','_')
+  const relKey=rawRel==='city'?'residence':rawRel==='work'?'occupation':rawRel==='hobby'?'capable_of':rawRel
+  const allFacts=Array.isArray(wm.facts)?wm.facts:[]
+  let roleMappedSubject=''
+  if(key){
+    const byIdHit=allFacts.find(f=>fold(f?.subjectId)===key&&f?.subject)
+    const roleHit=allFacts.find(f=>f?.relation==='role'&&f.polarity!=='neg'&&(fold(f?.value)===key||fold(f?.subjectId)===key))
+    if(byIdHit?.subject)roleMappedSubject=fold(byIdHit.subject)
+    else if(roleHit?.subject)roleMappedSubject=fold(roleHit.subject)
+  }
+  const facts=allFacts.filter(f=>{
+    const sMatch=!key||fold(f?.subject)===key||fold(f?.subjectId)===key||(sKey&&stripSubjectKey(f?.subject)===sKey)||(roleMappedSubject&&fold(f?.subject)===roleMappedSubject)
     const fRel=stripNs(f?.relation).replaceAll(' ','_')
-    const rMatch=!relKey||fRel===relKey
+    const rMatch=!relKey||fRel===relKey||(relKey==='occupation'&&fRel==='is_a'&&(f?.origin==='told'||f?.origin==='profile'))
     return sMatch&&rMatch
   })
   if(!facts.length)return null

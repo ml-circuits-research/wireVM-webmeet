@@ -3,7 +3,7 @@
 // Preserves quantifiers/negations (Astra #2), separates occupation/workplace/residence (Astra #3),
 // ignores negated historical quantities (Astra #4), and unifies speaker with 'Me' (Opus §4.4).
 // Browser-bundleable: zero node: imports, zero regex literals, zero open-class noun/verb lists.
-import {normKey,stripLeading,parseNumberStr,isCapitalized,humanizeDuration} from './schema.mjs'
+import {normKey,stripLeading,stripSubjectKey,parseNumberStr,isCapitalized,humanizeDuration} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {deletedObjectsFromHistory} from '../state.mjs'
 import {
@@ -18,6 +18,7 @@ import {
   LOC_PRONOUNS,
   OBJ_PRONOUNS,
   COPULA_VERBS,
+  HAVE_VERBS,
   CORRECTION_CUES
 } from '../knowledge-base/grammar.mjs'
 
@@ -26,7 +27,7 @@ const FIRST_PERSON=FIRST_PERSON_PRONOUNS
 const NON_UNIVERSAL_QUANTIFIERS=new Set(['some','most','many','few','several','partly','sometimes','occasionally'])
 const UNIVERSAL_QUANTIFIERS=new Set(['all','every','each'])
 const NEG_QUANTIFIERS=new Set(['no','none'])
-const SINGLE_VALUED_RELS=new Set(['city','works_in','workplace_loc','lives_in','residence','at_loc','name','age','duration','occupation','born_in','grew_up_in'])
+const SINGLE_VALUED_RELS=new Set(['city','works_in','workplace_loc','lives_in','residence','at_loc','name','age','duration','occupation','born_in','grew_up_in','event_time','event_place'])
 const SKIP_GENERIC=new Set(['city','place','country','town','person','thing','node','nodes','one','ones','anything','everything','something','nothing','board','drawing'])
 const JOURNAL_REL_MAP=Object.freeze({
   city:'residence',
@@ -214,6 +215,83 @@ function cleanPredicateValue(words){
   return stripLeading(copy.join(' '))
 }
 
+// Reconstruct nominal phrase including an attached genitive possessor ("Rita" + "'s" + "place" -> "Rita's place").
+function fullChunkPhrase(chunk,chunks,fullOrder){
+  if(!chunk?.parts?.length)return ''
+  const poss=chunks.find(x=>
+    x.kind==='nominal'&&x.verb===chunk.id&&
+    (x.marker==="'s"||x.marker==='\u2019s'||x.marker==="'")&&
+    (x.parts?.[0]??Infinity)<chunk.parts[0]
+  )
+  if(poss?.parts?.length){
+    const startIdx=poss.parts[0]
+    const endIdx=chunk.parts.at(-1)
+    let out=''
+    for(let i=startIdx;i<=endIdx;i++){
+      const val=String(fullOrder[i]?.value??'').trim()
+      if(!val)continue
+      if(!out)out=val
+      else if(val[0]==="'"||val[0]==='\u2019')out+=val
+      else out+=' '+val
+    }
+    return out
+  }
+  return chunkWords(chunk,fullOrder).join(' ').trim()
+}
+
+function looksClockTokens(words){
+  for(let i=0;i<words.length;i++){
+    const w=normKey(words[i])
+    if(!w)continue
+    const colon=w.indexOf(':')
+    if(colon>0&&colon<w.length-1){
+      const h=parseNumberStr(w.slice(0,colon))
+      const m=parseNumberStr(w.slice(colon+1))
+      if(h!==null&&m!==null&&h>=0&&h<=23&&m>=0&&m<60)return true
+    }
+    if((w==='am'||w==='pm')&&i>0){
+      const prev=numOfWord(words[i-1])
+      if(prev!==null&&prev>=1&&prev<=12)return true
+    }
+  }
+  return false
+}
+
+function isTemporalPhrase(headWords,kb){
+  if(!headWords?.length)return false
+  if(looksClockTokens(headWords))return true
+  for(const raw of headWords){
+    const w=normKey(raw)
+    if(!w||Object.hasOwn(NUMBER_WORDS,w)||parseNumberStr(w)!==null)continue
+    if(kb?.wordInfo?.(w)?.supersenses?.includes('noun.time'))return true
+  }
+  return false
+}
+
+function isSpatialEventPhrase(headWords,fullPhrase,mk,kb){
+  if((mk!=='in'&&mk!=='at')||!headWords?.length)return false
+  if(isTemporalPhrase(headWords,kb))return false
+  const cleanFull=normKey(stripLeading(fullPhrase))
+  if(cleanFull&&(kb?.lookupCountry?.(cleanFull)||(kb?.lookupCity?.(cleanFull)?.length??0)>0))return true
+  if(isCapitalized(headWords[0]))return true
+  const head=normKey(headWords.at(-1))
+  const info=kb?.wordInfo?.(head)
+  if(!info)return false
+  return Boolean(info.isPlaceKind||info.supersenses?.includes('noun.location')||info.supersenses?.includes('noun.artifact'))
+}
+
+function isEventOrScheduledSubject(subjWordsRaw,hasTemporalInClause,scheduledSubjects,kb){
+  const rawJoin=subjWordsRaw.join(' ')
+  const sKey=stripSubjectKey(rawJoin)
+  if(!sKey||SKIP_GENERIC.has(sKey))return false
+  if(hasTemporalInClause||scheduledSubjects.has(sKey))return true
+  const head=normKey(subjWordsRaw.at(-1)??'')
+  const info=kb?.wordInfo?.(head)
+  const ss=info?.supersenses??[]
+  if(ss.includes('noun.artifact')&&!ss.includes('noun.event')&&!ss.includes('noun.act'))return false
+  return Boolean(ss.includes('noun.event')||ss.includes('noun.act')||ss.includes('verb.social')||(ss.includes('noun.group')&&!info?.isAnimalKind))
+}
+
 // Detect whether a preposition marker indicates role/occupation ("as") vs location ("in"/"at").
 function markerOf(chunk,fullOrder){
   if(chunk?.marker)return normKey(chunk.marker)
@@ -264,17 +342,21 @@ export function retrieveFromSession(state,reading,kb=null){
   const addFact=item=>{
     const normSubj=normKey(item.subject)
     const normRel=normKey(item.relation)
+    const isEventRel=normRel==='event_time'||normRel==='event_place'
+    const subjMatchKey=isEventRel?stripSubjectKey(item.subject):normSubj
     const isSingle=SINGLE_VALUED_RELS.has(normRel)
     if(isSingle&&(item.polarity??'pos')==='pos'&&(item.quantifier??'all')==='all'){
       for(let i=facts.length-1;i>=0;i--){
         const prev=facts[i]
-        if(prev.origin===item.origin&&normKey(prev.subject)===normSubj&&normKey(prev.relation)===normRel){
+        const prevKey=isEventRel?stripSubjectKey(prev.subject):normKey(prev.subject)
+        if(prev.origin===item.origin&&prevKey===subjMatchKey&&normKey(prev.relation)===normRel){
           facts.splice(i,1)
         }
       }
       for(let i=edges.length-1;i>=0;i--){
         const prev=edges[i]
-        if(prev.origin===item.origin&&normKey(prev.from)===normKey(item.subject)&&normKey(prev.label)===normRel){
+        const prevFrom=isEventRel?stripSubjectKey(prev.from):normKey(prev.from)
+        if(prev.origin===item.origin&&prevFrom===subjMatchKey&&normKey(prev.label)===normRel){
           edges.splice(i,1)
         }
       }
@@ -510,6 +592,7 @@ export function retrieveFromSession(state,reading,kb=null){
   const allSentGroups=[...priorReadings.flatMap(r=>splitSentences(r)),...completeExtra,...splitSentences(reading)]
   const mentionedPlaces=[]
   const mentionedPeople=[]
+  const scheduledSubjects=new Set()
 
   const resolvePronoun=raw=>{
     const k=normKey(raw)
@@ -825,18 +908,124 @@ export function retrieveFromSession(state,reading,kb=null){
         if(matchedQuantity)continue
       }
 
-      // Copular facts: "My sister Irina is a nurse.", "Our gardener Wim is a painter too.", "Some otters are shy."
-      if(COPULA_VERBS.has(vLow)&&subjLabel&&compChunks.length){
+      // Copular facts:
+      // 1) Event/schedule dates & places via closed-class prepositions ('on', 'at', 'in') + KB temporal/location categories
+      //    ("The dentist is on Thursday.", "The party is on Saturday at Rita's place.", "Our meeting is on Friday in Berlin.").
+      // 2) Predicative nominals/adjectives ("My sister Irina is a nurse.", "Some otters are shy.").
+      if(!sentIsQuestion&&COPULA_VERBS.has(vLow)&&subjLabel&&(compChunks.length||ppChunks.length)){
+        const eventSubj=subjWordsRaw.length?subjWordsRaw.join(' '):subjLabel
+        const eventKey=stripSubjectKey(eventSubj)
+        const eventId='told:'+eventKey
+        const subjHeadInfo=kb?.wordInfo?.(normKey(subjWordsRaw.at(-1)??subjLabel))
+        const subjIsTemporal=Boolean(subjHeadInfo?.supersenses?.includes('noun.time'))
+        const clauseHasTemporal=ppChunks.some(pp=>{
+          const m=markerOf(pp,fullOrder)
+          return (m==='on'||m==='at'||m==='in')&&isTemporalPhrase(chunkWords(pp,fullOrder),kb)
+        })||(!subjIsTemporal&&compChunks.some(cc=>isTemporalPhrase(chunkWords(cc,fullOrder),kb)))
+
+        let handledCopula=false
+        for(const pp of ppChunks){
+          const mk=markerOf(pp,fullOrder)
+          if(mk!=='on'&&mk!=='at'&&mk!=='in')continue
+          const headWords=chunkWords(pp,fullOrder)
+          const phrase=fullChunkPhrase(pp,chunks,fullOrder)
+          if(!phrase)continue
+          if(isTemporalPhrase(headWords,kb)&&eventKey&&!SKIP_GENERIC.has(eventKey)){
+            scheduledSubjects.add(eventKey)
+            ensureEntity(eventId,eventSubj,'event','')
+            addRef({
+              spanLabel:eventSubj,
+              normSpan:eventKey,
+              entityId:eventId,
+              kind:'told',
+              label:eventSubj,
+              recordType:'told.event',
+              confidence:'strong',
+              source:'session.clause'
+            })
+            addFact({
+              subject:eventSubj,
+              subjectId:eventId,
+              relation:'event_time',
+              value:phrase,
+              unit:mk,
+              polarity:effectivePol,
+              quantifier:subjQuant,
+              origin:'told',
+              confidence:'strong',
+              source:'session.clause'
+            })
+            if(effectivePol==='pos'&&subjQuant==='all'){
+              addEdge(eventSubj,phrase,mk,'told','session.clause')
+            }
+            handledCopula=true
+          }else if((mk==='at'||mk==='in')&&isSpatialEventPhrase(headWords,phrase,mk,kb)&&isEventOrScheduledSubject(subjWordsRaw,clauseHasTemporal,scheduledSubjects,kb)){
+            ensureEntity(eventId,eventSubj,'event','')
+            addRef({
+              spanLabel:eventSubj,
+              normSpan:eventKey,
+              entityId:eventId,
+              kind:'told',
+              label:eventSubj,
+              recordType:'told.event',
+              confidence:'strong',
+              source:'session.clause'
+            })
+            addFact({
+              subject:eventSubj,
+              subjectId:eventId,
+              relation:'event_place',
+              value:phrase,
+              unit:mk,
+              polarity:effectivePol,
+              quantifier:subjQuant,
+              origin:'told',
+              confidence:'strong',
+              source:'session.clause'
+            })
+            if(effectivePol==='pos'&&subjQuant==='all'){
+              addEdge(eventSubj,phrase,mk,'told','session.clause')
+            }
+            if(isCapitalized(headWords[0])){
+              lastPlace=phrase
+              if(!mentionedPlaces.includes(phrase))mentionedPlaces.push(phrase)
+            }
+            handledCopula=true
+          }
+        }
         for(const cc of compChunks){
           const cws=chunkWords(cc,fullOrder)
+          if(!subjIsTemporal&&isTemporalPhrase(cws,kb)&&eventKey&&!SKIP_GENERIC.has(eventKey)){
+            const tVal=cws.join(' ').trim()
+            if(tVal){
+              scheduledSubjects.add(eventKey)
+              ensureEntity(eventId,eventSubj,'event','')
+              addFact({
+                subject:eventSubj,
+                subjectId:eventId,
+                relation:'event_time',
+                value:tVal,
+                unit:'',
+                polarity:effectivePol,
+                quantifier:subjQuant,
+                origin:'told',
+                confidence:'strong',
+                source:'session.clause'
+              })
+              handledCopula=true
+              continue
+            }
+          }
           const rawVal=cleanPredicateValue(cws)
           if(!rawVal||SKIP_GENERIC.has(normKey(rawVal)))continue
+          const leadArt=(cws.length>1&&(normKey(cws[0])==='a'||normKey(cws[0])==='an'))?normKey(cws[0]):''
           ensureEntity(subjId,subjLabel,'person','')
           addFact({
             subject:subjLabel,
             subjectId:subjId,
             relation:hasCorrection?'occupation':'is_a',
             value:rawVal,
+            unit:leadArt,
             polarity:effectivePol,
             quantifier:subjQuant,
             origin:'told',
@@ -846,8 +1035,50 @@ export function retrieveFromSession(state,reading,kb=null){
           if(effectivePol==='pos'&&subjQuant==='all'){
             addEdge(subjLabel,rawVal,'is_a','told','session.clause')
           }
+          handledCopula=true
         }
-        continue
+        if(handledCopula)continue
+      }
+
+      // Possessive 'have / has / had' facts ("Kurt has a boat.", "My brother has two dogs.").
+      if(!sentIsQuestion&&HAVE_VERBS.has(vLow)&&subjLabel&&compChunks.length&&!clauseHasDuration){
+        let handledHave=false
+        for(const cc of compChunks){
+          if(cc.kind!=='nominal')continue
+          const cws=chunkWords(cc,fullOrder)
+          if(isTemporalPhrase(cws,kb))continue
+          const rawVal=cleanPredicateValue(cws)
+          if(!rawVal||SKIP_GENERIC.has(normKey(rawVal)))continue
+          const leadArt=(cws.length>1&&(normKey(cws[0])==='a'||normKey(cws[0])==='an'))?normKey(cws[0]):''
+          ensureEntity(subjId,subjLabel,'person','')
+          addRef({
+            spanLabel:subjLabel,
+            normSpan:normKey(subjLabel),
+            entityId:subjId,
+            kind:'told',
+            label:subjLabel,
+            recordType:'told.person',
+            confidence:'strong',
+            source:'session.clause'
+          })
+          addFact({
+            subject:subjLabel,
+            subjectId:subjId,
+            relation:'has_part',
+            value:rawVal,
+            unit:leadArt,
+            polarity:effectivePol,
+            quantifier:subjQuant,
+            origin:'told',
+            confidence:subjQuant==='all'?'strong':'weak',
+            source:'session.clause'
+          })
+          if(effectivePol==='pos'&&subjQuant==='all'){
+            addEdge(subjLabel,rawVal,'has_part','told','session.clause')
+          }
+          handledHave=true
+        }
+        if(handledHave)continue
       }
 
       // Work / live / born / grew up PP facts — Astra #3: keep occupation, workplace_loc, residence, birthplace separate!
