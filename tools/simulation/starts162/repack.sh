@@ -8,6 +8,7 @@
 #   node tools/simulation/starts162/shown-words.mjs --write runs/NAME/shown-words.json
 cd "$(dirname "$0")/../../.."; F=$1; T=$2; K=${4:-/dev/null}; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; mkdir -p $T; echo ${WEBMEET_EXECUTION:?} > $T/execution.txt
 [ -n "${WEBMEET_CHUNKER:-}" ] && export WEBMEET_CHUNKER
+[ -n "${WEBMEET_GROUNDED:-}" ] && export WEBMEET_GROUNDED
 one(){ i=$1
 [ -e "$T/pack-$i/links.npz" ] && return
 rm -rf "$T/pack-$i" "$T/rows-$i.jsonl"

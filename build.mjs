@@ -36,6 +36,7 @@ export async function build(dest){
     if(Object.values(manifest.active).some(m=>name===m.name+'.zip'))continue
     await write('build/'+name,new Uint8Array(await asset(name)))
   }
+  await write('models/common/assets/mention-tokens.json',await readFile(join(source,'models/common/assets/mention-tokens.json')))
   const discovery={}
   if(support.names.includes('profiling')){
     const model='models/profiling/',world='wireVMTools/profiling/discovery/'

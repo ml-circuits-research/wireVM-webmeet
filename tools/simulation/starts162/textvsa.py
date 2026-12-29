@@ -12,15 +12,25 @@ Out. One vector for the call, the vector of its own wire:
      keys are fixed. The code of a wire is made by the policy from what it read there, since a random one, seen in one message only, cannot be predicted.
 Small trials: tools/simulation/vsa-calls/README.md (81.3 of the unseen requests, wireVSS 74.4 on the same rows).
 usage: textvsa.py PACK...      writes said.npz beside words.jsonl (vsa-calls/words.sh) in each pack"""
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np
 here = Path(__file__).resolve().parent; NAME = 'distilbert-base-uncased'; MOST = 2048
+MENTION_TOKENS = json.loads((here.parents[2]/'models/common/assets/mention-tokens.json').read_text())
+
+def seed32(text):
+    """Exact 32-bit FNV-1a hash matching models/common/encoder.mjs seed() and algebra.seed_of()."""
+    h = 2166136261
+    for c in text.encode('utf-8'):
+        h = (h ^ c) * 16777619 & 0xffffffff
+    return h or 1
 
 def spans(words, text):
     """Where a text stands among the words of the message, first and last place, every time it is said. The reader keeps some pairs as one word, `up to`,
     and a text may end inside it."""
-    want, out, parts = ''.join(text.split()), [], [(part, k) for k, w in enumerate(words) for part in w.split()]
+    want = ''.join(text.split())
+    if not want: return []
+    out, parts = [], [(part, k) for k, w in enumerate(words) for part in w.split()]
     for i in range(len(parts)):
         got = ''
         for part, k in parts[i:]:
@@ -32,17 +42,33 @@ def spans(words, text):
 def prepare(pack):
     """said.npz of a pack: which cells of its rows are taken out, and for every cell with a text which text it is and where the message says it; for every text its pieces."""
     from transformers import AutoTokenizer
-    pack = Path(pack); cut = AutoTokenizer.from_pretrained(NAME, local_files_only=True); ids = [json.loads(l)['id'] for l in (pack/'input4.jsonl').open()]; rows = {}
+    pack = Path(pack); cut = AutoTokenizer.from_pretrained(NAME, local_files_only=True); vocab = cut.get_vocab()
+    mention_pool = [t for t in MENTION_TOKENS if t in vocab]
+    keep_grounded = os.environ.get('WEBMEET_GROUNDED') == '1' or os.environ.get('GROUNDED') == '1'
+    ids = [json.loads(l)['id'] for l in (pack/'input4.jsonl').open()]; rows = {}
     for l in (pack/'words.jsonl').open(): r = json.loads(l); rows[r['id']] = r
     with np.load(pack/'input4.npz', allow_pickle=False) as z: lens = z['lens']
     assert len(ids) == len(lens); start = np.cumsum(lens)-lens; gone = np.zeros(int(lens.sum()), bool); texts, cell, text, many, place, lost, bad = {}, [], [], [], [], 0, []
+    has_summary = False
     for j, i in enumerate(ids):
         r = rows.get(i)
         if r is None or 'error' in r or not r['words'] or r['cells'] > lens[j]: bad.append(i); continue
         words = [w[0] for w in r['words']]; pause = [w[2] for w in r['words']]+[1]
+        quoted_cells = set(r.get('quotedCells') or ())
+        row_grounded = keep_grounded or bool(r.get('inferredSummary'))
         for c, kind, said, _ in r['wires']:
+            if kind == 'inferred.summary':
+                if row_grounded:
+                    gone[start[j]+c] = False; has_summary = True
+                else:
+                    gone[start[j]+c] = True
+                continue
             if kind != 'vm.value': gone[start[j]+c] = True; continue
-            at = [k for p, q in spans(words, said) for k in (*(min(k, MOST-1) for k in range(p, q+1)), *[MOST]*pause[p], *[MOST+1]*pause[q+1])]; lost += not at; cell.append(start[j]+c); text.append(texts.setdefault(said, len(texts))); many.append(len(at)); place += at
+            found = spans(words, said)
+            at = [k for p, q in found for k in (*(min(k, MOST-1) for k in range(p, q+1)), *[MOST]*pause[p], *[MOST+1]*pause[q+1])]
+            lost += not at
+            lookup = mention_pool[seed32(said.lower()) % len(mention_pool)] if (c in quoted_cells and mention_pool) else said
+            cell.append(start[j]+c); text.append(texts.setdefault(lookup, len(texts))); many.append(len(at)); place += at
     # The meaning of a text is the mean over its words, and that of a word the mean over its pieces.
     known = list(texts); owns = [w for t in known for w in t.split()]; count = np.array([len(t.split()) for t in known], np.int64); assert (count > 0).all()
     pieces = cut(owns, add_special_tokens=False)['input_ids'] if owns else []; size = np.array([len(p) for p in pieces], np.int64); assert (size > 0).all(), 'a word without pieces'
@@ -50,7 +76,10 @@ def prepare(pack):
     order = np.argsort(cell, kind='stable'); assert (order == np.arange(len(order))).all()
     no_live = any(r.get('noLiveSource') for r in rows.values())
     np.savez(pack/'said.npz', gone=gone, cell=np.array(cell, np.int64), text=np.array(text, np.int32), many=np.array(many, np.int32), place=np.array(place, np.uint16), piece=np.array([p for x in pieces for p in x], np.int32), weight=each, pieces=per.astype(np.int32))
-    (pack/'said.json').write_text(json.dumps(dict(rows=len(ids), withoutWords=bad, textsNotFound=lost, texts=len(known), **({'noLiveSource': True} if no_live else {})))+'\n'); return pack.name, len(ids), len(bad), lost
+    meta_out = dict(rows=len(ids), withoutWords=bad, textsNotFound=lost, texts=len(known), quoteParity=1)
+    if no_live: meta_out['noLiveSource'] = True
+    if has_summary or keep_grounded: meta_out['inferredSummary'] = True
+    (pack/'said.json').write_text(json.dumps(meta_out)+'\n'); return pack.name, len(ids), len(bad), lost
 
 if __name__ == '__main__':
     for p in sys.argv[1:]: print(*prepare(p), flush=True)
@@ -67,7 +96,7 @@ TAKES = {('tool.draw-node', 'name'), ('tool.draw-rename', 'name'), ('tool.draw-g
 class Said:
     """What the wires of the messages say, for a fit."""
     def __init__(self, menu, device):
-        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.packs, self.holes, self.no_live_source = [], False, None; self.swapped = 0.; self.shared = None; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
+        self.S, self.D, self.device, self.sets = menu['constants'], menu['dim'], device, []; self.packs, self.holes, self.no_live_source, self.inferred_summary = [], False, None, None; self.swapped = 0.; self.shared = None; code = lambda names: torch.from_numpy(algebra.atoms_of([algebra.seed_of(n) for n in names], menu['dim'])).to(device).float()
         self.places = torch.cat((code(['rposition'])*code([f'vPLACE {k}' for k in range(MOST)]), code(['rpause'])*code(['vbefore', 'vafter']))); domain = menu['domain']
         self.never = next(c for c in range(len(domain[0][0])) if not any(row[c] for tool in domain for row in tool))   # a class of wire that no argument may name
     def add(self, b, pack):
@@ -77,9 +106,11 @@ class Said:
         # SYNTAX=kept, a trial: the wires of the syntax stay beside the words with their meaning, with their links, as wireVSS reads them.
         if os.environ.get('SYNTAX') == 'kept': s['gone'][:] = False
         s.update(at=at, placed=first(s['many']), begun=first(s['pieces'])); b.said = s; self.sets.append(b); self.packs.append(pack)
-        meta = json.loads((Path(pack)/'said.json').read_text()); no_live = bool(meta.get('noLiveSource'))
+        meta = json.loads((Path(pack)/'said.json').read_text()); no_live = bool(meta.get('noLiveSource')); inf_sum = bool(meta.get('inferredSummary'))
         if self.no_live_source is None: self.no_live_source = no_live
         else: assert self.no_live_source == no_live, f'Mixed noLiveSource across packs: {pack}'
+        if self.inferred_summary is None: self.inferred_summary = inf_sum
+        else: self.inferred_summary = self.inferred_summary or inf_sum
         return set(meta['withoutWords'])
     def nominals(self, ids):
         """Which wires with a text are words of one nominal group, for the trial of the holes (whole.py, NAMES=holes)."""
@@ -168,7 +199,11 @@ class Said:
         with zipfile.ZipFile(archive, 'a') as z:
             for name, content in (('said', scale.astype('<f4').tobytes()+np.rint(table/scale).clip(-127, 127).astype('i1').tobytes()), ('vocab.json', json.dumps(sorted(names, key=names.get), ensure_ascii=False, separators=(',', ':')).encode())): z.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         torch.save(dict(meaning=model.meaning.weight.detach().cpu(), mean=self.mean.cpu(), spread=self.spread.cpu(), sure=model.sure.item()), beside(archive))
-    def manifest(self): return {'said': self.shared} if self.shared else {'said': {'pieces': len(self.table), 'width': 192, **({'noLiveSource': True} if self.no_live_source else {})}}
+    def manifest(self):
+        extra = {}
+        if self.no_live_source: extra['noLiveSource'] = True
+        if self.inferred_summary: extra['inferredSummary'] = True
+        return {'said': {**self.shared, **extra}} if self.shared else {'said': {'pieces': len(self.table), 'width': 192, 'quoteParity': 1, **extra}}
     def hidden(self, b, j): n = b.starts[j]; return b.said['gone'][n:n+b.lens[j]]
     def written(self, b, js, whole, a):
         """The batch with a vector of its own for every cell: POSITION goes into the wires with a text, their meaning into self.flat; what is taken out loses its links."""

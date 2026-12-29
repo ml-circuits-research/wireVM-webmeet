@@ -8,6 +8,7 @@ say(){ echo "$(date +%H:%M:%S) $*"; }
 export WEBMEET_EXECUTION=${WEBMEET_EXECUTION:-20} OMP_NUM_THREADS=1
 export WEBMEET_SHOWN=${WEBMEET_SHOWN:-$PWD/$R/shown-words.json}
 [ -n "${WEBMEET_CHUNKER:-}" ] && export WEBMEET_CHUNKER
+[ -n "${WEBMEET_GROUNDED:-}" ] && export WEBMEET_GROUNDED
 mkdir -p "$P"
 [ -f "$WEBMEET_SHOWN" ] || node $D/shown-words.mjs --write "$WEBMEET_SHOWN"
 say "tools $(git log --format=%h -1)"

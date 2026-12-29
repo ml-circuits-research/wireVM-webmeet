@@ -6,6 +6,7 @@
 // tools/simulation/starts162/textvsa.py makes the table and does the same for a fit.
 import {seed} from '../common/encoder.mjs'
 import {add,vector} from '../common/tensors.mjs'
+import mentionTokensList from '../common/assets/mention-tokens.json' with {type: 'json'}
 
 const most=2048
 export const takenOut=(type,noLiveSource=false)=>type==='vm.evidence'||type.startsWith('syntax.')||(noLiveSource&&type==='profile.live-source')
@@ -59,26 +60,38 @@ export function words({files,math,manifest,shared}){
   }
   const position=seed('rposition'),before=[seed('rpause'),seed('vbefore')],after=[seed('rpause'),seed('vafter')]
   const noLiveSource=Boolean(manifest.said?.noLiveSource)
+  const keepSummary=Boolean(manifest.said?.inferredSummary)
   // For explicitly quoted inside-vocabulary labels (e.g. "me"), substitute a neutral proper-name token vector
   // so textVSA reads it in the same distribution as NAMES=0.5 training without conflating mention with pronoun use.
-  const mentionTokens=['alder','birch','cedar','maple','oak','pine','willow','elm','ash','rowan','larch','aspen','hazel','beech','poplar','spruce','holly','juniper','cypress','sycamore','walnut','cherry','plum','peach','apple','pear','lemon','mango','olive','cobalt','amber','garnet','jasper','quartz','opal','jade','ruby','ivory','coral','indigo','violet','crimson','scarlet','silver','copper','bronze','pewter','granite','marble','slate','linen','cotton','velvet','flint','basalt','chalk','plaster','timber','canvas','mortar','gravel','pebble','harbor'].filter(t=>vocab.has(t))
+  const mentionTokens=mentionTokensList.filter(t=>vocab.has(t))
   // For the wires of a message, counted from the first that is not known to every message: which are taken out, and what is added to the others.
   return rep=>{
-    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,markers=[],words:said,pauses,quotedWords}=rep.message
+    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,markers=[],words:said,pauses,quotedWords,quoted,summary}=rep.message
     for(const {id,type,slots} of wires){
       const cell=at.get(id)
       if(!(cell>=0))continue
-      if(takenOut(type))gone.add(cell)
+      if(type==='inferred.summary'){if(!keepSummary)gone.add(cell)}
+      else if(takenOut(type))gone.add(cell)
       else if(type==='vm.value'){
         const text=String(slots.find(([key])=>key==='text')?.[2]??''),places=[]
-        for(const [from,to] of spans(said,text)){
+        const found=spans(said,text)
+        for(const [from,to] of found){
           for(let k=from;k<=to;k++)places.push([position,seed('vPLACE '+Math.min(k,most-1))])
           if(pauses[from])places.push(before)
           if(pauses[to+1]??true)places.push(after)
         }
-        const semanticText=quotedWords?.has(text)&&mentionTokens.length?mentionTokens[seed(text.toLowerCase())%mentionTokens.length]:text
+        const allQuoted=Array.isArray(quoted)&&quoted.length===said.length&&found.length>0&&found.every(([from,to])=>{
+          for(let k=from;k<=to;k++)if(!quoted[k])return false
+          return true
+        })
+        const isMention=Boolean(quotedWords?.has(text))&&(Array.isArray(quoted)&&quoted.length===said.length?allQuoted:true)
+        const semanticText=isMention&&mentionTokens.length?mentionTokens[seed(text.toLowerCase())%mentionTokens.length]:text
         held.set(cell,{places,meaning:meaning(semanticText)})
       }
+    }
+    if(!keepSummary&&Array.isArray(summary))for(const {id} of summary){
+      const cell=at.get(id)
+      if(cell>=0)gone.add(cell)
     }
     if(noLiveSource)for(const {id,type} of markers){
       if(type!=='profile.live-source')continue

@@ -102,17 +102,29 @@ const fold=text=>text.trim().toLowerCase()
 export function open(c,lib,parse,s,sentences){
   const tx=bindEditor(c,lib,s,begin(c,parse,s,sentences))
   const inside=lib?.config?.nominalWords
-  if(inside?.size&&Array.isArray(sentences)){
-    const quoted=new Set()
+  if(Array.isArray(sentences)){
+    const quotedPos=[],seenQuoted=new Set(),seenUnquoted=new Set()
     for(const rows of sentences){
       for(const o of (rows?.sourceOrder??[])){
-        if(o?.literal!=='quote')continue
-        const val=String(o.value??'')
-        const toks=val.toLowerCase().split(' ').filter(Boolean)
-        if(toks.length&&toks.every(t=>inside.has(t)))quoted.add(val)
+        const isQ=o?.literal==='quote'
+        quotedPos.push(isQ)
+        if(inside?.size){
+          const val=String(o?.value??'')
+          const low=val.toLowerCase()
+          if(isQ){
+            const toks=low.split(' ').filter(Boolean)
+            if(toks.length&&toks.every(t=>inside.has(t)))seenQuoted.add(val)
+          }else{
+            seenUnquoted.add(low)
+          }
+        }
       }
     }
-    if(quoted.size)tx.quotedInside=quoted
+    if(quotedPos.length)tx.quoted=quotedPos
+    if(inside?.size){
+      const quoted=new Set([...seenQuoted].filter(v=>!seenUnquoted.has(v.toLowerCase())))
+      if(quoted.size)tx.quotedInside=quoted
+    }
   }
   return tx
 }
