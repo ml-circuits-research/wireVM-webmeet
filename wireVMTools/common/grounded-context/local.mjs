@@ -19,13 +19,41 @@ const DURATION_DAYS=Object.freeze({
   month:30,months:30,
   year:365,years:365
 })
+const LEADING_ART=new Set(['the','a','an','only','just','all'])
+function stripLeadingText(raw){
+  const parts=String(raw??'').trim().split(' ').filter(Boolean)
+  let i=0
+  while(i<parts.length-1&&LEADING_ART.has(parts[i].toLowerCase()))i++
+  return parts.slice(i).join(' ')
+}
 const POSSESSIVES=new Set(['my','our'])
 const FIRST_PERSON=new Set(['i','me','myself','we','us'])
+const SECOND_PERSON=new Set(['you','your','yours','yourself'])
 const FEMALE_PRONOUNS=new Set(['she','her','hers'])
 const MALE_PRONOUNS=new Set(['he','him','his'])
 const PLURAL_PRONOUNS=new Set(['they','them','their'])
 const LOC_PRONOUNS=new Set(['there'])
 const OBJ_PRONOUNS=new Set(['it','this','that'])
+const QUANT_VERBS=new Set(['ran','run','runs','walked','walk','walks','cycled','cycle','drove','drive','swam','swim','jumped','jump','has','have','had','contains','contain','weighs','weigh','costs','cost','measures','measure','earned','earn','scored','score','took','take','read','reads'])
+const PLURAL_STOP=new Set(['this','is','was','as','his','its','us','yes','gas','bus','plus','thus','less','more','news','lens','class','glass','grass','moss','loss','cross','pass','mass','dress','press','across','chess','stress','focus','status','campus','radius','virus','atlas','alias','basis','axis','crisis','analysis','thesis'])
+function looksPluralWord(raw){
+  const w=normKey(raw)
+  if(!w||w.length<=3||w.includes(' '))return false
+  if(PLURAL_STOP.has(w))return false
+  if(w.endsWith('ss')||w.endsWith('us')||w.endsWith('is')||w.endsWith('os')&&w.length<=4)return false
+  return w.endsWith('s')
+}
+function parseNumberUnit(tokens){
+  if(!tokens?.length)return null
+  for(let i=0;i<tokens.length;i++){
+    const q=numOfWord(tokens[i])
+    if(q===null||!Number.isFinite(q))continue
+    const unit=i+1<tokens.length?normKey(tokens[i+1]):''
+    if(unit&&Object.hasOwn(DURATION_DAYS,unit))return null // durations handled separately
+    return {value:q,unit:unit||'',label:q+(unit?' '+unit:'')}
+  }
+  return null
+}
 const ROLE_WORDS=new Set([
   'sister','brother','mother','mom','mum','father','dad','wife','husband','partner',
   'friend','colleague','boss','manager','teacher','doctor','daughter','son','aunt',
@@ -109,6 +137,7 @@ export function extractLocalContext(state,reading){
   const entities=new Map() // id -> {id,label,kind,role}
   const edges=[]
   const durations=[] // {subject,days,label,turn,source}
+  const quantities=[] // {subject,verb,value,unit,label,source}
   let rSeq=0,fSeq=0,dSeq=0
 
   const ensureEntity=(id,label,kind='person',role='')=>{
@@ -323,6 +352,7 @@ export function extractLocalContext(state,reading){
   const resolvePronoun=raw=>{
     const k=normKey(raw)
     if(FIRST_PERSON.has(k)||POSSESSIVES.has(k))return {label:'user',id:'party.user',kind:'profile',confidence:'strong'}
+    if(SECOND_PERSON.has(k))return null // Never conflate "you" with "I"/"user"
     if(FEMALE_PRONOUNS.has(k)){
       const target=lastFemale??lastPerson
       return target?{label:target,id:'told:'+normKey(target),kind:'told',confidence:lastFemale?'strong':'weak'}:null
@@ -332,10 +362,13 @@ export function extractLocalContext(state,reading){
       return target?{label:target,id:'told:'+normKey(target),kind:'told',confidence:lastMale?'strong':'weak'}:null
     }
     if(PLURAL_PRONOUNS.has(k)){
-      if(lastPlural)return {label:lastPlural,id:'told:'+normKey(lastPlural),kind:'told',confidence:'strong'}
+      if(lastPlural)return {label:lastPlural,id:Array.isArray(lastPlural)?'set:plural':'told:'+normKey(lastPlural),kind:'told',confidence:'strong',plural:true}
       if(Array.isArray(state?.mentions)&&state.mentions.length>1){
         const names=state.mentions.map(id=>boardById.get(id)?.label).filter(Boolean)
-        if(names.length)return {label:names.join(', '),id:'board:mentions',kind:'board',confidence:'strong'}
+        if(names.length>1)return {label:names.join(', '),id:'board:mentions',kind:'board',confidence:'strong',plural:true}
+      }
+      if(boardNodes.length>1){
+        return {label:boardNodes.map(n=>n.label).join(', '),id:'board:nodes',kind:'board',confidence:'weak',plural:true}
       }
       return null
     }
@@ -344,7 +377,9 @@ export function extractLocalContext(state,reading){
     }
     if(OBJ_PRONOUNS.has(k)){
       const target=lastObject??lastPlace
-      return target?{label:target,id:boardNodes.some(n=>n.label===target)?boardNodes.find(n=>n.label===target).id:'told:'+normKey(target),kind:boardNodes.some(n=>n.label===target)?'board':'told',confidence:'strong'}:null
+      if(!target||String(target).includes(','))return null
+      const hitBoard=boardNodes.find(n=>n.label===target)
+      return {label:target,id:hitBoard?hitBoard.id:'told:'+normKey(target),kind:hitBoard?'board':'told',confidence:'strong',plural:false}
     }
     return null
   }
@@ -486,7 +521,39 @@ export function extractLocalContext(state,reading){
           if(isCapitalized(sws[0])&&!SKIP_GENERIC.has(sNorm)){
             ensureEntity(subjId,subjLabel,'person','')
             lastPerson=subjLabel
+          }else if(!SKIP_GENERIC.has(sNorm)&&!PLURAL_PRONOUNS.has(sNorm)&&!OBJ_PRONOUNS.has(sNorm)&&!FIRST_PERSON.has(sNorm)&&!SECOND_PERSON.has(sNorm)){
+            if(sws.length===1&&looksPluralWord(sws[0]))lastPlural=stripLeading(subjLabel)
+            else if(sws.length>=2&&looksPluralWord(sws.at(-1))&&!sws.some(w=>normKey(w)==='and'))lastPlural=stripLeading(subjLabel)
+            else if(sws.length>=3&&sws.some(w=>normKey(w)==='and'))lastPlural=stripLeading(subjLabel)
+            else if(!lastObject)lastObject=stripLeading(subjLabel)
           }
+        }
+      }
+
+      // Quantitative facts: "Lidia ran 5 km and Marco ran 8 km.", "The soup has 300 calories and the salad has 180."
+      if(subjLabel&&QUANT_VERBS.has(vLow)&&compChunks.length){
+        let lastUnit=quantities.at(-1)?.unit??''
+        for(const cc of compChunks){
+          const q=parseNumberUnit(chunkWords(cc,fullOrder))
+          if(!q)continue
+          const unit=q.unit||lastUnit
+          const cleanSubj=stripLeadingText(subjLabel)
+          if(SKIP_GENERIC.has(normKey(cleanSubj)))continue
+          lastUnit=unit
+          const label=q.value+(unit?' '+unit:'')
+          quantities.push({subject:cleanSubj,verb:vLow,value:q.value,unit,label,source:'session.quantity'})
+          addFact({
+            subject:cleanSubj,
+            subjectId:subjId,
+            relation:unit||vLow,
+            value:label,
+            numValue:q.value,
+            unit,
+            polarity:pol,
+            origin:'told',
+            confidence:'strong',
+            source:'session.quantity'
+          })
         }
       }
 
@@ -601,6 +668,45 @@ export function extractLocalContext(state,reading){
         }
       }
     }
+    // Also resolve explicit "they/them/their" and "it" in any sentence (including questions/imperatives)
+    for(const c of chunks){
+      if(c.kind!=='nominal')continue
+      const ws=chunkWords(c,fullOrder)
+      const k=normKey(ws.join(' '))
+      if(PLURAL_PRONOUNS.has(k)||OBJ_PRONOUNS.has(k)){
+        const pron=resolvePronoun(k)
+        if(pron){
+          addRef({
+            spanLabel:ws.join(' '),
+            normSpan:k,
+            entityId:pron.id,
+            kind:pron.kind,
+            label:pron.label,
+            recordType:'coref',
+            confidence:pron.confidence,
+            source:'session.coref',
+            support:[pron.plural?'plural':'singular',pron.label]
+          })
+        }
+      }
+    }
+
+    // Track plural/singular entity introductions for subsequent pronoun resolution (including in questions like "Do ostriches fly? Can they swim?")
+    for(const c of chunks){
+      if(c.kind!=='nominal')continue
+      const ws=chunkWords(c,fullOrder)
+      const low=ws.map(normKey)
+      if(low.length===0)continue
+      if(low.length===1&&(PLURAL_PRONOUNS.has(low[0])||OBJ_PRONOUNS.has(low[0])||FIRST_PERSON.has(low[0])||SECOND_PERSON.has(low[0])||FEMALE_PRONOUNS.has(low[0])||MALE_PRONOUNS.has(low[0])))continue
+      const clean=stripLeading(ws.join(' '))
+      const ck=normKey(clean)
+      if(!ck||SKIP_GENERIC.has(ck))continue
+      if(c.meta?.number==='plural'||looksPluralWord(low.at(-1))||(low.includes('and')&&ws.length>=3)){
+        lastPlural=clean
+      }else if(!isCapitalized(ws[0])&&!sentIsQuestion){
+        lastObject=clean
+      }
+    }
   }
 
   return {
@@ -611,11 +717,13 @@ export function extractLocalContext(state,reading){
     boardNodes,
     boardEdges:sceneObjs.filter(o=>o?.kind==='edge'),
     durations,
+    quantities,
     mentionedPlaces,
     mentionedPeople,
     lastPerson,
     lastFemale,
     lastMale,
+    lastPlural,
     lastPlace,
     lastObject
   }

@@ -143,12 +143,14 @@ export function setWire(s){
     ...(s.unit?[str('unit',s.unit)]:[]),
     ...(s.way?[atom('way',s.way)]:[]),
     ...(s.limit!==null&&s.limit!==undefined?[atom('limit',s.limit)]:[]),
+    ...(s.origin?[atom('origin',s.origin)]:[]),
     atom('confidence',s.confidence??'strong'),
     str('source',s.source??''),
     ...(s.summary?[str('summary',s.summary)]:[])
   ]
   for(const item of (s.items??[]))slots.push(str('item',String(item)))
   for(const bid of (s.boardIds??[]))slots.push(ref('boardId',String(bid)))
+  for(const u of (s.keptUnknown??[]))slots.push(str('keptUnknown',String(u.label??u.id??'')+(u.reason?': '+u.reason:'')))
   for(const m of (s.measures??[]))if(Number.isFinite(m))slots.push(atom('measure',m))
   return wire(s.id,'inferred.set',...slots)
 }
@@ -249,6 +251,7 @@ export function freezeInferred(raw){
     ...s,
     items:Object.freeze([...(s.items??[])]),
     boardIds:Object.freeze([...(s.boardIds??[])]),
+    keptUnknown:Object.freeze((s.keptUnknown??[]).map(u=>Object.freeze({...u}))),
     pairs:Object.freeze((s.pairs??[]).map(p=>Object.freeze({...p}))),
     measures:Object.freeze([...(s.measures??[])])
   })))

@@ -62,6 +62,15 @@ export function checkEffect(wires,mem,writes=[],setTargets=false){
     const rule=table.effects['tool.draw-node']
     table={...table,effects:{...table.effects,'tool.draw-node':{...rule,many:[...rule.many,'draw.node']}}}
   }
+  // Verified numeric records from one call: the result holds a bar for each of them.
+  if(wires[0]?.type==='tool.draw-bar'&&wires.filter(w=>w.type==='draw.bar').length>1){
+    const rule=table.effects['tool.draw-bar']
+    table={...table,effects:{...table.effects,'tool.draw-bar':{...rule,many:[...rule.many,'draw.bar']}}}
+  }
+  // Drawing what we have talked about from prepared graph wires: same outputs as draw-sketch.
+  if(wires[0]?.type==='tool.draw-discussion'&&wires.some(w=>w.type==='draw.revision')){
+    table={...table,effects:{...table.effects,'tool.draw-discussion':table.effects['tool.draw-sketch']}}
+  }
   // An arrow between a node and every node of a row: the result holds an arrow for each of them.
   if(setTargets&&wires[0]?.type==='tool.draw-arrow'&&wires.filter(w=>w.type==='draw.edge').length>1){
     const rule=table.effects['tool.draw-arrow']

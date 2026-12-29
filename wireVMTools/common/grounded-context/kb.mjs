@@ -540,7 +540,11 @@ function emptyKb(commonsense){
       return FALLBACK_SCALES[normKey(rel)]??null
     },
     isA(){return false},
+    isAStatus(){return {status:'unknown',source:''}},
+    canDo(){return {status:'unknown',source:''}},
+    hasHabitat(){return {status:'unknown',source:''}},
     livesInWater(){return false},
+    habitatsOf(){return []},
     lookupPerson(){return []},
     lookupCountry(){return null},
     lookupCity(){return []},
@@ -587,20 +591,56 @@ export async function loadKbContext(runtime){
     return out
   }
 
-  function isA(name,target){
+  function isAStatus(name,target,{includeCommonsense=true}={}){
+    const nk=normKey(name)
     const t=normKey(target)
-    if(!t)return false
-    const ancs=ancestorSet(name,3)
-    if(ancs.has(t))return true
-    const animal=general?.animals?.get(normKey(name))
-    if(animal&&normKey(animal.animalClass)===t)return true
-    if(animal&&t==='animal')return true
-    if(commonsense?.lookup){
-      for(const r of commonsense.lookup(name,'is_a')){
-        if(r.polarity>0&&normKey(r.object)===t)return true
-      }
+    if(!nk||!t)return {status:'unknown',source:''}
+    const ancs=ancestorSet(nk,3)
+    if(ancs.has(t))return {status:'yes',source:'taxonomy-0'}
+    const animal=general?.animals?.get(nk)
+    if(animal&&(normKey(animal.animalClass)===t||t==='animal'))return {status:'yes',source:'general-0'}
+    // A known entity with an explicit taxonomy parent or animal class that is disjoint from target is known negative.
+    const taxParents=taxonomy?.parents?.get(nk)?.filter(p=>!p.dimension||p.dimension==='kind')??[]
+    if(taxParents.length)return {status:'no',source:'taxonomy-0'}
+    if(animal&&t!=='animal')return {status:'no',source:'general-0'}
+    if(includeCommonsense&&commonsense?.lookup){
+      const rows=commonsense.lookup(name,'is_a')
+      if(rows.some(r=>r.polarity>0&&normKey(r.object)===t))return {status:'yes',source:'commonsense'}
+      if(rows.some(r=>r.polarity<0&&normKey(r.object)===t))return {status:'no',source:'commonsense'}
     }
-    return false
+    return {status:'unknown',source:''}
+  }
+
+  function isA(name,target,opts){
+    return isAStatus(name,target,opts).status==='yes'
+  }
+
+  function canDo(name,ability,{includeCommonsense=true}={}){
+    const nk=normKey(name)
+    const ab=normKey(ability)
+    if(!nk||!ab)return {status:'unknown',source:''}
+    const animal=general?.animals?.get(nk)
+    if(animal){
+      if(animal.can.some(x=>normKey(x)===ab))return {status:'yes',source:'general-0'}
+      if(animal.cannot.some(x=>normKey(x)===ab))return {status:'no',source:'general-0'}
+    }
+    if(includeCommonsense&&commonsense?.lookup){
+      const rows=[...commonsense.lookup(name,'capable_of'),...commonsense.lookup(name,'can')]
+      if(rows.some(r=>r.polarity>0&&normKey(r.object)===ab))return {status:'yes',source:'commonsense'}
+      if(rows.some(r=>r.polarity<0&&normKey(r.object)===ab))return {status:'no',source:'commonsense'}
+    }
+    return {status:'unknown',source:''}
+  }
+
+  function hasHabitat(name,habitat){
+    const nk=normKey(name)
+    const hk=normKey(habitat)
+    if(!nk||!hk)return {status:'unknown',source:''}
+    const animal=general?.animals?.get(nk)
+    if(!animal||!animal.habitat.length)return {status:'unknown',source:''}
+    const habs=habitatsOf(nk)
+    if(habs.includes(hk))return {status:'yes',source:'general-0'}
+    return {status:'no',source:'general-0'}
   }
 
   function habitatsOf(name){
@@ -649,6 +689,6 @@ export async function loadKbContext(runtime){
   return {
     available:Boolean(places||bio||general||taxonomy||basics||design),
     places,bio,general,taxonomy,basics,design,commonsense,comparatives,
-    scaleFor,ancestorSet,isA,habitatsOf,lookupPerson,lookupCountry,lookupCity,lookupAnimal,knownTerm
+    scaleFor,ancestorSet,isA,isAStatus,canDo,hasHabitat,habitatsOf,lookupPerson,lookupCountry,lookupCity,lookupAnimal,knownTerm
   }
 }

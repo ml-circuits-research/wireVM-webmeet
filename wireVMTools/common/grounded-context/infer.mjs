@@ -27,11 +27,20 @@ const FALLBACK_COMPARATIVES=Object.freeze({
   smaller:{scale:'size',way:'down',degree:'comparative'},
   longer:{scale:'length',way:'up',degree:'comparative'},
   shorter:{scale:'length',way:'down',degree:'comparative'},
+  further:{scale:'length',way:'up',degree:'comparative'},
+  farther:{scale:'length',way:'up',degree:'comparative'},
   higher:{scale:'height',way:'up',degree:'comparative'},
   lower:{scale:'height',way:'down',degree:'comparative'},
+  lighter:{scale:'weight',way:'down',degree:'comparative'},
+  heavier:{scale:'weight',way:'up',degree:'comparative'},
+  faster:{scale:'speed',way:'up',degree:'comparative'},
+  slower:{scale:'speed',way:'down',degree:'comparative'},
+  older:{scale:'age',way:'up',degree:'comparative'},
+  younger:{scale:'age',way:'down',degree:'comparative'},
   more:{scale:'amount',way:'up',degree:'comparative'},
   most:{scale:'amount',way:'up',degree:'superlative'},
   less:{scale:'amount',way:'down',degree:'comparative'},
+  fewer:{scale:'amount',way:'down',degree:'comparative'},
   least:{scale:'amount',way:'down',degree:'superlative'}
 })
 const COLLECTION_KINDS=Object.freeze({
@@ -180,7 +189,7 @@ export function inferGroundedContext(local,kb,reading){
   const addSet=item=>{
     const ns=item.normSpan??normKey(item.spanLabel)
     if(sets.some(s=>s.normSpan===ns&&s.op===item.op))return
-    sets.push({id:'is'+(++sSeq),boardIds:[],pairs:[],measures:[],axis:'',scale:'',unit:'',way:'up',limit:null,confidence:'strong',source:'inferred',summary:'',...item,normSpan:ns})
+    sets.push({id:'is'+(++sSeq),boardIds:[],keptUnknown:[],pairs:[],measures:[],axis:'',scale:'',unit:'',way:'up',limit:null,origin:'public',confidence:'strong',source:'inferred',summary:'',...item,normSpan:ns})
   }
   const addConclusion=item=>{
     if(conclusions.some(c=>c.verdict===item.verdict&&normKey(c.subject)===normKey(item.subject)&&normKey(c.rel)===normKey(item.rel)&&normKey(c.answer)===normKey(item.answer)))return
@@ -220,6 +229,36 @@ export function inferGroundedContext(local,kb,reading){
         if(country.continent)addFact({subject:country.name,subjectId:country.iso3,relation:'continent',value:country.continent,origin:'public',source:'places-2'})
         if(country.population!==null)addFact({subject:country.name,subjectId:country.iso3,relation:'population',value:String(country.population),numValue:country.population,unit:'people',origin:'public',source:'places-2'})
         if(country.area!==null)addFact({subject:country.name,subjectId:country.iso3,relation:'area',value:String(country.area),numValue:country.area,unit:'km²',origin:'public',source:'places-2'})
+        // 3.3: "Draw Peru with its capital" — materialize 0-hop capital fact into set + graph + pair.
+        const msgLow=order.map(p=>normKey(p.value))
+        const asksCapital=country.capital&&msgLow.some(w=>w==='capital'||w==='capitals')&&!msgLow.some(w=>w==='largest'||w==='smallest'||w==='biggest'||w==='five'||w==='three')
+        if(asksCapital){
+          const capSpan=rawSpan+' with its capital'
+          if(!graph.entities.some(e=>normKey(e.label)===normKey(country.name)))graph.entities.push({id:country.iso3||ck,label:country.name,kind:'place',role:'country'})
+          if(!graph.entities.some(e=>normKey(e.label)===normKey(country.capital)))graph.entities.push({id:'city:'+normKey(country.capital),label:country.capital,kind:'place',role:'capital'})
+          if(!graph.edges.some(e=>normKey(e.from)===normKey(country.name)&&normKey(e.to)===normKey(country.capital)&&normKey(e.label)==='capital')){
+            graph.edges.push({from:country.name,to:country.capital,label:'capital',origin:'public',source:'places-2'})
+          }
+          addRef({
+            spanLabel:'its capital',normSpan:'its capital',
+            entityId:'city:'+normKey(country.capital),
+            kind:'public',label:country.capital,recordType:'k.geo.city',
+            confidence:'strong',source:'places-2',support:['capital of '+country.name]
+          })
+          addSet({
+            spanLabel:capSpan,normSpan:normKey(capSpan),
+            op:'find',kind:'place',items:[country.name,country.capital],
+            pairs:[{from:country.name,to:country.capital,label:'capital'}],
+            origin:'public',confidence:'strong',source:'places-2',
+            summary:country.name+' and its capital '+country.capital
+          })
+          addSet({
+            spanLabel:'its capital',normSpan:'its capital',
+            op:'find',kind:'capital',items:[country.capital],
+            origin:'public',confidence:'strong',source:'places-2',
+            summary:'Capital of '+country.name+': '+country.capital
+          })
+        }
         continue
       }
       const cities=kb.lookupCity(ck)
@@ -248,6 +287,22 @@ export function inferGroundedContext(local,kb,reading){
         if(best.birthYear!==null)addFact({subject:best.name,subjectId:best.id,relation:'birth_year',value:String(best.birthYear),numValue:best.birthYear,unit:'year',origin:'public',source:'biography-0'})
         if(best.birthplace)addFact({subject:best.name,subjectId:best.id,relation:'birthplace',value:best.birthplace,origin:'public',source:'biography-0'})
         if(best.occupation)addFact({subject:best.name,subjectId:best.id,relation:'occupation',value:best.occupation,origin:'public',source:'biography-0'})
+        const msgLow=order.map(p=>normKey(p.value))
+        const isBioQuestion=msgLow.includes('who')&&(msgLow.includes('was')||msgLow.includes('is'))
+        if(isBioQuestion){
+          const parts=[]
+          if(best.occupation)parts.push(best.occupation.toLowerCase())
+          if(best.birthYear!==null&&best.birthplace)parts.push('born '+best.birthYear+' in '+best.birthplace)
+          else if(best.birthYear!==null)parts.push('born '+best.birthYear)
+          else if(best.birthplace)parts.push('born in '+best.birthplace)
+          const detail=parts.length?best.name+' ('+parts.join(', ')+'; from biography-0).':best.name+' (from biography-0).'
+          addConclusion({
+            verdict:'value',subject:best.name,rel:'biography',
+            answer:best.name,explanation:detail,
+            sources:['biography-0'],
+            steps:parts
+          })
+        }
         if(bios.length>1&&(bios[1].popularity??0)>=((best.popularity??0)*0.85)){
           addDoubt({
             spanLabel:rawSpan,kind:'ambiguous-person',
@@ -338,7 +393,7 @@ export function inferGroundedContext(local,kb,reading){
             spanLabel:fullSpan,normSpan:normKey(fullSpan),
             op,kind:kindKey,items:names,measures,
             axis,scale:comp?.scale||scale,unit,way,limit,
-            confidence:'strong',source:'places-2',
+            origin:'public',confidence:'strong',source:'places-2',
             summary:(names.length+' '+kindKey+(names.length===1?'':'s')+(scopeName?' of '+scopeName:'')+(op==='rank'?' ranked by '+axis:''))
           })
           if(op==='rank'&&names.length){
@@ -439,45 +494,196 @@ export function inferGroundedContext(local,kb,reading){
         let pred=null,desc=''
         if(rvWords.some(w=>LIVE_VERBS.has(w))){
           pred=node=>{
+            if(typeof kb.hasHabitat==='function')return kb.hasHabitat(normKey(node.label),targetKey).status==='yes'?{status:'yes',source:'general-0'}:kb.hasHabitat(normKey(node.label),singularizeSimple(targetKey)).status==='yes'?{status:'yes',source:'general-0'}:kb.hasHabitat(normKey(node.label),targetKey)
             const habs=kb.habitatsOf(normKey(node.label))
-            return habs.includes(targetKey)||habs.includes(singularizeSimple(targetKey))
+            return habs.length?{status:habs.includes(targetKey)||habs.includes(singularizeSimple(targetKey))?'yes':'no',source:'general-0'}:{status:'unknown',source:''}
           }
           desc=(isNeg?'do not live in ':'live in ')+targetKey
         }else if(rvWords.some(w=>EAT_VERBS.has(w))){
           pred=node=>{
             const a=kb.lookupAnimal(normKey(node.label))
-            return Boolean(a&&a.eats.some(e=>normKey(e)===targetKey||normKey(e)===singularizeSimple(targetKey)))
+            if(!a||!a.eats.length)return {status:'unknown',source:''}
+            return {status:a.eats.some(e=>normKey(e)===targetKey||normKey(e)===singularizeSimple(targetKey))?'yes':'no',source:'general-0'}
           }
           desc=(isNeg?'do not eat ':'eat ')+targetKey
-        }else if(rvWords.some(w=>MODAL_CAN.has(w))){
+        }else if(rvWords.some(w=>MODAL_CAN.has(w))||rvWords.some(w=>w==='swim'||w==='fly'||w==='climb'||w==='jump'||w==='run')){
+          const ability=rvWords.find(w=>!MODAL_CAN.has(w)&&!['do','does','did','not','cannot','cant'].includes(w))??targetKey
           pred=node=>{
+            if(typeof kb.canDo==='function')return kb.canDo(normKey(node.label),ability,{includeCommonsense:false})
             const a=kb.lookupAnimal(normKey(node.label))
-            return Boolean(a&&a.can.some(x=>normKey(x)===targetKey))
+            if(!a)return {status:'unknown',source:''}
+            if(a.can.some(x=>normKey(x)===ability))return {status:'yes',source:'general-0'}
+            if(a.cannot.some(x=>normKey(x)===ability))return {status:'no',source:'general-0'}
+            return {status:'unknown',source:''}
           }
-          desc=(isNeg?'cannot ':'can ')+targetKey
+          desc=(isNeg?'cannot ':'can ')+ability
         }else if(rvWords.some(w=>COPULA_WORDS.has(w))){
-          pred=node=>kb.isA(normKey(node.label),targetKey)||kb.isA(normKey(node.label),singularizeSimple(targetKey))
+          pred=node=>{
+            if(typeof kb.isAStatus==='function'){
+              const r1=kb.isAStatus(normKey(node.label),targetKey,{includeCommonsense:false})
+              if(r1.status==='yes')return r1
+              const r2=kb.isAStatus(normKey(node.label),singularizeSimple(targetKey),{includeCommonsense:false})
+              return r2.status!=='unknown'?r2:r1
+            }
+            return {status:kb.isA(normKey(node.label),targetKey)||kb.isA(normKey(node.label),singularizeSimple(targetKey))?'yes':'unknown',source:'taxonomy-0'}
+          }
           desc=(isNeg?'are not ':'are ')+targetKey
         }
         if(pred){
-          const matched=local.boardNodes.filter(n=>isNeg?!pred(n):pred(n))
-          if(matched.length){
+          const matched=[]
+          const keptUnknown=[]
+          const usedSources=new Set()
+          for(const n of local.boardNodes){
+            const ev=pred(n)
+            if(ev.source)usedSources.add(ev.source)
+            if(ev.status==='unknown'){
+              keptUnknown.push({id:n.id,label:n.label,reason:'unknown whether '+n.label+' '+desc})
+            }else if(isNeg?ev.status==='no':ev.status==='yes'){
+              matched.push(n)
+            }
+          }
+          const src=usedSources.size?[...usedSources][0]:'general-0'
+          const origin=src==='commonsense'?'commonsense':'public'
+          if(matched.length||keptUnknown.length){
+            const parts=[]
+            if(matched.length)parts.push(matched.map(n=>n.label).join(', ')+' '+desc)
+            if(keptUnknown.length)parts.push('left untouched (unknown): '+keptUnknown.map(u=>u.label).join(', '))
             addSet({
               spanLabel,normSpan:normKey(spanLabel),
               op:'filter',kind:'board.node',
               items:matched.map(n=>n.label),
               boardIds:matched.map(n=>n.id),
-              confidence:'strong',source:'general-0',
-              summary:matched.map(n=>n.label).join(', ')+' '+desc
+              keptUnknown,
+              origin,confidence:'strong',source:src,
+              summary:parts.join('; ')
             })
+            if(!matched.length&&keptUnknown.length){
+              addNothing({
+                spanLabel,normSpan:normKey(spanLabel),
+                reason:'unknown-membership',knownKind:'board.node',
+                detail:'I could not tell which nodes '+desc+'; left '+keptUnknown.map(u=>'“'+u.label+'”').join(', ')+' untouched.',
+                source:src
+              })
+            }
           }else{
             addNothing({
               spanLabel,normSpan:normKey(spanLabel),
               reason:'no-match',knownKind:'board.node',
               detail:'None of the nodes on the board '+desc+'.',
-              source:'general-0'
+              source:src
             })
           }
+        }
+      }
+
+      // Pattern A2: comparative shell nominal on live board ("colour the larger one" when Peru and Chile are on the board)
+      if(local.boardNodes.length>=2){
+        for(const c of chunks){
+          if(c.kind!=='nominal')continue
+          const ws=chunkWords(c,order)
+          const low=ws.map(normKey)
+          if(!low.some(w=>SHELL_HEADS.has(w)))continue
+          const comp=findComparative(ws,kb)
+          if(!comp)continue
+          const scored=[]
+          let axis='',unit='',src='places-2'
+          for(const n of local.boardNodes){
+            const country=kb.lookupCountry(normKey(n.label))
+            if(country){
+              const val=(comp.scale==='size'&&(country.area??null)!==null)?country.area:(country.population??null)
+              if(val!==null){
+                axis=(comp.scale==='size'&&(country.area??null)!==null)?'area':'population'
+                unit=axis==='area'?'km²':'people'
+                scored.push({node:n,measure:val})
+                continue
+              }
+            }
+            const cityHits=kb.lookupCity(normKey(n.label))
+            if(cityHits.length){
+              const best=cityHits.slice().sort((a,b)=>(b.population??0)-(a.population??0))[0]
+              if(best.population!==null){
+                axis='population';unit='people'
+                scored.push({node:n,measure:best.population})
+              }
+            }
+          }
+          if(scored.length>=2){
+            scored.sort((a,b)=>comp.way==='down'?a.measure-b.measure:b.measure-a.measure)
+            const winner=scored[0]
+            const spanLabel=ws.join(' ')
+            addSet({
+              spanLabel,normSpan:normKey(spanLabel),
+              op:'rank',kind:'board.node',
+              items:[winner.node.label],
+              boardIds:[winner.node.id],
+              measures:scored.map(x=>x.measure),
+              axis,scale:comp.scale,unit,way:comp.way,limit:1,
+              origin:'public',confidence:'strong',source:src,
+              summary:winner.node.label+' ('+winner.measure+' '+unit+', '+comp.label+' by '+axis+')'
+            })
+            addConclusion({
+              verdict:'value',subject:winner.node.label,rel:axis,
+              answer:winner.node.label,
+              explanation:winner.node.label+' is '+comp.label+' by '+axis+' ('+scored.map(x=>x.node.label+': '+x.measure+' '+unit).join(' vs ')+'; from '+src+').',
+              sources:[src],
+              steps:scored.map(x=>x.node.label+': '+x.measure+' '+unit)
+            })
+          }
+        }
+      }
+
+      // Pattern A-inline: "cannot swim" / "can't swim" where the verb itself has NO pp/complement after it
+      // (so the target was empty in the loop above because "swim" is the modal's verb complement!).
+      // Note: chunker often attaches "cannot" as a negation chunk (k4:negation[cannot]->k5) on verb[swim].
+      for(const c of chunks){
+        if(c.kind!=='nominal')continue
+        const low=chunkWords(c,order).map(normKey)
+        if(!low.some(w=>SHELL_HEADS.has(w)))continue
+        const relVerb=chunks.find(v=>v.kind==='verb'&&v.verb===c.id)
+        if(!relVerb)continue
+        const rvWords=chunkWords(relVerb,order).map(normKey)
+        const negChunks=chunks.filter(x=>x.kind==='negation'&&x.verb===relVerb.id)
+        const negWords=negChunks.flatMap(x=>chunkWords(x,order).map(normKey))
+        const allVerbWords=[...negWords,...rvWords]
+        const isNeg=Boolean(relVerb.negated||relVerb.meta?.negated||negChunks.length||allVerbWords.some(w=>w==='cannot'||w==="can't"||w==='not'))
+        const hasModal=allVerbWords.some(w=>MODAL_CAN.has(w)||w==='cannot'||w==="can't")
+        if(!hasModal)continue
+        const pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===relVerb.id)
+        const comp=chunks.find(x=>x.kind==='nominal'&&x.role==='complement'&&x.verb===relVerb.id)
+        if(pp||comp)continue
+        const nextV=chunks.find(v=>v.kind==='verb'&&v.id!==relVerb.id&&(v.verb===relVerb.id||v.parts?.[0]>relVerb.parts?.at(-1)))
+        const ability=rvWords.find(w=>!MODAL_CAN.has(w)&&!['cannot',"can't",'not','do','does','did'].includes(w))
+          ??(nextV?chunkWords(nextV,order).map(normKey)[0]:'')
+        if(!ability)continue
+        const spanTokens=[...chunkWords(c,order),...(relVerb.marker?[relVerb.marker]:[]),...negWords,...chunkWords(relVerb,order),...(nextV&&!rvWords.includes(ability)?chunkWords(nextV,order):[])]
+        const spanLabel=spanTokens.join(' ')
+        const desc=(isNeg?'cannot ':'can ')+ability
+        const matched=[]
+        const keptUnknown=[]
+        for(const n of local.boardNodes){
+          const ev=typeof kb.canDo==='function'?kb.canDo(normKey(n.label),ability,{includeCommonsense:false}):{status:'unknown',source:''}
+          if(ev.status==='unknown')keptUnknown.push({id:n.id,label:n.label,reason:'unknown whether '+n.label+' can '+ability})
+          else if(isNeg?ev.status==='no':ev.status==='yes')matched.push(n)
+        }
+        const parts=[]
+        if(matched.length)parts.push(matched.map(n=>n.label).join(', ')+' '+desc)
+        if(keptUnknown.length)parts.push('left untouched (unknown): '+keptUnknown.map(u=>u.label).join(', '))
+        addSet({
+          spanLabel,normSpan:normKey(spanLabel),
+          op:'filter',kind:'board.node',
+          items:matched.map(n=>n.label),
+          boardIds:matched.map(n=>n.id),
+          keptUnknown,
+          origin:'public',confidence:'strong',source:'general-0',
+          summary:parts.join('; ')
+        })
+        if(!matched.length&&keptUnknown.length){
+          addNothing({
+            spanLabel,normSpan:normKey(spanLabel),
+            reason:'unknown-membership',knownKind:'board.node',
+            detail:'Left '+keptUnknown.map(u=>'“'+u.label+'”').join(', ')+' untouched (unknown whether '+(keptUnknown.length===1?'it':'they')+' can '+ability+').',
+            source:'general-0'
+          })
         }
       }
 
@@ -559,6 +765,37 @@ export function inferGroundedContext(local,kb,reading){
         explanation:winner.subject+' ('+winner.label+') is '+comp.label+' than '+sorted.slice(1).map(d=>d.subject+' ('+d.label+')').join(', ')+'.',
         sources:['session.duration'],
         steps:[...sorted.map(d=>d.subject+': '+d.label),winner.subject+' wins ('+comp.label+')']
+      })
+    }
+  }
+
+  // 5B. Session quantitative comparisons (e.g. "Lidia ran 5 km and Marco ran 8 km. Who ran further?",
+  //     "The soup has 300 calories and the salad has 180. Which is the lighter meal?")
+  if(Array.isArray(local.quantities)&&local.quantities.length>=2){
+    for(const {order,chunks} of partsList){
+      const allWords=order.map(p=>p.value)
+      const comp=findComparative(allWords,kb)
+      if(!comp)continue
+      const sorted=local.quantities.slice().sort((a,b)=>comp.way==='down'?a.value-b.value:b.value-a.value)
+      const winner=sorted[0]
+      if(!winner?.subject)continue
+      const targetNom=chunks.find(c=>c.kind==='nominal'&&['who','which','meal','one','person','runner'].includes(normKey(chunkWords(c,order).at(-1)??'')))
+      const spanLabel=targetNom?chunkWords(targetNom,order).join(' '):winner.subject
+      addSet({
+        spanLabel,normSpan:normKey(spanLabel),
+        op:'compare',kind:'entity',
+        items:[winner.subject],
+        measures:sorted.map(q=>q.value),
+        axis:winner.unit||'value',scale:comp.scale,unit:winner.unit||'',way:comp.way,limit:1,
+        origin:'told',confidence:'strong',source:'session.quantity',
+        summary:winner.subject+' ('+winner.label+')'
+      })
+      addConclusion({
+        verdict:'value',subject:winner.subject,rel:winner.unit||'quantity',
+        answer:winner.subject,
+        explanation:winner.subject+' ('+winner.label+') is '+comp.label+' than '+sorted.slice(1).map(q=>q.subject+' ('+q.label+')').join(', ')+'.',
+        sources:['session.quantity'],
+        steps:[...sorted.map(q=>q.subject+': '+q.label),winner.subject+' wins ('+comp.label+')']
       })
     }
   }

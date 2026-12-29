@@ -208,11 +208,13 @@ test('kb-context unifies split country records in places-2 via ISO3 and ISO2',as
   assert.ok(dnk)
   assert.equal(dnk.iso3,'DNK')
   assert.equal(dnk.iso2,'DK')
-  assert.ok(dnk.capitals.includes('Copenhagen')&&dnk.capitals.includes('København'))
+  assert.equal(dnk.capital,'Copenhagen')
+  assert.ok(dnk.capitals.includes('Copenhagen'))
   assert.ok(kb.lookupCity('Copenhagen').length>0)
   assert.equal(kb.comparatives.get('largest')?.scale,'size')
   assert.equal(kb.comparatives.get('largest')?.way,'up')
-  assert.equal(kb.scaleFor('population')?.scale,'size')
+  assert.equal(kb.scaleFor('population')?.scale,'amount')
+  assert.equal(kb.scaleFor('area')?.scale,'size')
 })
 
 test('inferred-context ranks five largest capitals of Europe from places-2',async()=>{

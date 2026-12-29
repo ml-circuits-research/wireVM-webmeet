@@ -11,6 +11,8 @@ import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,s
 import {resolveReference} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {outOfReach} from './parameters/negation.mjs'
+import {groundedNode,appendProvenance} from './grounded-step1.mjs'
+import {materializeDiscussion,enrichSketch,groundedBars,formatBarReply,groundedArrows,isNumericAmount} from './grounded-step2.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 import {bound} from '../common/register.mjs'
@@ -123,7 +125,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     const edges=matches.filter(k=>item(k).kind==='edge')
     if(a.problem==='target'&&matches.missed){
       pending=null
-      answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+      const kept=(scope?.keptUnknown??[]).filter(u=>scene.objects.some(o=>o.id===u.id))
+      if(kept.length){
+        const list=kept.map(u=>'“'+u.label+'”').join(', ')
+        answer('I left '+list+' untouched because I could not verify that condition ('+kept[0].reason+').','unchanged')
+      }else{
+        answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+      }
     }else if(c.fullReplies&&a.problem==='which'&&!nodes.length&&edges.length>1){
       const choices=edges.map(k=>(shortId(item(k))?shortId(item(k))+' (':'')+item(item(k).start).label+' → '+item(item(k).end).label+(shortId(item(k))?')':''))
       answer('Which arrow, '+choices.join(' or ')+'?','question')
@@ -147,6 +155,23 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     check(c.extensions,'Discussion switch unavailable')
     const off=(scope?.parts??[]).some(p=>!p.literal&&(book.discussionOff.includes(p.key)||book.negative.includes(p.key)||p.kind==='negation'))
     story={...story,off}
+    if(!off&&scope?.inferred?.graph?.entities?.length){
+      const mat=materializeDiscussion(c,scene,scope.inferred,story,focus)
+      if(mat){
+        const old=scene
+        ;({scene,focus,story}=mat)
+        const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
+        matches=[];pending=null
+        revision=add('revision',atom('number',scene.revision),ref('by',by)).id
+        for(const o of scene.objects){
+          if(!mem.has(o.id))put(handle(o))
+          if(!old.objects.some(q=>same(q,o)))put(view(c,id(),o,revision))
+        }
+        if(focus)add('focus',ref('object',focus))
+        answer(mat.said,'changed',focus?[focus]:[],removed)
+        return {scene,focus,pending,revision,matches,history,response,svg,story}
+      }
+    }
     answer(off?'I will not draw from what you tell me. Say “draw what I say” to switch it back on.':'I will draw what you tell me.')
   }else if(op==='inspect'||op==='inventory'){
     const list=op==='inspect'?[item(a.target)]:scene.objects
@@ -167,6 +192,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     check(!history,'Use history commands separately.')
     const old=scene
     let series
+    let groundedNote=''
+    let barPlan=null
+    const rawNodeName=op==='node'?a.name:undefined
     // What the drawing says already, where the call asks for nothing new.
     let already
     if(['undo','redo','reset'].includes(op)){
@@ -174,7 +202,12 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       history=op
       ;[scene,focus]=direction(s,op)
     }else{
-      if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
+      if(op==='bar'){
+        const explicitNumeric=Object.values(args).every(k=>evidence.has(k))&&isNumericAmount(a.amount)
+        const gBar=!explicitNumeric&&c.groundedContext===true&&scope?.inferred?groundedBars(scope.inferred,a):null
+        if(gBar)barPlan=gBar
+        else check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
+      }
       // Switched off, nothing is drawn from what the visitor tells, by any tool: a node or an arrow is added only
       // where the message asks for one. Owner, 25 December: with the Auto-draw box unticked the page still drew
       // from talk; 10 of 20 plain statements did, "Orders go to Shipping.", through the node and arrow tools.
@@ -267,6 +300,14 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           focus=from
         }
         // Nothing new to draw about this subject: heard, and the drawing stays as it is.
+        if(scene===old&&scope?.inferred){
+          const enriched=enrichSketch(c,scene,scope.inferred,a.subject,story,focus)
+          if(enriched){
+            ;({scene,focus,story}=enriched)
+            lines.push(...enriched.lines)
+            if(enriched.provenance)groundedNote=enriched.provenance
+          }
+        }
         if(scene===old){
           let heard='Noted.'
           if(c.variedReplies&&c.acknowledge){
@@ -285,7 +326,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           ;[scene]=edit(c,scene,'layout',{members:fit.first?[fit.first,...members]:members,axis:fit.axis})
         }
         // The first sketch of a conversation says how to switch it off: on a phone no button explains itself.
-        series={said:(c.fullReplies?saidSketch(lines.length?lines:[item(story.speaker).label]):(lines.join('; ')||item(story.speaker).label)+'.')+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
+        series={said:(c.fullReplies?saidSketch(lines.length?lines:[item(story.speaker).label]):(lines.join('; ')||item(story.speaker).label)+'.')+(groundedNote?' ('+groundedNote+')':'')+(story.told?'':' I draw what you tell me. Say “stop drawing what I say” to switch that off.')}
         story={...story,told:true}
       }else if(row){
         // A set of nodes where one node is asked for: the machine gives its members one at a time (common/sets.mjs)
@@ -308,7 +349,33 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         if(together)[scene]=edit(c,scene,'together',{op,moves})
         series={said:[saidRow(c,op,old,scene,done,row.slot,a),...said].join(' ')}
         focus=''
+      }else if(barPlan){
+        for(const entry of barPlan.entries)[scene]=edit(c,scene,'bar',{label:entry.label,amount:String(entry.amount)})
+        series={said:formatBarReply(barPlan)}
+      }else if(op==='arrow'&&scope?.inferred){
+        const arrowPlan=groundedArrows(c,scene,scope.inferred,a)
+        if(arrowPlan){
+          ;({scene,focus}=arrowPlan)
+          series={said:arrowPlan.said}
+        }else a=parameters(c,scene,op,a,scope)
       }else a=parameters(c,scene,op,a,scope)
+      if(op==='node'&&scope?.inferred&&!a.series){
+        const gNode=groundedNode(scope.inferred,a,rawNodeName,scene)
+        if(gNode?.kind==='nothing')
+          throw Object.assign(Error(gNode.detail),{resolution:{rule:'grounded',decision:'refuse',confidence:'strong',overrode:false,
+            hint:{name:rawNodeName??a.name},reason:gNode.reason,segment:null,consumed:[],used:[],skipped:[]}})
+        if(gNode?.kind==='existing'){
+          matches=gNode.existingIds
+          response=gNode.items.map(n=>'“'+n+'”').join(', ')+' already on the drawing'+(gNode.provenance?' ('+gNode.provenance+').':'.')
+          add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),
+              ...gNode.existingIds.map(k=>ref('object',k)),...gNode.existingIds.map(()=>str('basis','inferred')))
+          return {scene,focus,pending,revision,matches,history,response,svg,story}
+        }
+        if(gNode?.kind==='series'){
+          a={...a,series:gNode.items}
+          groundedNote=gNode.provenance
+        }
+      }
       const newInTurn=op==='set'&&a.property==='shape'&&!row&&!s.scene.objects.some(o=>o.id===a.target)
       if(op==='node'&&c.reuseNodes){
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
@@ -360,11 +427,18 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       if(!old.objects.some(q=>same(q,o))||already&&o.id===focus)put(view(c,id(),o,revision))
     }
     if(focus)add('focus',ref('object',focus))
-    if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
+    if(op==='bar'){
+      const barsMap=new Map(scene.bars)
+      if(barPlan)for(const entry of barPlan.entries)put(bar(id(),[entry.label,barsMap.get(entry.label)]))
+      else put(bar(id(),[a.label,barsMap.get(a.label)]))
+    }
     const name=focus?item(focus).label:''
     // From version 11 the reply is a sentence about what changed; before it, the name of the operation.
-    answer(already??series?.said??(series?c.fullReplies?saidSeries(series,a.look):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
-      c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.'),'changed',focus?[focus]:[],removed)
+    const rawReply=already??series?.said??(series?c.fullReplies?saidSeries(series,a.look):series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':
+      c.fullReplies?saidEdit(c,history||op,a,old,scene):op+(name?' '+name:'')+'.')
+    const keptAfter=op==='remove'?(scope?.keptUnknown??[]).filter(u=>scene.objects.some(o=>o.id===u.id)):[]
+    const keptNote=keptAfter.length?' Left '+keptAfter.map(u=>'“'+u.label+'”').join(', ')+' untouched ('+keptAfter[0].reason+').':''
+    answer((groundedNote&&series&&Array.isArray(series)?appendProvenance(rawReply,groundedNote):rawReply)+keptNote,'changed',focus?[focus]:[],removed)
   }
   return {scene,focus,pending,revision,matches,history,response,svg,story}
 }
