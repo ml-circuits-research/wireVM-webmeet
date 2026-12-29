@@ -6,6 +6,7 @@ import {createInterface} from 'node:readline'
 import {resolve} from 'node:path'
 import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
 import {emptyWorld} from '../../../wireVMTools/profiling/facts.mjs'
+import reportBook from '../../../wireVMTools/profiling/report-book.mjs'
 import {
   drawnValues,talkMenu,encodeTalkTurn,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,
   isReasonOp,isKnowledgeOp,knowledgeSources,knowledgeFields,knowledgeDirections,
@@ -69,16 +70,25 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
       const found=findLiteralWire(wires,s)
       return found?found.id:undefined
     }
+    const wireText=id=>{
+      if(!id)return ''
+      const w=wires.find(x=>x.id===id&&x.type==='vm.value')
+      return w?String(w.slots?.find(sl=>sl[0]==='text')?.[2]??''):String(id)
+    }
     if(rc.type==='tool.reason-assert'){
       const rel=stripPref(a.rel,'rel.'),pol=stripPref(a.polarity,'mod.'),wt=stripPref(a.weight,'wt.')
       if(!validReasonRels.has(rel)||!validReasonMods.has(pol)||!validReasonWts.has(wt))return {error:'invalidLabel'}
       const s=lit(a.subject),o=lit(a.object)
       if(!s||!o)return {error:'missingText'}
       args.rel='rel.'+rel;args.polarity='mod.'+pol;args.weight='wt.'+wt;args.subject=s;args.object=o
+      let propText=''
       if(a.prop!=null&&a.prop!==''){
-        const pr=lit(a.prop);if(!pr)return {error:'missingText'};args.prop=pr
+        const pr=lit(a.prop);if(!pr)return {error:'missingText'};args.prop=pr;propText=wireText(pr)
       }
-      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:a.subject,object:a.object,...(a.prop?{prop:a.prop}:{})}).reason
+      const subjText=wireText(s),objText=wireText(o)
+      const isPronoun=reportBook.knowledgeRef.includes(subjText.trim().toLowerCase())
+      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:subjText,object:objText,...(propText?{prop:propText}:{})}).reason
+      if(subjText&&!isPronoun)rs={...rs,lastSubject:subjText}
     }else if(rc.type==='tool.reason-scope'){
       const mode=stripPref(a.mode,'scope.')
       if(!validReasonScopes.has(mode))return {error:'invalidLabel'}
@@ -89,17 +99,21 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
       if(a.anchor!=null&&a.anchor!==''){
         const an=lit(a.anchor);if(!an)return {error:'missingText'};args.anchor=an
       }
-      rs=applyReasonScope(rs,{mode:args.mode,agent:a.agent,anchor:a.anchor})
+      rs=applyReasonScope(rs,{mode:args.mode,agent:args.agent?wireText(args.agent):null,anchor:args.anchor?wireText(args.anchor):null})
     }else if(rc.type==='tool.reason-kb'){
       const domain=stripPref(a.domain,'kbdom.'),rel=stripPref(a.rel,'rel.')
       if(!validReasonKb.has(domain)||!validReasonRels.has(rel))return {error:'invalidLabel'}
       const s=lit(a.subject);if(!s)return {error:'missingText'}
       args.domain='kbdom.'+domain;args.subject=s;args.rel='rel.'+rel
+      const subjText=wireText(s)
+      if(subjText&&!reportBook.knowledgeRef.includes(subjText.trim().toLowerCase()))rs={...rs,lastSubject:subjText}
     }else if(rc.type==='tool.reason-query'){
       const op=stripPref(a.op,'rop.'),rel=stripPref(a.rel,'rel.')
       if(!validReasonOps.has(op)||!validReasonRels.has(rel))return {error:'invalidLabel'}
       const s=lit(a.subject);if(!s)return {error:'missingText'}
       args.op='rop.'+op;args.rel='rel.'+rel;args.subject=s
+      const subjText=wireText(s)
+      if(subjText&&!reportBook.knowledgeRef.includes(subjText.trim().toLowerCase()))rs={...rs,lastSubject:subjText}
       if(a.object!=null&&a.object!==''){
         const o=lit(a.object);if(!o)return {error:'missingText'};args.object=o
       }else if(!optSlots['tool.reason-query']?.includes('object')){
@@ -162,7 +176,7 @@ function seedKnown(session,known,subjectKey='user'){
   return {...session,world:{...session.world,journal}}
 }
 
-function advanceSession(session,turn){
+function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
   const journal=[...session.world.journal]
   const entities=[...(session.world.entities??[])]
   const ensureEntity=roleName=>{
@@ -219,7 +233,22 @@ function advanceSession(session,turn){
       nextLastSubj=String(c.args.subject)
     }
   }
-  const nextWorld={...session.world,entities,journal,...(nextLastSubj?{reason:{...(session.world?.reason??{}),lastSubject:nextLastSubj}}:{})}
+  let nextReason=session.world?.reason
+  if(!reasonAlreadyAdvanced){
+    const reasonOps=Array.isArray(turn.reason)&&turn.reason.length?turn.reason:
+      (Array.isArray(turn.calls)?turn.calls.filter(c=>isReasonOp(c?.type)):[])
+    for(const c of reasonOps){
+      if(c?.type==='tool.reason-assert'&&c.args?.subject&&c.args?.object){
+        const st=String(c.args.subject).trim()
+        nextReason=applyReasonAssert(ensureReasonState(nextReason),c.args).reason
+        if(st&&!reportBook.knowledgeRef.includes(st.toLowerCase()))nextReason={...nextReason,lastSubject:st}
+      }else if((c?.type==='tool.reason-query'||c?.type==='tool.reason-kb')&&c.args?.subject){
+        const st=String(c.args.subject).trim()
+        if(st&&!reportBook.knowledgeRef.includes(st.toLowerCase()))nextReason={...(nextReason??{}),lastSubject:st}
+      }
+    }
+  }
+  const nextWorld={...session.world,entities,journal,...(nextReason?{reason:nextReason}:{})}
   return {
     ...session,
     index:nextIndex,
@@ -415,7 +444,7 @@ try{
       kept.push({enc:encoded.enc,targets})
       memories.push(encoded.enc.worldCount)
       if(nextReasonState)session={...session,world:{...session.world,reason:nextReasonState}}
-      session=advanceSession(session,turn)
+      session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(nextReasonState)})
     }
     if(kept.length){
       output({...codec.encode(kept),memory:memories,dropped,turns:conv.turns.length})

@@ -971,3 +971,60 @@ test('20. dialogReply suppresses tool.draw-sketch on multi-part questions and re
   })
   assert.ok(!dBlocked.calls?.some(c=>c.type==='tool.draw-sketch'),'question turn must suppress tool.draw-sketch')
 })
+
+test('21. Review #4: 80-word everyday taxonomy (0/80 person), property correction, some-edge text, most-probable',async()=>{
+  const groups=[
+    {kind:['fish'],words:['trout','salmon','shark','carp','cod','tuna','perch','pike','herring','catfish']},
+    {kind:['bird'],words:['robin','sparrow','eagle','parrot','turkey','penguin','ostrich','owl','swan','hawk']},
+    {kind:['tool'],words:['hammer','wrench','screwdriver','pliers','chisel','saw','drill','shovel','rake','ladder']},
+    {kind:['fruit'],words:['apple','banana','orange','pear','peach','cherry','grape','lemon','plum','mango']},
+    {kind:['vehicle','machine','conveyance'],words:['bus','car','truck','bicycle','train','boat','ship','airplane','tractor','van']},
+    {kind:['furniture'],words:['chair','table','bed','desk','sofa','bench','cabinet','shelf','stool','wardrobe']},
+    {kind:['clothing','garment'],words:['shirt','coat','jacket','sweater','dress','skirt','trousers','hat','glove','boot']},
+    {kind:['animal','mammal'],words:['dog','cat','horse','cow','pig','sheep','goat','bear','lion','tiger']}
+  ]
+  const personHits=[],missedKind=[]
+  let rightKind=0,total=0
+  for(const g of groups){
+    for(const w of g.words){
+      total++
+      const rp=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:w,object:'person'},{cs})
+      if(rp.verdict==='yes')personHits.push({w,steps:rp.steps})
+      const ok=g.kind.some(k=>solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:w,object:k},{cs}).verdict==='yes')
+      if(ok)rightKind++;else missedKind.push(w)
+    }
+  }
+  assert.equal(personHits.length,0,`Everyday non-human words must not be person: ${JSON.stringify(personHits)}`)
+  assert.ok(rightKind>=66,`Expected >=66/80 right kind, got ${rightKind}/80 (missed: ${missedKind.join(',')})`)
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'trout',object:'fish'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'dog',object:'person'},{cs}).verdict,'no')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'bus',object:'person'},{cs}).verdict,'no')
+
+  // Later-turn made_of correction supersedes older value cleanly
+  let rs=emptyReasonState()
+  rs=applyReasonAssert(rs,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'kiosk',object:'steel'},{cs,turn:0}).reason
+  rs=applyReasonAssert(rs,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'kiosk',object:'stone'},{cs,turn:2}).reason
+  const qMat=solveReasonQuery(rs,{op:'rop.check',rel:'rel.made_of',subject:'kiosk',object:''},{cs,isWhQuestion:true})
+  assert.deepEqual(qMat.values,['stone'])
+
+  // Session at_loc beats generic commonsense habitat on WH-query
+  let rsP=emptyReasonState()
+  rsP=applyReasonAssert(rsP,{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'pony',object:'oak woods'},{cs,turn:0}).reason
+  const qPony=solveReasonQuery(rsP,{op:'rop.check',rel:'rel.at_loc',subject:'pony',object:''},{cs,isWhQuestion:true})
+  assert.deepEqual(qPony.values,['oak woods'])
+
+  // Quantifier wording: "some bakers are rich" and "Yes, probably" for most
+  let rsSome=emptyReasonState()
+  rsSome=applyReasonAssert(rsSome,{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.some',subject:'bakers',object:'rich'},{cs,turn:0}).reason
+  rsSome=applyReasonAssert(rsSome,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Ivo',object:'baker'},{cs,turn:2}).reason
+  const qSome=solveReasonQuery(rsSome,{op:'rop.check',rel:'rel.has_prop',subject:'Ivo',object:'rich'},{cs})
+  assert.equal(qSome.verdict,'unknown')
+  assert.match(renderReasoning(qSome,'rout.explain').text.toLowerCase(),/some bakers are rich/)
+
+  let rsMost=emptyReasonState()
+  rsMost=applyReasonAssert(rsMost,{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.most',subject:'dentists',object:'rich'},{cs,turn:0}).reason
+  rsMost=applyReasonAssert(rsMost,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Ivo',object:'dentist'},{cs,turn:2}).reason
+  const qMost=solveReasonQuery(rsMost,{op:'rop.check',rel:'rel.has_prop',subject:'Ivo',object:'rich'},{cs})
+  assert.equal(qMost.verdict,'yes')
+  assert.match(renderReasoning(qMost,'rout.explain').text,/^Yes, probably/)
+})

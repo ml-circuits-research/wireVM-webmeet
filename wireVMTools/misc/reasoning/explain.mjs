@@ -110,7 +110,7 @@ function verdictSentence(res){
     return 'I don’t know.'
   }
   if(res.verdict==='yes'){
-    const lead=res.counterfactual?'Yes, in your scenario':'Yes'
+    const lead=res.counterfactual?'Yes, in your scenario':res.probable?'Yes, probably':'Yes'
     if(res.openQuery&&Array.isArray(res.values)&&res.values.length){
       if(res.rel==='used_for')return `${cap(article(s))} is used for ${res.values.join(', ')}.`
       if(res.rel==='at_loc')return `You can typically find ${article(s)} in ${res.values.join(' or ')}.`

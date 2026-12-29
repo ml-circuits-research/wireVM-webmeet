@@ -215,11 +215,22 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
   if(rs.premiseKeys.includes(premise.key)){
     return {reason:rs,added:false,premise,duplicate:true}
   }
+  let basePremises=rs.premises
+  let baseKeys=rs.premiseKeys
+  // Single-valued world properties updated on a later turn supersede older values cleanly
+  // (e.g. "The kiosk is made of steel." -> "Correction, the kiosk is made of stone.").
+  if(polarity>0&&scope.mode==='world'&&(rel==='made_of'||rel==='at_loc')){
+    const filtered=basePremises.filter(p=>!(p.turn<premise.turn&&p.polarity>0&&p.scope?.mode==='world'&&p.rel===rel&&p.subject===subject))
+    if(filtered.length!==basePremises.length){
+      basePremises=filtered
+      baseKeys=filtered.map(p=>p.key)
+    }
+  }
   return {
     reason:{
       ...rs,
-      premises:[...rs.premises,premise],
-      premiseKeys:[...rs.premiseKeys,premise.key],
+      premises:[...basePremises,premise],
+      premiseKeys:[...baseKeys,premise.key],
       nextId:rs.nextId+1
     },
     added:true,
@@ -323,7 +334,8 @@ function collectFacts(reasonState,knowledgeFacts,cs){
     ...rs.kb.flatMap(k=>(k.triples??[]).map(t=>({...t,origin:'knowledge',scope:{mode:'world',agent:null,anchor:null}})))
   ]
   const csFacts=(subject,rel)=>{
-    const forms=termForms(subject)
+    const canon=canonicalTerm(subject,cs?.terms)
+    const forms=(canon&&(cs?.hasTerm?.(canon)||cs?.bySubject?.has(canon)))?[canon]:termForms(subject)
     const out=[],seen=new Set()
     for(const f of forms){
       for(const t of (cs.bySubject.get(f)??[])){
@@ -345,9 +357,15 @@ function edgeText(f){
   if(f.deontic==='must')return `${s} must ${o} ${tag}`
   if(f.deontic==='may')return `${s} may ${o} ${tag}`
   if(f.deontic==='must_not')return `${s} must not ${o} ${tag}`
-  if(rel==='is_a')return neg?`${s} is not a ${o} ${tag}`:`${s} is a ${o} ${tag}`
+  if(rel==='is_a'){
+    if(!neg&&f.weightLabel==='some')return `some ${f.rawSubject||s} are ${o} ${tag}`
+    return neg?`${s} is not a ${o} ${tag}`:`${s} is a ${o} ${tag}`
+  }
   if(rel==='capable_of')return neg?`${s} cannot ${o} ${tag}`:`${s} can ${o} ${tag}`
-  if(rel==='has_prop')return neg?`${s} is not ${o} ${tag}`:`${s} is ${o} ${tag}`
+  if(rel==='has_prop'){
+    if(!neg&&f.weightLabel==='some')return `some ${f.rawSubject||s} are ${o} ${tag}`
+    return neg?`${s} is not ${o} ${tag}`:`${s} is ${o} ${tag}`
+  }
   if(rel==='has_part')return neg?`${s} lacks ${o} ${tag}`:`${s} has ${o} ${tag}`
   if(rel==='requires')return `${s} requires ${o} ${tag}`
   if(rel==='implies')return `${s} implies ${o} ${tag}`
@@ -397,11 +415,14 @@ function getAncestors(subject,facts,cs,maxDepth=6){
   const start=canonicalTerm(subject,cs?.terms)
   const queue=[{term:start,dist:0,tier:TIER_RANK.session,universal:true,path:[]}]
   best.set(start,queue[0])
-  // Seed equivalent aliases from termForms
-  for(const f of termForms(subject)){
-    if(!best.has(f)){
-      const entry={term:f,dist:0,tier:TIER_RANK.session,universal:true,path:[]}
-      best.set(f,entry);queue.push(entry)
+  // Seed equivalent aliases from termForms ONLY when the exact word is not already in commonsense,
+  // avoiding false sense stems (e.g. hammer -> ham -> actor, cooker -> cook).
+  if(!cs?.hasTerm?.(start)){
+    for(const f of termForms(subject)){
+      if(!best.has(f)){
+        const entry={term:f,dist:0,tier:TIER_RANK.session,universal:true,path:[]}
+        best.set(f,entry);queue.push(entry)
+      }
     }
   }
   while(queue.length){
@@ -562,9 +583,11 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
       }
     }
     if(hits.length){
-      hits.sort((a,b)=>b.tier-a.tier||a.dist-b.dist||b.weight-a.weight)
+      const directSession=hits.filter(h=>h.tier===TIER_RANK.session&&h.dist===0)
+      const rankedHits=(directSession.length?directSession:hits)
+        .sort((a,b)=>b.tier-a.tier||a.dist-b.dist||((b.edge.turn??0)-(a.edge.turn??0))||b.weight-a.weight)
       const uniqueVals=[],topEdges=[],seenV=new Set()
-      for(const h of hits){
+      for(const h of rankedHits){
         const k=h.val.toLowerCase()
         if(seenV.has(k))continue
         seenV.add(k)
@@ -781,6 +804,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
     const counterfactual=Boolean(w.tier===TIER_RANK.session&&pick.overridden&&pick.overridden.tier<TIER_RANK.session)
     const steps=w.path.map(e=>e.rel==='disjoint'?`${e.subject} is disjoint from ${e.object} [commonsense]`:edgeText(e))
     if(w.excludedBy)steps.push(`${w.excludedBy} excludes ${o} [commonsense]`)
+    const probable=w.polarity>0&&w.path.some(e=>e.weightLabel==='most'||e.weightLabel==='likely')
     return {
       verdict:w.polarity>0?'yes':'no',
       polarity:w.polarity,
@@ -790,6 +814,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
       subject:s,
       object:o,
       counterfactual,
+      ...(probable?{probable:true}:{}),
       overridden:pick.overridden?pick.overridden.path.map(edgeText):null,
       steps,
       prerequisites:w.polarity<0?prereqs:[],

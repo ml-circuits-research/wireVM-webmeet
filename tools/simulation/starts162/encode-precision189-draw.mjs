@@ -127,6 +127,23 @@ for await(const line of createInterface({input:createReadStream(inFile)})){
         const nodeId=await ensureFound(op.target)
         await stepCall({type:'tool.draw-delete',args:{target:nodeId}})
         ids.delete(low(op.target))
+      }else if(op.op==='all-except'){
+        const gqVal=val(op.groupQuery??'all nodes')??val('all')??val('nodes')??val('everything')
+        assert.ok(gqVal,`groupQuery not reachable: ${op.groupQuery}`)
+        const excId=ids.get(low(op.except))
+        assert.ok(excId,`except node missing: ${op.except}`)
+        await stepCall({type:'tool.draw-find',args:{query:gqVal}})
+        if(op.act==='delete'){
+          const tgt=last(tx.enc,'tool.draw-delete','target')
+          assert.ok(tgt,'filtered target missing for all-except delete')
+          await stepCall({type:'tool.draw-delete',args:{target:tgt}})
+        }else{
+          const tgt=last(tx.enc,'tool.draw-set','target')
+          assert.ok(tgt,'filtered target missing for all-except set')
+          const cVal=val(op.colour)
+          assert.ok(cVal,`colour not reachable: ${op.colour}`)
+          await stepCall({type:'tool.draw-set',args:{target:tgt,property:'p.colour',value:cVal}})
+        }
       }else if(op.op==='story'){
         const rev=last(tx.enc,'tool.draw-discussion','revision')
         assert.ok(rev,'draw.revision missing')
@@ -143,6 +160,19 @@ for await(const line of createInterface({input:createReadStream(inFile)})){
     else{
       const wantOff=ops.at(-1)?.mode==='off'
       assert.equal(Boolean(r.session.story?.off),wantOff,`expected story.off=${wantOff}`)
+    }
+    for(const op of ops)if(op.op==='all-except'){
+      const excBefore=state.scene.objects.find(o=>o.kind==='node'&&low(o.label)===low(op.except))
+      const excAfter=r.session.scene.objects.find(o=>o.id===excBefore?.id)
+      assert.ok(excAfter,`excepted node ${op.except} was deleted`)
+      if(op.act==='set'){
+        assert.equal(excAfter.colour,excBefore.colour,`excepted node ${op.except} colour changed`)
+        const changedOthers=r.session.scene.objects.filter(o=>o.kind==='node'&&o.id!==excBefore.id)
+        assert.ok(changedOthers.every(o=>o.colour===op.colour),'non-excepted nodes did not all get colour')
+      }else if(op.act==='delete'){
+        const remaining=r.session.scene.objects.filter(o=>o.kind==='node')
+        assert.equal(remaining.length,1,'expected only excepted node to remain')
+      }
     }
     const outRow={
       id:`${parent}-0-t0-w`,

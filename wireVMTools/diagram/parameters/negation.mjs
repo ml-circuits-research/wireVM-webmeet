@@ -31,7 +31,7 @@ const acts=v=>(k=>!book.wantVerb.includes(k)&&!book.copula.includes(k)&&!formAmo
 const elided=g=>g.role==='subject'&&g.verb?.negated&&book.elided.includes(g.verb.key)&&!argument(g.verb,'complement')
 
 // The way in which the message puts a nominal out of reach, or nothing. groups: those of its sentence.
-function reach(g,groups){
+function reach(g,groups,sentParts){
   const at=groups.indexOf(g),sign=c=>!!c&&bits(c).some(k=>Object.hasOwn(book.arrowSymbol,k))
   // What stands beside an arrow sign is a typed drawing, "Requests <- Staff Rota <- Absences", and nothing in it is
   // left alone.
@@ -94,6 +94,17 @@ function reach(g,groups){
   // "Gold goes on pantry, and not on Canned Goods": a non-arrow marker ("on", "for") rules out the node itself.
   // "start at A, not at B": "at" names an arrow endpoint, like "to"/"from".
   if(g.negated)return (!marker&&all&&above?.kind==='nominal')||(marker&&marker!=='at'&&!Object.hasOwn(book.endRole,marker))?'excepted':'end'
+  // Paired negated endpoint phrase: "not from Harbor to Intake" where the reader only marks negation on the first
+  // endpoint chunk. Walk back across bare markers (no verb/conjunction/pause boundary) to the negated sibling endpoint.
+  if(marker&&Object.hasOwn(book.endRole,marker)){
+    let k=at-1
+    while(k>=0&&groups[k].kind==='marker')k--
+    const prev=groups[k],pm=fold(prev?.marker)
+    const fromIdx=prev?.parts?.at(-1),toIdx=g.parts?.[0]
+    const hasPause=sentParts&&fromIdx!==undefined&&toIdx!==undefined&&
+      sentParts.slice(fromIdx+1,toIdx+1).some(x=>x.boundary)
+    if(!hasPause&&prev?.kind==='nominal'&&prev.negated&&pm&&Object.hasOwn(book.endRole,pm)&&pm!==marker)return 'end'
+  }
   // A name of several words may be read as a nominal with others hanging from it without a marker: "Silo 3 92",
   // "Grain Cart 88". They share its fate. Only a number hangs so from a name.
   if(!marker&&above?.kind==='nominal'&&/^\p{N}/u.test(g.key))return reach(above,groups)
@@ -200,7 +211,7 @@ export function spared(context,scene){
 // left, from version 19: also what a later sentence names again. "Delete every node but Kiln. And give Kiln a new name" deleted Kiln
 // with the others (26 December): what is left out of all of them stays out of them, whatever is said of it after.
 // The same for one word, for what has no name: "Don't touch the arrow from Kiln to Mill. Remove the arrow into Kiln."
-const wayOf=context=>p=>reach(p.chunk,context.chunks[p.sentence])
+const wayOf=context=>p=>reach(p.chunk,context.chunks[p.sentence],context.parts.filter(x=>x.sentence===p.sentence))
 export const barredWord=context=>p=>!!wayOf(context)(p)
 export function outOfReach(context,scene,left){
   const result=new Map(),all=context.parts,how=wayOf(context)
@@ -220,7 +231,16 @@ export function outOfReach(context,scene,left){
     else free.add(m.id)
     last.set(m.id,way)
   }
-  for(const id of free)if(result.get(id)?.how==='negated'||!last.get(id))result.delete(id)
+  for(const id of free){
+    const entry=result.get(id)
+    if(!entry)continue
+    if(entry.how==='negated'||!last.get(id))result.delete(id)
+    else if(entry.how==='end'){
+      const sent=entry.span?.[0]?.sentence
+      const hasOtherBlockedEnd=[...result.entries()].some(([oid,oe])=>oid!==id&&oe.how==='end'&&!free.has(oid)&&oe.span?.[0]?.sentence===sent)
+      if(hasOtherBlockedEnd)result.delete(id)
+    }
+  }
   if(left)for(const [id,entry] of out)result.set(id,entry)
   for(const m of spared(context,scene))if(m.taken)result.delete(m.id)
     else if(!result.has(m.id))result.set(m.id,{how:'spared',span:m.span,removes:m.removes})

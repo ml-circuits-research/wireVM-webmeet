@@ -54,7 +54,49 @@ DISJOINT_PAIRS = [
     ["bird", "fish"],
     ["bird", "reptile"],
     ["fish", "reptile"],
+    ["human", "nonliving"],
+    ["person", "nonliving"],
+    ["bird", "human"], ["bird", "person"],
+    ["fish", "human"], ["fish", "person"],
+    ["reptile", "human"], ["reptile", "person"],
+    ["plant", "human"], ["plant", "person"],
+    ["insect", "human"], ["insect", "person"],
+    ["canine", "human"], ["canine", "person"],
+    ["feline", "human"], ["feline", "person"],
+    ["equine", "human"], ["equine", "person"],
+    ["bovine", "human"], ["bovine", "person"],
+    ["ungulate", "human"], ["ungulate", "person"],
 ]
+
+HUMAN_SINKS = {
+    "person", "people", "human", "man", "woman", "boy", "girl", "child",
+    "actor", "actress", "worker", "expert", "professional", "leader", "player",
+    "specialist", "entertainer", "performer", "scholar", "scientist",
+    "communicator", "contestant", "traveler", "inhabitant", "user",
+    "member", "official", "citizen", "native",
+    "artist", "musician", "painter", "writer", "author", "poet", "composer",
+    "singer", "conductor", "inventor", "creator", "director", "architect",
+    "designer", "lawyer", "doctor", "nurse", "teacher", "politician",
+    "soldier", "officer", "athlete", "wrongdoer", "criminal", "relative",
+    "parent", "adult",
+}
+
+BAD_ISA = {
+    ("living", "people"), ("living", "person"),
+    ("organism", "person"), ("organism", "people"),
+    ("ham", "actor"), ("tree", "actor"),
+    ("ostrich", "person"), ("shark", "expert"), ("calculator", "expert"),
+    ("fish", "person"), ("machine", "person"), ("automaton", "person"),
+    ("mouse", "person"), ("bear", "person"), ("lion", "person"),
+    ("tiger", "person"), ("crab", "person"), ("ram", "person"),
+    ("weasel", "person"), ("cat", "woman"), ("turkey", "country"),
+    ("clown", "fish"),
+    ("shark", "wrongdoer"), ("parrot", "copycat"), ("wood", "painter"),
+    ("wood", "writer"), ("wood", "conductor"), ("wood", "actress"),
+    ("thrush", "singer"), ("singer", "writer"), ("singer", "inventor"),
+    ("hawk", "board"), ("hawk", "militarist"), ("bear", "investor"),
+    ("substance", "capital"), ("capital", "character"),
+}
 
 STOP_TERMS = {
     "a", "an", "the", "this", "that", "these", "those", "one", "two", "someone",
@@ -345,6 +387,9 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
 
     hyper_edges: dict[str, list[str]] = {}
     for s, items in syn_hyper.items():
+        if s not in HUMAN_SINKS and any(o not in HUMAN_SINKS for _p, o in items):
+            items = [x for x in items if x[1] not in HUMAN_SINKS]
+        items = [x for x in items if (s, x[1]) not in BAD_ISA]
         items.sort(key=lambda x: (x[0], " " in x[1], len(x[1]), x[1]))
         ordered: list[str] = []
         for _prio, o in items:
@@ -636,6 +681,68 @@ def backfill_everyday_parents(
     }
 
 
+def purge_nonhuman_to_human_isa(
+    store: dict[tuple[str, int, str], list],
+    src_counts: Counter,
+) -> int:
+    """Remove wrong-sense is_a edges that route animals, plants, food or artifacts into human roles."""
+    isa_ri = REL_IDX["is_a"]
+    nonhuman_roots = {
+        "nonliving", "machine", "vehicle", "car", "bus", "boat", "ship", "aircraft",
+        "tool", "hand tool", "implement", "instrument", "device", "appliance",
+        "furniture", "clothing", "garment", "fabric", "container", "vessel",
+        "building", "structure", "material", "substance", "metal", "element",
+        "chemical", "liquid", "gas", "rock", "mineral", "plant", "tree", "flower",
+        "fruit", "vegetable", "food", "meat", "bird", "fish", "reptile", "amphibian",
+        "insect", "artifact",
+    }
+    animal_roots = {"animal", "mammal"}
+
+    parents: dict[str, set[str]] = defaultdict(set)
+    for s, ri, o, pol, _wt, _si, _def in store.values():
+        if ri == isa_ri and pol == 1:
+            parents[s].add(o)
+
+    def reaches_any(start: str, targets: set[str], block: set[str] | None = None, max_hops: int = 6) -> bool:
+        if start in targets:
+            return True
+        seen = {start}
+        frontier = [(start, 0)]
+        while frontier:
+            cur, d = frontier.pop()
+            if d >= max_hops:
+                continue
+            for p in parents.get(cur, ()):
+                if block and p in block:
+                    continue
+                if p in targets:
+                    return True
+                if p not in seen:
+                    seen.add(p)
+                    frontier.append((p, d + 1))
+        return False
+
+    all_nodes = set(parents.keys()) | {o for ps in parents.values() for o in ps}
+    nonhuman_nodes = {
+        n for n in all_nodes
+        if n not in HUMAN_SINKS
+        and (
+            reaches_any(n, nonhuman_roots, block=HUMAN_SINKS, max_hops=6)
+            or reaches_any(n, animal_roots, block=HUMAN_SINKS, max_hops=6)
+        )
+    }
+    removed = 0
+    for key in list(store.keys()):
+        s, ri, o, pol, _wt, si, _def = store[key]
+        if ri != isa_ri or pol != 1:
+            continue
+        if (s, o) in BAD_ISA or (s in nonhuman_nodes and o in HUMAN_SINKS and s not in HUMAN_SINKS):
+            del store[key]
+            src_counts[SOURCES[si]] -= 1
+            removed += 1
+    return removed
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=ROOT / "models/textVSA/weights/commonsense.json.gz")
@@ -655,6 +762,7 @@ def main():
         store, src_counts, max_triples=args.cn_max,
     )
     backfill_stats = backfill_everyday_parents(store, src_counts, wn_parent, cn_isa)
+    purged_human = purge_nonhuman_to_human_isa(store, src_counts)
 
     triples = sorted(store.values(), key=lambda t: (t[5], t[1], t[0], t[2]))
     payload = {
@@ -682,6 +790,7 @@ def main():
         "conceptnetCandidatesWge2": cn_seen,
         "conceptnetPerRel": dict(sorted(cn_per_rel.items())),
         "backfill": backfill_stats,
+        "purgedNonhumanToHuman": purged_human,
     }, indent=2))
 
 

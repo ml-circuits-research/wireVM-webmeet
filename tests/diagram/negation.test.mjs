@@ -188,3 +188,31 @@ test('what alone is kept tells the others',()=>{
   assert.equal(others('Keep/v only Parser','Parser'),undefined)
   assert.equal(others('Only the title stays/v','Only the title'),undefined)
 })
+test('a shared endpoint in a negated "Not from X to Y" sentence stays free when the other endpoint is blocked',()=>{
+  const board=initial([['Harbor','red'],['Cache','red'],['Intake','red']])
+  const bid=label=>board.objects.find(o=>o.label===label).id
+  const req=reading([
+    w('a0','clause',['form','imperative'],['verb','Link'],['complement','→a1']),w('a1','nominal',['head','Harbor']),
+    w('a2','relation',['marker','to'],['from','→a0'],['to','→a3']),w('a3','nominal',['head','Cache']),
+    w('b0','clause',['form','fragment'],['negation','not']),
+    w('b1','relation',['marker','from'],['negation','not'],['from','→b0'],['to','→b2']),w('b2','nominal',['head','Harbor']),
+    w('b3','relation',['marker','to'],['from','→b0'],['to','→b4']),w('b4','nominal',['head','Intake'])
+  ])
+  const blocked=outOfReach(requestScope(req),board)
+  assert.equal(blocked.has(bid('Harbor')),false,'shared endpoint Harbor must remain free')
+  assert.equal(blocked.has(bid('Cache')),false,'Cache must remain free')
+  assert.equal(blocked.get(bid('Intake'))?.how,'end','Intake must stay blocked as negated arrow end')
+
+  // Comma boundary before "to Intake" stops negation propagation: "Connect from Cache, not from Harbor, to Intake."
+  const paused=reading([
+    w('c0','clause',['form','imperative'],['verb','Connect']),
+    w('c1','relation',['marker','from'],['from','→c0'],['to','→c2']),w('c2','nominal',['head','Cache']),
+    w('c3','relation',['marker','from'],['negation','not'],['from','→c0'],['to','→c4']),w('c4','nominal',['head','Harbor']),
+    w('c5','relation',['marker','to'],['from','→c0'],['to','→c6']),w('c6','nominal',['head','Intake'])
+  ])
+  paused[0].sourceOrder[paused[0].sourceOrder.findIndex(p=>p.value==='to')].boundary=true
+  const pausedBlocked=outOfReach(requestScope(paused),board)
+  assert.equal(pausedBlocked.get(bid('Harbor'))?.how,'end','Harbor must stay blocked')
+  assert.equal(pausedBlocked.has(bid('Cache')),false,'Cache must remain free')
+  assert.equal(pausedBlocked.has(bid('Intake')),false,'comma boundary must keep Intake free')
+})
