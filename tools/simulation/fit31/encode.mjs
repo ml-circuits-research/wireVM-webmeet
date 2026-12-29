@@ -20,6 +20,7 @@ import {wireTarget} from '../../../wireVMTools/common/policy-contract.mjs'
 import {encoder} from '../../context/encode.mjs'
 import {policy} from '../arms.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
+import {prepareGroundedContext} from '../../../wireVMTools/common/grounded-context/index.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
@@ -38,8 +39,10 @@ if(process.env.WEBMEET_CHAT_RULES==='1')Object.assign(runtime.host,{reuseNodes:t
 // WEBMEET_EXECUTION: the rows are encoded for that version of execution, as the page will run it.
 const run=process.env.WEBMEET_EXECUTION?execution(Number(process.env.WEBMEET_EXECUTION)):null
 const useChunker=Boolean(process.env.WEBMEET_CHUNKER)
+const useGrounded=process.env.WEBMEET_GROUNDED==='1'||process.env.GROUNDED==='1'
 if(run)Object.assign(runtime.host,run.host)
 if(useChunker)runtime.host.syntacticChunker=true
+if(useGrounded){runtime.host.groundedContext=true;runtime.host.inferredSummary=true}
 if(run?.extensions)runtime.host.extensions=true
 if(run?.setTargets)runtime.host.setTargets=run.setTargets
 const ordered=process.env.WEBMEET_ORDERED==='1'
@@ -72,6 +75,10 @@ function queryDigest(enc, end) {
 }
 
 async function execute(state, reading, calls, expectedStart, expectedInput, wordRow) {
+  if(useGrounded){
+    active.host.groundedContext=true;active.host.inferredSummary=true
+    await prepareGroundedContext(active,state,reading)
+  }
   const tx = request(active,state,reading)
   if(expectedStart)assert.equal(sha([tx.enc.features,tx.enc.handles]),expectedStart)
   // What the policy was shown when the row was built, in its conversation, is what it is shown here.
@@ -90,8 +97,25 @@ async function execute(state, reading, calls, expectedStart, expectedInput, word
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
       wires.push([at.get(w.id),w.type,'',refs])
     }
-    const words=reading.flatMap((rows,s)=>(rows.sourceOrder??[]).map((o,k)=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),+(!k||!!o.boundary)]))
-    wordsEntry={id:wordRow.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:wordRow.say,...(useChunker?{noLiveSource:true}:{}),words,wires}
+    const words=[],orderRows=[]
+    const quotedWires=new Set(),unquotedWires=new Set()
+    for(const [s,rows] of reading.entries())for(const [k,o] of (rows.sourceOrder??[]).entries()){
+      const isQ=o?.literal==='quote'
+      for(const x of (o.wires??[])){const wid='u'+s+'.'+x;if(isQ)quotedWires.add(wid);else unquotedWires.add(wid)}
+      orderRows.push([o,s,+(!k||!!o.boundary),+isQ])
+      words.push([o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),+(!k||!!o.boundary),+isQ])
+    }
+    const exclusivelyQuotedWires=new Set([...quotedWires].filter(w=>!unquotedWires.has(w)))
+    const evMap=new Map(),quotedCells=[],inside=active.lib.config.nominalWords
+    for(const w of tx.inputWires)if(w.type==='vm.evidence')evMap.set(w.id,w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').map(s=>s[2]))
+    for(const w of tx.inputWires)if(at.has(w.id)&&w.type==='vm.value'&&inside?.size){
+      const valText=String(w.slots.find(s=>s[0]==='text')?.[2]??'')
+      const toks=valText.toLowerCase().split(' ').filter(Boolean)
+      const srcRefs=w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').flatMap(s=>evMap.has(s[2])?evMap.get(s[2]):[s[2]])
+      if(toks.length&&toks.every(t=>inside.has(t))&&srcRefs.length&&srcRefs.every(id=>exclusivelyQuotedWires.has(id)))quotedCells.push(at.get(w.id))
+    }
+    if(useGrounded&&Array.isArray(tx.inferredSummary))for(const w of tx.inferredSummary)if(at.has(w.id))wires.push([at.get(w.id),w.type,'',[]])
+    wordsEntry={id:wordRow.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:wordRow.say,...(useChunker?{noLiveSource:true}:{}),...(useGrounded?{inferredSummary:true}:{}),...(quotedCells.length?{quotedCells}:{}),words,wires}
   }
   const targets = []
   for (const call of calls) {

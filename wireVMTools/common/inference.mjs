@@ -6,6 +6,7 @@ import {checkAction} from './policy-contract.mjs'
 import {rejection,record,summarize,failedLines} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
 import {getCachedGroundedContext} from './grounded-context/index.mjs'
+import {summaryWires} from './grounded-context/schema.mjs'
 
 const sameCall=(a,b)=>a.type===b.type&&Object.keys(a.args).length===Object.keys(b.args).length&&
   Object.entries(b.args).every(([k,v])=>Object.hasOwn(a.args,k)&&a.args[k]===v)
@@ -16,15 +17,18 @@ export function request(runtime,state,reading,text){
   const tx=runtime.decorate?runtime.decorate(base,state):base
   const inferred=host?.groundedContext===true?(runtime.grounded??getCachedGroundedContext(state,reading)):null
   if(inferred){tx.inferred=inferred;tx.attachInferred?.(inferred)}
+  const inferredSummary=inferred&&host?.inferredSummary===true?summaryWires(inferred):[]
+  if(inferredSummary.length)tx.inferredSummary=inferredSummary
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
   // Lazily encode the current typed reading only for archives requesting this layer.
   Object.defineProperty(enc,'currentValues',{get:()=>inputValues(reading,menu.bins)})
   // The wires of the message, its words in order and whether a pause stands before each, for a policy that reads words (models/textVSA).
   Object.defineProperty(enc,'message',{get:()=>{
-    const order=reading.flatMap(rows=>(rows.sourceOrder??[]).map((o,k)=>[String(o.value),!k||!!o.boundary]))
+    const order=reading.flatMap(rows=>(rows.sourceOrder??[]).map((o,k)=>[String(o.value),!k||!!o.boundary,o.literal==='quote']))
     const quotedWords=tx.quotedInside??null
-    return {wires:tx.inputs,markers:tx.markers??[],words:order.map(([word])=>word),pauses:order.map(([,pause])=>pause),...(quotedWords?{quotedWords}:{})}
+    const quoted=tx.quoted??order.map(([,,q])=>q)
+    return {wires:tx.inputs,markers:tx.markers??[],words:order.map(([word])=>word),pauses:order.map(([,pause])=>pause),quoted,...(quotedWords?{quotedWords}:{}),...(inferredSummary.length?{summary:inferredSummary}:{})}
   }})
   const calls=[],observations=[]
   async function step(item){
@@ -163,7 +167,7 @@ export function request(runtime,state,reading,text){
       return refused
     }
   }
-  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,...(inferred?{inferred}:{}),step,predict,observations,finish:tx.finish}
+  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,...(inferred?{inferred}:{}),...(inferredSummary.length?{inferredSummary}:{}),step,predict,observations,finish:tx.finish}
 }
 
 export function evidence(result){

@@ -2,9 +2,8 @@
 // outside wireVMTools/ so tools never touch raw message text.
 //   chunkReading(text, chunked) -> array of request parts for model.run (one per chunk.request)
 //   messageReading(text, chunked) -> the same for a message of a visitor, divided no more than needed
+import {literalSpans} from '../../../soplang-nlu/lib/literal-spans.mjs'
 
-const QUOTES=/“[^”\n]+”|«[^»\n]+»|"(?:\\.|[^"\\\n])+"|‘(?:[^’\n]|’(?=[\p{L}\p{N}]))+’|(?<![\p{L}\p{N}])'(?:[^'\n]|'(?=[\p{L}\p{N}]))+'(?![\p{L}\p{N}])/gu
-const COMPOUND=/[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
 const SYMBOL=/^[\p{Sm}\u2190-\u21ff]+$/u
 const CLAUSE_SLOT=new Set(['auxiliary','modifier','negation','discourse'])
 const PP_MARKERS=new Set(['of','in','on','at','from','to','with','without','for','by','about','under','over','between','among','near','through','into','onto','before','after','during','except','besides','beyond','like','around','across'])
@@ -97,27 +96,6 @@ function annotateChunkMeta(chunks,parts){
     }
     if(Object.keys(meta).length)c.meta=meta
   }
-}
-
-// Exact literal-span detection (quotes and hyphenated compounds), matching soplang-nlu/lib/literal-spans.mjs.
-function literalSpans(text,words){
-  const spans=[]
-  function add(kind,start,end){
-    const first=words.findIndex(w=>w.start>=start)
-    if(first<0||words[first].end>end||(first&&words[first-1].end>start))return
-    let last=first
-    while(last+1<words.length&&words[last+1].end<=end)last++
-    if(words[last+1]?.start<end)return
-    if(kind==='compound'&&(words[first].start!==start||words[last].end!==end))return
-    spans.push({kind,start,end,first,last,text:text.slice(start,end)})
-  }
-  for(const m of text.matchAll(QUOTES))add('quote',m.index+1,m.index+m[0].length-1)
-  const quoted=spans.slice()
-  for(const m of text.matchAll(COMPOUND)){
-    const start=m.index,end=start+m[0].length
-    if(!quoted.some(q=>q.start<end&&start<q.end))add('compound',start,end)
-  }
-  return spans.sort((a,b)=>a.start-b.start)
 }
 
 function operatorSpan(text,words,first,last){

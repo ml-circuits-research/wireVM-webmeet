@@ -13,11 +13,14 @@ import {request} from '../../../wireVMTools/common/inference.mjs'
 import {policy} from '../arms.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
+import {prepareGroundedContext} from '../../../wireVMTools/common/grounded-context/index.mjs'
 const useChunker=Boolean(process.env.WEBMEET_CHUNKER)
+const useGrounded=process.env.WEBMEET_GROUNDED==='1'||process.env.GROUNDED==='1'
 const currentReader=useChunker?null:await import('../contrasts74/reader.mjs')
 const {runtime}=await openModel('wireVSS',{weights:false,tools:withCourtesy,observer:'typed'}),run=execution(Number(process.env.WEBMEET_EXECUTION))
 runtime.host.nominalSpans=true;Object.assign(runtime.host,run.host)
 if(useChunker)runtime.host.syntacticChunker=true
+if(useGrounded){runtime.host.groundedContext=true;runtime.host.inferredSummary=true}
 if(run.extensions)runtime.host.extensions=true
 if(run.setTargets)runtime.host.setTargets=run.setTargets
 runtime.readReply=useChunker?async()=>'':currentReader.readReply
@@ -39,16 +42,44 @@ for await(const line of createInterface({input:process.stdin})){
     if(row.initial)state.initial=row.initial
     if(row.initialQuestion)state=(await import('../connections86/context.mjs')).withInitialQuestion(active,state,row.initialQuestion)
     if(row.interviewLog&&!row.history.length)state=(await import('../connections86/context.mjs')).withInterviewLog(active,state,row.interviewLog)
-    const tx=request(active,state,sentences(row.syntax,row.sourceOrder,row.chunks)),known=tx.enc.handles.length-tx.enc.features.length,at=new Map(tx.enc.handles.map((h,i)=>[h,i-known]).filter(([,i])=>i>=0)),wires=[]
+    const read=sentences(row.syntax,row.sourceOrder,row.chunks)
+    if(useGrounded){
+      active.host.groundedContext=true;active.host.inferredSummary=true
+      await prepareGroundedContext(active,state,read)
+    }
+    const tx=request(active,state,read),known=tx.enc.handles.length-tx.enc.features.length,at=new Map(tx.enc.handles.map((h,i)=>[h,i-known]).filter(([,i])=>i>=0)),wires=[]
+    const orderRows=said(row.sourceOrder),inside=active.lib.config.nominalWords
+    const quotedWires=new Set(),unquotedWires=new Set()
+    for(const [o,s] of orderRows){
+      const isQ=o?.literal==='quote'
+      for(const x of (o.wires??[])){
+        const wid='u'+s+'.'+x
+        if(isQ)quotedWires.add(wid);else unquotedWires.add(wid)
+      }
+    }
+    const exclusivelyQuotedWires=new Set([...quotedWires].filter(w=>!unquotedWires.has(w)))
+    const evMap=new Map()
+    for(const w of tx.inputWires)if(w.type==='vm.evidence')evMap.set(w.id,w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').map(s=>s[2]))
+    const quotedCells=[]
     for(const w of tx.inputWires)if(at.has(w.id)&&wanted(w.type)){
+      const cell=at.get(w.id)
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
-      wires.push([at.get(w.id),w.type,w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):'',refs])
+      const valText=w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):''
+      wires.push([cell,w.type,valText,refs])
+      if(w.type==='vm.value'&&inside?.size){
+        const toks=valText.toLowerCase().split(' ').filter(Boolean)
+        const srcRefs=w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').flatMap(s=>evMap.has(s[2])?evMap.get(s[2]):[s[2]])
+        if(toks.length&&toks.every(t=>inside.has(t))&&srcRefs.length&&srcRefs.every(id=>exclusivelyQuotedWires.has(id)))quotedCells.push(cell)
+      }
     }
     if(useChunker)for(const w of tx.markers)if(w.type==='profile.live-source'&&at.has(w.id)){
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
       wires.push([at.get(w.id),w.type,'',refs])
     }
-    console.log(JSON.stringify({id:row.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:row.say,...(useChunker?{noLiveSource:true}:{}),words:said(row.sourceOrder).map(([o,s,pause])=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),pause]),wires}))
+    if(useGrounded&&Array.isArray(tx.inferredSummary))for(const w of tx.inferredSummary)if(at.has(w.id)){
+      wires.push([at.get(w.id),w.type,'',[]])
+    }
+    console.log(JSON.stringify({id:row.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:row.say,...(useChunker?{noLiveSource:true}:{}),...(useGrounded?{inferredSummary:true}:{}),...(quotedCells.length?{quotedCells}:{}),words:orderRows.map(([o,s,pause])=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),pause,+(o?.literal==='quote')]),wires}))
   }catch(e){console.log(JSON.stringify({id:row.id,error:String(e.message).slice(0,160)}))}
 }
 await closeReader?.();await currentReader?.close?.();await runtime.lib.close();process.exit(0)

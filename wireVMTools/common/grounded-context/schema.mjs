@@ -244,6 +244,98 @@ function mapRelForSolver(rel){
   return r||'has_prop'
 }
 
+function bucketCount(n){
+  const v=Number(n??0)
+  if(v<=0)return '0'
+  if(v===1)return '1'
+  if(v===2)return '2'
+  if(v<=5)return '3-5'
+  return '6+'
+}
+
+function normEnum(val,fallback){
+  const k=normKey(val)
+  return k?k.replaceAll(' ','-'):fallback
+}
+
+function conclusionScope(c){
+  const srcs=(c?.sources??[]).map(s=>normKey(s))
+  if(srcs.some(s=>s.includes('board')))return 'board'
+  if(srcs.some(s=>s.includes('told')||s.includes('session')))return 'told'
+  return 'public'
+}
+
+// Step 3 compact summary wires for the learned policy (0..6 wires).
+// Zero raw names, zero vm.value strings, zero new tool ops: closed enum atoms only.
+export function summaryWires(inferred){
+  if(!inferred||typeof inferred!=='object')return []
+  const out=[]
+  let sIdx=0
+  for(const s of (inferred.sets??[]).slice(0,3)){
+    const src=normKey(s?.source)
+    const origin=s?.origin==='board'||s?.kind==='board.node'?'board':src.startsWith('session')||s?.origin==='told'?'told':normEnum(s?.origin,'public')
+    const count=bucketCount((s?.items??[]).length||(s?.boardIds??[]).length)
+    const hasLimit=s?.limit!==null&&s?.limit!==undefined&&Number(s.limit)>0?'true':'false'
+    const slots=[
+      atom('kind','set'),
+      atom('op',normEnum(s?.op,'find')),
+      atom('origin',origin),
+      atom('count',count),
+      atom('hasLimit',hasLimit),
+      atom('confidence',normEnum(s?.confidence,'strong'))
+    ]
+    if((s?.keptUnknown??[]).length>0)slots.push(atom('hasUnknown','true'))
+    out.push(wire('inf.sum.set.'+(++sIdx),'inferred.summary',...slots))
+  }
+  let nIdx=0
+  for(const n of (inferred.nothings??[]).slice(0,2)){
+    out.push(wire('inf.sum.nothing.'+(++nIdx),'inferred.summary',
+      atom('kind','nothing'),
+      atom('reason',normEnum(n?.reason,'no-records')),
+      atom('knownKind',normEnum(n?.knownKind,'none'))
+    ))
+  }
+  const g=inferred.graph
+  const nonSpeakerEntities=(g?.entities??[]).filter(e=>e?.id!=='party.user')
+  if(g&&(nonSpeakerEntities.length>0||(g.edges??[]).length>0)){
+    out.push(wire('inf.sum.graph','inferred.summary',
+      atom('kind','graph'),
+      atom('entities',bucketCount(nonSpeakerEntities.length)),
+      atom('edges',bucketCount((g.edges??[]).length))
+    ))
+  }
+  const firstConc=(inferred.conclusions??[])[0]
+  if(firstConc){
+    out.push(wire('inf.sum.conclusion','inferred.summary',
+      atom('kind','conclusion'),
+      atom('verdict',normEnum(firstConc.verdict,'unknown')),
+      atom('scope',conclusionScope(firstConc))
+    ))
+  }
+  const hasDoubt=(inferred.doubts??[]).length>0
+  const hasRef=(inferred.referents??[]).length>0
+  const boardCompare=(inferred.sets??[]).some(s=>(s?.origin==='board'||s?.kind==='board.node')&&(s?.op==='compare'||s?.op==='rank'||s?.op==='filter'))
+    ||(inferred.conclusions??[]).some(c=>(c?.sources??[]).some(src=>normKey(src).includes('board')))
+  const kbOrBio=(inferred.referents??[]).some(r=>r?.kind==='public'&&(normKey(r?.recordType).includes('bio')||normKey(r?.recordType).includes('person')||normKey(r?.source).includes('bio')))
+    ||(inferred.facts??[]).some(f=>f?.origin==='public'&&(normKey(f?.source).includes('bio')||f?.relation==='birth_year'||f?.relation==='born'||f?.relation==='died'||f?.relation==='nationality'||f?.relation==='occupation'))
+  const calc=(inferred.conclusions??[]).some(c=>{
+    const rel=normKey(c?.rel)
+    if(rel==='sum'||rel==='diff'||rel==='duration'||rel==='time'||rel==='arithmetic'||rel==='calc'||rel==='ratio'||rel==='percent'||rel==='count')return true
+    return (c?.sources??[]).some(src=>{const k=normKey(src);return k.includes('calc')||k.includes('time')})
+  })
+  if(boardCompare||kbOrBio||calc||hasDoubt||hasRef){
+    out.push(wire('inf.sum.turn','inferred.summary',
+      atom('kind','turn'),
+      atom('boardCompare',boardCompare?'true':'false'),
+      atom('kbOrBio',kbOrBio?'true':'false'),
+      atom('calc',calc?'true':'false'),
+      atom('hasDoubt',hasDoubt?'true':'false'),
+      atom('hasRef',hasRef?'true':'false')
+    ))
+  }
+  return out.slice(0,6)
+}
+
 export function freezeInferred(raw){
   const referents=Object.freeze((raw.referents??[]).map(r=>Object.freeze({...r,support:Object.freeze([...(r.support??[])])})))
   const facts=Object.freeze((raw.facts??[]).map(f=>Object.freeze({...f})))

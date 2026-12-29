@@ -44,7 +44,8 @@ export function exchangeProjection(active,condition,readReply){
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
     const encode=()=>{
       const now=[...tx.inputs,...live]
-      const input=[...base.markers,...before,...now]
+      const extra=active.host?.groundedContext===true&&active.host?.inferredSummary===true&&Array.isArray(tx.inferredSummary)?tx.inferredSummary:[]
+      const input=[...base.markers,...extra,...before,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
       const code=state=>config.words?numbered(config.words,(s,i)=>encodeCircuit(config,s,i),state,input,now,config.nominalWords,base.quotedInside)
