@@ -14,13 +14,28 @@ function cleanHeadWord(value){
   return String(value??'').replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi,'').toLowerCase()
 }
 
+function cleanTokens(value){
+  return normSpan(value).split(' ').map(cleanHeadWord).filter(Boolean)
+}
+
 export function spansOverlap(valueA,valueB){
   const a=normSpan(valueA),b=normSpan(valueB)
   if(!a||!b)return false
   if(a===b)return true
-  const wa=cleanHeadWord(a.split(' ').at(-1))
-  const wb=cleanHeadWord(b.split(' ').at(-1))
-  return Boolean(wa&&wb&&wa===wb)
+  const ta=cleanTokens(a),tb=cleanTokens(b)
+  if(!ta.length||!tb.length)return false
+  if(ta.at(-1)===tb.at(-1))return true
+  const [shortT,longT]=ta.length<=tb.length?[ta,tb]:[tb,ta]
+  if(longT.length<=3&&shortT.every(t=>t.length>=3)){
+    for(let i=0;i<=longT.length-shortT.length;i++){
+      let ok=true
+      for(let j=0;j<shortT.length;j++){
+        if(longT[i+j]!==shortT[j]){ok=false;break}
+      }
+      if(ok)return true
+    }
+  }
+  return false
 }
 
 function wireValueMap(inputWires){

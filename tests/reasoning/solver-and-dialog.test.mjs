@@ -1028,3 +1028,154 @@ test('21. Review #4: 80-word everyday taxonomy (0/80 person), property correctio
   assert.equal(qMost.verdict,'yes')
   assert.match(renderReasoning(qMost,'rout.explain').text,/^Yes, probably/)
 })
+
+test('22. Review #5: turnIndex parity & session material/location contrast with subkind safety',async()=>{
+  const {encodeTalkReading,talkMenu}=await import('../../models/textVSA/smalltalk.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+  const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+  const cfg=await talkMenu(labels,axes)
+  const rDog=messageReading('Is a dog a person?',chunker.read('Is a dog a person?'))
+  for(const row of rDog)row.fromChunker=true
+  const enc=encodeTalkReading(cfg,{world:emptyWorld(),talk:{},index:2,turnIndex:0},rDog,'nothing')
+  const turnWire=enc.wires.find(w=>w.type==='channel.turn')
+  const idxSlot=turnWire?.slots?.find(s=>s[0]==='index')
+  assert.equal(idxSlot?.[2],'0','encodeTalkReading must use turnIndex (0), not post-step index (2)')
+
+  // Material honest unknown reminder (Opus B3: never false "no" on unstated material; NO cross-relation has_prop<->made_of or temporal->has_prop fallback per Astra #4/#5)
+  let rsMat=emptyReasonState()
+  rsMat=applyReasonAssert(rsMat,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'lantern',object:'brass'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsMat,{op:'rop.check',rel:'rel.made_of',subject:'lantern',object:'brass'},{cs}).verdict,'yes')
+  const qMatDiff=solveReasonQuery(rsMat,{op:'rop.check',rel:'rel.made_of',subject:'lantern',object:'wood'},{cs})
+  assert.equal(qMatDiff.verdict,'unknown')
+  assert.match(renderReasoning(qMatDiff,'rout.explain').text,/I don’t know — you told me lantern is made of brass\.$/i)
+  const qLocUnk=solveReasonQuery(rsMat,{op:'rop.temporal',rel:'rel.at_loc',subject:'lantern',object:''},{cs,isWhQuestion:true})
+  assert.equal(qLocUnk.verdict,'unknown','temporal at_loc query must not fabricate material brass when location is unknown')
+  assert.equal(renderReasoning(qLocUnk,'rout.explain').text,'I don’t know.')
+
+  // has_prop(gold) does not cross-map to made_of(gold) (colour vs material, Astra #5)
+  let rsGoldProp=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'crown',object:'gold'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsGoldProp,{op:'rop.check',rel:'rel.made_of',subject:'crown',object:'gold'},{cs}).verdict,'unknown')
+
+  // Object subkind entailment (oak -> wood, gold -> metal, porcelain -> ceramic)
+  let rsOak=emptyReasonState()
+  rsOak=applyReasonAssert(rsOak,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'table',object:'oak'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsOak,{op:'rop.check',rel:'rel.made_of',subject:'table',object:'wood'},{cs}).verdict,'yes')
+
+  // Multi-material same-turn/additive objects keep both values
+  let rsMulti=emptyReasonState()
+  rsMulti=applyReasonAssert(rsMulti,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'bench',object:'wood'},{cs,turn:0}).reason
+  rsMulti=applyReasonAssert(rsMulti,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'bench',object:'steel'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsMulti,{op:'rop.check',rel:'rel.made_of',subject:'bench',object:'wood'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(rsMulti,{op:'rop.check',rel:'rel.made_of',subject:'bench',object:'steel'},{cs}).verdict,'yes')
+  const qBenchGlass=solveReasonQuery(rsMulti,{op:'rop.check',rel:'rel.made_of',subject:'bench',object:'glass'},{cs})
+  assert.equal(qBenchGlass.verdict,'unknown')
+  assert.match(renderReasoning(qBenchGlass,'rout.explain').text,/wood and steel/i)
+})
+
+test('23. Opus Review #5 B1-B4 & Astra #G/#4/#5/#7 regression suite',async()=>{
+  const {executeReasonPlan}=await import('../../models/textVSA/smalltalk.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+  const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+  const mkRd=msg=>{const r=messageReading(msg,chunker.read(msg));for(const row of r)row.fromChunker=true;return r}
+
+  // B2: Places nest — unknown for cellar vs house, drawer vs kitchen; 'no' only for same leaf place kind (cellar vs kitchen)
+  let rsCrate=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'crate',object:'cellar'},{cs,turn:0}).reason
+  const qHouse=solveReasonQuery(rsCrate,{op:'rop.check',rel:'rel.at_loc',subject:'crate',object:'house'},{cs})
+  assert.equal(qHouse.verdict,'unknown')
+  assert.match(renderReasoning(qHouse,'rout.explain').text,/I don’t know — you told me crate is in cellar/i)
+  const qHouseTemp=solveReasonQuery(rsCrate,{op:'rop.temporal',rel:'rel.at_loc',subject:'crate',object:'house'},{cs})
+  assert.equal(qHouseTemp.verdict,'unknown')
+  assert.match(renderReasoning(qHouseTemp,'rout.explain').text,/I don’t know — you told me crate is in cellar/i)
+  const qKitchen=solveReasonQuery(rsCrate,{op:'rop.check',rel:'rel.at_loc',subject:'crate',object:'kitchen'},{cs})
+  assert.equal(qKitchen.verdict,'no')
+  let rsKeys=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'keys',object:'drawer'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsKeys,{op:'rop.check',rel:'rel.at_loc',subject:'keys',object:'kitchen'},{cs}).verdict,'unknown')
+
+  // B1: Same-turn multi-material & multi-colour stay both true (never contradiction)
+  let rsTable=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'table',object:'wood'},{cs,turn:0}).reason
+  rsTable=applyReasonAssert(rsTable,{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'table',object:'glass'},{cs,turn:0,additive:true}).reason
+  assert.equal(solveReasonQuery(rsTable,{op:'rop.check',rel:'rel.made_of',subject:'table',object:'glass'},{cs}).verdict,'yes')
+  let rsFlag=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'flag',object:'red'},{cs,turn:0}).reason
+  rsFlag=applyReasonAssert(rsFlag,{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'flag',object:'white'},{cs,turn:0,additive:true}).reason
+  assert.equal(solveReasonQuery(rsFlag,{op:'rop.check',rel:'rel.has_prop',subject:'flag',object:'white'},{cs}).verdict,'yes')
+
+  // B3: Bike made of steel -> rubber? unknown with reminder
+  let rsBike=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'bike',object:'steel'},{cs,turn:0}).reason
+  const qRubber=solveReasonQuery(rsBike,{op:'rop.check',rel:'rel.made_of',subject:'bike',object:'rubber'},{cs})
+  assert.equal(qRubber.verdict,'unknown')
+  assert.match(renderReasoning(qRubber,'rout.explain').text,/I don’t know — you told me bike is made of steel/i)
+
+  // B4: Subkinds of material & colour shade
+  let rsRing=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'ring',object:'gold'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsRing,{op:'rop.check',rel:'rel.made_of',subject:'ring',object:'metal'},{cs}).verdict,'yes')
+  let rsVase=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'vase',object:'porcelain'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsVase,{op:'rop.check',rel:'rel.made_of',subject:'vase',object:'ceramic'},{cs}).verdict,'yes')
+  let rsCar1=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'car',object:'navy'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsCar1,{op:'rop.check',rel:'rel.has_prop',subject:'car',object:'blue'},{cs}).verdict,'yes')
+  let rsCar2=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'car',object:'crimson'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsCar2,{op:'rop.check',rel:'rel.has_prop',subject:'car',object:'red'},{cs}).verdict,'yes')
+
+  // Polysemous light/hard do not falsely trigger heavy/soft 'no'
+  let rsLight=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'room',object:'light'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsLight,{op:'rop.check',rel:'rel.has_prop',subject:'room',object:'heavy'},{cs}).verdict,'unknown')
+  let rsHard=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'question',object:'hard'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsHard,{op:'rop.check',rel:'rel.has_prop',subject:'question',object:'soft'},{cs}).verdict,'unknown')
+
+  // B5: No noun-list guessing for is_a -> at_loc ("ottoman is a chair", "Selby is a village")
+  let rsOtt=applyReasonAssert(emptyReasonState(),{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'ottoman',object:'chair'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsOtt,{op:'rop.temporal',rel:'rel.at_loc',subject:'ottoman',object:''},{cs,isWhQuestion:true}).verdict,'unknown')
+  const qOttCheck=solveReasonQuery(rsOtt,{op:'rop.check',rel:'rel.at_loc',subject:'ottoman',object:''},{cs,isWhQuestion:true})
+  assert.ok(!qOttCheck.values?.includes('chair')&&!qOttCheck.sources?.includes('session'))
+  let rsSelby=applyReasonAssert(emptyReasonState(),{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Selby',object:'village'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsSelby,{op:'rop.temporal',rel:'rel.at_loc',subject:'Selby',object:''},{cs,isWhQuestion:true}).verdict,'unknown')
+  const qSelbyCheck=solveReasonQuery(rsSelby,{op:'rop.check',rel:'rel.at_loc',subject:'Selby',object:''},{cs,isWhQuestion:true})
+  assert.ok(!qSelbyCheck.values?.includes('village')&&!qSelbyCheck.sources?.includes('session'))
+
+  // AGENTS.md / Review 79 (Astra #4): executeReasonPlan must preserve the model's chosen relation (no marker rewriting!)
+  const rIn=mkRd('The crate is in the cellar.')
+  const planIn=executeReasonPlan(emptyWorld(),[{type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'l.c',object:'l.cell'}}],[
+    wire('l.c','vm.value',str('text','crate'),ref('source','user')),
+    wire('l.cell','vm.value',str('text','cellar'),ref('source','user'))
+  ],{cs,turn:0,reading:rIn})
+  assert.equal(planIn.reason.premises[0]?.rel,'is_a')
+  assert.equal(planIn.calls[0]?.correctedRel,undefined)
+
+  // Astra #G: location-based implication rules + explicit entity exception beats rule-derived inference
+  let rsHab=applyReasonAssert(emptyReasonState(),{rel:'rel.implies',polarity:'mod.pos',weight:'wt.all',subject:'tundra',object:'shy'},{cs,turn:0}).reason
+  rsHab=applyReasonAssert(rsHab,{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'lynx',object:'tundra'},{cs,turn:0}).reason
+  rsHab=applyReasonAssert(rsHab,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'lynx',object:'shy'},{cs,turn:0}).reason
+  rsHab=applyReasonAssert(rsHab,{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'fox',object:'tundra'},{cs,turn:0}).reason
+  const qExc=solveReasonQuery(rsHab,{op:'rop.check',rel:'rel.has_prop',subject:'lynx',object:'shy'},{cs})
+  assert.equal(qExc.verdict,'no')
+  const qMem=solveReasonQuery(rsHab,{op:'rop.check',rel:'rel.has_prop',subject:'fox',object:'shy'},{cs})
+  assert.equal(qMem.verdict,'yes')
+  assert.match(renderReasoning(qMem,'rout.explain').text,/fox is in tundra/i)
+
+  // Astra #7 & #5: openQuery supports is_a profession & filters negative/contested session facts
+  let rsJob=applyReasonAssert(emptyReasonState(),{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Marco',object:'carpenter'},{cs,turn:0}).reason
+  const qJob=solveReasonQuery(rsJob,{op:'rop.check',rel:'rel.is_a',subject:'Marco',object:''},{cs,isWhQuestion:true})
+  assert.equal(qJob.verdict,'yes')
+  assert.deepEqual(qJob.values,['carpenter'])
+  assert.match(renderReasoning(qJob,'rout.explain').text,/^Marco is a carpenter\.$/i)
+  let rsNegOpen=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'shed',object:'dry'},{cs,turn:0}).reason
+  rsNegOpen=applyReasonAssert(rsNegOpen,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'shed',object:'dry'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsNegOpen,{op:'rop.check',rel:'rel.has_prop',subject:'shed',object:''},{cs,isWhQuestion:true}).verdict,'contradiction')
+
+  // Astra #5: either_or requires matching relation (not living in Oslo does not imply traveled to Rome)
+  let rsEo=applyReasonAssert(emptyReasonState(),{rel:'rel.either_or',polarity:'mod.pos',weight:'wt.all',subject:'Oslo',object:'Rome'},{cs,turn:0}).reason
+  rsEo=applyReasonAssert(rsEo,{rel:'rel.at_loc',polarity:'mod.neg',weight:'wt.all',subject:'Nora',object:'Oslo'},{cs,turn:0}).reason
+  assert.equal(solveReasonQuery(rsEo,{op:'rop.check',rel:'rel.has_prop',subject:'Nora',object:'Rome'},{cs}).verdict,'unknown')
+  assert.equal(solveReasonQuery(rsEo,{op:'rop.check',rel:'rel.at_loc',subject:'Nora',object:'Rome'},{cs}).verdict,'yes')
+
+  // Point A side-effect: invalid reason-calc sets calcFailed=true and omits error text reply
+  const badCalc=executeReasonPlan(emptyWorld(),[{type:'tool.reason-calc',args:{op:'calcop.add',a:'l.a',b:'l.b'}}],[
+    wire('l.a','vm.value',str('text','cats'),ref('source','user')),
+    wire('l.b','vm.value',str('text','dogs'),ref('source','user'))
+  ],{cs,turn:0})
+  assert.equal(badCalc.calcFailed,true)
+  assert.equal(badCalc.reply,'')
+})

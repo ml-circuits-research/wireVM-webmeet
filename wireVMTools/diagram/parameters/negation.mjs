@@ -30,6 +30,20 @@ const acts=v=>(k=>!book.wantVerb.includes(k)&&!book.copula.includes(k)&&!formAmo
 // The verb left out, "inspection goes purple; Work Order doesn't": its subject is left out of what was said.
 const elided=g=>g.role==='subject'&&g.verb?.negated&&book.elided.includes(g.verb.key)&&!argument(g.verb,'complement')
 
+// True when a bare negated nominal immediately leads into an endRole target nominal
+// with no pause boundary ("but not Harbor to Intake"), so it names a negated arrow endpoint.
+function pairedEndTarget(at,groups,sentParts){
+  const g=groups[at],next=groups[at+1]
+  if(!g||!next)return false
+  let target=null
+  if(next.kind==='nominal'&&Object.hasOwn(book.endRole,fold(next.marker)))target=next
+  else if(next.kind==='marker'&&Object.hasOwn(book.endRole,fold(next.key))&&groups[at+2]?.kind==='nominal')target=groups[at+2]
+  if(!target)return false
+  const fromIdx=g.parts?.at(-1),toIdx=target.parts?.[0]
+  const hasPause=sentParts&&fromIdx!==undefined&&toIdx!==undefined&&
+    sentParts.slice(fromIdx+1,toIdx+1).some(x=>x.boundary)
+  return !hasPause
+}
 // The way in which the message puts a nominal out of reach, or nothing. groups: those of its sentence.
 function reach(g,groups,sentParts){
   const at=groups.indexOf(g),sign=c=>!!c&&bits(c).some(k=>Object.hasOwn(book.arrowSymbol,k))
@@ -58,7 +72,7 @@ function reach(g,groups,sentParts){
   if(!g.negated&&groups[at+1]?.kind==='discourse'&&groups[at+1].key==='no'&&at+1===groups.length-1)return 'excepted'
   // As a fragment that leans on a clause before it, "but not Parser", "not Cache". "Why not, Cache too" leans on nothing.
   // "Not only Kiln", "not just Kiln" takes Kiln in and more beside it.
-  if(g.negated&&object)return above&&!book.onlyWord.includes(groups[at-1]?.key)?'excepted':undefined
+  if(g.negated&&object)return above&&!book.onlyWord.includes(groups[at-1]?.key)?(pairedEndTarget(at,groups,sentParts)?'end':'excepted'):undefined
   if(g.role&&verb!==undefined){
     if(elided(g))return 'excepted'
     if(object&&above.negated&&acts(above))return 'negated'
@@ -93,9 +107,9 @@ function reach(g,groups,sentParts){
   // "Orange for all of them, not Kiln": no marker, and it hangs from the word for all.
   // "Gold goes on pantry, and not on Canned Goods": a non-arrow marker ("on", "for") rules out the node itself.
   // "start at A, not at B": "at" names an arrow endpoint, like "to"/"from".
-  if(g.negated)return (!marker&&all&&above?.kind==='nominal')||(marker&&marker!=='at'&&!Object.hasOwn(book.endRole,marker))?'excepted':'end'
-  // Paired negated endpoint phrase: "not from Harbor to Intake" where the reader only marks negation on the first
-  // endpoint chunk. Walk back across bare markers (no verb/conjunction/pause boundary) to the negated sibling endpoint.
+  if(g.negated)return (!marker&&pairedEndTarget(at,groups,sentParts))?'end':(!marker&&all&&above?.kind==='nominal')||(marker&&marker!=='at'&&!Object.hasOwn(book.endRole,marker))?'excepted':'end'
+  // Paired negated endpoint phrase: "not from Harbor to Intake" or "not Harbor to Intake" where the reader only marks
+  // negation on the first endpoint chunk. Walk back across bare markers (no verb/conjunction/pause boundary).
   if(marker&&Object.hasOwn(book.endRole,marker)){
     let k=at-1
     while(k>=0&&groups[k].kind==='marker')k--
@@ -103,7 +117,7 @@ function reach(g,groups,sentParts){
     const fromIdx=prev?.parts?.at(-1),toIdx=g.parts?.[0]
     const hasPause=sentParts&&fromIdx!==undefined&&toIdx!==undefined&&
       sentParts.slice(fromIdx+1,toIdx+1).some(x=>x.boundary)
-    if(!hasPause&&prev?.kind==='nominal'&&prev.negated&&pm&&Object.hasOwn(book.endRole,pm)&&pm!==marker)return 'end'
+    if(!hasPause&&prev?.kind==='nominal'&&prev.negated&&(!pm||(Object.hasOwn(book.endRole,pm)&&pm!==marker)))return 'end'
   }
   // A name of several words may be read as a nominal with others hanging from it without a marker: "Silo 3 92",
   // "Grain Cart 88". They share its fate. Only a number hangs so from a name.

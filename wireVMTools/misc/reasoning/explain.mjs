@@ -75,6 +75,10 @@ function verdictSentence(res){
     if(res.location&&(!o||(res.isWhQuestion&&res.verdict==='yes')))return `${cap(s)} is at ${res.location}.`
     if(res.verdict==='yes'&&res.location)return `Yes — ${s} is at ${res.location}.`
     if(res.verdict==='no'&&res.location)return `No — ${s} is at ${res.location}, not ${o}.`
+    if(res.verdict==='unknown'&&Array.isArray(res.knownValues)&&res.knownValues.length){
+      if(res.knownRel==='at_loc')return `I don’t know — you told me ${s} is in ${res.knownValues.join(' and ')}.`
+      if(res.knownRel==='made_of')return `I don’t know — you told me ${s} is made of ${res.knownValues.join(' and ')}.`
+    }
     if(res.verdict==='yes')return reason?`Yes — ${reason}.`:`Yes — ${s} is ${res.rel} ${o}.`
     if(res.verdict==='no')return reason?`No — ${reason}.`:`No — ${s} is not ${res.rel} ${o}.`
     return 'I don’t know.'
@@ -106,15 +110,24 @@ function verdictSentence(res){
     return brief?`I can’t tell — ${brief}.`:'I don’t know.'
   }
   if(res.verdict==='unknown'){
+    if(Array.isArray(res.knownValues)&&res.knownValues.length){
+      if(res.knownRel==='made_of')return `I don’t know — you told me ${s} is made of ${res.knownValues.join(' and ')}.`
+      if(res.knownRel==='at_loc')return `I don’t know — you told me ${s} is in ${res.knownValues.join(' and ')}.`
+    }
     if(res.partial&&reason)return `Not necessarily — ${reason}.`
     return 'I don’t know.'
   }
   if(res.verdict==='yes'){
     const lead=res.counterfactual?'Yes, in your scenario':res.probable?'Yes, probably':'Yes'
     if(res.openQuery&&Array.isArray(res.values)&&res.values.length){
+      if(res.rel==='is_a')return `${cap(s)} is ${res.values.map(article).join(', ')}.`
       if(res.rel==='used_for')return `${cap(article(s))} is used for ${res.values.join(', ')}.`
-      if(res.rel==='at_loc')return `You can typically find ${article(s)} in ${res.values.join(' or ')}.`
+      if(res.rel==='at_loc'){
+        if(res.sources?.includes('session'))return `${cap(article(s))} is in ${res.values.join(', ')}.`
+        return `You can typically find ${article(s)} in ${res.values.join(' or ')}.`
+      }
       if(res.rel==='made_of')return `${cap(article(s))} is made of ${res.values.join(', ')}.`
+      if(res.rel==='has_prop')return `${cap(article(s))} is ${res.values.join(', ')}.`
       if(res.rel==='capable_of')return `${cap(article(s))} can ${res.values.join(', ')}.`
       if(res.rel==='has_part')return `${cap(article(s))} has ${res.values.join(', ')}.`
       return `${cap(s)}: ${res.values.join(', ')}.`

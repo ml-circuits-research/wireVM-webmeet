@@ -14,6 +14,12 @@ export const WEIGHT_VALUES=Object.freeze({
 })
 
 const TIER_RANK=Object.freeze({session:3,knowledge:2,commonsense:1})
+const COLOUR_GROUP=new Set([
+  'red','blue','green','yellow','orange','purple','violet','pink','brown','black','white',
+  'grey','gray','silver','gold','beige','tan','maroon','navy','teal','turquoise','crimson',
+  'scarlet','indigo','amber','ivory','cream','cobalt','azure','cyan','burgundy','emerald',
+  'olive','lime','jade','lavender','magenta','lilac','khaki','charcoal'
+])
 const MUTUAL_EXCLUSION_GROUPS=Object.freeze([
   new Set(['solid','liquid','gas']),
   new Set(['living','nonliving']),
@@ -22,7 +28,10 @@ const MUTUAL_EXCLUSION_GROUPS=Object.freeze([
   new Set(['open','closed']),
   new Set(['hot','cold']),
   new Set(['wet','dry']),
-  new Set(['true','false'])
+  new Set(['true','false']),
+  new Set(['full','empty']),
+  new Set(['clean','dirty']),
+  COLOUR_GROUP
 ])
 
 const stripPrefix=(val,prefix)=>{
@@ -166,7 +175,7 @@ export function canonicalComparative(rawProp,rel='more_than'){
   return {axis:'degree',sign:isLess?-1:1,label:''}
 }
 
-export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0,pct=null}={}){
+export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0,pct=null,additive=false}={}){
   const rs=ensureReasonState({reason:reasonState})
   const rel=stripPrefix(args.rel,'rel.')
   const mod=normalizeModality(args.polarity)
@@ -219,7 +228,8 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
   let baseKeys=rs.premiseKeys
   // Single-valued world properties updated on a later turn supersede older values cleanly
   // (e.g. "The kiosk is made of steel." -> "Correction, the kiosk is made of stone.").
-  if(polarity>0&&scope.mode==='world'&&(rel==='made_of'||rel==='at_loc')){
+  // Same-turn or explicitly additive clauses ("made of wood and glass") keep both values.
+  if(!additive&&polarity>0&&scope.mode==='world'&&(rel==='made_of'||rel==='at_loc')){
     const filtered=basePremises.filter(p=>!(p.turn<premise.turn&&p.polarity>0&&p.scope?.mode==='world'&&p.rel===rel&&p.subject===subject))
     if(filtered.length!==basePremises.length){
       basePremises=filtered
@@ -367,6 +377,8 @@ function edgeText(f){
     return neg?`${s} is not ${o} ${tag}`:`${s} is ${o} ${tag}`
   }
   if(rel==='has_part')return neg?`${s} lacks ${o} ${tag}`:`${s} has ${o} ${tag}`
+  if(rel==='at_loc')return neg?`${s} is not in ${o} ${tag}`:`${s} is in ${o} ${tag}`
+  if(rel==='made_of')return neg?`${s} is not made of ${o} ${tag}`:`${s} is made of ${o} ${tag}`
   if(rel==='requires')return `${s} requires ${o} ${tag}`
   if(rel==='implies')return `${s} implies ${o} ${tag}`
   if(rel==='either_or')return `either ${s} or ${o} ${tag}`
@@ -392,10 +404,44 @@ function sameTerm(a,b,cs){
   return Boolean(ca&&cb&&ca===cb)
 }
 
+function isSubkind(sub,sup,cs,maxHops=4){
+  const start=canonicalTerm(sub,cs?.terms)
+  const target=canonicalTerm(sup,cs?.terms)
+  if(!start||!target)return false
+  if(start===target||sameTerm(start,target,cs))return true
+  const q=[{term:start,d:0}],seen=new Set([start])
+  while(q.length){
+    const cur=q.shift()
+    if(cur.d>=maxHops)continue
+    const edges=cs?.bySubject?.get(cur.term)??[]
+    for(const e of edges){
+      if(e.rel!=='is_a'||e.polarity<=0)continue
+      const next=canonicalTerm(e.object,cs?.terms)
+      if(!next||seen.has(next))continue
+      if(next===target||sameTerm(next,target,cs))return true
+      seen.add(next)
+      q.push({term:next,d:cur.d+1})
+    }
+  }
+  return false
+}
+
+function sameLeafPlaceKind(a,b,cs){
+  if(sameTerm(a,b,cs))return false
+  const ca=canonicalTerm(a,cs?.terms),cb=canonicalTerm(b,cs?.terms)
+  if(!ca||!cb)return false
+  if(isSubkind(ca,'room',cs,3)&&isSubkind(cb,'room',cs,3))return true
+  if(isSubkind(ca,'city',cs,3)&&isSubkind(cb,'city',cs,3))return true
+  if(isSubkind(ca,'country',cs,3)&&isSubkind(cb,'country',cs,3))return true
+  return false
+}
+
 function mutuallyExclusive(a,b,cs){
   if(sameTerm(a,b,cs))return false
+  const ca=canonicalTerm(a,cs?.terms),cb=canonicalTerm(b,cs?.terms)
+  if(isSubkind(ca,cb,cs,4)||isSubkind(cb,ca,cs,4))return false
   for(const g of MUTUAL_EXCLUSION_GROUPS){
-    if(g.has(a)&&g.has(b))return true
+    if((g.has(a)||g.has(ca))&&(g.has(b)||g.has(cb)))return true
   }
   return cs.antonymsOf(a).includes(b)||cs.areDisjoint(a,b)
 }
@@ -477,12 +523,12 @@ function checkImplicationRules(subject,ancestors,targetRel,targetObj,facts,cs){
   for(const rule of rules){
     if(!sameTerm(rule.object,targetObj,cs))continue
     if(rule.rel!=='implies')continue
-    // Check whether subject (or an ancestor) has rule.subject via has_part, has_prop, is_a, or capable_of.
+    // Check whether subject (or an ancestor) has rule.subject via has_part, has_prop, is_a, capable_of, or at_loc.
     for(const anc of ancestors){
       const conds=[
-        ...facts.sessionFacts.filter(f=>f.polarity>0&&sameTerm(f.subject,anc.term,cs)&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of'].includes(f.rel)),
-        ...facts.kbFacts.filter(f=>f.polarity>0&&sameTerm(f.subject,anc.term,cs)&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of'].includes(f.rel)),
-        ...facts.csFacts(anc.term,null).filter(f=>f.polarity>0&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of'].includes(f.rel))
+        ...facts.sessionFacts.filter(f=>f.polarity>0&&sameTerm(f.subject,anc.term,cs)&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of','at_loc'].includes(f.rel)),
+        ...facts.kbFacts.filter(f=>f.polarity>0&&sameTerm(f.subject,anc.term,cs)&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of','at_loc'].includes(f.rel)),
+        ...facts.csFacts(anc.term,null).filter(f=>f.polarity>0&&sameTerm(f.object,rule.subject,cs)&&['has_part','has_prop','is_a','capable_of','at_loc'].includes(f.rel))
       ]
       if(conds.length){
         const c=conds[0]
@@ -530,15 +576,16 @@ function checkImplicationRules(subject,ancestors,targetRel,targetObj,facts,cs){
 
 function chooseWinner(candidates){
   if(!candidates.length)return {status:'none',winner:null,conflicts:[]}
-  // Sort by: (1) tier desc, (2) dist asc (specificity wins!), (3) strict before default, (4) weight desc
+  // Sort by: (1) tier desc, (2) dist asc (specificity wins!), (3) strict before default, (4) direct assertion before rule-derived, (5) weight desc
   const ranked=[...candidates].sort((a,b)=>{
     if(b.tier!==a.tier)return b.tier-a.tier
     if(a.dist!==b.dist)return a.dist-b.dist
     if(Number(a.isDefault)!==Number(b.isDefault))return Number(a.isDefault)-Number(b.isDefault)
+    if(Boolean(a.viaRule)!==Boolean(b.viaRule))return Number(Boolean(a.viaRule))-Number(Boolean(b.viaRule))
     return (b.weight??1)-(a.weight??1)
   })
   const top=ranked[0]
-  const peers=ranked.filter(c=>c.tier===top.tier&&c.dist===top.dist&&Boolean(c.isDefault)===Boolean(top.isDefault))
+  const peers=ranked.filter(c=>c.tier===top.tier&&c.dist===top.dist&&Boolean(c.isDefault)===Boolean(top.isDefault)&&Boolean(c.viaRule)===Boolean(top.viaRule))
   const pos=peers.find(c=>c.polarity>0)
   const neg=peers.find(c=>c.polarity<0)
   if(pos&&neg){
@@ -569,21 +616,50 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
   // collect top positive edges for (subject/ancestors, rel). Treat missing object, self-echoed object (s === o),
   // or non-concept WH span ONLY when the sentence is an explicit WH-question.
   const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
-  if(openObj&&['used_for','at_loc','made_of','capable_of','has_part','has_prop'].includes(rel)){
+  const allowOpenRel=rel==='is_a'?(Boolean(isWhQuestion)&&(!o||sameTerm(s,o,cs))):['used_for','at_loc','made_of','capable_of','has_part','has_prop'].includes(rel)
+  if(openObj&&allowOpenRel){
     const hasExplicitDirectObj=Boolean(o)&&!sameTerm(s,o,cs)
     if(!hasExplicitDirectObj||facts.kbFacts.some(f=>f.rel===rel&&f.polarity>0&&sameTerm(f.subject,s,cs))){
-    const hits=[]
+    // Collect direct session negatives for (s, rel) so negated or contested facts are not reported as certain positives.
+    const negSession=new Map()
+    for(const e of getAllEdgesFor(s,rel,facts,cs)){
+      if(e.origin==='session'&&e.polarity<0){
+        const k=String(e.object??'').trim().toLowerCase()
+        if(k)negSession.set(k,Math.max(negSession.get(k)??-Infinity,Number(e.turn??0)))
+      }
+    }
+    const hits=[],sameTurnContested=[]
     for(const anc of ancestors){
+      if(rel==='is_a'&&anc.dist>0)continue
       if(anc.dist>2)continue
       for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
         if(e.polarity<=0)continue
         const val=String(e.object??'').trim()
         if(!val)continue
+        const k=val.toLowerCase()
+        if(negSession.has(k)){
+          const negTurn=negSession.get(k)
+          const posTurn=Number(e.turn??0)
+          if(e.origin==='session'&&anc.dist===0&&negTurn===posTurn){
+            sameTurnContested.push(e)
+            continue
+          }
+          if(e.origin!=='session'||negTurn>=posTurn)continue
+        }
         hits.push({val,tier:TIER_RANK[e.origin]??1,dist:anc.dist,weight:e.weight??1,edge:e})
       }
     }
+    const directSession=hits.filter(h=>h.tier===TIER_RANK.session&&h.dist===0)
+    if(!directSession.length&&sameTurnContested.length){
+      const e=sameTurnContested[0]
+      const negE=getAllEdgesFor(s,rel,facts,cs).find(x=>x.origin==='session'&&x.polarity<0&&String(x.object??'').trim().toLowerCase()===String(e.object??'').trim().toLowerCase())
+      const conflictSteps=[edgeText(e),...(negE?[edgeText(negE)]:[])]
+      return {
+        verdict:'contradiction',polarity:0,confidence:0,op:'check',rel,subject:s,object:e.object,
+        steps:conflictSteps,conflicts:[conflictSteps],sources:['session']
+      }
+    }
     if(hits.length){
-      const directSession=hits.filter(h=>h.tier===TIER_RANK.session&&h.dist===0)
       const rankedHits=(directSession.length?directSession:hits)
         .sort((a,b)=>b.tier-a.tier||a.dist-b.dist||((b.edge.turn??0)-(a.edge.turn??0))||b.weight-a.weight)
       const uniqueVals=[],topEdges=[],seenV=new Set()
@@ -688,6 +764,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
       if(!matchObj)continue
       const other=sameTerm(dj.object,o,cs)?dj.subject:dj.object
       const negHit=facts.sessionFacts.find(f=>f.polarity<0&&
+        f.rel===rel&&(f.scope?.mode??'world')===(dj.scope?.mode??'world')&&
         sameTerm(f.object,other,cs)&&(!s||sameTerm(f.subject,s,cs)))
       if(negHit){
         return {
@@ -695,7 +772,9 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
           steps:[edgeText(dj),edgeText(negHit)],sources:['session']
         }
       }
-      const selfNeg=facts.sessionFacts.some(f=>f.polarity<0&&sameTerm(f.object,o,cs)&&(!s||sameTerm(f.subject,s,cs)))
+      const selfNeg=facts.sessionFacts.some(f=>f.polarity<0&&
+        f.rel===rel&&(f.scope?.mode??'world')===(dj.scope?.mode??'world')&&
+        sameTerm(f.object,o,cs)&&(!s||sameTerm(f.subject,s,cs)))
       if(!selfNeg){
         return {
           verdict:'unknown',partial:true,polarity:0,confidence:0.5,op:'check',rel,subject:s,object:o,
@@ -707,8 +786,20 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
 
   const candidates=[]
   const partialCandidates=[]
+  const directKnown=(rel==='made_of'||rel==='at_loc')&&o
+    ?[...new Set(getAllEdgesFor(s,rel,facts,cs).filter(e=>e.origin==='session'&&e.polarity>0).map(e=>e.object).filter(Boolean))]
+    :[]
+  const hasDirectPosSession=Boolean(o)&&getAllEdgesFor(s,rel,facts,cs).some(e=>
+    e.origin==='session'&&e.polarity>0&&(
+      sameTerm(canonicalTerm(e.object,cs?.terms),o,cs)||
+      ((rel==='made_of'||rel==='has_prop')&&isSubkind(canonicalTerm(e.object,cs?.terms),o,cs,4))
+    )
+  )
   for(const anc of ancestors){
     for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
+      // When the visitor gave a direct session made_of/at_loc fact for this specific object,
+      // do not answer a different material/location using generic commonsense ancestor defaults.
+      if(directKnown.length&&e.origin!=='session')continue
       const eObj=canonicalTerm(e.object,cs?.terms)
       const isPartial=anc.universal===false||e.weightLabel==='some'
       if(sameTerm(eObj,o,cs)){
@@ -723,7 +814,19 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
         }
         if(isPartial)partialCandidates.push(cand)
         else candidates.push(cand)
-      }else if(e.polarity>0&&mutuallyExclusive(eObj,o,cs)){
+      }else if(e.polarity>0&&(rel==='made_of'||rel==='has_prop')&&o&&isSubkind(eObj,o,cs,4)){
+        const cand={
+          polarity:e.polarity,
+          weight:e.weight??1.0,
+          tier:TIER_RANK[e.origin]??1,
+          dist:anc.dist,
+          isDefault:Boolean(e.isDefault),
+          partial:isPartial,
+          path:[...anc.path,e,{subject:eObj,rel:'is_a',object:o,polarity:1,origin:'commonsense',source:'commonsense'}]
+        }
+        if(isPartial)partialCandidates.push(cand)
+        else candidates.push(cand)
+      }else if(e.polarity>0&&mutuallyExclusive(eObj,o,cs)&&!(hasDirectPosSession&&e.origin==='session')){
         // E.g. mercury has_prop liquid (d=0) defeats metal has_prop solid (d=1).
         const cand={
           polarity:-1,
@@ -737,6 +840,17 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
         }
         if(isPartial)partialCandidates.push(cand)
         else candidates.push(cand)
+      }else if(e.polarity>0&&e.origin==='session'&&anc.dist===0&&rel==='at_loc'&&o&&!hasDirectPosSession&&sameLeafPlaceKind(eObj,o,cs)){
+        // Two distinct leaf places of the same kind (room vs room, city vs city, country vs country) exclude each other.
+        candidates.push({
+          polarity:-1,
+          weight:e.weight??1.0,
+          tier:TIER_RANK.session,
+          dist:0,
+          isDefault:false,
+          excludedBy:eObj,
+          path:[e]
+        })
       }
     }
   }
@@ -849,6 +963,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
     subject:s,
     object:o,
     knownEntity,
+    ...(directKnown.length?{knownRel:rel,knownValues:directKnown}:{}),
     checked:['session','knowledge','commonsense'],
     prerequisites:prereqs,
     steps:[],
@@ -890,9 +1005,23 @@ function solveTemporal(subject,rel,object,facts,cs){
     }
     if(o&&!sameTerm(s,o,cs)){
       const match=sameTerm(found.loc,o,cs)
+      if(match){
+        return {
+          verdict:'yes',polarity:1,confidence:1.0,
+          op:'temporal',rel,subject:s,object:o,location:found.loc,
+          steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
+        }
+      }
+      if(sameLeafPlaceKind(found.loc,o,cs)){
+        return {
+          verdict:'no',polarity:-1,confidence:1.0,
+          op:'temporal',rel,subject:s,object:o,location:found.loc,
+          steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
+        }
+      }
       return {
-        verdict:match?'yes':'no',polarity:match?1:-1,confidence:1.0,
-        op:'temporal',rel,subject:s,object:o,location:found.loc,
+        verdict:'unknown',polarity:0,confidence:0,
+        op:'temporal',rel,subject:s,object:o,knownRel:'at_loc',knownValues:[found.loc],
         steps:trace.filter(t=>t.startsWith(s+' ')),sources:['session']
       }
     }

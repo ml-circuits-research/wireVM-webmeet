@@ -215,4 +215,28 @@ test('a shared endpoint in a negated "Not from X to Y" sentence stays free when 
   assert.equal(pausedBlocked.get(bid('Harbor'))?.how,'end','Harbor must stay blocked')
   assert.equal(pausedBlocked.has(bid('Cache')),false,'Cache must remain free')
   assert.equal(pausedBlocked.has(bid('Intake')),false,'comma boundary must keep Intake free')
+
+  // Bare paired negated endpoint without "from": "Connect Harbor to Cache, but not Harbor to Intake."
+  const bare=reading([
+    w('d0','clause',['form','imperative'],['verb','Connect'],['complement','→d1']),w('d1','nominal',['head','Harbor']),
+    w('d2','relation',['marker','to'],['from','→d0'],['to','→d3']),w('d3','nominal',['head','Cache']),
+    w('d4','coordination',['conjunction','but'],['conjunct','→d0'],['conjunct','→d5']),
+    w('d5','clause',['form','fragment'],['negation','not'],['complement','→d6'],['ellipsis','→d0']),
+    w('d6','nominal',['head','Harbor']),
+    w('d7','relation',['marker','to'],['from','→d5'],['to','→d8']),w('d8','nominal',['head','Intake'])
+  ])
+  const bareBlocked=outOfReach(requestScope(bare),board)
+  assert.equal(bareBlocked.has(bid('Harbor')),false,'shared Harbor must stay free in "but not Harbor to Intake"')
+  assert.equal(bareBlocked.has(bid('Cache')),false,'Cache must stay free')
+  assert.equal(bareBlocked.get(bid('Intake'))?.how,'end','Intake must be blocked as arrow end')
+
+  // Non-arrow "Delete Cache, but not Harbor." must still mark Harbor as 'excepted'.
+  const delExcept=reading([
+    w('e0','clause',['form','imperative'],['verb','Delete'],['complement','→e1']),w('e1','nominal',['head','Cache']),
+    w('e2','coordination',['conjunction','but'],['conjunct','→e0'],['conjunct','→e3']),
+    w('e3','clause',['form','fragment'],['negation','not'],['complement','→e4'],['ellipsis','→e0']),
+    w('e4','nominal',['head','Harbor'])
+  ])
+  const delBlocked=outOfReach(requestScope(delExcept),board)
+  assert.equal(delBlocked.get(bid('Harbor'))?.how,'excepted','non-arrow exception must stay excepted')
 })

@@ -276,12 +276,12 @@ function buildTypeG(cs, count = 4500) {
       wantVerdict = 'unknown'
     } else if (sub === 'exception_no') {
       say = pick([
-        `Every creature in the ${hab} is ${prop}, except the ${exc}. Is the ${exc} ${prop}?`,
-        `All animals near the ${hab} are ${prop}, except the ${exc}. Is the ${exc} ${prop}?`
+        `Every creature in the ${hab} is ${prop}, except the ${exc}. The ${exc} lives in the ${hab}. Is the ${exc} ${prop}?`,
+        `All animals in the ${hab} are ${prop}, except the ${exc}. The ${exc} is in the ${hab}. Is the ${exc} ${prop}?`
       ])
       reason = [
-        {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}},
-        {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: exc, object: hab}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: exc, object: hab}},
         {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: exc, object: prop}},
         {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: exc, object: prop}},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.4'}}
@@ -290,15 +290,14 @@ function buildTypeG(cs, count = 4500) {
     } else if (sub === 'exception_member_yes') {
       say = pick([
         `Every creature in the ${hab} is ${prop}, except the ${exc}. The ${mem} lives in the ${hab}. Is the ${mem} ${prop}?`,
-        `All animals near the ${hab} are ${prop}, except the ${exc}. The ${mem} is in the ${hab}. Is the ${mem} ${prop}?`
+        `All animals in the ${hab} are ${prop}, except the ${exc}. The ${mem} is in the ${hab}. Is the ${mem} ${prop}?`
       ])
       reason = [
-        {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}},
-        {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: exc, object: hab}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}},
         {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: exc, object: prop}},
-        {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: mem, object: hab}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: mem, object: hab}},
         {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: mem, object: prop}},
-        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.5'}}
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.4'}}
       ]
       wantVerdict = 'yes'
     } else if (sub === 'either_elim_yes') {

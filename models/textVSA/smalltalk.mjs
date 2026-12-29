@@ -450,7 +450,7 @@ export function talkTarget(config,enc,call){
 export function encodeTalkReading(config,session,reading,drawn,extra={}){
   const stateWires=talkStateWires(session,drawn,config.labels,{reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy)})
   const registerWires=stateWires.filter(w=>w.type==='vm.value')
-  const input=talkInputFromReading(reading,session?.index??0)
+  const input=talkInputFromReading(reading,session?.turnIndex??session?.index??0)
   const enc=encodeCircuit(config,stateWires,input.wires)
   enc.message={wires:input.wires,words:input.words,pauses:input.pauses}
   enc.disabledOps=drawn==='nothing'?null:new Set(['tool.draw-sketch'])
@@ -458,7 +458,7 @@ export function encodeTalkReading(config,session,reading,drawn,extra={}){
 }
 
 export function encodeTalkTurn(config,session,message,drawn,chunker,extra={}){
-  const input=talkInputWires(message,chunker,session?.index??0)
+  const input=talkInputWires(message,chunker,session?.turnIndex??session?.index??0)
   const stateWires=talkStateWires(session,drawn,config.labels,{reading:input.reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy)})
   const registerWires=stateWires.filter(w=>w.type==='vm.value')
   const enc=encodeCircuit(config,stateWires,input.wires)
@@ -811,12 +811,12 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
     return s
   }
   const whTokens=['what','where','which','who','how','why']
-  const sentList=sentenceReadings(reading)
+  const sentList=Array.isArray(reading)?sentenceReadings(reading).filter(Array.isArray):[]
   const targetSent=sentList.length?sentList.findLast(sr=>hasQuestion({reading:sr,chunks:sr.map(r=>r.chunks??[])}))??sentList.at(-1):reading
   const isWhQuestion=Boolean((targetSent??[]).some(rows=>(rows?.sourceOrder??[]).some(o=>whTokens.includes(lower(String(o?.value??''))))))
   const combinedFacts=[...journalToFacts(baseWorld,cs),...(Array.isArray(knowledgeFacts)?knowledgeFacts:[])]
   const executed=[],verdicts=new Map()
-  let lastVerdict=null,reply='',drawCalls=[]
+  let lastVerdict=null,reply='',drawCalls=[],calcFailed=false
   for(const [idx,call] of reasonCalls.entries()){
     const step=idx+1
     if(call.type==='tool.reason-scope'){
@@ -875,8 +875,12 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       executed.push({...call,origin:'smallTalk',verdictId:vid,verdict:res.verdict})
     }else if(call.type==='tool.reason-calc'){
       const calcRes=computeReasonCalc(call.args.op,textOf(call.args.a),textOf(call.args.b))
-      reply=calcRes.ok?calcRes.text:`I can’t calculate that: ${calcRes.error}.`
-      executed.push({...call,origin:'smallTalk',ok:calcRes.ok,...(calcRes.ok?{value:calcRes.value}:{})})
+      if(calcRes.ok){
+        reply=calcRes.text
+      }else{
+        calcFailed=true
+      }
+      executed.push({...call,origin:'smallTalk',ok:calcRes.ok,...(calcRes.ok?{value:calcRes.value}:{error:calcRes.error})})
     }else if(call.type==='tool.reason-render'){
       const target=verdicts.get(call.args.verdict)??lastVerdict
       const rendered=renderReasoning(target,call.args.format,{mentionsBoardNode,sceneEmpty})
@@ -893,7 +897,7 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
     const added=executed.filter(c=>c.type==='tool.reason-assert'&&c.added).length
     reply=added?'Noted.':'Already noted.'
   }
-  return {world:{...baseWorld,reason},reason,calls:executed,lastVerdict,reply,drawCalls}
+  return {world:{...baseWorld,reason},reason,calls:executed,lastVerdict,reply,drawCalls,calcFailed}
 }
 
 function isPossessiveRoleCall(call,wires,reading,fieldNames){
@@ -925,7 +929,7 @@ function isPossessiveRoleCall(call,wires,reading,fieldNames){
 }
 
 // Build a dialogue module ({name:'smallTalk', start, startPart, reply}) from a prediction runner.
-export function smallTalkModule({config,predictReading,compose=composeReply,commonsense=null,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false}){
+export function smallTalkModule({config,predictReading,compose=composeReply,commonsense=null,sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,useTurnIndex=false}){
   const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
   const fieldNames=new Set(config.labels?.field??[])
   let convCounter=0
@@ -939,7 +943,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       (hash(((ctx.reading??[]).flatMap(rows=>(rows.sourceOrder??[]).map(o=>o.value)).join(' '))+'#'+(++convCounter))+(Number(seedOffset)||0))%1000003
     const sketched=calls.some(c=>c.type==='tool.draw-sketch')
     const composed=typeof compose==='function'?await compose({
-      session:{world:ctx.world,talk:ctx.talk,index:ctx.index},
+      session:{world:ctx.world,talk:ctx.talk,index:ctx.turnIndex??ctx.index??0},
       say,drawn,labels:config.labels,facts:factsWithPending(ctx.world,calls,wires),seed:initSeed,sketched
     }):null
     const reply=typeof composed==='string'?composed:(composed?.text??composed?.reply??'')
@@ -961,7 +965,8 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     if((ctx.nothing&&ctx.protectedReply)||(ctx.changed&&ctx.question))return {action:'pass'}
     const boardHit=Boolean(ctx.mentionsBoardNode||mentionsLiveBoardNode(ctx.reading,ctx.scene))
     const worldForPredict=hideReasonState&&ctx.world?.reason?{...ctx.world,reason:undefined}:ctx.world
-    const session={world:worldForPredict,talk:ctx.talk,index:ctx.index,turnIndex:ctx.turnIndex??ctx.index,knowledgeFocus:ctx.knowledgeFocus??null}
+    const effTurn=useTurnIndex?(ctx.turnIndex??ctx.index??0):(ctx.index??0)
+    const session={world:worldForPredict,talk:ctx.talk,index:ctx.index,turnIndex:effTurn,knowledgeFocus:ctx.knowledgeFocus??null}
     const drawn=ctx.nothing?'nothing':'changed'
     const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
     const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx)&&!ctx.messageQuestion)
@@ -992,19 +997,20 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       if(sents.length>1&&!wholeIsCalc&&!calls.some(c=>isKnowledgeOp(c.type))){
         const cs=await getCS()
         const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
-        let workWorld=ctx.world,lastRan=null,bestOpMargin=margins?.op
+        let workWorld=ctx.world,lastRan=null,bestOpMargin=margins?.op,anyCalcFailed=false
         const allReasonCalls=[]
         for(const sRead of sents){
           const sPred=predictReading({...session,world:workWorld},sRead,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
           const sReason=sPred.calls.filter(c=>isReasonOp(c.type))
           if(!sReason.length)continue
           const ran=executeReasonPlan(workWorld,sReason,sPred.wires,{
-            cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+            cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
             knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead
           })
           workWorld=ran.world
           allReasonCalls.push(...ran.calls)
-          if(ran.lastVerdict||ran.calls.some(c=>c.type==='tool.reason-calc'))lastRan=ran
+          if(ran.calcFailed)anyCalcFailed=true
+          if(ran.lastVerdict||ran.calls.some(c=>c.type==='tool.reason-calc'&&c.ok))lastRan=ran
           if(sPred.margins?.op!==undefined)bestOpMargin=Math.max(Number.isFinite(bestOpMargin)?bestOpMargin:-Infinity,sPred.margins.op)
         }
         // If per-sentence assertions succeeded but the final query dropped on an elliptical sentence,
@@ -1012,12 +1018,15 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         if(!lastRan&&allReasonCalls.some(c=>c.added)&&reasonCalls.some(c=>c.type==='tool.reason-query')){
           const tailQuery=reasonCalls.filter(c=>c.type!=='tool.reason-assert'&&c.type!=='tool.reason-scope')
           const tailRan=executeReasonPlan(workWorld,tailQuery,wires,{
-            cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+            cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
             knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
           })
           workWorld=tailRan.world
           allReasonCalls.push(...tailRan.calls)
           if(tailRan.lastVerdict)lastRan=tailRan
+        }
+        if(anyCalcFailed&&!lastRan&&!allReasonCalls.some(c=>c.added)&&!allReasonCalls.some(c=>c.type==='tool.reason-calc'&&c.ok)){
+          return {action:'pass',doubt:{calcFailed:true}}
         }
         if(lastRan||allReasonCalls.some(c=>c.added)){
           const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1,lastReasonVerdict:lastRan?.lastVerdict?.verdict??null}
@@ -1032,11 +1041,14 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         const cs=await getCS()
         const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
         const ran=executeReasonPlan(ctx.world,reasonCalls,wires,{
-          cs,turn:ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
+          cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
           knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
         })
+        if(ran.calcFailed&&!ran.lastVerdict&&!ran.calls.some(c=>c.type==='tool.reason-calc'&&c.ok)){
+          return {action:'pass',doubt:{calcFailed:true}}
+        }
         const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1,lastReasonVerdict:ran.lastVerdict?.verdict??null}
-        const hasAnswer=Boolean(ran.lastVerdict)||ran.calls.some(c=>c.type==='tool.reason-calc')
+        const hasAnswer=Boolean(ran.lastVerdict)||ran.calls.some(c=>c.type==='tool.reason-calc'&&c.ok)
         if(!hasAnswer){
           return {
             action:'prepare',
@@ -1408,7 +1420,7 @@ export function extractRoleAdditions(pack){
 
 export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,reusePrefix=false,trace,menu=null,
   sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,
-  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,roleAdditions=null}={}){
+  besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,useTurnIndex=false,roleAdditions=null}={}){
   if(runtime?.host&&!runtime.host.roleAdditions){
     if(roleAdditions)runtime.host.roleAdditions=roleAdditions
     else if(typeof load==='function'){
@@ -1522,7 +1534,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
           rel:next.args.rel,polarity:next.args.polarity,weight:next.args.weight,
           subject:subj,object:obj,
           ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
-        },{cs:emptyCommonsense(),turn:session?.index??0})
+        },{cs:emptyCommonsense(),turn:session?.turnIndex??session?.index??0})
         liveReason=res.reason
         outcome={status:res.added?'added':'duplicate'}
       }else if(next.type==='tool.reason-query'&&liveReason){
@@ -1548,7 +1560,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     return decodeEncoded(encodeTalkReading(config,session,reading,drawn,extra),session)
   }
   const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
-  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset,hideReasonState})
+  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset,hideReasonState,useTurnIndex})
   async function talk(session,message,drawn='nothing'){
     if(!runtime?.host?.smallTalk){
       return {enabled:false,session,calls:[],receipts:[],observations:[],say:null,reply:'',response:'',changed:false,origin:'smallTalk'}
@@ -1641,7 +1653,7 @@ export function wrapReasoningModule(mod,{sure=defaultReasonSure}={}){
 
 export async function openReasoning(opts){
   const sure=opts?.sure??defaultReasonSure
-  const opened=await openSmallTalk({...opts,item:{name:'reasoning',mode:'textVSA',variant:'twice',...(opts?.item??{})}})
+  const opened=await openSmallTalk({...opts,useTurnIndex:opts?.useTurnIndex??true,item:{name:'reasoning',mode:'textVSA',variant:'twice',...(opts?.item??{})}})
   const wrapped=wrapReasoningModule(opened,{sure})
   return {...opened,name:'reasoning',sure,start:wrapped.start,startPart:wrapped.startPart,reply:wrapped.reply}
 }

@@ -612,34 +612,43 @@ while (cateCount < 480 && cateTries < 20000) {
   cateCount++
 }
 
-// ---------- 4c2. Multi-clause & named-person facts (360 distinct convs, Opus §Q1 / §B2) ----------
+// ---------- 4c2. Multi-clause & named-person facts (480 distinct convs, solver-verified + pronouns, Astra #6/#7) ----------
+const FEMALE_NAMES = new Set(['Beatrix', 'Nadia', 'Tessa', 'Freya', 'Sonia', 'Klara', 'Ingrid', 'Dina', 'Hana', 'Mina', 'Nora', 'Maya', 'Clara', 'Iris', 'Ruth', 'Elena', 'Talia', 'Priya', 'Lina'])
 let mcCount = 0, mcTries = 0
 const seenMc = new Set()
-while (mcCount < 360 && mcTries < 10000) {
+while (mcCount < 480 && mcTries < 14000) {
   mcTries++
-  let turns
-  const kind = mcCount % 3
+  let turns, qArgs, qWh = true
+  const kind = mcCount % 4
   if (kind === 0) {
-    // 2 facts in one sentence about an object
-    const obj = pick(E_OBJECTS), mat = pick(E_MATS), part = pick(E_PARTS)
-    const say1 = `The ${obj} is made of ${mat} and has a ${part}.`
-    const askPart = mcCount % 2 === 0
-    const q = askPart ? `What part does the ${obj} have?` : `What is the ${obj} made of?`
+    // 2-3 facts in one sentence about an object (Astra #8)
+    const obj = pick(E_OBJECTS), mat = pick(E_MATS), part = pick(E_PARTS), loc = pick(E_LOCS)
+    const threeFacts = mcCount % 8 === 0
+    const say1 = threeFacts
+      ? `The ${obj} is made of ${mat}, has a ${part}, and sits in the ${loc}.`
+      : `The ${obj} is made of ${mat} and has a ${part}.`
+    const pickSlot = threeFacts ? (mcCount % 3) : (mcCount % 2)
+    const t0Calls = [
+      {type: 'tool.reason-assert', args: {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: obj, object: mat}},
+      {type: 'tool.reason-assert', args: {rel: 'rel.has_part', polarity: 'mod.pos', weight: 'wt.all', subject: obj, object: part}},
+      ...(threeFacts ? [{type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: obj, object: loc}}] : [])
+    ]
+    const relQ = pickSlot === 0 ? 'rel.made_of' : (pickSlot === 1 ? 'rel.has_part' : 'rel.at_loc')
+    const q = pickSlot === 0 ? `What is the ${obj} made of?` : (pickSlot === 1 ? `What part does the ${obj} have?` : `Where is the ${obj}?`)
+    qArgs = {op: 'rop.check', rel: relQ, subject: obj}
     turns = [
-      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-assert', args: {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: obj, object: mat}},
-        {type: 'tool.reason-assert', args: {rel: 'rel.has_part', polarity: 'mod.pos', weight: 'wt.all', subject: obj, object: part}}
-      ]},
+      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: t0Calls},
       {say: q, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-query', args: {op: 'rop.check', rel: askPart ? 'rel.has_part' : 'rel.made_of', subject: obj}},
+        {type: 'tool.reason-query', args: qArgs},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
       ]}
     ]
   } else if (kind === 1) {
-    // Named person job + city
+    // Named person job + city (solver-verified incl. openQuery is_a, Astra #7)
     const person = pick(NAMES), job = pick(JOBS), city = pick(CITIES)
     const say1 = pick([`${person} is ${art(job)} ${job} based in ${city}.`, `${person} works as ${art(job)} ${job} and lives in ${city}.`])
-    const askCity = mcCount % 2 === 0
+    const askCity = mcCount % 8 === 1
+    qArgs = {op: 'rop.check', rel: askCity ? 'rel.at_loc' : 'rel.is_a', subject: person}
     const q = askCity ? `Where does ${person} live?` : `What is ${person}?`
     turns = [
       {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
@@ -647,32 +656,170 @@ while (mcCount < 360 && mcTries < 10000) {
         {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: city}}
       ]},
       {say: q, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-query', args: {op: 'rop.check', rel: askCity ? 'rel.at_loc' : 'rel.is_a', subject: person}},
+        {type: 'tool.reason-query', args: qArgs},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
       ]}
     ]
-  } else {
-    // Two named people in one turn
+  } else if (kind === 2) {
+    // Two named people in one turn, asking explicitly about either first or second
     const p1 = pick(NAMES), p2 = pick(NAMES.filter(n => n !== p1))
     const c1 = pick(CITIES), c2 = pick(CITIES.filter(c => c !== c1))
     const say1 = `${p1} lives in ${c1} and ${p2} lives in ${c2}.`
-    const askP = mcCount % 2 === 0 ? p1 : p2
+    const askP = mcCount % 8 === 2 ? p1 : p2
+    qArgs = {op: 'rop.check', rel: 'rel.at_loc', subject: askP}
     turns = [
       {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
         {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: p1, object: c1}},
         {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: p2, object: c2}}
       ]},
       {say: `Where does ${askP} live?`, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.at_loc', subject: askP}},
+        {type: 'tool.reason-query', args: qArgs},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]}
+    ]
+  } else {
+    // Single named person + pronoun follow-up ("Where does he/she live?", Astra #6)
+    const person = pick(NAMES), job = pick(JOBS), city = pick(CITIES)
+    const pro = FEMALE_NAMES.has(person) ? 'she' : 'he'
+    const say1 = `${person} is ${art(job)} ${job} who lives in ${city}.`
+    const askCity = mcCount % 8 === 3
+    qArgs = {op: 'rop.check', rel: askCity ? 'rel.at_loc' : 'rel.is_a', subject: person}
+    const q = askCity ? `Where does ${pro} live?` : `What does ${pro} do?`
+    turns = [
+      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: job}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: city}}
+      ]},
+      {say: q, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-query', args: qArgs},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
       ]}
     ]
   }
   const sig = turns.map(t => t.say).join(' || ')
   if (seenMc.has(sig) || turns.some(t => leaksEval(t.say))) continue
+  // Oracle-verify EVERY multiclause_and_person conversation through solveReasonQuery (Astra #7)
+  let rsV = emptyReasonState()
+  for (const c of turns[0].calls) rsV = applyReasonAssert(rsV, c.args, {cs, turn: 0}).reason
+  const qrV = solveReasonQuery(rsV, qArgs, {cs, isWhQuestion: qWh})
+  if (qrV.verdict !== 'yes') continue
   seenMc.add(sig)
   reasonRows.push({id: `rv9-mc-${++rIdx}`, family: 'multiclause_and_person', turns})
   mcCount++
+}
+
+// ---------- 4c3. Astra #8: Story facts overriding KB habitat/traits (360 convs) ----------
+const STORY_ANIMALS = ['badger', 'otter', 'fox', 'wolf', 'bear', 'eagle', 'owl', 'rabbit', 'deer', 'crow', 'hawk', 'frog', 'robin', 'swan', 'seal', 'goat']
+const STORY_HABS = ['cliffs', 'harbor', 'orchard', 'cellar', 'loft', 'meadow', 'quarry', 'lighthouse', 'canyon', 'attic', 'marsh', 'ridge']
+const STORY_PARTS = ['silver collar', 'brass bell', 'blue band', 'copper tag', 'red scarf', 'iron ring', 'leather belt', 'painted stripe']
+let ovMade = 0, ovTries = 0
+const seenOv = new Set()
+while (ovMade < 360 && ovTries < 8000) {
+  ovTries++
+  const animal = pick(STORY_ANIMALS), hab = pick(STORY_HABS), part = pick(STORY_PARTS)
+  const s1 = pick([
+    `In our story, the ${animal} lives in the ${hab} and wears a ${part}.`,
+    `In this story, the ${animal} stays in the ${hab} and has a ${part}.`,
+    `For the story, the ${animal} lives near the ${hab} and carries a ${part}.`
+  ])
+  const askLoc = ovMade % 2 === 0
+  const q = askLoc ? `Where does the ${animal} live?` : `What does the ${animal} have?`
+  const qRel = askLoc ? 'rel.at_loc' : 'rel.has_part'
+  const sig = `${s1}||${q}`
+  if (seenOv.has(sig) || leaksEval(s1) || leaksEval(q)) continue
+  let rsOv = applyReasonAssert(emptyReasonState(), {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: animal, object: hab}, {cs, turn: 0}).reason
+  rsOv = applyReasonAssert(rsOv, {rel: 'rel.has_part', polarity: 'mod.pos', weight: 'wt.all', subject: animal, object: part}, {cs, turn: 0}).reason
+  const qrOv = solveReasonQuery(rsOv, {op: 'rop.check', rel: qRel, subject: animal, object: ''}, {cs, isWhQuestion: true})
+  if (qrOv.verdict !== 'yes' || !qrOv.values?.includes(askLoc ? hab : part)) continue
+  seenOv.add(sig)
+  reasonRows.push({
+    id: `rv9-ovkb-${++rIdx}`, family: 'story_entity_override_kb',
+    turns: [
+      {say: s1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: animal, object: hab}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.has_part', polarity: 'mod.pos', weight: 'wt.all', subject: animal, object: part}}
+      ]},
+      {say: q, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: qRel, subject: animal}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]}
+    ]
+  })
+  ovMade++
+}
+
+// ---------- 4c4. Astra #G: Location-based rules with explicit exception (300 convs) ----------
+const G_PROPS = ['nocturnal', 'shy', 'hardy', 'swift', 'silent', 'rare', 'calm', 'tough', 'agile', 'alert']
+let gLocMade = 0, gLocTries = 0
+const seenGLoc = new Set()
+while (gLocMade < 300 && gLocTries < 8000) {
+  gLocTries++
+  const hab = pick(STORY_HABS), prop = pick(G_PROPS)
+  const exc = pick(STORY_ANIMALS), mem = pick(STORY_ANIMALS.filter(a => a !== exc))
+  const isExc = gLocMade % 2 === 0
+  const s1 = `Every creature in the ${hab} is ${prop}, except the ${exc}.`
+  const s2 = isExc ? `The ${exc} lives in the ${hab}.` : `The ${mem} lives in the ${hab}.`
+  const q = isExc ? `Is the ${exc} ${prop}?` : `Is the ${mem} ${prop}?`
+  const exp = isExc ? 'no' : 'yes'
+  const sig = `${s1}||${s2}||${q}`
+  if (seenGLoc.has(sig) || leaksEval(s1) || leaksEval(s2) || leaksEval(q)) continue
+  let rsG = applyReasonAssert(emptyReasonState(), {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}, {cs, turn: 0}).reason
+  rsG = applyReasonAssert(rsG, {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: exc, object: prop}, {cs, turn: 0}).reason
+  rsG = applyReasonAssert(rsG, {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: isExc ? exc : mem, object: hab}, {cs, turn: 1}).reason
+  const qrG = solveReasonQuery(rsG, {op: 'rop.check', rel: 'rel.has_prop', subject: isExc ? exc : mem, object: prop}, {cs})
+  if (qrG.verdict !== exp) continue
+  seenGLoc.add(sig)
+  reasonRows.push({
+    id: `rv9-gloc-${++rIdx}`, family: 'location_rule_with_exception', verdict: exp,
+    turns: [
+      {say: s1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-assert', args: {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: hab, object: prop}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: exc, object: prop}}
+      ]},
+      {say: s2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.pos', weight: 'wt.all', subject: isExc ? exc : mem, object: hab}}
+      ]},
+      {say: q, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: isExc ? exc : mem, object: prop}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]}
+    ]
+  })
+  gLocMade++
+}
+
+// ---------- 4c5. Astra #9: Unanswerable questions with NO prior quantities (240 convs -> abstain, no reason-calc!) ----------
+const UNK_ITEMS = ['apples', 'coins', 'books', 'keys', 'pencils', 'letters', 'tickets', 'cups', 'bottles', 'plates', 'stamps', 'cards']
+const UNK_PLACES = ['pantry', 'pocket', 'drawer', 'satchel', 'closet', 'jar', 'wallet', 'basket', 'garage', 'desk']
+const UNK_TPL = [
+  (x, p) => ({say: `How many ${x} remain in my ${p} right now?`, subj: x, rel: 'rel.at_loc', obj: p}),
+  (x, p) => ({say: `How many ${x} are currently inside the ${p}?`, subj: x, rel: 'rel.at_loc', obj: p}),
+  (x, p) => ({say: `Do you know the exact count of ${x} in the ${p}?`, subj: x, rel: 'rel.at_loc', obj: p}),
+  (x, p) => ({say: `What is the weight of the ${x} left in my ${p}?`, subj: x, rel: 'rel.has_prop', obj: 'weight'}),
+  (x, p) => ({say: `At what time did the ${p} lock close yesterday?`, subj: p, rel: 'rel.has_prop', obj: 'time'}),
+  (x, p) => ({say: `How much did my neighbour pay for those ${x}?`, subj: x, rel: 'rel.has_prop', obj: 'price'})
+]
+let unkMade = 0, unkTries = 0
+const seenUnk = new Set()
+while (unkMade < 240 && unkTries < 4000) {
+  unkTries++
+  const x = pick(UNK_ITEMS), p = pick(UNK_PLACES)
+  const item = UNK_TPL[unkTries % UNK_TPL.length](x, p)
+  if (seenUnk.has(item.say) || leaksEval(item.say)) continue
+  const qr = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: item.rel, subject: item.subj, object: item.obj}, {cs})
+  if (qr.verdict !== 'unknown') continue
+  seenUnk.add(item.say)
+  reasonRows.push({
+    id: `rv9-unkq-${++rIdx}`, family: 'unanswerable_no_quantities', verdict: 'unknown',
+    turns: [{
+      say: item.say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
+      calls: [
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: item.rel, subject: item.subj, object: item.obj}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]
+    }]
+  })
+  unkMade++
 }
 
 // ---------- 4d. Non-motion everyday story negatives for reasoning (Opus §2B: avoid spurious moves_to) ----------
@@ -694,25 +841,59 @@ for (let i = 0; i < 180; i++) {
   })
 }
 
-for (let i = 0; i < 200; i++) {
-  const subj = pick(NAMES)
-  const [cond, cons] = pick([
-    ['rain', 'slippery'], ['snow', 'cold'], ['late', 'hurry'], ['tired', 'rest'],
-    ['wings', 'fly'], ['rust', 'brittle'], ['frost', 'icy'], ['smoke', 'fire']
-  ])
-  const say1 = `If ${subj} has ${cond}, then ${subj} is ${cons}.`
-  const say2 = `${subj} has ${cond}.`
-  const say3 = `Is ${subj} ${cons}?`
-  if (leaksEval(say1) || leaksEval(say2) || leaksEval(say3)) continue
+// ---------- 4d2. Grammatical, oracle-verified modus ponens (Opus D fix) ----------
+const MP_SPECS = [
+  {cond: 'wings', rel1: 'rel.has_part', cons: 'fly', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has wings, then ${s} can fly.`, s2: s => `${s} has wings.`, q: s => `Can ${s} fly?`},
+  {cond: 'ticket', rel1: 'rel.has_part', cons: 'board', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has a ticket, then ${s} can board.`, s2: s => `${s} has a ticket.`, q: s => `Can ${s} board?`},
+  {cond: 'key', rel1: 'rel.has_part', cons: 'enter', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has a key, then ${s} can enter.`, s2: s => `${s} has a key.`, q: s => `Can ${s} enter?`},
+  {cond: 'badge', rel1: 'rel.has_part', cons: 'enter', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has a badge, then ${s} can enter.`, s2: s => `${s} has a badge.`, q: s => `Can ${s} enter?`},
+  {cond: 'permit', rel1: 'rel.has_part', cons: 'park', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has a permit, then ${s} can park.`, s2: s => `${s} has a permit.`, q: s => `Can ${s} park?`},
+  {cond: 'gills', rel1: 'rel.has_part', cons: 'swim', rel2: 'rel.capable_of',
+    s1: s => `If ${s} has gills, then ${s} can swim.`, s2: s => `${s} has gills.`, q: s => `Can ${s} swim?`},
+  {cond: 'frost', rel1: 'rel.has_prop', cons: 'icy', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has frost, then the ${s} is icy.`, s2: s => `The ${s} has frost.`, q: s => `Is the ${s} icy?`},
+  {cond: 'rust', rel1: 'rel.has_prop', cons: 'brittle', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has rust, then the ${s} is brittle.`, s2: s => `The ${s} has rust.`, q: s => `Is the ${s} brittle?`},
+  {cond: 'moss', rel1: 'rel.has_prop', cons: 'damp', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has moss, then the ${s} is damp.`, s2: s => `The ${s} has moss.`, q: s => `Is the ${s} damp?`},
+  {cond: 'dust', rel1: 'rel.has_prop', cons: 'dirty', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has dust, then the ${s} is dirty.`, s2: s => `The ${s} has dust.`, q: s => `Is the ${s} dirty?`},
+  {cond: 'crack', rel1: 'rel.has_part', cons: 'fragile', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has a crack, then the ${s} is fragile.`, s2: s => `The ${s} has a crack.`, q: s => `Is the ${s} fragile?`},
+  {cond: 'insulation', rel1: 'rel.has_part', cons: 'warm', rel2: 'rel.has_prop',
+    s1: s => `If the ${s} has insulation, then the ${s} is warm.`, s2: s => `The ${s} has insulation.`, q: s => `Is the ${s} warm?`}
+]
+const MP_OBJ_SUBJS = ['gate', 'roof', 'step', 'wall', 'shed', 'deck', 'rail', 'bench', 'pipe', 'path', 'crate', 'lamp']
+const seenMp = new Set()
+let mpMade = 0, mpTries = 0
+while (mpMade < 200 && mpTries < 4000) {
+  mpTries++
+  const sp = MP_SPECS[mpTries % MP_SPECS.length]
+  const subj = sp.rel2 === 'rel.capable_of' ? pick(NAMES) : pick(MP_OBJ_SUBJS)
+  const say1 = sp.s1(subj), say2 = sp.s2(subj), say3 = sp.q(subj)
+  const sig = `${say1}||${say2}||${say3}`
+  if (seenMp.has(sig) || leaksEval(say1) || leaksEval(say2) || leaksEval(say3)) continue
+  let rs = applyReasonAssert(emptyReasonState(), {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: sp.cond, object: sp.cons}, {cs, turn: 0}).reason
+  rs = applyReasonAssert(rs, {rel: sp.rel1, polarity: 'mod.pos', weight: 'wt.all', subject: subj, object: sp.cond}, {cs, turn: 1}).reason
+  const qr = solveReasonQuery(rs, {op: 'rop.check', rel: sp.rel2, subject: subj, object: sp.cons}, {cs})
+  if (qr.verdict !== 'yes') continue
+  seenMp.add(sig)
   reasonRows.push({
     id: `rv9-imp-${++rIdx}`,
     family: 'modus_ponens',
+    verdict: 'yes',
     turns: [
-      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: cond, object: cons}}]},
-      {say: say2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.pos', weight: 'wt.all', subject: subj, object: cond}}]},
-      {say: say3, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: subj, object: cons}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]}
+      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.implies', polarity: 'mod.pos', weight: 'wt.all', subject: sp.cond, object: sp.cons}}]},
+      {say: say2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: sp.rel1, polarity: 'mod.pos', weight: 'wt.all', subject: subj, object: sp.cond}}]},
+      {say: say3, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel: sp.rel2, subject: subj, object: sp.cons}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]}
     ]
   })
+  mpMade++
 }
 
 // Add 240 third-party role frame-lookup / frame-confirm rows into reasoning batch too!
@@ -797,16 +978,273 @@ for (let i = 0; i < 1500; i++) {
   if (turns.some(t => leaksEval(t.say))) continue
   reasonRows.push({id: `rv9-unask-${++rIdx}`, family: 'unasked_field_lookup', turns})
 }
-// 300 multi-known asked-KNOWN contrasts (2..4 fields known, asked field IS known)
-for (let i = 0; i < 300; i++) {
-  const fAsked = UNASKED_FIELDS[i % 5]
-  const kCount = 2 + (i % 3)
+// 300 deduplicated multi-known asked-KNOWN contrasts (2..4 fields known, asked field IS known; Opus D fix)
+const seenMknown = new Set()
+let mkMade = 0, mkTries = 0
+while (mkMade < 300 && mkTries < 5000) {
+  mkTries++
+  const fAsked = UNASKED_FIELDS[mkTries % 5]
+  const kCount = 2 + (mkTries % 3)
   const knownFields = [fAsked, ...shuffle(UNASKED_FIELDS.filter(f => f !== fAsked)).slice(0, kCount - 1)]
   const knownObj = blankKnown()
   for (const f of knownFields) knownObj[f] = pick(valPool[f])
   const say = pick(UNASKED_ASK_TPL[fAsked])
-  if (leaksEval(say)) continue
+  const sig = `${say}|${JSON.stringify(knownObj)}`
+  if (seenMknown.has(sig) || leaksEval(say)) continue
+  seenMknown.add(sig)
   reasonRows.push({id: `rv9-mknown-${++rIdx}`, family: 'multi_known_lookup', turns: [{say, drawn: 'nothing', known: knownObj, talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-lookup', args: {subject: 'party.user', field: 'field.' + fAsked}}]}]})
+  mkMade++
+}
+
+// ---------- 4f. Opus D: origin & residence (400 convs -> field.city) ----------
+const ORIGIN_PLACES = ['Peru', 'Chile', 'Dublin', 'Canada', 'Spain', 'Poland', 'Japan', 'Brazil', 'Greece', 'Kenya', 'Norway', 'Mexico', 'Egypt', 'Turkey', 'Sweden', 'India', 'Italy', 'Wales', 'Vienna', 'Munich', 'Athens', 'Cairo', 'Seoul', 'Lima', 'Quito', 'Tunis']
+const ORIGIN_SET_TPL = [
+  p => `I come from ${p}.`,
+  p => `I am originally from ${p}.`,
+  p => `I grew up in ${p}.`,
+  p => `My home country is ${p}.`,
+  p => `I hail from ${p}.`,
+  p => `I moved here from ${p}.`,
+  p => `I was born in ${p}.`,
+  p => `Home for me is ${p}.`
+]
+const ORIGIN_ASK_TPL = [
+  'Where am I from?', 'What country am I from?', 'Where do I come from?',
+  'Do you remember where I grew up?', 'Where was I born?', 'Remind me of my home country.',
+  'Which place am I originally from?', 'Do you know where I come from?'
+]
+let origMade = 0, origTries = 0
+const seenOrig = new Set()
+while (origMade < 400 && origTries < 5000) {
+  origTries++
+  const place = pick(ORIGIN_PLACES)
+  const say1 = pick(ORIGIN_SET_TPL)(place)
+  const mode = origMade % 3
+  const say2 = mode === 0 ? pick(ORIGIN_ASK_TPL) : (mode === 1 ? pick(UNASKED_ASK_TPL.likes) : pick(UNASKED_ASK_TPL.work))
+  const field2 = mode === 0 ? 'field.city' : (mode === 1 ? 'field.likes' : 'field.work')
+  const sig = `${say1}||${say2}`
+  if (seenOrig.has(sig) || leaksEval(say1) || leaksEval(say2)) continue
+  seenOrig.add(sig)
+  reasonRows.push({
+    id: `rv9-orig-${++rIdx}`, family: 'origin_and_residence',
+    turns: [
+      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [['city', place]], traits: [], sketch: null, act: 'plain', topic: 'place', tone: 'neutral', move: 'comment', field: null, kind: 'none', about: null},
+      {say: say2, drawn: 'nothing', known: null, talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-lookup', args: {subject: 'party.user', field: field2}}]}
+    ]
+  })
+  origMade++
+}
+
+// ---------- 4g. Milestone 5: kb_to_reason_followon (800 convs — 500 KF pronoun + 300 two-entity earlier-subject) ----------
+const KB_ANIMAL_POOL = [
+  {term: 'dolphin', pro: 'they', sg: 'dolphin', qTax: 'mammal', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.habitat'},
+  {term: 'penguin', pro: 'they', sg: 'penguin', qTax: 'bird', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.eats'},
+  {term: 'ostrich', pro: 'they', sg: 'ostrich', qTax: 'bird', expTax: 'yes', qCap: 'run', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.legs'},
+  {term: 'whale', pro: 'they', sg: 'whale', qTax: 'mammal', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'breathe underwater', expBad: 'no', kbField: 'kb.habitat'},
+  {term: 'bat', pro: 'they', sg: 'bat', qTax: 'mammal', expTax: 'yes', qCap: 'fly', expCap: 'yes', qBad: 'photosynthesize', expBad: 'no', kbField: 'kb.eats'},
+  {term: 'salmon', pro: 'they', sg: 'salmon', qTax: 'fish', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.habitat'},
+  {term: 'eagle', pro: 'they', sg: 'eagle', qTax: 'bird', expTax: 'yes', qCap: 'fly', expCap: 'yes', qBad: 'photosynthesize', expBad: 'no', kbField: 'kb.sound'},
+  {term: 'shark', pro: 'they', sg: 'shark', qTax: 'fish', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.eats'},
+  {term: 'robin', pro: 'they', sg: 'robin', qTax: 'bird', expTax: 'yes', qCap: 'fly', expCap: 'yes', qBad: 'photosynthesize', expBad: 'no', kbField: 'kb.sound'},
+  {term: 'trout', pro: 'they', sg: 'trout', qTax: 'fish', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.habitat'},
+  {term: 'pig', pro: 'they', sg: 'pig', qTax: 'mammal', expTax: 'yes', qCap: 'swim', expCap: 'yes', qBad: 'fly', expBad: 'no', kbField: 'kb.baby'},
+  {term: 'dog', pro: 'they', sg: 'dog', qTax: 'mammal', expTax: 'yes', qCap: 'run', expCap: 'yes', qBad: 'photosynthesize', expBad: 'no', kbField: 'kb.sound'}
+]
+const KB_INTRO_TPL = [
+  t => `Tell me about ${t}s.`,
+  t => `What can you tell me about the ${t}?`,
+  t => `Look up the ${t}.`,
+  t => `Give me information about ${t}s.`,
+  t => `Find facts about the ${t}.`,
+  t => `Where do ${t}s live?`,
+  t => `What do ${t}s eat?`
+]
+let kbfoMade = 0, kbfoTries = 0
+const seenKbfo = new Set()
+while (kbfoMade < 500 && kbfoTries < 4000) {
+  kbfoTries++
+  const item = KB_ANIMAL_POOL[kbfoTries % KB_ANIMAL_POOL.length]
+  const intro = pick(KB_INTRO_TPL)(item.term)
+  const useGet = intro.startsWith('Where') || intro.startsWith('What do')
+  const kbField = intro.startsWith('Where') ? 'kb.habitat' : (intro.startsWith('What do') ? 'kb.eats' : item.kbField)
+  const t0Calls = useGet
+    ? [{type: 'tool.knowledge-find', args: {query: item.term, source: 'knowledge.taxonomy'}}, {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: kbField, direction: 'direction.out'}}]
+    : [{type: 'tool.knowledge-find', args: {query: item.term, source: 'knowledge.taxonomy'}}]
+  const q1 = pick([`Are ${item.pro} ${item.qTax}s?`, `Is it ${art(item.qTax)} ${item.qTax}?`, `Do ${item.pro} count as ${item.qTax}s?`])
+  const r1 = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.is_a', subject: item.term, object: item.qTax}, {cs})
+  if (r1.verdict !== item.expTax) continue
+  const q2 = pick([`Can ${item.pro} ${item.qBad}?`, `Could it ${item.qBad}?`, `Are ${item.pro} able to ${item.qBad}?`])
+  const r2 = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.capable_of', subject: item.term, object: item.qBad}, {cs})
+  if (r2.verdict !== item.expBad) continue
+  const sig = `${intro}||${q1}||${q2}`
+  if (seenKbfo.has(sig) || leaksEval(intro) || leaksEval(q1) || leaksEval(q2)) continue
+  seenKbfo.add(sig)
+  reasonRows.push({
+    id: `rv9-kbfo-${++rIdx}`, family: 'kb_to_reason_followon',
+    turns: [
+      {say: intro, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: t0Calls},
+      {say: q1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: item.term, rel: 'rel.is_a'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: item.term, object: item.qTax}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
+      ]},
+      {say: q2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: item.term, rel: 'rel.capable_of'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.capable_of', subject: item.term, object: item.qBad}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
+      ]}
+    ]
+  })
+  kbfoMade++
+}
+// 300 two-entity follow-ons asking about the EARLIER entity (Opus D: avoid "always last")
+const TWO_ENT_MATS = [['gold', 'metal'], ['brass', 'metal'], ['steel', 'metal'], ['oak', 'wood'], ['pine', 'wood'], ['porcelain', 'ceramic'], ['granite', 'stone'], ['cotton', 'fabric']]
+let twoEntMade = 0, twoEntTries = 0
+const seenTwoEnt = new Set()
+while (twoEntMade < 300 && twoEntTries < 5000) {
+  twoEntTries++
+  const o1 = pick(E_OBJECTS), o2 = pick(E_OBJECTS.filter(x => x !== o1))
+  const [m1, sup1] = pick(TWO_ENT_MATS), [m2] = pick(TWO_ENT_MATS.filter(p => p[0] !== m1))
+  const s1 = `The ${o1} is made of ${m1}.`
+  const s2 = `The ${o2} is made of ${m2}.`
+  const qEarlier = twoEntMade % 2 === 0
+    ? {say: `Is the ${o1} made of ${sup1}?`, rel: 'rel.made_of', subj: o1, obj: sup1, exp: 'yes'}
+    : {say: `What is the ${o1} made of?`, rel: 'rel.made_of', subj: o1, obj: '', exp: 'yes'}
+  const sig = `${s1}||${s2}||${qEarlier.say}`
+  if (seenTwoEnt.has(sig) || leaksEval(s1) || leaksEval(s2) || leaksEval(qEarlier.say)) continue
+  let rs = applyReasonAssert(emptyReasonState(), {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: o1, object: m1}, {cs, turn: 0}).reason
+  rs = applyReasonAssert(rs, {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: o2, object: m2}, {cs, turn: 1}).reason
+  const qr = solveReasonQuery(rs, {op: 'rop.check', rel: qEarlier.rel, subject: qEarlier.subj, object: qEarlier.obj}, {cs, isWhQuestion: !qEarlier.obj})
+  if (qr.verdict !== qEarlier.exp) continue
+  seenTwoEnt.add(sig)
+  reasonRows.push({
+    id: `rv9-early-${++rIdx}`, family: 'kb_to_reason_followon',
+    turns: [
+      {say: s1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: o1, object: m1}}]},
+      {say: s2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: o2, object: m2}}]},
+      {say: qEarlier.say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: qEarlier.rel, subject: qEarlier.subj, ...(qEarlier.obj ? {object: qEarlier.obj} : {})}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]}
+    ]
+  })
+  twoEntMade++
+}
+
+// ---------- 4h. Milestone 5: kb_single_turn_refresh (600 convs — protect knowledge163 >= 88%) ----------
+const KB_PLACES_REFRESH = [
+  ['Spain', 'Madrid'], ['Poland', 'Warsaw'], ['Sweden', 'Stockholm'], ['Finland', 'Helsinki'],
+  ['Austria', 'Vienna'], ['Belgium', 'Brussels'], ['Ireland', 'Dublin'], ['Hungary', 'Budapest'],
+  ['Czechia', 'Prague'], ['Romania', 'Bucharest'], ['Bulgaria', 'Sofia'], ['Croatia', 'Zagreb'],
+  ['Serbia', 'Belgrade'], ['Ukraine', 'Kyiv'], ['Canada', 'Ottawa'], ['Mexico', 'Mexico City'],
+  ['Brazil', 'Brasilia'], ['Chile', 'Santiago'], ['Colombia', 'Bogota'], ['Argentina', 'Buenos Aires'],
+  ['Egypt', 'Cairo'], ['Kenya', 'Nairobi'], ['Morocco', 'Rabat'], ['Nigeria', 'Abuja'],
+  ['India', 'New Delhi'], ['Thailand', 'Bangkok'], ['Vietnam', 'Hanoi'], ['Australia', 'Canberra']
+]
+const KB_PLACE_Q = [
+  (c, cap) => ({say: `What is the capital of ${c}?`, q: c, f: 'kb.capital', d: 'direction.out'}),
+  (c, cap) => ({say: `Name the capital city of ${c}.`, q: c, f: 'kb.capital', d: 'direction.out'}),
+  (c, cap) => ({say: `Which country is ${cap} in?`, q: cap, f: 'kb.country', d: 'direction.out'}),
+  (c, cap) => ({say: `What country contains ${cap}?`, q: cap, f: 'kb.country', d: 'direction.out'}),
+  (c, cap) => ({say: `What is the population of ${c}?`, q: c, f: 'kb.population', d: 'direction.out'}),
+  (c, cap) => ({say: `How many people live in ${c}?`, q: c, f: 'kb.population', d: 'direction.out'}),
+  (c, cap) => ({say: `Tell me about ${cap}.`, q: cap, f: null, d: null}),
+  (c, cap) => ({say: `${cap} is the capital of which country?`, q: cap, f: 'kb.country', d: 'direction.out'})
+]
+const KB_ANIMALS_REFRESH = ['lion', 'tiger', 'bear', 'wolf', 'fox', 'deer', 'horse', 'sheep', 'goat', 'rabbit', 'frog', 'duck', 'goose', 'owl', 'crow', 'zebra', 'giraffe', 'camel', 'otter', 'beaver']
+const KB_ANIMAL_Q = [
+  a => ({say: `How many legs does ${art(a)} ${a} have?`, q: a, f: 'kb.legs'}),
+  a => ({say: `What does ${art(a)} ${a} eat?`, q: a, f: 'kb.eats'}),
+  a => ({say: `Where does ${art(a)} ${a} live?`, q: a, f: 'kb.habitat'}),
+  a => ({say: `What sound does ${art(a)} ${a} make?`, q: a, f: 'kb.sound'}),
+  a => ({say: `What is a baby ${a} called?`, q: a, f: 'kb.baby'})
+]
+let kbrMade = 0, kbrTries = 0
+const seenKbr = new Set()
+while (kbrMade < 600 && kbrTries < 5000) {
+  kbrTries++
+  let item, src
+  if (kbrMade % 3 === 2) {
+    const a = pick(KB_ANIMALS_REFRESH)
+    item = KB_ANIMAL_Q[kbrTries % KB_ANIMAL_Q.length](a)
+    src = 'knowledge.taxonomy'
+    item.d = 'direction.out'
+  } else {
+    const [co, ca] = pick(KB_PLACES_REFRESH)
+    item = KB_PLACE_Q[kbrTries % KB_PLACE_Q.length](co, ca)
+    src = 'knowledge.places'
+  }
+  if (seenKbr.has(item.say) || leaksEval(item.say)) continue
+  seenKbr.add(item.say)
+  const calls = item.f
+    ? [{type: 'tool.knowledge-find', args: {query: item.q, source: src}}, {type: 'tool.knowledge-get', args: {batch: 'batch.1', field: item.f, direction: item.d}}]
+    : [{type: 'tool.knowledge-find', args: {query: item.q, source: src}}]
+  reasonRows.push({
+    id: `rv9-kbr-${++rIdx}`, family: 'kb_single_turn_refresh',
+    turns: [{say: item.say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls}]
+  })
+  kbrMade++
+}
+
+// ---------- 4i. Milestone 5: wh_object_property_memory (600 convs — B2/B3/B5 aligned) ----------
+const ROOM_LIST = ['cellar', 'basement', 'attic', 'bedroom', 'bathroom', 'kitchen', 'pantry', 'hallway', 'lobby', 'office', 'study', 'nursery', 'garage']
+const WH_SUBKIND_MAT = [['gold', 'metal'], ['brass', 'metal'], ['steel', 'metal'], ['silver', 'metal'], ['copper', 'metal'], ['oak', 'wood'], ['pine', 'wood'], ['cedar', 'wood'], ['porcelain', 'ceramic'], ['granite', 'stone'], ['marble', 'stone'], ['cotton', 'fabric'], ['wool', 'fabric']]
+const WH_SUBKIND_COL = [['navy', 'blue'], ['indigo', 'blue'], ['crimson', 'red'], ['scarlet', 'red'], ['emerald', 'green'], ['olive', 'green'], ['violet', 'purple']]
+let whmMade = 0, whmTries = 0
+const seenWhm = new Set()
+while (whmMade < 600 && whmTries < 8000) {
+  whmTries++
+  const subj = pick(E_OBJECTS)
+  const kind = whmMade % 4
+  let s1, qSay, aRel, aObj, qRel, qObj, exp, isWh = false
+  if (kind === 0) {
+    // Material WH
+    const [m] = pick(WH_SUBKIND_MAT)
+    aRel = 'rel.made_of'; aObj = m; qRel = 'rel.made_of'; qObj = ''; exp = 'yes'; isWh = true
+    s1 = pick([`The ${subj} is made of ${m}.`, `Our ${subj} was crafted from ${m}.`, `That ${subj} is built of ${m}.`])
+    qSay = pick([`What is the ${subj} made of?`, `Which material is the ${subj} made from?`, `What is it made of?`])
+  } else if (kind === 1) {
+    // Material subkind yes (e.g. ring made of gold -> metal?)
+    const [m, sup] = pick(WH_SUBKIND_MAT)
+    aRel = 'rel.made_of'; aObj = m; qRel = 'rel.made_of'; qObj = sup; exp = 'yes'
+    s1 = pick([`The ${subj} is made of ${m}.`, `Our ${subj} is built from ${m}.`])
+    qSay = pick([`Is the ${subj} made of ${sup}?`, `Is it made of ${sup}?`])
+  } else if (kind === 2) {
+    // Spatial WH & room-vs-room contrast
+    const r1 = pick(ROOM_LIST), r2 = pick(ROOM_LIST.filter(x => x !== r1))
+    aRel = 'rel.at_loc'; aObj = r1
+    s1 = pick([`The ${subj} is in the ${r1}.`, `We placed the ${subj} in the ${r1}.`, `The ${subj} sits inside the ${r1}.`])
+    if (whmMade % 8 === 2) {
+      qRel = 'rel.at_loc'; qObj = ''; exp = 'yes'; isWh = true
+      qSay = pick([`Where is the ${subj}?`, `Where did we put the ${subj}?`, `Where is it?`])
+    } else {
+      qRel = 'rel.at_loc'; qObj = r2; exp = 'no'
+      qSay = pick([`Is the ${subj} in the ${r2}?`, `Is it in the ${r2}?`])
+    }
+  } else {
+    // Colour shade yes (e.g. car is navy -> blue?)
+    const [sh, base] = pick(WH_SUBKIND_COL)
+    aRel = 'rel.has_prop'; aObj = sh; qRel = 'rel.has_prop'; qObj = base; exp = 'yes'
+    s1 = pick([`The ${subj} is ${sh}.`, `Our ${subj} looks ${sh}.`])
+    qSay = pick([`Is the ${subj} ${base}?`, `Is it ${base}?`])
+  }
+  const sig = `${s1}||${qSay}`
+  if (seenWhm.has(sig) || leaksEval(s1) || leaksEval(qSay)) continue
+  const rs = applyReasonAssert(emptyReasonState(), {rel: aRel, polarity: 'mod.pos', weight: 'wt.all', subject: subj, object: aObj}, {cs, turn: 0}).reason
+  const qr = solveReasonQuery(rs, {op: 'rop.check', rel: qRel, subject: subj, object: qObj}, {cs, isWhQuestion: isWh})
+  if (qr.verdict !== exp) continue
+  seenWhm.add(sig)
+  reasonRows.push({
+    id: `rv9-whm-${++rIdx}`, family: 'wh_object_property_memory', verdict: exp,
+    turns: [
+      {say: s1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: aRel, polarity: 'mod.pos', weight: 'wt.all', subject: subj, object: aObj}}]},
+      {say: qSay, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: qRel, subject: subj, ...(qObj ? {object: qObj} : {})}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+      ]}
+    ]
+  })
+  whmMade++
 }
 
 // ---------- 5. Build smalltalk-v9-188/authored/train.jsonl ----------
@@ -853,7 +1291,7 @@ for (let i = 0; i < 800; i++) {
   stRows.push({id: `stv9-role-${++sIdx}`, family: 'third_party_memory', turns})
 }
 
-// 5B. 1,200 high-variety everyday conversation turns (greetings, farewells, complaints, mishaps, follow-ups, declarative sketches)
+// 5B. High-variety everyday conversation turns (Opus D: >= 800 distinct messages)
 const GREETINGS = [
   'Hey, good morning!', 'Afternoon, ready to work?', 'Hi there, glad to be back.', 'Hello, hope your day is calm.',
   'Good evening, let us get started.', 'Hey again, short session today.', 'Morning, coffee in hand.',
@@ -861,23 +1299,29 @@ const GREETINGS = [
   'Good morning, clear desk today.', 'Yo, got a minute to chat?', 'Hi friend, starting fresh.',
   'Hello there, nice quiet start.', 'Evening, winding down with a sketch.', 'Hey, back after a long commute.'
 ]
+const GREET_LEAD = ['', 'Well, ', 'So, ', 'Okay, ']
+const GREET_TAIL = ['', ' How are things?', ' Ready when you are.', ' Let us begin.', ' Hope all is well.']
 const FAREWELLS = [
   'All done for today, bye!', 'I have to run now, talk later.', 'Thanks, heading out to catch the bus.',
   'Catch you tomorrow morning.', 'Logging off now, have a good evening.', 'Goodnight, picking this up tomorrow.',
   'That wraps it up for me, see you soon.', 'Time for dinner, bye for now.', 'Stepping away for the night, cheers.',
   'Heading to bed now, thanks for helping.', 'Closing my laptop, goodbye!', 'Speak to you next week.'
 ]
+const FAREWELL_TAIL = ['', ' Appreciate the help.', ' See you again.', ' Take care.', ' Bye for now.']
 const COMPLAINTS = [
   'Stop copying my words back at me.', 'Please quit repeating what I just said.', 'You keep parroting my exact line.',
   'Do not echo my sentences back.', 'That reply just repeated my message.', 'Stop mirroring every word I type.',
   'You are repeating yourself again.', 'I already said that, stop echoing it.', 'That sounded robotic, try answering plainly.',
   'Quit repeating my own phrasing.', 'No need to parrot what I wrote.', 'Please stop copying my sentences.'
 ]
+const COMPLAINT_LEAD = ['', 'Honestly, ', 'Look, ', 'Please, ', 'Again, ']
 const MISHAPS = [
   ['oven', 'home'], ['kettle', 'home'], ['bicycle', 'travel'], ['printer', 'work'], ['fridge', 'home'],
   ['heater', 'home'], ['umbrella', 'weather'], ['charger', 'work'], ['zipper', 'other'], ['latch', 'home'],
   ['toaster', 'home'], ['faucet', 'home'], ['watch', 'other'], ['headset', 'work'], ['modem', 'work'],
-  ['shoe', 'other'], ['glasses', 'health'], ['mirror', 'home'], ['window', 'home'], ['hinge', 'home']
+  ['shoe', 'other'], ['glasses', 'health'], ['mirror', 'home'], ['window', 'home'], ['hinge', 'home'],
+  ['blender', 'home'], ['lamp', 'home'], ['radio', 'home'], ['router', 'work'], ['keyboard', 'work'],
+  ['mower', 'outdoors'], ['lock', 'home'], ['zip', 'other'], ['fan', 'home'], ['boiler', 'home']
 ]
 const MISHAP_TPL = [
   x => `My ${x} broke right before guests arrived.`,
@@ -887,13 +1331,17 @@ const MISHAP_TPL = [
   x => `Had to fix a stubborn leak around the ${x}.`,
   x => `Spent an hour wrestling with the ${x}.`,
   x => `The ${x} made an awful rattling noise all afternoon.`,
-  x => `Somehow the ${x} got jammed again.`
+  x => `Somehow the ${x} got jammed again.`,
+  x => `The old ${x} finally cracked last night.`,
+  x => `I cannot get the ${x} to start today.`
 ]
 const SKETCH_PAIRS = [
   ['Nadia', 'drove to', 'station', 'Nadia'], ['Tomas', 'met', 'Elena', 'Tomas'], ['Bram', 'carried', 'parcel', 'Bram'],
   ['Nora', 'visited', 'harbour', 'Nora'], ['Iris', 'fed', 'sparrow', 'Iris'], ['Hugo', 'parked', 'wagon', 'Hugo'],
   ['Clara', 'painted', 'shed', 'Clara'], ['Owen', 'repaired', 'bridge', 'Owen'], ['Ruth', 'baked', 'loaf', 'Ruth'],
-  ['Maya', 'climbed', 'ridge', 'Maya'], ['Leo', 'chased', 'ball', 'Leo'], ['Sonia', 'opened', 'gate', 'Sonia']
+  ['Maya', 'climbed', 'ridge', 'Maya'], ['Leo', 'chased', 'ball', 'Leo'], ['Sonia', 'opened', 'gate', 'Sonia'],
+  ['Freya', 'rowed to', 'island', 'Freya'], ['Jonas', 'locked', 'barn', 'Jonas'], ['Dina', 'swept', 'porch', 'Dina'],
+  ['Marco', 'fixed', 'roof', 'Marco'], ['Emil', 'lit', 'lantern', 'Emil'], ['Tessa', 'planted', 'oak', 'Tessa']
 ]
 const FOLLOWUP_AFTER_ANS = [
   {say: 'Good, that answers my question.', act: 'thanks', topic: 'other', tone: 'cheerful', move: 'none'},
@@ -901,42 +1349,70 @@ const FOLLOWUP_AFTER_ANS = [
   {say: 'Helpful, thanks for checking.', act: 'thanks', topic: 'other', tone: 'cheerful', move: 'none'},
   {say: 'Makes sense now, appreciated.', act: 'thanks', topic: 'other', tone: 'neutral', move: 'none'},
   {say: 'Fair enough, good to know.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
-  {say: 'Okay, I will keep that in mind.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'}
+  {say: 'Okay, I will keep that in mind.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
+  {say: 'Great, that clears it up completely.', act: 'thanks', topic: 'other', tone: 'cheerful', move: 'none'},
+  {say: 'Thanks, I needed that reminder.', act: 'thanks', topic: 'other', tone: 'cheerful', move: 'none'}
 ]
 const FOLLOWUP_AFTER_REF = [
   {say: 'No problem, skip that part.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
   {say: 'Understood, we can leave it alone.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
   {say: 'Okay, forget that request then.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
-  {say: 'Got it, I will phrase it differently.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'}
+  {say: 'Got it, I will phrase it differently.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
+  {say: 'Fine by me, let us move on.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'},
+  {say: 'Alright, no worries at all.', act: 'agreement', topic: 'other', tone: 'neutral', move: 'none'}
 ]
+const FOLLOWUP_LEAD = ['', 'Okay. ', 'Alright, ', 'Yes, ', 'Cool — ', 'Sure, ']
+const SKETCH_TIME = ['Yesterday', 'On Sunday', 'This morning', 'Last Friday', 'Before noon', 'After dinner', 'Early today', 'Last week']
+const SKETCH_END = ['before dusk.', 'and then headed home.', 'with a grin.', 'in the rain.', 'quite quickly.', 'before anyone noticed.']
 
 const fillerCount = 1200
-for (let i = 0; i < fillerCount; i++) {
-  const bucket = i % 6
+const seenFiller = new Set()
+let fillerMade = 0, fillerTries = 0
+while (fillerMade < fillerCount && fillerTries < 12000) {
+  fillerTries++
+  const bucket = fillerMade % 6
   let turn
   if (bucket === 0) {
-    turn = {say: pick(GREETINGS), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'greeting', topic: 'other', tone: 'cheerful', move: 'comment', field: null, kind: 'none', about: null}
+    const say = (pick(GREET_LEAD) + pick(GREETINGS) + pick(GREET_TAIL)).trim()
+    turn = {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'greeting', topic: 'other', tone: 'cheerful', move: 'comment', field: null, kind: 'none', about: null}
   } else if (bucket === 1) {
-    turn = {say: pick(FAREWELLS), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'farewell', topic: 'other', tone: 'cheerful', move: 'close', field: null, kind: 'none', about: null}
+    const say = (pick(FAREWELLS) + pick(FAREWELL_TAIL)).trim()
+    turn = {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'farewell', topic: 'other', tone: 'cheerful', move: 'close', field: null, kind: 'none', about: null}
   } else if (bucket === 2) {
-    turn = {say: pick(COMPLAINTS), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'complaint', topic: 'assistant', tone: 'annoyed', move: 'comment', field: null, kind: 'none', about: null}
+    const say = (pick(COMPLAINT_LEAD) + pick(COMPLAINTS)).trim()
+    turn = {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'complaint', topic: 'assistant', tone: 'annoyed', move: 'comment', field: null, kind: 'none', about: null}
   } else if (bucket === 3) {
     const [item, topic] = pick(MISHAPS)
-    turn = {say: pick(MISHAP_TPL)(item), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'sympathy', topic, tone: 'low', move: 'comment', field: null, kind: 'thing', about: item}
+    const say = (pick(GREET_LEAD) + pick(MISHAP_TPL)(item)).trim()
+    turn = {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'sympathy', topic, tone: 'low', move: 'comment', field: null, kind: 'thing', about: item}
   } else if (bucket === 4) {
     const [s, v, o, sk] = pick(SKETCH_PAIRS)
-    const say = pick([
-      `${s} ${v} the ${o}.`,
-      `Yesterday ${s} ${v} the ${o} before dusk.`,
-      `On Sunday ${s} ${v} the ${o} and then headed home.`
-    ])
+    const say = `${pick(SKETCH_TIME)} ${s} ${v} the ${o} ${pick(SKETCH_END)}`
     turn = {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: sk, act: 'plain', topic: 'other', tone: 'neutral', move: 'none', field: null, kind: 'none', about: null}
   } else {
-    const fu = i % 12 < 6 ? pick(FOLLOWUP_AFTER_ANS) : pick(FOLLOWUP_AFTER_REF)
-    turn = {say: fu.say, drawn: i % 12 < 6 ? 'answered' : 'refused', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: fu.act, topic: fu.topic, tone: fu.tone, move: fu.move, field: null, kind: 'none', about: null}
+    const fu = fillerMade % 12 < 6 ? pick(FOLLOWUP_AFTER_ANS) : pick(FOLLOWUP_AFTER_REF)
+    const say = (pick(FOLLOWUP_LEAD) + fu.say).trim()
+    turn = {say, drawn: fillerMade % 12 < 6 ? 'answered' : 'refused', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: fu.act, topic: fu.topic, tone: fu.tone, move: fu.move, field: null, kind: 'none', about: null}
   }
-  if (leaksEval(turn.say)) continue
+  if ((seenFiller.has(turn.say) && fillerTries < 4000) || leaksEval(turn.say)) continue
+  seenFiller.add(turn.say)
   stRows.push({id: `stv9-conv-${++sIdx}`, family: 'diverse_conv', turns: [turn]})
+  fillerMade++
+}
+
+// 5B2. Origin & residence rows for smallTalk too (200 convs -> field.city)
+let stOrigMade = 0, stOrigTries = 0
+const seenStOrig = new Set()
+while (stOrigMade < 200 && stOrigTries < 3000) {
+  stOrigTries++
+  const place = pick(ORIGIN_PLACES)
+  const say = pick(ORIGIN_SET_TPL)(place)
+  if (seenStOrig.has(say) || leaksEval(say)) continue
+  seenStOrig.add(say)
+  stRows.push({id: `stv9-orig-${++sIdx}`, family: 'origin_and_residence', turns: [
+    {say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [['city', place]], traits: [], sketch: null, act: 'interest', topic: 'place', tone: 'neutral', move: 'comment', field: null, kind: 'none', about: null}
+  ]})
+  stOrigMade++
 }
 
 const SKETCH_STORIES_VERBS = [

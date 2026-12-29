@@ -96,6 +96,13 @@ BAD_ISA = {
     ("thrush", "singer"), ("singer", "writer"), ("singer", "inventor"),
     ("hawk", "board"), ("hawk", "militarist"), ("bear", "investor"),
     ("substance", "capital"), ("capital", "character"),
+    ("paris", "plant genus"),
+}
+
+BAD_ANTONYMS = {
+    ("light", "heavy"), ("heavy", "light"),
+    ("light", "dark"), ("dark", "light"),
+    ("hard", "soft"), ("soft", "hard"),
 }
 
 STOP_TERMS = {
@@ -223,17 +230,109 @@ CORE_AXIOMS = [
     ("water", "has_prop", "liquid", 1, 1.0, 1),
     ("ice", "has_prop", "solid", 1, 1.0, 0),
     ("steam", "has_prop", "gas", 1, 1.0, 0),
-    # Basic antonyms
+    # Basic antonyms (excluding polysemous light/heavy, light/dark, hard/soft)
     ("alive", "antonym_of", "dead", 1, 1.0, 0),
     ("living", "antonym_of", "nonliving", 1, 1.0, 0),
     ("mortal", "antonym_of", "immortal", 1, 1.0, 0),
     ("hot", "antonym_of", "cold", 1, 1.0, 0),
     ("fast", "antonym_of", "slow", 1, 1.0, 0),
     ("big", "antonym_of", "small", 1, 1.0, 0),
-    ("light", "antonym_of", "heavy", 1, 1.0, 0),
     ("open", "antonym_of", "closed", 1, 1.0, 0),
     ("wet", "antonym_of", "dry", 1, 1.0, 0),
     ("true", "antonym_of", "false", 1, 1.0, 0),
+    # Review #5 (Opus B4): material, colour shade, and room taxonomies
+    ("silver", "is_a", "metal", 1, 1.0, 0),
+    ("copper", "is_a", "metal", 1, 1.0, 0),
+    ("steel", "is_a", "metal", 1, 1.0, 0),
+    ("brass", "is_a", "metal", 1, 1.0, 0),
+    ("bronze", "is_a", "metal", 1, 1.0, 0),
+    ("aluminum", "is_a", "metal", 1, 1.0, 0),
+    ("aluminium", "is_a", "metal", 1, 1.0, 0),
+    ("tin", "is_a", "metal", 1, 1.0, 0),
+    ("lead", "is_a", "metal", 1, 1.0, 0),
+    ("zinc", "is_a", "metal", 1, 1.0, 0),
+    ("nickel", "is_a", "metal", 1, 1.0, 0),
+    ("titanium", "is_a", "metal", 1, 1.0, 0),
+    ("pewter", "is_a", "metal", 1, 1.0, 0),
+    ("oak", "is_a", "wood", 1, 1.0, 0),
+    ("pine", "is_a", "wood", 1, 1.0, 0),
+    ("cedar", "is_a", "wood", 1, 1.0, 0),
+    ("birch", "is_a", "wood", 1, 1.0, 0),
+    ("maple", "is_a", "wood", 1, 1.0, 0),
+    ("walnut", "is_a", "wood", 1, 1.0, 0),
+    ("ash", "is_a", "wood", 1, 1.0, 0),
+    ("mahogany", "is_a", "wood", 1, 1.0, 0),
+    ("bamboo", "is_a", "wood", 1, 1.0, 0),
+    ("timber", "is_a", "wood", 1, 1.0, 0),
+    ("porcelain", "is_a", "ceramic", 1, 1.0, 0),
+    ("ceramic ware", "is_a", "ceramic", 1, 1.0, 0),
+    ("stoneware", "is_a", "ceramic", 1, 1.0, 0),
+    ("earthenware", "is_a", "ceramic", 1, 1.0, 0),
+    ("terracotta", "is_a", "ceramic", 1, 1.0, 0),
+    ("granite", "is_a", "stone", 1, 1.0, 0),
+    ("marble", "is_a", "stone", 1, 1.0, 0),
+    ("slate", "is_a", "stone", 1, 1.0, 0),
+    ("limestone", "is_a", "stone", 1, 1.0, 0),
+    ("sandstone", "is_a", "stone", 1, 1.0, 0),
+    ("cotton", "is_a", "fabric", 1, 1.0, 0),
+    ("wool", "is_a", "fabric", 1, 1.0, 0),
+    ("silk", "is_a", "fabric", 1, 1.0, 0),
+    ("linen", "is_a", "fabric", 1, 1.0, 0),
+    ("canvas", "is_a", "fabric", 1, 1.0, 0),
+    ("metal", "is_a", "material", 1, 1.0, 0),
+    ("wood", "is_a", "material", 1, 1.0, 0),
+    ("ceramic", "is_a", "material", 1, 1.0, 0),
+    ("stone", "is_a", "material", 1, 1.0, 0),
+    ("fabric", "is_a", "material", 1, 1.0, 0),
+    ("glass", "is_a", "material", 1, 1.0, 0),
+    ("plastic", "is_a", "material", 1, 1.0, 0),
+    ("rubber", "is_a", "material", 1, 1.0, 0),
+    ("leather", "is_a", "material", 1, 1.0, 0),
+    ("paper", "is_a", "material", 1, 1.0, 0),
+    ("cardboard", "is_a", "material", 1, 1.0, 0),
+    ("brick", "is_a", "material", 1, 1.0, 0),
+    ("clay", "is_a", "material", 1, 1.0, 0),
+    ("concrete", "is_a", "material", 1, 1.0, 0),
+    ("navy", "is_a", "blue", 1, 1.0, 0),
+    ("indigo", "is_a", "blue", 1, 1.0, 0),
+    ("cobalt", "is_a", "blue", 1, 1.0, 0),
+    ("azure", "is_a", "blue", 1, 1.0, 0),
+    ("cyan", "is_a", "blue", 1, 1.0, 0),
+    ("teal", "is_a", "blue", 1, 1.0, 0),
+    ("turquoise", "is_a", "blue", 1, 1.0, 0),
+    ("crimson", "is_a", "red", 1, 1.0, 0),
+    ("scarlet", "is_a", "red", 1, 1.0, 0),
+    ("maroon", "is_a", "red", 1, 1.0, 0),
+    ("burgundy", "is_a", "red", 1, 1.0, 0),
+    ("emerald", "is_a", "green", 1, 1.0, 0),
+    ("olive", "is_a", "green", 1, 1.0, 0),
+    ("lime", "is_a", "green", 1, 1.0, 0),
+    ("jade", "is_a", "green", 1, 1.0, 0),
+    ("amber", "is_a", "yellow", 1, 1.0, 0),
+    ("violet", "is_a", "purple", 1, 1.0, 0),
+    ("lavender", "is_a", "purple", 1, 1.0, 0),
+    ("magenta", "is_a", "purple", 1, 1.0, 0),
+    ("lilac", "is_a", "purple", 1, 1.0, 0),
+    ("ivory", "is_a", "white", 1, 1.0, 0),
+    ("cream", "is_a", "white", 1, 1.0, 0),
+    ("beige", "is_a", "brown", 1, 1.0, 0),
+    ("tan", "is_a", "brown", 1, 1.0, 0),
+    ("khaki", "is_a", "brown", 1, 1.0, 0),
+    ("charcoal", "is_a", "gray", 1, 1.0, 0),
+    ("cellar", "is_a", "room", 1, 1.0, 0),
+    ("basement", "is_a", "room", 1, 1.0, 0),
+    ("attic", "is_a", "room", 1, 1.0, 0),
+    ("bedroom", "is_a", "room", 1, 1.0, 0),
+    ("bathroom", "is_a", "room", 1, 1.0, 0),
+    ("kitchen", "is_a", "room", 1, 1.0, 0),
+    ("pantry", "is_a", "room", 1, 1.0, 0),
+    ("hallway", "is_a", "room", 1, 1.0, 0),
+    ("lobby", "is_a", "room", 1, 1.0, 0),
+    ("office", "is_a", "room", 1, 1.0, 0),
+    ("study", "is_a", "room", 1, 1.0, 0),
+    ("nursery", "is_a", "room", 1, 1.0, 0),
+    ("garage", "is_a", "room", 1, 1.0, 0),
+    ("parlor", "is_a", "room", 1, 1.0, 0),
 ]
 
 
@@ -379,7 +478,7 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
                     kept_extra.add(tup)
                     extra_edges.append(tup)
             elif rel == "antonym":
-                if s < o:
+                if s < o and (s, o) not in BAD_ANTONYMS:
                     tup = (s, "antonym_of", o)
                     if tup not in kept_extra and len(extra_edges) < 8000:
                         kept_extra.add(tup)
@@ -532,6 +631,8 @@ def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min
             if rel == "part_of_rev":
                 s, o, rel = o, s, "has_part"
             if not is_clean_pair(s, rel, o):
+                continue
+            if rel == "antonym_of" and (s, o) in BAD_ANTONYMS:
                 continue
             if rel == "is_a" and pol == 1 and s != o:
                 cn_isa[s].append((wt, o))
