@@ -15,6 +15,7 @@ import {outOfReach} from './parameters/negation.mjs'
 import {groundedNode,appendProvenance} from './grounded-step1.mjs'
 import {materializeDiscussion,enrichSketch,groundedBars,formatBarReply,groundedArrows,isNumericAmount} from './grounded-step2.mjs'
 import {surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
+import {stripSubjectKey} from '../common/working-memory/schema.mjs'
 import {WH_WORDS,REPORT_VERBS} from '../common/knowledge-base/grammar.mjs'
 import {formAmong} from '../common/words/index.mjs'
 import {render} from './svg.mjs'
@@ -188,7 +189,16 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         const list=kept.map(u=>'“'+u.label+'”').join(', ')
         answer('I left '+list+' untouched because I could not verify that condition ('+kept[0].reason+').','unchanged')
       }else{
-        answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+        const parts=(scope?.parts??[]).filter(p=>!p.literal&&!p.symbol)
+        const isAsk=(scope?.chunks??[]).some(gs=>gs.some(g=>g.kind==='verb'&&g.form==='interrogative'))||
+          (scope?.parts??[]).some(p=>p.ask)||(parts.length>0&&WH_WORDS.has(parts[0]?.key))
+        const cover=isAsk&&c.groundedContext===true&&scope?.inferred?surfaceWorkingMemoryCover(scope.inferred):null
+        const missedKey=stripSubjectKey(matches.missed)
+        if(cover?.kind==='conclusion'&&cover.body&&missedKey&&stripSubjectKey(cover.item?.subject)===missedKey){
+          answer(cover.body,'unchanged')
+        }else{
+          answer('I can’t find “'+matches.missed+'” on the drawing, so I left that unchanged.','unchanged')
+        }
       }
     }else if(c.fullReplies&&a.problem==='which'&&!nodes.length&&edges.length>1){
       const choices=edges.map(k=>(shortId(item(k))?shortId(item(k))+' (':'')+item(item(k).start).label+' → '+item(item(k).end).label+(shortId(item(k))?')':''))

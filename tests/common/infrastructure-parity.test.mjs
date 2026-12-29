@@ -402,6 +402,8 @@ test('Astra #10 §1: pack-talk.mjs (--inferred-summary) has 100% identical encod
     assert.ok(wordRows[0].wires.some(([,kind])=>kind==='inferred.summary'),'pack-talk.mjs --inferred-summary must emit inferred.summary wires on Peru')
 
     // Build Live Chat step-by-step encoding for the exact same two turns (mirroring openSmallTalk decodeEncoded)
+    // and assert expected ground-truth intermediate step outcomes for BOTH a real hit and a real 0-hit miss (Astra #11 §8).
+    const stepOutcomes=new Map()
     const buildLivePacked=async(conv)=>{
       const turn=conv.turns[0]
       const session={world:emptyWorld(),index:0,talk:{sinceDraw:0}}
@@ -412,13 +414,16 @@ test('Astra #10 §1: pack-talk.mjs (--inferred-summary) has 100% identical encod
       const knowledgeFacts=rawKbFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity}))
       const auditRow=JSON.parse(readFileSync(audit,'utf8').trim().split('\n').find(l=>JSON.parse(l).id===conv.id))
       const targets=[]
+      const turnOutcomes=[]
       for(const [ci,call] of auditRow.calls.entries()){
         targets.push(talkTarget(cfgSum,encoded.enc,call))
         const stepRes=computeTalkStepOutcome(call,{facts:null,reason:null},{
           wires:encoded.wires,reading:encoded.reading,cs,knowledgeFacts,turn:0,checkDeclarative:true
         })
+        turnOutcomes.push({call,outcome:stepRes.outcome})
         encoded.enc.add(talkCallWires(ci+1,call,undefined,stepRes.outcome))
       }
+      stepOutcomes.set(conv.id,turnOutcomes)
       targets.push(talkTarget(cfgSum,encoded.enc,null))
       return codec.encode([{enc:encoded.enc,targets}])
     }
@@ -436,6 +441,31 @@ test('Astra #10 §1: pack-talk.mjs (--inferred-summary) has 100% identical encod
         assert.deepEqual(packed.gold[stepIdx],live.gold[stepIdx],`${label} step ${stepIdx}: target vector mismatch`)
       }
     }
+
+    // Ground-truth assertions on real hit vs real 0-hit miss vs unavailable KB (not merely self-comparison):
+    const hitFindOutcome=stepOutcomes.get('parity-hit')?.[0]?.outcome
+    const missFindOutcome=stepOutcomes.get('parity-miss')?.[0]?.outcome
+    assert.equal(hitFindOutcome?.status,'found',`expected status='found' on Peru catalog hit, got ${JSON.stringify(hitFindOutcome)}`)
+    assert.ok(Number(hitFindOutcome?.total)>0,`expected total>0 on Peru catalog hit, got ${JSON.stringify(hitFindOutcome)}`)
+    assert.equal(missFindOutcome?.status,'empty',`expected status='empty' (never fictive 'answer') on 0-hit zxqvkblort miss, got ${JSON.stringify(missFindOutcome)}`)
+    assert.equal(missFindOutcome?.total,0,`expected total=0 on 0-hit zxqvkblort miss, got ${JSON.stringify(missFindOutcome)}`)
+
+    // Verify step-2 visible encoded wires actually differ between catalog hit and 0-hit miss in pack-talk.mjs output:
+    const hitStep1End=packedHit.gold[1][1]
+    const hitStep0End=packedHit.gold[0][1]
+    const missStep1End=packedMiss.gold[1][1]
+    const missStep0End=packedMiss.gold[0][1]
+    const hitFindExecWires=packedHit.ids.slice(hitStep0End+1,hitStep1End+1).map(id=>packedHit.symbols[id])
+    const missFindExecWires=packedMiss.ids.slice(missStep0End+1,missStep1End+1).map(id=>packedMiss.symbols[id])
+    assert.notDeepEqual(hitFindExecWires,missFindExecWires,'step-1 execution wires in pack-talk.mjs must distinguish real hit from 0-hit miss')
+
+    // Verify explicit unavailable status when KB result is not available synchronously:
+    const unavailRes=computeTalkStepOutcome(
+      {type:'tool.knowledge-find',args:{query:'q1',source:'knowledge.places'}},
+      {facts:null,reason:null},
+      {kb:null,workingMemory:null,textOfWire:()=>'Peru'}
+    )
+    assert.deepEqual(unavailRes.outcome,{status:'unavailable'})
   }finally{
     for(const db of dbs.values())try{db.close()}catch{}
     rmSync(dir,{recursive:true,force:true})

@@ -2,9 +2,11 @@
 // Keeps serialized wire type 'inferred.summary' unchanged for training/browser compatibility.
 // Browser-bundleable: zero node: imports, zero raw-text parsers, zero regex literals.
 import {wire,str,atom,ref} from '../wires.mjs'
+import {ALL_POSSESSIVES} from '../knowledge-base/grammar.mjs'
 
 const OUTER_PUNCT=new Set(['.',',',';',':','!','?','(',')','[',']','{','}','"','\'','\u201c','\u201d','\u2018','\u2019'])
 const LEADING_STOP=new Set(['the','a','an','only','just','all'])
+const LEADING_SUBJECT_DET=new Set([...LEADING_STOP,...ALL_POSSESSIVES])
 const ORIGIN_TIER=Object.freeze({
   told:3,
   board:3,
@@ -36,7 +38,9 @@ export const HUMAN_RELATION_LABELS=Object.freeze({
   has_prop:'is',
   occupation:'works as',
   role:'is',
-  duration:'stayed'
+  duration:'stayed',
+  event_time:'is',
+  event_place:'is'
 })
 
 export function humanizeRelation(rel){
@@ -85,6 +89,13 @@ export function stripLeading(norm){
   const parts=normKey(norm).split(' ').filter(Boolean)
   let i=0
   while(i<parts.length-1&&LEADING_STOP.has(parts[i]))i++
+  return parts.slice(i).join(' ')
+}
+
+export function stripSubjectKey(norm){
+  const parts=normKey(norm).split(' ').filter(Boolean)
+  let i=0
+  while(i<parts.length-1&&LEADING_SUBJECT_DET.has(parts[i]))i++
   return parts.slice(i).join(' ')
 }
 
@@ -446,15 +457,16 @@ export function freezeWorkingMemory(raw){
 
   function forSubject(nameOrId){
     const q=normKey(nameOrId)
+    const sq=stripSubjectKey(q)
     if(!q)return {referent:null,facts:[],graph:{entities:[],edges:[]}}
-    const referent=referents.find(r=>normKey(r.entityId)===q||normKey(r.label)===q||normKey(r.normSpan)===q||stripLeading(normKey(r.normSpan))===q)??null
-    const ids=new Set([q])
+    const referent=referents.find(r=>normKey(r.entityId)===q||normKey(r.label)===q||normKey(r.normSpan)===q||stripLeading(normKey(r.normSpan))===q||(sq&&stripSubjectKey(r.label)===sq))??null
+    const ids=new Set([q,...(sq?[sq,'told:'+sq]:[])])
     if(referent){
       if(referent.entityId)ids.add(normKey(referent.entityId))
-      if(referent.label)ids.add(normKey(referent.label))
+      if(referent.label){ids.add(normKey(referent.label));ids.add(stripSubjectKey(referent.label))}
       if(referent.normSpan)ids.add(normKey(referent.normSpan))
     }
-    const matchedFacts=facts.filter(f=>ids.has(normKey(f.subject))||ids.has(normKey(f.subjectId)))
+    const matchedFacts=facts.filter(f=>ids.has(normKey(f.subject))||ids.has(stripSubjectKey(f.subject))||ids.has(normKey(f.subjectId)))
     const entities=graph.entities.filter(e=>ids.has(normKey(e.id))||ids.has(normKey(e.label)))
     const entLabels=new Set([...ids,...entities.map(e=>normKey(e.label)),...entities.map(e=>normKey(e.id))])
     const edges=graph.edges.filter(ed=>entLabels.has(normKey(ed.from))||entLabels.has(normKey(ed.to)))

@@ -10,7 +10,8 @@ import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
 import {buildWorkingMemory,getCachedWorkingMemory} from './working-memory/index.mjs'
-import {FIRST_PERSON,WH_WORDS,REPORT_VERBS} from './knowledge-base/grammar.mjs'
+import { normKey, singularizeSimple } from './working-memory/schema.mjs'
+import {FIRST_PERSON,WH_WORDS,REPORT_VERBS,ANAPHOR_WORDS,DEMONSTRATIVES,COPULA_VERBS} from './knowledge-base/grammar.mjs'
 import {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer,surfaceWorkingMemoryCover} from './working-memory/replies.mjs'
 import {valueInSameClauseAsSubject} from '../profiling/frames.mjs'
 
@@ -88,6 +89,89 @@ function isBroadEntityOverviewQuery(reading,term){
     return false
   }
   if(toks.some(w=>WH_WORDS.has(w)))return false
+  return true
+}
+
+// Astra #11 §7 Explanatory Coverage Guard on tool.knowledge-get:
+// Verify that the queried subject is grounded in the current question (outside nested oblique modifiers
+// of an explicit "What is <prop> of <target>" frame) OR in active history/workingMemory conversational focus.
+export function isGroundedKnowledgeGetSubject(reading,subjectTerm,session=null,workingMemory=null){
+  const subjNorm=normKey(subjectTerm)
+  if(!subjNorm||!Array.isArray(reading)||!reading.length)return true
+  const allTokens=[]
+  let hasVerb=false
+  let hasAnaphor=false
+  for(const rows of reading){
+    const order=rows?.sourceOrder??[]
+    const chunks=Array.isArray(rows?.chunks)&&rows.chunks.length?rows.chunks:(order.length?groupsOf(rows):[])
+    if(chunks.some(c=>c?.kind==='verb'))hasVerb=true
+    for(const o of order){
+      const w=normKey(o?.value)
+      if(!w)continue
+      allTokens.push(w)
+      if(!o?.literal&&ANAPHOR_WORDS.has(w)&&!DEMONSTRATIVES.has(w))hasAnaphor=true
+    }
+    // A demonstrative ('this'/'that'/'these'/'those') is an anaphor ONLY when standing alone as a pronoun chunk,
+    // NEVER when modifying an explicit noun like "that stone".
+    for(const c of chunks){
+      if(c?.kind!=='nominal')continue
+      const cws=(c.parts??[]).map(i=>normKey(order[i]?.value)).filter(Boolean)
+      if(cws.length===1&&DEMONSTRATIVES.has(cws[0]))hasAnaphor=true
+    }
+  }
+  if(!allTokens.length)return true
+  const focusTerms=[
+    session?.knowledgeFocus?.term,
+    session?.world?.reason?.lastSubject,
+    ...((workingMemory?.referents??[]).filter(r=>r?.recordType==='coref'||r?.source==='session.coref').map(r=>r.label))
+  ].map(normKey).filter(Boolean)
+  if((hasAnaphor||!hasVerb)&&focusTerms.some(ft=>ft===subjNorm||singularizeSimple(ft)===singularizeSimple(subjNorm))){
+    return true
+  }
+  const subjParts=subjNorm.split(' ').filter(Boolean)
+  const tokenSet=new Set([...allTokens,...allTokens.map(singularizeSimple)])
+  const refMatchesReading=(workingMemory?.referents??[]).some(r=>{
+    const rLabel=normKey(r?.label)
+    if(rLabel!==subjNorm&&singularizeSimple(rLabel)!==singularizeSimple(subjNorm))return false
+    const spanParts=normKey(r?.spanLabel).split(' ').filter(Boolean)
+    return spanParts.length>0&&spanParts.every(sp=>tokenSet.has(sp)||tokenSet.has(singularizeSimple(sp)))
+  })
+  const lexicallyPresent=refMatchesReading||(subjParts.length>0&&subjParts.every(p=>tokenSet.has(p)||tokenSet.has(singularizeSimple(p))))
+  if(!lexicallyPresent)return false
+
+  for(const rows of reading){
+    const order=rows?.sourceOrder??[]
+    if(!order.length)continue
+    const chunks=Array.isArray(rows?.chunks)&&rows.chunks.length?rows.chunks:groupsOf(rows)
+    const qCop=chunks.find(c=>c?.kind==='verb'&&c.form==='interrogative'&&(c.parts??[]).every(i=>COPULA_VERBS.has(normKey(order[i]?.value))))
+    if(!qCop)continue
+    const propNom=chunks.find(c=>c?.kind==='nominal'&&c.verb===qCop.id&&c.role==='subject')
+    if(!propNom)continue
+    const ofTargets=chunks.filter(c=>c?.kind==='nominal'&&normKey(c.marker)==='of'&&c.verb===propNom.id)
+    if(!ofTargets.length)continue
+    const allowedIds=new Set([propNom.id,...ofTargets.map(c=>c.id)])
+    let grew=true
+    while(grew){
+      grew=false
+      for(const c of chunks){
+        if(c?.kind!=='nominal'||allowedIds.has(c.id)||!c.verb||!allowedIds.has(c.verb))continue
+        const mk=normKey(c.marker)
+        if(!mk||mk==='of'||mk==="'s"||mk==='\u2019s'||mk==="'"){
+          allowedIds.add(c.id)
+          grew=true
+        }
+      }
+    }
+    const allowedTokens=new Set()
+    for(const c of chunks){
+      if(!allowedIds.has(c?.id))continue
+      for(const idx of (c.parts??[])){
+        const w=normKey(order[idx]?.value)
+        if(w){allowedTokens.add(w);allowedTokens.add(singularizeSimple(w))}
+      }
+    }
+    if(!subjParts.every(p=>allowedTokens.has(p)||allowedTokens.has(singularizeSimple(p))))return false
+  }
   return true
 }
 
@@ -476,7 +560,11 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           lastFindQuery=qw?String(get(qw,'text')??''):''
           await tx.step(mapped)
           lastBatch=tx.observations.findLast(w=>w.type==='knowledge.batch')
-          if(lastBatch&&Number(get(lastBatch,'total')??0)>0&&get(lastBatch,'matched')){
+          const wmSessionFind=inferred&&lastFindQuery?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:lastFindQuery}):null
+          if(wmSessionFind?.body&&(wmSessionFind.citations??[]).some(s=>s==='session.clause'||s==='world.journal'||s==='world.reason')){
+            customKbReply=wmSessionFind.body
+            citations=[...new Set([...citations,...(wmSessionFind.citations??[])])]
+          }else if(lastBatch&&Number(get(lastBatch,'total')??0)>0&&get(lastBatch,'matched')){
             knowledgeFocus={
               term:get(lastBatch,'matched')||'',
               source:lastSource??get(lastBatch,'source'),
@@ -485,7 +573,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               turn:baseIndex
             }
           }else if(inferred&&lastFindQuery){
-            const wmFind=matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:lastFindQuery})
+            const wmFind=wmSessionFind??matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:lastFindQuery})
             if(wmFind&&wmFind.body){
               customKbReply=wmFind.boardSet?formatCoverForReading(wmFind,reading,readChunks(reading)):wmFind.body
               citations=[...new Set([...citations,...(wmFind.citations??[])])]
@@ -501,6 +589,27 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           const batchId=lastBatch?.id??raw.args?.batch
           const field=raw.args?.field
           const dir=raw.args?.direction
+          const guardSubject=(lastBatch?(get(lastBatch,'matched')||get(lastBatch,'term')):'')||lastFindQuery
+          const rejectUngroundedSubject=()=>{
+            if(!guardSubject||isGroundedKnowledgeGetSubject(reading,guardSubject,current,inferred))return false
+            const badCall={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+            lastGet=badCall;getCalls.push(badCall);getCount++
+            knowledgeFocus=null
+            const wmFallback=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:guardSubject,fieldName:field,verdict:{verdict:'unknown'}}):null
+            const coverFallback=!wmFallback?.body&&inferred?surfaceWorkingMemoryCover(inferred):null
+            if(wmFallback?.body){
+              customKbReply=wmFallback.boardSet?formatCoverForReading(wmFallback,reading,readChunks(reading)):wmFallback.body
+              citations=[...new Set([...citations,...(wmFallback.citations??[])])]
+            }else if(coverFallback?.body){
+              customKbReply=formatCoverForReading(coverFallback,reading,readChunks(reading))
+              citations=[...new Set([...citations,...(coverFallback.citations??[])])]
+            }else{
+              customKbReply="I don't know — I don't have enough information to answer that."
+            }
+            calls.push({...badCall,origin})
+            receipts.push({position:calls.length,type:badCall.type,status:'no-evidence',field,direction:dir,batch:batchId,proofCount:0,origin})
+            return true
+          }
           const isExtField=field==='kb.other'||field==='kb.currency'
           if(isExtField){
             const dirValid=field==='kb.other'?dir==='direction.value':(dir==='direction.out'||dir==='direction.in')
@@ -530,6 +639,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
                 receipts.push({position:calls.length,type:mapped.type,status:wmOther.kind==='nothing'?'missing':'done',field,direction:dir,batch:batchWire.id,proofCount:(wmOther.citations??[]).length,citations:wmOther.citations??[],origin})
                 continue
               }
+              if(rejectUngroundedSubject())continue
               const unified=inferred?lookupInferredKnowledge(inferred,matched||qTerm,field):null
               lastGet=mapped
               getCalls.push(mapped)
@@ -575,6 +685,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               receipts.push({position:calls.length,type:mapped.type,status:'missing',field,direction:dir,batch:batchWire.id,proofCount:0,origin})
               continue
             }
+            if(rejectUngroundedSubject())continue
             const csIdx=await loadDefaultCommonsense().catch(()=>emptyCommonsense())
             const matched=get(batchWire,'matched')||''
             const term=matched||get(batchWire,'term')||lastFindQuery
@@ -625,6 +736,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               continue
             }
           }
+          if(rejectUngroundedSubject())continue
           if(inferred&&Array.isArray(inferred.nothings)&&inferred.nothings.length){
             const miss=inferred.nothings.find(n=>n&&n.reason==='no-records'&&n.detail&&lower(n.spanLabel).includes(lower(kbTerm)))
             if(miss){
@@ -679,7 +791,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           const matched=get(lastBatch,'matched')||''
           const qDisplay=lastFindQuery||matched||get(lastBatch,'term')||'that'
           const failedField=raw.type==='tool.knowledge-get'?String(raw.args?.field??''):''
-          const wmErr=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:matched||qDisplay,fieldName:failedField}):null
+          const wmErr=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:matched||qDisplay,fieldName:failedField,verdict:{verdict:'unknown'}}):null
           const allowBroadErr=(!failedField||failedField==='kb.other')&&isBroadEntityOverviewQuery(reading,matched||qDisplay)
           const rawUnifiedErr=!wmErr?.body&&inferred&&(failedField&&failedField!=='kb.other'||allowBroadErr)
             ?lookupInferredKnowledge(inferred,matched||qDisplay,failedField||'other')
@@ -700,6 +812,8 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               ?`I don’t know — I have nothing on record about “${qDisplay}”.`
               :`I don’t know — I know ${capFirst(matched||qDisplay)}, but I don’t have that detail on record.`
           }
+        }else if(readingHasQuestion(reading,readChunks(reading))){
+          toolResponse="I don't know — I don't have enough information to answer that."
         }
         return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}
       }
@@ -845,11 +959,11 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       }
       if(inferred&&mapped.type==='tool.frame-lookup'&&status==='unknown'){
         const subjKey=String(mapped.args?.subject??'').startsWith('party.')?mapped.args.subject.slice(6):mapped.args?.subject
-        const wmHist=matchWorkingMemoryAnswer(inferred,{toolType:'tool.frame-lookup',call:mapped,fieldName:mapped.args?.field})
-        if(wmHist&&wmHist.body&&(wmHist.item?.rel==='previous_label'||wmHist.item?.rel==='deleted')){
+        const wmHist=matchWorkingMemoryAnswer(inferred,{toolType:'tool.frame-lookup',call:mapped,fieldName:mapped.args?.field,verdict:{verdict:'unknown'}})
+        if(wmHist&&wmHist.body&&(wmHist.item?.rel==='previous_label'||wmHist.item?.rel==='deleted'||(wmHist.citations??[]).some(s=>s==='session.clause'||s==='world.journal'||s==='world.reason'))){
           toolResponse=wmHist.body
         }else{
-          const unifiedFrame=lookupInferredFrame(inferred,subjKey,mapped.args?.field)
+          const unifiedFrame=lookupInferredFrame(inferred,roleInfo?.roleName||subjKey,mapped.args?.field)??lookupInferredFrame(inferred,subjKey,mapped.args?.field)
           if(unifiedFrame&&unifiedFrame.status==='known'&&unifiedFrame.value){
             toolResponse=unifiedFrame.value+(unifiedFrame.source?' ['+unifiedFrame.source+']':'')
           }

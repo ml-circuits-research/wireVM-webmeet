@@ -3,7 +3,7 @@
 // Enforces Opus §1 literal-name guard, Opus §4.2 surname guard, Opus §4.3 relation-scoped answers,
 // Astra #1 explicit-negative-only semantics, and Astra #4 country area vs population scale.
 // Browser-bundleable: zero node: imports, zero regex literals, zero open-class noun/verb lists.
-import {normKey,stripLeading,singularizeSimple,parseNumberStr,isCapitalized,humanizeRelation} from './schema.mjs'
+import {normKey,stripLeading,stripSubjectKey,singularizeSimple,parseNumberStr,isCapitalized,humanizeRelation} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {
   NUMBER_WORDS,
@@ -588,8 +588,8 @@ export function retrieveFacts(sessionCtx,kb,reading){
       const singCk=typeof kb.singularOf==='function'?kb.singularOf(ck):singularizeSimple(ck)
       if(isCollectionKind(singCk,kb)||isCollectionKind(ck,kb))continue
       if(sessionCtx.boardNodes.some(n=>normKey(n.label)===ck))continue
-      if(sessionCtx.referents.some(r=>r.kind==='told'&&normKey(r.label)===ck))continue
-      if(sessionCtx.graph?.entities?.some(e=>typeof e?.id==='string'&&e.id.startsWith('told:')&&normKey(e.label)===ck))continue
+      if(sessionCtx.referents.some(r=>r.kind==='told'&&(normKey(r.label)===ck||r.normSpan===ck||stripSubjectKey(r.label)===ck)))continue
+      if(sessionCtx.graph?.entities?.some(e=>typeof e?.id==='string'&&e.id.startsWith('told:')&&(normKey(e.label)===ck||stripSubjectKey(e.label)===ck)))continue
       if((sessionCtx.mentionedPeople??[]).some(p=>normKey(p)===ck))continue
 
       // Country entity
@@ -635,8 +635,10 @@ export function retrieveFacts(sessionCtx,kb,reading){
       const hasTimelineCue=msgLow.some(w=>w==='timeline'||w==='chronology'||w==='biography')
       const hasBioRelationCue=hasBirthCue||hasOccCue||asksWho||asksOverview||hasTimelineCue
       const isSingleGivenName=!ck.includes(' ')&&Boolean(kb.general?.givenNames?.has(ck))
+      const lastRawWord=String(rawSpan??'').trim().split(' ').filter(Boolean).at(-1)??''
+      const singleUncapitalized=!ck.includes(' ')&&!isCapitalized(lastRawWord)
       const allowSurname=canMatchSurname(rawSpan,c.parts?.[0]??0,order)
-      const bios=(isSingleGivenName&&!hasBioRelationCue)?[]:kb.lookupPerson(ck,{allowSurname})
+      const bios=(singleUncapitalized||(isSingleGivenName&&!hasBioRelationCue))?[]:kb.lookupPerson(ck,{allowSurname})
       if(bios.length){
         const best=bios[0]
         addRef({

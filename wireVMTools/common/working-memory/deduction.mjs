@@ -3,10 +3,11 @@
 // enforces compatible units and explicit tie handling (Astra #4), and runs the
 // fixed reasoning solver without unsound inverse-kind negation (Opus §4.1).
 // Browser-bundleable: zero node: imports, zero regex literals, zero open-class noun/verb lists.
-import {freezeWorkingMemory,normKey,stripLeading,humanizeDuration} from './schema.mjs'
+import {freezeWorkingMemory,normKey,stripLeading,stripSubjectKey,parseNumberStr,humanizeDuration} from './schema.mjs'
+import {formatFactSentence} from './replies.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {solveReasonQuery,emptyReasonState} from '../../misc/reasoning/solver.mjs'
-import {CLOSED_CLASS_WORDS,WH_WORDS,SHELL_HEADS,REPORT_VERBS} from '../knowledge-base/grammar.mjs'
+import {CLOSED_CLASS_WORDS,WH_WORDS,SHELL_HEADS,REPORT_VERBS,NUMBER_WORDS,COPULA_VERBS,HAVE_VERBS,FIRST_PERSON_POSSESSIVES} from '../knowledge-base/grammar.mjs'
 
 const SKIP_CANVAS_KEYS=new Set([
   'board','drawing','timeline','list','chart','diagram','map','graph','group','node','nodes','item','items','thing','things'
@@ -86,6 +87,69 @@ function singularTerm(raw,kb){
   if(kb&&typeof kb.singularOf==='function')return normKey(kb.singularOf(k))
   if(k.length>3&&k.endsWith('s')&&!k.endsWith('ss'))return k.slice(0,-1)
   return k
+}
+
+function numOfToken(raw){
+  const k=normKey(raw)
+  if(Object.hasOwn(NUMBER_WORDS,k))return NUMBER_WORDS[k]
+  return parseNumberStr(raw)
+}
+
+function fmtQuantityNumber(n){
+  if(!Number.isFinite(n))return String(n)
+  const rounded=Math.round(n*1e6)/1e6
+  return String(rounded)
+}
+
+function extractInlineMeasures(order,kb){
+  const out=[]
+  if(!kb||!Array.isArray(order))return out
+  for(let i=0;i+1<order.length;i++){
+    const num=numOfToken(order[i]?.value)
+    if(num===null||!Number.isFinite(num))continue
+    const uRaw=String(order[i+1]?.value??'').trim()
+    const uKey=normKey(uRaw)
+    if(!uKey)continue
+    let m=typeof kb.measureOf==='function'?kb.measureOf(num,uKey):null
+    if(!m&&typeof kb.durationOf==='function'){
+      const d=kb.durationOf(num,uKey)
+      if(d){
+        const sec=d.days*86400
+        m={
+          value:num,
+          canonicalValue:sec,
+          unit:d.unit,
+          quantity:'time',
+          scale:'duration',
+          factor:num?sec/num:86400,
+          offset:0,
+          source:d.source
+        }
+      }
+    }
+    if(!m)continue
+    out.push({
+      rawLabel:String(order[i].value)+' '+uRaw,
+      value:num,
+      rawUnit:uRaw,
+      unit:m.unit||uKey,
+      canonicalValue:m.canonicalValue,
+      quantity:m.quantity,
+      scale:m.scale,
+      factor:m.factor||1,
+      offset:m.offset??0
+    })
+    i++
+  }
+  return out
+}
+
+function describeConvertedMeasure(q,common){
+  if(!common||q.unit===common.unit||normKey(q.rawUnit)===normKey(common.unit))return q.rawLabel
+  const conv=(common.offset===0&&q.offset===0&&common.factor>0)
+    ?(q.canonicalValue/common.factor)
+    :q.canonicalValue
+  return q.rawLabel+' ('+fmtQuantityNumber(conv)+' '+common.unit+')'
 }
 
 export function deriveConclusions(sessionCtx,retrieved,kb,reading,{round=1,unresolved=[]}={}){
@@ -274,6 +338,221 @@ export function deriveConclusions(sessionCtx,retrieved,kb,reading,{round=1,unres
         steps:premises,
         premises
       })
+    }
+  }
+
+  // 2B. Direct inline quantity comparisons with units (Opus #11 §4: convert both values to a common unit via KB before comparing;
+  // refuse incompatible dimensions like km vs kg; never compare bare numbers across different units).
+  if(!compat||compat.length<2){
+    for(const {order,chunks} of compPartsList){
+      const inlineQs=extractInlineMeasures(order,kb)
+      if(inlineQs.length<2)continue
+      const allWords=order.map(p=>p.value)
+      const lowAll=allWords.map(normKey)
+      const hasComparisonSyntax=lowAll.includes('than')||((lowAll.includes('which')||lowAll.includes('what'))&&lowAll.includes('or'))
+      if(!hasComparisonSyntax)continue
+      const comp=findComparative(allWords,kb)
+      if(!comp)continue
+      const qA=inlineQs[0],qB=inlineQs[1]
+      if(qA.quantity!==qB.quantity){
+        const stepList=[qA.rawLabel+': '+qA.quantity,qB.rawLabel+': '+qB.quantity]
+        addConclusion({
+          verdict:'incompatible',
+          subject:qA.rawLabel,
+          rel:'incompatible_units',
+          object:qB.rawLabel,
+          answer:'incompatible',
+          explanation:'Cannot compare '+qA.rawLabel+' ('+qA.quantity+') and '+qB.rawLabel+' ('+qB.quantity+') because they measure different physical quantities.',
+          sources:['basics-0','session.quantity'],
+          steps:stepList,
+          premises:stepList
+        })
+        continue
+      }
+      const common=(qA.offset===0&&qB.offset===0)
+        ?(qA.factor<=qB.factor?qA:qB)
+        :{unit:qA.unit,factor:1,offset:0}
+      const dispA=describeConvertedMeasure(qA,common)
+      const dispB=describeConvertedMeasure(qB,common)
+      const cA=qA.canonicalValue,cB=qB.canonicalValue
+      const isSelect=lowAll.some(w=>w==='which'||w==='what')
+      const isPolar=!isSelect&&(order.some(o=>o?.ask)||chunks.some(c=>c.kind==='verb'&&c.form==='interrogative'))
+      const prems=[dispA,dispB]
+      if(isPolar){
+        const wantDown=comp.way==='down'
+        const holds=wantDown?(cA<cB):(cA>cB)
+        const verdict=holds?'yes':'no'
+        const explanation=holds
+          ?'Yes — '+dispA+' is '+comp.label+' than '+dispB+'.'
+          :(cA===cB
+            ?'No — '+dispA+' is equal to '+dispB+'.'
+            :'No — '+dispA+' is not '+comp.label+' than '+dispB+'.')
+        addConclusion({
+          verdict,
+          subject:qA.rawLabel,
+          rel:comp.scale||qA.quantity,
+          object:qB.rawLabel,
+          answer:verdict,
+          explanation,
+          sources:['basics-0','session.quantity'],
+          steps:prems,
+          premises:prems
+        })
+      }else{
+        const tied=cA===cB
+        const aWins=comp.way==='down'?(cA<cB):(cA>cB)
+        const win=aWins?qA:qB
+        const winDisp=aWins?dispA:dispB
+        const loseDisp=aWins?dispB:dispA
+        addConclusion({
+          verdict:tied?'tie':'value',
+          subject:tied?(qA.rawLabel+', '+qB.rawLabel):win.rawLabel,
+          rel:comp.scale||qA.quantity,
+          object:tied?'':(aWins?qB:qA).rawLabel,
+          answer:tied?'tie':win.rawLabel,
+          explanation:tied
+            ?'It is a tie — '+dispA+' equals '+dispB+'.'
+            :winDisp+' is '+comp.label+' than '+loseDisp+'.',
+          sources:['basics-0','session.quantity'],
+          steps:prems,
+          premises:prems
+        })
+      }
+    }
+  }
+
+  // 2C. Session people, things & event/schedule wh-questions (Opus #11 §4):
+  // Resolve named third-party people, possessed things, and visitor event dates/places from workingMemory facts.
+  const sessionFacts=facts.filter(f=>f&&(f.origin==='told'||f.origin==='profile')&&f.subject&&f.subject!=='Me'&&f.subjectId!=='party.user')
+  if(conclusions.length===0&&sessionFacts.length>0){
+    for(const {order,chunks} of partsList){
+      const lowAll=order.map(p=>normKey(p?.value))
+      const isQ=order.some(p=>p?.ask)||chunks.some(c=>c.kind==='verb'&&c.form==='interrogative')||lowAll.some(w=>WH_WORDS.has(w))
+      if(!isQ)continue
+      const wh=lowAll.find(w=>w==='what'||w==='where'||w==='when'||w==='who')??''
+      if(!wh)continue
+
+      // Map role -> named person ("my aunt" -> "Greta") when a told role fact exists.
+      const roleToSubject=new Map()
+      for(const f of sessionFacts){
+        if(f.relation==='role'&&f.polarity!=='neg'&&f.value){
+          roleToSubject.set(normKey(f.value),f.subject)
+        }
+      }
+
+      let targetSubject=''
+      let targetSubjectKey=''
+      for(const c of chunks){
+        if(c.kind!=='nominal')continue
+        const ws=chunkWords(c,order)
+        const low=ws.map(normKey)
+        if(!low.length||low.every(w=>WH_WORDS.has(w)))continue
+        // Possessive role ("my aunt") -> resolve to named third-party subject if known ("Greta") or role subject.
+        if(low.length>=2&&FIRST_PERSON_POSSESSIVES.has(low[0])){
+          const tail=low.slice(1).join(' ')
+          if(roleToSubject.has(tail)){
+            targetSubject=roleToSubject.get(tail)
+            targetSubjectKey=stripSubjectKey(targetSubject)
+            break
+          }
+        }
+        const candKey=stripSubjectKey(ws.join(' '))
+        if(!candKey)continue
+        const hitFact=sessionFacts.find(f=>
+          normKey(f.subject)===normKey(ws.join(' '))||
+          stripSubjectKey(f.subject)===candKey||
+          normKey(f.subjectId)==='told:'+candKey
+        )
+        if(hitFact){
+          targetSubject=hitFact.subject
+          targetSubjectKey=stripSubjectKey(hitFact.subject)
+          break
+        }
+      }
+      if(!targetSubjectKey)continue
+
+      const subjFacts=sessionFacts.filter(f=>
+        stripSubjectKey(f.subject)===targetSubjectKey||
+        normKey(f.subject)===normKey(targetSubject)||
+        normKey(f.subjectId)==='told:'+targetSubjectKey
+      )
+      if(!subjFacts.length)continue
+
+      // Skip static place lookup if world.reason has dynamic motion/location premises for this subject.
+      const hasDynamicFluent=subjFacts.some(f=>f.source==='world.reason'&&(f.relation==='moves_to'||f.relation==='at_loc'))
+      const verbTokens=chunks.filter(c=>c.kind==='verb').flatMap(c=>chunkWords(c,order).map(normKey))
+      const hasBirthCue=lowAll.some(w=>{const r=kb?.relationKeyFor?.(w,'person');return r==='birthplace'||r==='birth_year'})
+      const hasWorkVerb=verbTokens.some(w=>kb?.relationKeyFor?.(w,'person')==='occupation')
+      const hasOccCue=lowAll.some(w=>kb?.relationKeyFor?.(w,'person')==='occupation')
+      const hasLiveVerb=verbTokens.some(w=>kb?.relationKeyFor?.(w)==='habitat')
+      const hasGrowUp=verbTokens.some(w=>kb?.relationKeyFor?.(w)==='grow')&&lowAll.includes('up')
+      const hasHaveVerb=verbTokens.some(w=>HAVE_VERBS.has(w))
+      const onlyCopulaVerb=verbTokens.length>0&&verbTokens.every(w=>COPULA_VERBS.has(w))
+
+      let matched=[]
+      let relOut=''
+      if(wh==='when'){
+        relOut=hasBirthCue?'birth_year':'event_time'
+        matched=subjFacts.filter(f=>f.relation===relOut)
+      }else if(wh==='where'){
+        if(hasBirthCue){
+          relOut='born_in'
+          matched=subjFacts.filter(f=>f.relation==='born_in'||f.relation==='birthplace')
+        }else if(hasWorkVerb){
+          relOut='workplace_loc'
+          matched=subjFacts.filter(f=>f.relation==='workplace_loc'||f.relation==='works_in')
+        }else if(hasGrowUp){
+          relOut='grew_up_in'
+          matched=subjFacts.filter(f=>f.relation==='grew_up_in')
+        }else if(hasLiveVerb){
+          relOut='residence'
+          matched=subjFacts.filter(f=>f.relation==='residence'||f.relation==='lives_in')
+        }else if(onlyCopulaVerb&&!hasDynamicFluent){
+          relOut='event_place'
+          matched=subjFacts.filter(f=>f.relation==='event_place')
+        }
+      }else if(wh==='what'){
+        if(hasOccCue||(verbTokens.includes('do')&&!hasHaveVerb)){
+          relOut='occupation'
+          matched=subjFacts.filter(f=>f.relation==='occupation'||(f.relation==='is_a'&&Boolean(kb?.wordInfo?.(f.value)?.isOccupation)))
+        }else if(hasHaveVerb){
+          relOut='has_part'
+          matched=subjFacts.filter(f=>f.relation==='has_part'||f.relation==='has')
+        }else if(lowAll.includes('name')||lowAll.includes('called')){
+          relOut='name'
+          matched=subjFacts.filter(f=>f.relation==='name')
+        }
+      }else if(wh==='who'&&onlyCopulaVerb){
+        relOut='role'
+        matched=subjFacts.filter(f=>f.relation==='occupation'||f.relation==='is_a'||f.relation==='role')
+      }
+
+      const posMatched=matched.filter(f=>f.polarity!=='neg')
+      const chosen=posMatched.length?posMatched:matched
+      if(chosen.length){
+        const first=chosen[0]
+        const vals=[...new Set(chosen.map(f=>String(f.value??'').trim()).filter(Boolean))]
+        const sentRel=first.relation
+        const bestPrep=chosen.find(f=>f.unit)?.unit??first.unit??''
+        const expl=formatFactSentence(first.subject||targetSubject,sentRel,vals,{
+          polarity:first.polarity??'pos',
+          quantifier:first.quantifier??'all',
+          prep:bestPrep
+        })
+        if(expl){
+          const prems=vals.map(v=>(first.subject||targetSubject)+' '+sentRel+' '+v)
+          addConclusion({
+            verdict:'value',
+            subject:first.subject||targetSubject,
+            rel:relOut||sentRel,
+            answer:vals.join(', '),
+            explanation:expl,
+            sources:[...new Set(chosen.map(f=>f.source||'session.clause'))],
+            steps:prems,
+            premises:prems
+          })
+        }
+      }
     }
   }
 

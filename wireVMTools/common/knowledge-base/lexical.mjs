@@ -9,6 +9,42 @@ import {CLOSED_CLASS_WORDS,DEGREE_COMPARATIVES,DEGREE_SUPERLATIVES} from './gram
 import {normKey,parseSopRecord,addToIndex,safeQueryDomain,foldSpelling,ukUnitSpelling,uniqueStrings,asciiWords} from './util.mjs'
 
 let cachedBasicsComparatives=null
+let cachedMeasureFn=null
+let cachedDurationFn=null
+
+export function lookupDefaultComparative(rawWord){
+  const w=normKey(rawWord)
+  if(!w||!cachedBasicsComparatives)return null
+  return cachedBasicsComparatives.get(w)??null
+}
+
+export function lookupDefaultMeasure(num,unitToken){
+  if(typeof cachedMeasureFn==='function'){
+    const hit=cachedMeasureFn(num,unitToken)
+    if(hit)return hit
+  }
+  if(typeof cachedDurationFn==='function'){
+    const dur=cachedDurationFn(num,unitToken)
+    if(dur){
+      const sec=dur.days*86400
+      const factor=dur.value?(sec/dur.value):86400
+      return {
+        value:dur.value,
+        canonicalValue:sec,
+        unit:dur.unit,
+        name:dur.unit,
+        symbol:dur.unit,
+        quantity:'time',
+        scale:'duration',
+        factor,
+        offset:0,
+        system:'other',
+        source:dur.source
+      }
+    }
+  }
+  return null
+}
 
 const FALLBACK_SCALES=Object.freeze({
   population:{scale:'size',unit:'people',way:'up'},
@@ -521,6 +557,14 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
     for(const c of candidates){
       if(basics.units.has(c))return basics.units.get(c)
     }
+    // Also check WordNet language-0 synonyms for standard unit abbreviations (e.g. "hr" -> "hour")
+    for(const c of candidates){
+      const le=langEntry(c)
+      for(const syn of (le?.synonyms??[])){
+        const sk=normKey(syn)
+        if(basics.units.has(sk))return basics.units.get(sk)
+      }
+    }
     // Also check k.units.measure counts/keys (398 rows) for countable unit nouns
     for(const c of candidates){
       if(basics.measureUnits?.has(c)){
@@ -548,6 +592,7 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
       quantity:unit.quantity,
       scale,
       factor:unit.factor,
+      offset:unit.offset??0,
       system:unit.system,
       source:unit.source
     }
@@ -790,6 +835,10 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
     return null
   }
 
+  if(basics?.units){
+    cachedMeasureFn=measureOf
+    cachedDurationFn=durationOf
+  }
   return {
     prefetchTerms,
     ensureLanguageWord,
