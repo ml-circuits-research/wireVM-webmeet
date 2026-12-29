@@ -2,13 +2,11 @@
 // Pure helpers reading scope.inferred / ctx.inferred only; never pick a tool or add a call.
 import {edit,fresh} from './scene.mjs'
 import {fitting} from './sketch.mjs'
-import {spanHit,setProvenance,sourcePhrase} from './grounded-step1.mjs'
+import {spanHit,setProvenance} from './grounded-step1.mjs'
+import {humanizeRelation} from '../common/working-memory/schema.mjs'
+export {groundedReply,lookupInferredKnowledge,lookupInferredFrame,sourcePhrase} from '../common/working-memory/replies.mjs'
 
 const fold=v=>String(v??'').trim().toLowerCase()
-const capFirst=v=>{const t=String(v??'').trim();return t?t[0].toUpperCase()+t.slice(1):''}
-const stripPrefix=(v,p)=>v.startsWith(p)?v.slice(p.length):v
-const stripTrailingDots=v=>{let i=v.length;while(i>0&&v[i-1]==='.')i--;return v.slice(0,i)}
-const stripNs=v=>stripPrefix(stripPrefix(String(v??'').trim().toLowerCase(),'kb.'),'field.')
 
 export function isNumericAmount(val){
   if(typeof val==='number')return Number.isFinite(val)
@@ -66,46 +64,89 @@ function edgeExists(scene,fromId,toId,edgeLabel){
 export function materializeDiscussion(c,scene,inferred,story,focus){
   const graph=inferred?.graph
   if(!graph||!Array.isArray(graph.entities)||!graph.entities.length)return null
+  const edges=Array.isArray(graph.edges)?graph.edges:[]
+  // Opus Review #8 §4.4: never draw a lone "user"/"Me" node when nothing was told!
+  const nonSpeakerEntities=graph.entities.filter(e=>e?.id!=='party.user'&&fold(e?.label)!=='user')
+  if(!nonSpeakerEntities.length&&!edges.length)return null
   const nodeMap=new Map()
   const addedNodes=[]
   const addedEdges=[]
   let nextScene=scene
   let nextStory=story??{}
   let nextFocus=focus??''
+  const speakerNode=nextStory?.speaker?nextScene.objects.find(o=>o.id===nextStory.speaker&&o.kind==='node'):null
+  const speakerLabel=speakerNode?.label||'Me'
+  // Unify party.user with story.speaker ("Me") so we never create a separate "user" node beside "Me".
+  const resolveSpeaker=labelOrId=>{
+    const isSpeaker=labelOrId==='party.user'||labelOrId==='user'||fold(labelOrId)==='user'||fold(labelOrId)==='me'
+    if(!isSpeaker)return null
+    if(speakerNode){
+      nodeMap.set('party.user',speakerNode.id)
+      nodeMap.set('user',speakerNode.id)
+      nodeMap.set('me',speakerNode.id)
+      return {scene:nextScene,story:nextStory,nodeId:speakerNode.id,added:false}
+    }
+    const existingMe=findNode(nextScene,speakerLabel)
+    if(existingMe){
+      nodeMap.set('party.user',existingMe.id)
+      nodeMap.set('user',existingMe.id)
+      nodeMap.set('me',existingMe.id)
+      nextStory={...nextStory,speaker:existingMe.id}
+      return {scene:nextScene,story:nextStory,nodeId:existingMe.id,added:false}
+    }
+    const created=ensureGraphNode(c,nextScene,nextStory,speakerLabel,nodeMap,'party.user')
+    nodeMap.set('user',created.nodeId)
+    nodeMap.set('me',created.nodeId)
+    created.story={...created.story,speaker:created.nodeId}
+    return created
+  }
   for(const entity of graph.entities){
-    const label=entity?.label||entity?.name||''
-    const res=ensureGraphNode(c,nextScene,nextStory,label,nodeMap,entity?.id)
+    const rawLabel=entity?.label||entity?.name||''
+    const sp=entity?.id==='party.user'||fold(rawLabel)==='user'?resolveSpeaker(entity?.id||rawLabel):null
+    const res=sp??ensureGraphNode(c,nextScene,nextStory,rawLabel,nodeMap,entity?.id)
     nextScene=res.scene
     nextStory=res.story
     if(res.nodeId){
       nextFocus=res.nodeId
-      if(res.added)addedNodes.push(label)
+      if(res.added)addedNodes.push(sp?speakerLabel:rawLabel)
     }
   }
-  const edges=Array.isArray(graph.edges)?graph.edges:[]
   for(const edge of edges){
     let fromId=nodeMap.get(edge?.from)??nodeMap.get(fold(edge?.from))
     if(!fromId){
-      const match=findNode(nextScene,edge?.from)
-      if(match)fromId=match.id
-      else if(typeof edge?.from==='string'&&edge.from.trim()){
-        const res=ensureGraphNode(c,nextScene,nextStory,edge.from,nodeMap)
-        nextScene=res.scene;nextStory=res.story;fromId=res.nodeId
-        if(res.added)addedNodes.push(edge.from.trim())
+      const sp=resolveSpeaker(edge?.from)
+      if(sp){
+        nextScene=sp.scene;nextStory=sp.story;fromId=sp.nodeId
+        if(sp.added)addedNodes.push(speakerLabel)
+      }else{
+        const match=findNode(nextScene,edge?.from)
+        if(match)fromId=match.id
+        else if(typeof edge?.from==='string'&&edge.from.trim()){
+          const res=ensureGraphNode(c,nextScene,nextStory,edge.from,nodeMap)
+          nextScene=res.scene;nextStory=res.story;fromId=res.nodeId
+          if(res.added)addedNodes.push(edge.from.trim())
+        }
       }
     }
     let toId=nodeMap.get(edge?.to)??nodeMap.get(fold(edge?.to))
     if(!toId){
-      const match=findNode(nextScene,edge?.to)
-      if(match)toId=match.id
-      else if(typeof edge?.to==='string'&&edge.to.trim()){
-        const res=ensureGraphNode(c,nextScene,nextStory,edge.to,nodeMap)
-        nextScene=res.scene;nextStory=res.story;toId=res.nodeId
-        if(res.added)addedNodes.push(edge.to.trim())
+      const sp=resolveSpeaker(edge?.to)
+      if(sp){
+        nextScene=sp.scene;nextStory=sp.story;toId=sp.nodeId
+        if(sp.added)addedNodes.push(speakerLabel)
+      }else{
+        const match=findNode(nextScene,edge?.to)
+        if(match)toId=match.id
+        else if(typeof edge?.to==='string'&&edge.to.trim()){
+          const res=ensureGraphNode(c,nextScene,nextStory,edge.to,nodeMap)
+          nextScene=res.scene;nextStory=res.story;toId=res.nodeId
+          if(res.added)addedNodes.push(edge.to.trim())
+        }
       }
     }
     if(!fromId||!toId||fromId===toId)continue
-    const edgeLabel=String(edge?.label??'').trim()
+    // Render edge labels in human words (e.g. "works in", "is a", instead of "works_in", "is_a").
+    const edgeLabel=humanizeRelation(String(edge?.label??'').trim())
     if(edgeExists(nextScene,fromId,toId,edgeLabel))continue
     const taken=edgeLabel&&nextScene.objects.some(o=>o.kind!=='edge'&&fold(o.label)===fold(edgeLabel))
     const finalLabel=edgeLabel?(taken?fresh(nextScene,edgeLabel):edgeLabel):''
@@ -296,119 +337,4 @@ export function groundedArrows(c,scene,inferred,a){
   }
 }
 
-export function groundedReply(inferred){
-  if(!inferred)return null
-  const conclusions=Array.isArray(inferred.conclusions)?inferred.conclusions:[]
-  const decided=conclusions.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))??
-    conclusions.find(c=>c&&(c.explanation||c.answer))
-  if(decided){
-    const body=String(decided.explanation||decided.answer).trim()
-    if(body)return {kind:'conclusion',reply:body,item:decided}
-  }
-  const nothings=Array.isArray(inferred.nothings)?inferred.nothings:[]
-  const miss=nothings.find(n=>n&&typeof n.detail==='string'&&n.detail.trim())
-  if(miss)return {kind:'nothing',reply:miss.detail.trim(),item:miss}
-  const doubts=Array.isArray(inferred.doubts)?inferred.doubts:[]
-  const doubt=doubts.find(d=>d&&Array.isArray(d.candidates)&&d.candidates.length>1)
-  if(doubt){
-    const label=doubt.spanLabel?'“'+doubt.spanLabel+'”':'that'
-    const tail=doubt.reason?' ('+doubt.reason+')':''
-    return {
-      kind:'doubt',
-      reply:'I’m not sure about '+label+' — did you mean '+doubt.candidates.join(' or ')+'?'+tail,
-      item:doubt
-    }
-  }
-  return null
-}
-
-export function lookupInferredKnowledge(inferred,term,fieldName){
-  if(!inferred||typeof term!=='string'||!term.trim())return null
-  const key=fold(term)
-  const relKey=stripNs(fieldName)
-  // For broad/other queries, prefer a decided conclusion (e.g. ranked European capitals or biography summary) over raw unformatted fields.
-  if(!relKey||relKey==='other'){
-    const conc=(Array.isArray(inferred.conclusions)?inferred.conclusions:[]).find(c=>
-      c&&c.verdict!=='unknown'&&fold(c?.subject)===key&&(c.explanation||c.answer))
-    if(conc){
-      const body=String(conc.explanation||conc.answer||'').trim()
-      if(body){
-        return {
-          kind:'conclusion',
-          matched:conc.subject||term,
-          values:[String(conc.answer??body)],
-          citations:[...new Set((conc.sources??[]).filter(Boolean))],
-          body
-        }
-      }
-    }
-  }
-  const facts=(Array.isArray(inferred.facts)?inferred.facts:[]).filter(f=>{
-    const subjMatch=fold(f?.subject)===key||fold(f?.subjectId)===key
-    if(!subjMatch)return false
-    if(!relKey||relKey==='other')return true
-    const rel=stripNs(f?.relation)
-    return rel===relKey
-  })
-  if(facts.length){
-    const values=[...new Set(facts.map(f=>String(f.value??'').trim()).filter(Boolean))]
-    const citations=[...new Set(facts.map(f=>String(f.source??f.origin??'').trim()).filter(Boolean))]
-    if(values.length){
-      return {
-        kind:'facts',
-        matched:facts[0].subject||term,
-        values,
-        citations,
-        body:stripTrailingDots(capFirst(values.join(', ')))+'.',
-        facts
-      }
-    }
-  }
-  const conclusions=(Array.isArray(inferred.conclusions)?inferred.conclusions:[]).filter(c=>
-    fold(c?.subject)===key&&(!relKey||relKey==='other'||stripNs(c?.rel)===relKey))
-  if(conclusions.length){
-    const c=conclusions[0]
-    const body=String(c.explanation||c.answer||'').trim()
-    if(body){
-      return {
-        kind:'conclusion',
-        matched:c.subject||term,
-        values:[String(c.answer??body)],
-        citations:[...new Set((c.sources??[]).filter(Boolean))],
-        body
-      }
-    }
-  }
-  const hit=spanHit(inferred,term)
-  if(hit?.nothing){
-    return {
-      kind:'nothing',
-      matched:'',
-      values:[],
-      citations:hit.nothing.source?[hit.nothing.source]:[],
-      body:hit.nothing.detail||'I have nothing on record about “'+term+'”.'
-    }
-  }
-  return null
-}
-
-export function lookupInferredFrame(inferred,subjectKey,fieldName){
-  if(!inferred)return null
-  const key=fold(subjectKey)
-  const relKey=stripNs(fieldName)
-  const facts=(Array.isArray(inferred.facts)?inferred.facts:[]).filter(f=>{
-    const sMatch=!key||fold(f?.subject)===key||fold(f?.subjectId)===key
-    const rMatch=!relKey||stripNs(f?.relation)===relKey
-    return sMatch&&rMatch
-  })
-  if(!facts.length)return null
-  const active=facts.find(f=>f.polarity!=='neg')??facts[0]
-  return {
-    status:active.polarity==='neg'?'unknown':'known',
-    value:String(active.value??''),
-    source:active.source||active.origin||'',
-    fact:active
-  }
-}
-
-export {sourcePhrase}
+// Shared reply/lookup helpers live in wireVMTools/common/working-memory/replies.mjs (re-exported above).

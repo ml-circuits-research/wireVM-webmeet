@@ -911,12 +911,16 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
   const ruleDerived=checkImplicationRules(s,ancestors,rel,o,facts,cs)
   candidates.push(...ruleDerived)
 
-  // 4) Check disjointness-based negation (e.g. terrier -> dog -> mammal -> animal ⊥ plant => cannot photosynthesize)
+  // 4) Disjointness-based negation (Opus Review #8 §4.1):
+  //    That a disjoint kind (e.g. fish) has a property (e.g. swim) says NOTHING about other kinds
+  //    (e.g. dog, duck, swan). Only refuse when the property is explicitly marked exclusive to that
+  //    other kind in the data; otherwise explicit negative triples (like animal cannot photosynthesize)
+  //    handle valid refusals, and everything else honestly stays 'unknown'.
   const hasPosSameOrBetter=candidates.some(c=>c.polarity>0&&c.tier>=TIER_RANK.session)
   if(!hasPosSameOrBetter&&rel==='capable_of'){
     for(const anc of ancestors){
       for(const dj of (cs.disjoint.get(anc.term)??[])){
-        const djPos=cs.lookup(dj,'capable_of').find(e=>e.polarity>0&&sameTerm(e.object,o,cs))
+        const djPos=cs.lookup(dj,'capable_of').find(e=>e.polarity>0&&e.exclusive===true&&sameTerm(e.object,o,cs))
         if(djPos){
           candidates.push({
             polarity:-1,

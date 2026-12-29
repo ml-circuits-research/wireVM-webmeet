@@ -50,6 +50,8 @@ export function isTrustedDrawingSet(set){
   return false
 }
 
+const MAX_DRAW_SET_NODES=12
+
 export function groundedNode(inferred,a,rawName,scene){
   if(!inferred||a?.series)return null
   const candidates=[]
@@ -79,6 +81,18 @@ export function groundedNode(inferred,a,rawName,scene){
         unique.push(clean)
       }
       if(!unique.length)continue
+      // Opus Review #8 §1: hard cap set expansion at <= 12 nodes unless visitor explicitly gave a higher number.
+      const explicitLimit=Number.isFinite(hit.set.limit)&&hit.set.limit>0?hit.set.limit:null
+      const allowed=explicitLimit!==null&&explicitLimit>MAX_DRAW_SET_NODES?explicitLimit:MAX_DRAW_SET_NODES
+      if(unique.length>allowed){
+        return {
+          kind:'too-many',
+          count:unique.length,
+          limit:allowed,
+          set:hit.set,
+          detail:'That matches '+unique.length+' items (over '+allowed+'). Tell me how many to draw or narrow the request.'
+        }
+      }
       const nodes=Array.isArray(scene?.objects)?scene.objects.filter(o=>o.kind==='node'):[]
       const existingIds=[]
       const freshItems=[]

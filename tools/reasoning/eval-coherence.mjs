@@ -19,7 +19,7 @@ import {execution, encoder} from '../simulation/execution.mjs'
 import {policy} from '../simulation/arms.mjs'
 import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {initial, start} from '../../wireVMTools/diagram/scene.mjs'
-import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
+import {dialogReply, ackFallbackModule} from '../../wireVMTools/common/dialog.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
 import {openSmallTalk, openReasoning, resolveTalkMenu, defaultReasonSure} from '../../models/textVSA/smalltalk.mjs'
 import {loadCandidate} from '../simulation/load.mjs'
@@ -36,6 +36,7 @@ const casesPath = resolve(opt('--cases', join(WS, 'nlu-demo/benchmarks/webmeet/c
 const outPath = resolve(opt('--out', join(ROOT, 'runs/v45/coherence-preds.jsonl')))
 const mode = opt('--mode', 'delegated') // 'delegated' | 'full-page'
 const grounded = args.includes('--grounded')
+const withAckFallback = args.includes('--ack-fallback')
 const reasonSure = Number(opt('--reason-sure', String(defaultReasonSure)))
 const labelsPath = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
 const axesPath = join(WS, 'sop-llm-dataset/worlds/profiling/discovery/axes.json')
@@ -129,7 +130,7 @@ async function main() {
       cand.runtime.lib.knowledgeProvider = kbProvider
       cand.runtime.host.kbProvider = kbProvider
     }
-    cand.runtime.dialog = [rMod, stMod]
+    cand.runtime.dialog = withAckFallback ? [rMod, stMod, ackFallbackModule()] : [rMod, stMod]
     closeFn = () => { cand.runtime.lib.close(); kbProvider?.close() }
     runTurn = async (state, msg) => await cand.model.run(cand.runtime, state, mkRd(chunker, msg), msg)
   } else {

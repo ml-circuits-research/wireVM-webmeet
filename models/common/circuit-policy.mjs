@@ -6,7 +6,7 @@ import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 import {activeModules,dialogStart,dialogStartPart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {changeState} from '../../wireVMTools/common/state.mjs'
-import {prepareGroundedContext} from '../../wireVMTools/common/grounded-context/index.mjs'
+import {buildWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
 const lookup=(mapping,value)=>mapping.get(value)??value
@@ -118,8 +118,8 @@ export function withNoted(result){
 // When no module is enabled, results are returned untouched, byte for byte.
 async function withDialog(runtime,state,reading,runPolicy){
   if(!activeModules(runtime).length)return runPolicy(state)
-  const inferred=runtime?.host?.groundedContext===true?await prepareGroundedContext(runtime,state,reading):null
-  const rt=inferred?{...runtime,grounded:inferred}:runtime
+  const wm=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,state,reading):null
+  const rt=wm?{...runtime,workingMemory:wm,grounded:wm}:runtime
   const started=await dialogStart(rt,state,reading)
   if(started.closed){
     const r=started.result
@@ -157,8 +157,8 @@ export function installCircuits(model,project=syntaxCircuits){
     if(parts.length<=1){
       return withHistoryReading(runtime,state,reading,await withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text))))))
     }
-    const inferredWhole=runtime?.host?.groundedContext===true?await prepareGroundedContext(runtime,state,reading):null
-    const rtWhole=inferredWhole?{...runtime,grounded:inferredWhole}:runtime
+    const wmWhole=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,state,reading):null
+    const rtWhole=wmWhole?{...runtime,workingMemory:wmWhole,grounded:wmWhole}:runtime
     const whole=withNoted(withUntouched(rtWhole,state,reading,await parted(rtWhole,state,reading,text,{useDialogParts:false})))
     const prior=whole?.presentation?.text??whole?.response
     const out=await dialogReply(rtWhole,state,reading,whole,{calls:[],receipts:[],observations:[],events:[]},prior)
@@ -172,8 +172,8 @@ export function installCircuits(model,project=syntaxCircuits){
   async function parted(runtime,state,reading,text,{useDialogParts=false}={}){
     const {parts,original}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1){
-      const inferred=runtime?.host?.groundedContext===true?await prepareGroundedContext(runtime,state,reading):null
-      const rt=inferred?{...runtime,grounded:inferred}:runtime
+      const wm=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,state,reading):null
+      const rt=wm?{...runtime,workingMemory:wm,grounded:wm}:runtime
       return plain(await run(rt,state,reading,text))
     }
     const steps=[]
@@ -185,12 +185,13 @@ export function installCircuits(model,project=syntaxCircuits){
       // tool. Only the current part supplies argument pointers to the model.
       const input=Object.assign([],part,{completeReading:reading})
       partReadings.push(input)
-      const inferredPart=runtime?.host?.groundedContext===true?await prepareGroundedContext(runtime,current,input):null
-      const rtPart=inferredPart?{...runtime,grounded:inferredPart}:runtime
+      // Build THAT part's workingMemory strictly against latest committed sessionState (current).
+      const wmPart=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,current,input):null
+      const rtPart=wmPart?{...runtime,workingMemory:wmPart,grounded:wmPart}:runtime
       if(useDialogParts){
-        const ps=await dialogStartPart(rtPart,current,input,{partIndex:pi,partCount:parts.length,scene:current.scene??state.scene})
+        const ps=await dialogStartPart(rtPart,current,input,{partIndex:pi,partCount:parts.length,scene:current.scene??state.scene,workingMemory:wmPart})
         if(ps.closed){
-          steps.push(ps.result)
+          steps.push({...ps.result,...(wmPart?{workingMemory:wmPart,inferred:wmPart}:{})})
           rtPart.progress?.({part:steps.length,of:parts.length,result:ps.result})
           current=ps.session
           continue
@@ -200,7 +201,7 @@ export function installCircuits(model,project=syntaxCircuits){
       // The later parts know where the message began: the interview takes one turn a message.
       const result=await run(rtPart,steps.length?{...current,messageIndex:state.index}:current,input)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
-      steps.push(result)
+      steps.push(wmPart?{...result,workingMemory:wmPart,inferred:wmPart}:result)
       // A page may show each part when it is ready. The hook is told, never asked: nothing it does reaches the
       // policy, the tools or the session, which is adopted once for the whole message.
       runtime.progress?.({part:steps.length,of:parts.length,result})

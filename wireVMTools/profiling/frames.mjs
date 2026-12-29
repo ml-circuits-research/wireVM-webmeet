@@ -9,7 +9,7 @@ import {checkDeclaredEffect} from '../common/tool-contract.mjs'
 import {validateWire} from '../common/sop-world-instance.mjs'
 import {constantFeatures} from '../../models/common/encoder.mjs'
 import reportBook from './report-book.mjs'
-import {lookupInferredKnowledge} from '../diagram/grounded-step2.mjs'
+import {lookupInferredKnowledge} from '../common/working-memory/replies.mjs'
 import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}

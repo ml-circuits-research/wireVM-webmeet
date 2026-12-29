@@ -2,7 +2,7 @@
 // Never leak SQLite or SOP syntax outside wireVMTools/common/knowledge-base/.
 // Browser-bundleable: zero node: imports, zero regex literals.
 import {parse,readValue} from '../parser.mjs'
-import {normKey,parseNumberStr,stripLeading,singularizeSimple} from '../grounded-context/schema.mjs'
+import {normKey,parseNumberStr,stripLeading,singularizeSimple} from '../working-memory/schema.mjs'
 
 export {normKey,parseNumberStr,stripLeading,singularizeSimple}
 

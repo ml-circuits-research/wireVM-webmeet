@@ -9,9 +9,9 @@ import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
-import {getCachedGroundedContext} from './grounded-context/index.mjs'
+import {getCachedWorkingMemory} from './working-memory/index.mjs'
 import {FIRST_PERSON} from './knowledge-base/grammar.mjs'
-import {groundedReply,lookupInferredKnowledge,lookupInferredFrame} from '../diagram/grounded-step2.mjs'
+import {groundedReply,lookupInferredKnowledge,lookupInferredFrame} from './working-memory/replies.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -85,8 +85,8 @@ function readingHasQuestion(reading,chunks){
   return false
 }
 
-function buildContext(state,reading,chunks,extra,inferred=null){
-  const resolved=extra?.inferred??inferred??getCachedGroundedContext(state,reading)??state?.inferred??null
+function buildContext(state,reading,chunks,extra,workingMemory=null){
+  const resolved=extra?.workingMemory??extra?.inferred??workingMemory??getCachedWorkingMemory(state,reading)??state?.workingMemory??state?.inferred??null
   return {
     reading,
     chunks,
@@ -97,9 +97,11 @@ function buildContext(state,reading,chunks,extra,inferred=null){
     knowledgeFocus:state?.knowledgeFocus??null,
     groundedContext:Boolean(extra?.groundedContext??state?.groundedContext),
     pending:Boolean(state?.pending||state?.world?.waiting?.length),
+    workingMemory:resolved,
     inferred:resolved,
     knowledgeFacts:resolved&&typeof resolved.knowledgeFacts==='function'?resolved.knowledgeFacts():[],
     ...extra,
+    workingMemory:resolved,
     inferred:resolved
   }
 }
@@ -756,7 +758,7 @@ export async function dialogStart(runtime,state,reading){
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
     if(typeof mod.start!=='function')continue
-    const inferred=runtime?.grounded??runtime?.inferred??getCachedGroundedContext(current,reading)??current?.inferred??null
+    const inferred=runtime?.workingMemory??runtime?.grounded??runtime?.inferred??getCachedWorkingMemory(current,reading)??current?.workingMemory??current?.inferred??null
     const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length),inferred,groundedContext:Boolean(runtime?.host?.groundedContext??current?.groundedContext)},inferred)
     const decision=await mod.start(ctx)
     if(!decision||decision.action==='pass'){
@@ -828,7 +830,7 @@ export async function dialogStartPart(runtime,state,reading,meta={}){
   for(const mod of modules){
     const hook=typeof mod.startPart==='function'?mod.startPart:mod.start
     if(typeof hook!=='function')continue
-    const inferred=meta.inferred??runtime?.grounded??runtime?.inferred??getCachedGroundedContext(current,reading)??current?.inferred??null
+    const inferred=meta.workingMemory??meta.inferred??runtime?.workingMemory??runtime?.grounded??runtime?.inferred??getCachedWorkingMemory(current,reading)??current?.workingMemory??current?.inferred??null
     const ctx=buildContext(current,reading,chunks,{
       scene:meta.scene??state?.scene??null,
       partIndex:meta.partIndex??0,
@@ -927,7 +929,10 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       let partReasonPrepared=false
       for(const mod of modules){
         if(typeof mod.reply!=='function')continue
-        const pInferred=result.inferred??runtime?.grounded??runtime?.inferred??getCachedGroundedContext(current,part.reading)??current?.inferred??null
+        // Per-part workingMemory (cognitive architecture §1 & Astra): use THAT part's
+        // workingMemory built against the latest committed sessionState; never overwrite
+        // with whole-message context!
+        const pInferred=getCachedWorkingMemory(current,part.reading)??part.workingMemory??result.workingMemory??result.inferred??runtime?.workingMemory??runtime?.grounded??runtime?.inferred??current?.workingMemory??current?.inferred??null
         const pCtx=buildContext(current,part.reading,part.chunks,{
           mentionsBoardNode:partMentionsBoardNode(part.reading,current?.scene??before?.scene??null),
           sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
@@ -1034,7 +1039,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   let turnReasonPrepared=false
   for(const mod of modules){
     if(typeof mod.reply!=='function')continue
-    const turnInferred=result.inferred??runtime?.grounded??runtime?.inferred??getCachedGroundedContext(current,reading)??current?.inferred??null
+    const turnInferred=result.workingMemory??result.inferred??runtime?.workingMemory??runtime?.grounded??runtime?.inferred??getCachedWorkingMemory(current,reading)??current?.workingMemory??current?.inferred??null
     const ctx=buildContext(current,reading,chunks,{
       mentionsBoardNode:partMentionsBoardNode(reading,current?.scene??before?.scene??null),
       sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
@@ -1163,7 +1168,8 @@ export function ackFallbackModule(acknowledge){
     reply(ctx){
       const onlyAck=ctx.policyCalls?.length?ctx.policyCalls.every(c=>c.type==='tool.dialog-reply'):!ctx.hasReply
       if(!ctx.nothing||ctx.protectedReply||!onlyAck)return {action:'pass'}
-      const grounded=ctx.inferred&&ctx.groundedContext!==false?groundedReply(ctx.inferred):null
+      const wm=ctx.workingMemory??ctx.inferred
+      const grounded=wm&&ctx.groundedContext!==false?groundedReply(wm):null
       if(grounded)return {action:'reply',reply:grounded.reply,replace:true}
       if(typeof acknowledge!=='function')return {action:'pass'}
       if(readingHasQuestion(ctx.reading,ctx.chunks)){

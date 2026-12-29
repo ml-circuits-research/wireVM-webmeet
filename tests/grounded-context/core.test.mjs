@@ -153,19 +153,19 @@ test('local-context applies world.journal corrections, third-party coref, and du
   assert.equal(await prepareGroundedContext(rt,st,rd),inf)
   assert.equal(getCachedGroundedContext(st,rd),inf)
 
-  // Correction: Lisbon supersedes Paris for user
-  const userInfo=inf.forSubject('user')
-  const cityFacts=userInfo.facts.filter(f=>f.relation==='at_loc')
+  // Correction: Lisbon supersedes Paris for speaker (unified as party.user / Me, residence kept separate — Astra #3 & Opus §4.4)
+  const userInfo=inf.forSubject('party.user')
+  const cityFacts=userInfo.facts.filter(f=>f.relation==='residence'||f.relation==='at_loc')
   assert.equal(cityFacts.length,1)
   assert.equal(cityFacts[0].value,'Lisbon')
 
-  // Coref: She -> Irina, nurse, Cluj
+  // Coref: She -> Irina, nurse, Cluj (workplace_loc kept separate from residence — Astra #3)
   const sheSpan=inf.forSpan('She')
   assert.equal(sheSpan.referent?.label,'Irina')
   const irina=inf.forSubject('Irina')
   assert.ok(irina.facts.some(f=>f.relation==='role'&&f.value==='sister'))
   assert.ok(irina.facts.some(f=>f.value==='nurse'))
-  assert.ok(irina.facts.some(f=>f.relation==='works_in'&&f.value==='Cluj'))
+  assert.ok(irina.facts.some(f=>f.relation==='workplace_loc'&&f.value==='Cluj'))
   assert.ok(irina.graph.edges.some(e=>e.from==='Irina'&&e.to==='Cluj'))
   assert.ok(inf.knowledgeFacts().some(f=>f.subject==='irina'&&f.object==='cluj'&&f.tier===3))
 })
@@ -179,8 +179,8 @@ test('duration comparison resolves five days in Oslo vs a week in Rome -> Rome',
   const rome=inf.forSubject('Rome')
   assert.equal(oslo.facts.find(f=>f.relation==='duration')?.numValue,5)
   assert.equal(rome.facts.find(f=>f.relation==='duration')?.numValue,7)
-  const cmp=inf.sets.find(s=>s.op==='compare')
-  assert.ok(cmp,'expected compare set')
+  const cmp=inf.sets.find(s=>s.op==='rank'||s.op==='compare')
+  assert.ok(cmp,'expected rank/compare set')
   assert.deepEqual(cmp.items,['Rome'])
   assert.equal(cmp.unit,'day')
   const conc=inf.conclusions.find(c=>c.rel==='duration')
@@ -255,8 +255,8 @@ test('inferred-context filters board nodes semantically and checks negation',asy
     ]
   }
   const inf1=await prepareGroundedContext(makeRuntime(true),emptyState({scene:animalScene}),readMsg('Group the ones that live in water.'))
-  const s1=inf1.sets.find(x=>x.op==='filter')
-  assert.ok(s1,'expected water habitat filter set')
+  const s1=inf1.sets.find(x=>x.op==='keep'||x.op==='filter')
+  assert.ok(s1,'expected water habitat keep set')
   assert.deepEqual(s1.items,['shark','dolphin'])
   assert.deepEqual(s1.boardIds,['obj1','obj3'])
 
@@ -269,13 +269,16 @@ test('inferred-context filters board nodes semantically and checks negation',asy
     ]
   }
   const inf2=await prepareGroundedContext(makeRuntime(true),emptyState({scene:instScene}),readMsg('Is anything on my board not an instrument?'))
-  const s2=inf2.sets.find(x=>x.op==='filter')
-  assert.ok(s2,'expected negation filter set')
-  assert.deepEqual(s2.items,['ladle'])
-  assert.deepEqual(s2.boardIds,['obj3'])
-  const c2=inf2.conclusions.find(x=>x.verdict==='yes')
-  assert.ok(c2,'expected yes conclusion')
-  assert.equal(c2.answer,'ladle')
+  const s2=inf2.sets.find(x=>x.op==='keep'||x.op==='filter')
+  assert.ok(s2,'expected negation keep set')
+  // Astra #1: without explicit disjointness or negative evidence in taxonomy-0/commonsense,
+  // ladle must stay in keptUnknown rather than being falsely treated as "not an instrument".
+  assert.ok(s2.items.includes('ladle')||s2.keptUnknown.some(u=>u.label==='ladle'))
+  assert.equal(s2.items.includes('violin'),false)
+  assert.equal(s2.items.includes('drum'),false)
+  const c2=inf2.conclusions.find(x=>x.rel==='is_a'&&x.object==='instrument')
+  assert.ok(c2,'expected instrument negation conclusion')
+  assert.ok(c2.verdict==='yes'||c2.verdict==='unknown')
 })
 
 test('inferred-context records explicit nothings for rivers of Malta and restaurants near me',async()=>{

@@ -5,8 +5,8 @@ import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
 import {rejection,record,summarize,failedLines} from './receipts.mjs'
 import {open,modelInputs} from '../profiling/frames.mjs'
-import {getCachedGroundedContext} from './grounded-context/index.mjs'
-import {summaryWires} from './grounded-context/schema.mjs'
+import {getCachedWorkingMemory} from './working-memory/index.mjs'
+import {summarizeWorkingMemory} from './working-memory/schema.mjs'
 
 const sameCall=(a,b)=>a.type===b.type&&Object.keys(a.args).length===Object.keys(b.args).length&&
   Object.entries(b.args).every(([k,v])=>Object.hasOwn(a.args,k)&&a.args[k]===v)
@@ -15,9 +15,9 @@ export function request(runtime,state,reading,text){
   const {host,lib}=runtime
   const base=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
   const tx=runtime.decorate?runtime.decorate(base,state):base
-  const inferred=host?.groundedContext===true?(runtime.grounded??getCachedGroundedContext(state,reading)):null
-  if(inferred){tx.inferred=inferred;tx.attachInferred?.(inferred)}
-  const inferredSummary=inferred&&host?.inferredSummary===true?summaryWires(inferred):[]
+  const wm=host?.groundedContext===true?(runtime.workingMemory??runtime.grounded??getCachedWorkingMemory(state,reading)):null
+  if(wm){tx.workingMemory=wm;tx.inferred=wm;tx.attachInferred?.(wm)}
+  const inferredSummary=wm&&host?.inferredSummary===true?summarizeWorkingMemory(wm):[]
   if(inferredSummary.length)tx.inferredSummary=inferredSummary
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
@@ -167,7 +167,7 @@ export function request(runtime,state,reading,text){
       return refused
     }
   }
-  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,...(inferred?{inferred}:{}),...(inferredSummary.length?{inferredSummary}:{}),step,predict,observations,finish:tx.finish}
+  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,...(wm?{workingMemory:wm,inferred:wm}:{}),...(inferredSummary.length?{inferredSummary}:{}),step,predict,observations,finish:tx.finish}
 }
 
 export function evidence(result){

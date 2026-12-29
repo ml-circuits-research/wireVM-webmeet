@@ -8,7 +8,7 @@ import {direction,draw,digest,discussedNode} from '../diagram/draw.mjs'
 import {selectionValue} from '../diagram/selection-menu.mjs'
 import {over,setClass} from './sets.mjs'
 import {requestScope} from '../diagram/parameters/index.mjs'
-import {getCachedGroundedContext} from './grounded-context/index.mjs'
+import {getCachedWorkingMemory} from './working-memory/index.mjs'
 // Records can come back from a snapshot with another field order. Arrays stay ordered.
 const same=(a,b)=>a===b||Boolean(a&&b&&typeof a==='object'&&typeof b==='object'&&
   Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&
@@ -111,8 +111,8 @@ export function begin(c,parse,s,sentences,provided=[]){
   checkLinks(inputs,mem)
   const evidence=new Set(inputs.map(w=>w.id))
   const scope=c.parameterRules&&Object.values(c.parameterRules).some(Boolean)?requestScope(sentences):undefined
-  let cachedInferred=c.groundedContext===true?getCachedGroundedContext(rawState,sentences):null
-  if(scope&&cachedInferred)scope.inferred=cachedInferred
+  let cachedWm=c.groundedContext===true?getCachedWorkingMemory(rawState,sentences):null
+  if(scope&&cachedWm){scope.workingMemory=cachedWm;scope.inferred=cachedWm}
   // The nodes that earlier parts of this message spoke of, those deleted since among them.
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
   if(scope&&c.conversationRegister&&s.lastSet)scope.lastSet=s.lastSet
@@ -352,7 +352,7 @@ export function begin(c,parse,s,sentences,provided=[]){
       aborted=false
     }
   }
-  return {state,inputs,step,finish,events,calls,preview,verify,parameterLog,attachInferred(inf){cachedInferred=inf;if(scope)scope.inferred=inf},...(cachedInferred?{inferred:cachedInferred}:{}),...c.partialResults?{savepoint}:{},get circuit(){return graph},
+  return {state,inputs,step,finish,events,calls,preview,verify,parameterLog,attachInferred(wm){cachedWm=wm;if(scope){scope.workingMemory=wm;scope.inferred=wm}},...(cachedWm?{workingMemory:cachedWm,inferred:cachedWm}:{}),...c.partialResults?{savepoint}:{},get circuit(){return graph},
     get projection(){check(!aborted,'Transaction has ended');return {scene,focus,pending,names,world,revision,response,reply,svg}}}
 }
 export const program=calls=>calls.map(serialize).join('\n')

@@ -568,11 +568,12 @@ export function createEntityHelpers({places,bio,general,taxonomy,basics,commonse
     return places.cityByName.get(k)??[]
   }
 
-  function lookupPerson(nameOrSurname){
+  function lookupPerson(nameOrSurname,{allowSurname=true}={}){
     const k=normKey(nameOrSurname)
     if(!k||!bio)return []
     const exact=bio.byFull.get(k)
     if(exact?.length)return exact
+    if(!allowSurname||k.includes(' '))return []
     return bio.bySurname.get(k)??[]
   }
 

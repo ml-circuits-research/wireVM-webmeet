@@ -238,3 +238,57 @@ export function restore(c,text){
   check(!s.associations?.some(w=>+get(w,'turn')>=index),'Future association')
   return {...s,current:graph}
 }
+
+// Cognitive architecture §3: separate sessionState (how things stand now) from history
+// (ordered exchange log without copying scene per message).
+export function sessionStateView(s){
+  const world=s?.world??emptyWorld()
+  const activeFacts=conversationView(world).facts
+  const history=Array.isArray(s?.history)?s.history:[]
+  const lastUnanswered=history.findLast(ex=>ex?.question&&!ex?.answered)??null
+  return Object.freeze({
+    index:s?.index??0,
+    scene:s?.scene??null,
+    focus:s?.focus??'',
+    pending:s?.pending??null,
+    profile:activeFacts,
+    world,
+    topic:world.topic??null,
+    waiting:world.waiting??[],
+    clarification:world.clarification??null,
+    knowledgeFocus:s?.knowledgeFocus??null,
+    story:s?.story??{},
+    openExchange:lastUnanswered
+  })
+}
+
+export function recordExchange(history,exchange){
+  const prev=Array.isArray(history)?history:[]
+  const id=exchange?.id??('ex.'+(prev.length+1))
+  const entry=Object.freeze({
+    id,
+    turn:exchange?.turn??prev.length+1,
+    reading:exchange?.reading??null,
+    question:exchange?.question??null,
+    offered:Object.freeze(Array.isArray(exchange?.offered)?exchange.offered.map(o=>Object.freeze({...o})):[]),
+    answered:Boolean(exchange?.answered),
+    outcomes:Object.freeze(Array.isArray(exchange?.outcomes)?exchange.outcomes.map(o=>Object.freeze({...o})):[]),
+    renames:Object.freeze(Array.isArray(exchange?.renames)?exchange.renames.map(r=>Object.freeze({...r})):[]),
+    reply:typeof exchange?.reply==='string'?exchange.reply:'',
+    origin:exchange?.origin??''
+  })
+  return [...prev.slice(-47),entry]
+}
+
+export function previousLabelOf(history,objectId){
+  if(!objectId||!Array.isArray(history))return null
+  for(let i=history.length-1;i>=0;i--){
+    const renames=history[i]?.renames
+    if(!Array.isArray(renames))continue
+    for(let j=renames.length-1;j>=0;j--){
+      const r=renames[j]
+      if(r?.id===objectId&&r?.from)return String(r.from)
+    }
+  }
+  return null
+}

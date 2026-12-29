@@ -364,6 +364,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         if(gNode?.kind==='nothing')
           throw Object.assign(Error(gNode.detail),{resolution:{rule:'grounded',decision:'refuse',confidence:'strong',overrode:false,
             hint:{name:rawNodeName??a.name},reason:gNode.reason,segment:null,consumed:[],used:[],skipped:[]}})
+        if(gNode?.kind==='too-many')
+          throw Object.assign(Error(gNode.detail),{resolution:{rule:'grounded',decision:'ask',confidence:'strong',overrode:false,
+            hint:{name:rawNodeName??a.name,count:gNode.count,limit:gNode.limit},reason:'too-many-nodes',segment:null,consumed:[],used:[],skipped:[]}})
         if(gNode?.kind==='existing'){
           matches=gNode.existingIds
           response=gNode.items.map(n=>'“'+n+'”').join(', ')+' already on the drawing'+(gNode.provenance?' ('+gNode.provenance+').':'.')

@@ -57,13 +57,18 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
     if(ancs.has(t))return {status:'yes',source:'taxonomy-0'}
     const animal=general?.animals?.get(nk)
     if(animal&&(normKey(animal.animalClass)===t||t==='animal'))return {status:'yes',source:'general-0'}
-    const taxParents=taxonomy?.parents?.get(nk)?.filter(p=>!p.dimension||p.dimension==='kind')??[]
-    if(taxParents.length)return {status:'no',source:'taxonomy-0'}
-    if(animal&&t!=='animal')return {status:'no',source:'general-0'}
-    if(includeCommonsense&&commonsense?.lookup){
+    if(commonsense?.lookup){
       const rows=commonsense.lookup(name,'is_a')
-      if(rows.some(r=>r.polarity>0&&normKey(r.object)===t))return {status:'yes',source:'commonsense'}
+      if(includeCommonsense&&rows.some(r=>r.polarity>0&&normKey(r.object)===t))return {status:'yes',source:'commonsense'}
       if(rows.some(r=>r.polarity<0&&normKey(r.object)===t))return {status:'no',source:'commonsense'}
+      // Explicit disjointness only: never assume "not in parent list" means "no" (Astra #1).
+      if(typeof commonsense.areDisjoint==='function'){
+        for(const a of ancs){
+          if(commonsense.areDisjoint(a,t))return {status:'no',source:'commonsense'}
+        }
+        if(animal?.animalClass&&commonsense.areDisjoint(normKey(animal.animalClass),t))return {status:'no',source:'commonsense'}
+        if(animal&&commonsense.areDisjoint('animal',t))return {status:'no',source:'commonsense'}
+      }
     }
     return {status:'unknown',source:''}
   }
@@ -109,7 +114,18 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
     if(!animal||!animal.habitat.length)return {status:'unknown',source:''}
     const habs=habitatsOf(nk)
     if(habs.includes(hk))return {status:'yes',source:'general-0'}
-    return {status:'no',source:'general-0'}
+    // Astra #1: a missing entry in a habitat list does NOT establish "no" unless explicitly negated
+    // or declared disjoint; return 'unknown' so uncertain nodes are never deleted on missing data.
+    if(commonsense?.lookup){
+      const rows=commonsense.lookup(name,'at_loc')
+      if(rows.some(r=>r.polarity<0&&normKey(r.object)===hk))return {status:'no',source:'commonsense'}
+      if(typeof commonsense.areDisjoint==='function'){
+        for(const h of habs){
+          if(commonsense.areDisjoint(h,hk))return {status:'no',source:'commonsense'}
+        }
+      }
+    }
+    return {status:'unknown',source:''}
   }
 
   function checkPredicate(name,rel,val,opts={}){
@@ -124,7 +140,13 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
       const a=lookupAnimal(nk)
       if(!a||!a.eats.length)return {status:'unknown',source:''}
       const sing=lexical.singularOf(vk)
-      return {status:a.eats.some(e=>normKey(e)===vk||normKey(e)===sing)?'yes':'no',source:'general-0'}
+      if(a.eats.some(e=>normKey(e)===vk||normKey(e)===sing))return {status:'yes',source:'general-0'}
+      // Astra #1: missing item in eats list returns 'unknown' unless explicitly incompatible.
+      if(commonsense?.lookup){
+        const rows=commonsense.lookup(name,'eats')
+        if(rows.some(r=>r.polarity<0&&(normKey(r.object)===vk||normKey(r.object)===sing)))return {status:'no',source:'commonsense'}
+      }
+      return {status:'unknown',source:''}
     }
     if(commonsense?.lookup&&opts.includeCommonsense!==false){
       const rows=commonsense.lookup(name,rk)
@@ -165,9 +187,17 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
           .map(c=>({label:c.name,measure:c.population,country:c.country,aliases:c.aliases,source:'places-2'}))
         axis='population';unit='people';scale='size'
       }else if(kindKey==='country'){
-        rawItems=places.countries.filter(c=>inScope(c)&&c.population!==null)
-          .map(c=>({label:c.name,measure:c.population,area:c.area,continent:c.continent,source:'places-2'}))
-        axis='population';unit='people';scale='size'
+        // Astra #4: distinguish area (scale=size) vs population (scale=amount) using k.kinds.relation.scale.
+        const wantArea=orderByScale==='size'||orderByScale==='area'
+        if(wantArea){
+          rawItems=places.countries.filter(c=>inScope(c)&&c.area!==null)
+            .map(c=>({label:c.name,measure:c.area,population:c.population,area:c.area,continent:c.continent,source:'places-2'}))
+          axis='area';unit='km²';scale='size'
+        }else{
+          rawItems=places.countries.filter(c=>inScope(c)&&c.population!==null)
+            .map(c=>({label:c.name,measure:c.population,population:c.population,area:c.area,continent:c.continent,source:'places-2'}))
+          axis='population';unit='people';scale='amount'
+        }
       }else if(kindKey==='city'){
         rawItems=places.cities.filter(c=>inScope(c)&&c.population!==null)
           .map(c=>({label:c.name,measure:c.population,country:c.country,source:'places-2'}))
