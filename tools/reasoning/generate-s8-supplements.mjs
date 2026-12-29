@@ -16,8 +16,9 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '../..')
 const WS = resolve(ROOT, '..')
-const CASES_DIR = join(WS, 'nlu-demo/benchmarks/webmeet/cases')
-const OUT = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/smalltalk-coherence186/authored/coherence-s8-supplements.jsonl')
+const DS_ROOT = process.env.SOP_LLM_DATASET ? resolve(process.env.SOP_LLM_DATASET) : join(WS, 'sop-llm-dataset')
+const CASES_DIR = process.env.CASES_DIR ? resolve(process.env.CASES_DIR) : join(WS, 'nlu-demo/benchmarks/webmeet/cases')
+const OUT = join(DS_ROOT, 'datasets/common/simulation/batches/smalltalk-coherence186/authored/coherence-s8-supplements.jsonl')
 const CS_PATH = join(ROOT, 'models/textVSA/weights/commonsense.json.gz')
 
 let seed = 20261228
@@ -115,7 +116,9 @@ const SPECIMENS = ['badger', 'newt', 'finch', 'hare', 'lynx', 'viper', 'heron', 
 function buildTypeF(count = 6500) {
   const rows = []
   const units = ['boxes', 'tickets', 'liters', 'packs', 'coins', 'books', 'chairs', 'crates', 'apples', 'bottles', 'plates', 'pencils', 'miles', 'grams', 'jars', 'tokens']
-  const items = ['Tower A', 'Bridge North', 'Hall East', 'Dock West', 'Gate One', 'Tank Red', 'Plot Blue', 'Crate Two']
+  const items = ['Tower West', 'Gate North', 'Bridge East', 'Dock South', 'Hall East', 'Tower A', 'Tank Red', 'Plot Blue', 'Crate Two']
+  const runners = ['Marco', 'Tomas', 'Sora', 'Priya', 'Owen', 'Daria', 'Hana', 'Tariq', 'Mateo', 'Freya']
+  const meals = ['salad', 'pasta', 'soup', 'risotto', 'stew', 'broth', 'oatmeal', 'curry']
   const opBuckets = ['add', 'sub', 'mul', 'div', 'compare', 'time_diff', 'time_add']
   for (let i = 0; i < count; i++) {
     const op = opBuckets[i % opBuckets.length]
@@ -168,10 +171,17 @@ function buildTypeF(count = 6500) {
       let n2 = randInt(10, 140)
       if (n2 === n1) n2 += 7
       a = String(n1); b = String(n2)
-      const [p1, p2] = [pick(items), pick(items)]
+      const p1 = pick(items)
+      let p2 = pick(items); if (p2 === p1) p2 = 'Gate North'
+      const r1 = pick(runners)
+      let r2 = pick(runners); if (r2 === r1) r2 = 'Tomas'
+      const m1 = pick(meals)
+      let m2 = pick(meals); if (m2 === m1) m2 = 'pasta'
       const adj = pick(['taller', 'larger', 'heavier', 'longer', 'wider', 'bigger', 'greater'])
       say = pick([
         `${p1} measures ${a} meters and ${p2} measures ${b} meters. Which one is ${adj}?`,
+        `${r1} ran ${a} km and ${r2} ran ${b} km. Who ran further?`,
+        `The ${m1} has ${a} calories and the ${m2} has ${b} calories. Which meal is lighter?`,
         `Compare ${a} and ${b}. Which number is larger?`,
         `Tank One holds ${a} liters and Tank Two holds ${b} liters. Which holds more?`,
         `Is ${a} greater than or less than ${b}?`,
@@ -192,16 +202,26 @@ function buildTypeF(count = 6500) {
       ])
     } else {
       const h1 = randInt(6, 20), m1 = pick([0, 10, 15, 20, 25, 30, 40, 45, 50])
-      const dur = pick([15, 20, 25, 30, 35, 40, 45, 50, 60, 75, 90])
+      const durOpts = ['1 minute', '15 minutes', '20 minutes', '30 minutes', '45 minutes', '50 minutes', '75 minutes', '90 minutes', '1 hour', '2 hours', '3 hours']
+      const durStr = pick(durOpts)
       a = `${h1}:${String(m1).padStart(2, '0')}`
-      b = `${dur} minutes`
-      say = pick([
-        `The bus departs at ${a} and takes ${dur} minutes. Arrival time?`,
-        `A ferry leaves at ${a} and takes ${dur} minutes. When does it arrive?`,
-        `Starting at ${a}, what time is it ${dur} minutes later?`,
-        `Meeting begins at ${a} and lasts ${dur} minutes. End time?`,
-        `Add ${dur} minutes to ${a}.`
-      ])
+      b = durStr
+      const durFirst = i % 2 === 0
+      say = durFirst
+        ? pick([
+            `In ${b}, what time will it be if it is ${a} now?`,
+            `After ${b} starting at ${a}, what time is it?`,
+            `${b} after ${a}, what is the clock time?`,
+            `Add ${b} to ${a}.`,
+            `${b} past ${a} is what time?`
+          ])
+        : pick([
+            `The bus departs at ${a} and takes ${b}. Arrival time?`,
+            `A ferry leaves at ${a} and takes ${b}. When does it arrive?`,
+            `The meeting starts at ${a} and lasts ${b}. When does it end?`,
+            `Starting at ${a}, what time is it ${b} later?`,
+            `A film begins at ${a} and runs for ${b}. End time?`
+          ])
     }
     const oracle = computeReasonCalc(op, a, b)
     if (!oracle.ok) continue
@@ -455,27 +475,47 @@ function buildTypeBCAndAbout(count = 5000) {
   const offSchemaAttrs = [
     'mayor', 'president', 'prime minister', 'GDP', 'time zone', 'postal code', 'area code', 'airport code', 'national dish', 'anthem', 'official language', 'head of state', 'climate'
   ]
+  const bFieldSpecs = [
+    {src: 'knowledge.places', fld: 'kb.currency', dir: 'direction.out', pool: COUNTRIES, q1: x => pick([`What currency does ${x} use?`, `Which currency is used in ${x}?`])},
+    {src: 'knowledge.places', fld: 'kb.capital', dir: 'direction.out', pool: COUNTRIES, q1: x => pick([`What is the capital of ${x}?`, `Which city is the capital of ${x}?`])},
+    {src: 'knowledge.places', fld: 'kb.population', dir: 'direction.value', pool: COUNTRIES, q1: x => pick([`What is the population of ${x}?`, `How many people live in ${x}?`])},
+    {src: 'knowledge.places', fld: 'kb.country', dir: 'direction.out', pool: CITIES, q1: x => pick([`Which country is ${x} in?`, `Where is ${x} located?`])},
+    {src: 'knowledge.general', fld: 'kb.legs', dir: 'direction.value', pool: ANIMALS, q1: x => pick([`How many legs does a ${x} have?`, `Number of legs on a ${x}?`])},
+    {src: 'knowledge.general', fld: 'kb.eats', dir: 'direction.out', pool: ANIMALS, q1: x => pick([`What does a ${x} eat?`, `What food does a ${x} eat?`])},
+    {src: 'knowledge.general', fld: 'kb.habitat', dir: 'direction.value', pool: ANIMALS, q1: x => pick([`Where does a ${x} live?`, `What is the habitat of a ${x}?`])},
+    {src: 'knowledge.general', fld: 'kb.sound', dir: 'direction.value', pool: ANIMALS, q1: x => pick([`What sound does a ${x} make?`, `How does a ${x} sound?`])},
+    {src: 'knowledge.general', fld: 'kb.baby', dir: 'direction.value', pool: ANIMALS, q1: x => pick([`What is a baby ${x} called?`, `Name the young of a ${x}.`])}
+  ]
   for (let i = 0; i < count; i++) {
     const mode = i % 10
     if (mode < 3) {
-      // Type B: elliptical follow-on with knowledgeFocus register
-      const c1 = pick(COUNTRIES)
-      let c2 = pick(COUNTRIES); if (c1 === c2) c2 = 'Spain'
-      const usePop = i % 3 === 0
-      const fld = usePop ? 'kb.population' : 'kb.capital'
-      const dir = usePop ? 'direction.value' : 'direction.out'
-      const say = pick([`Same for ${c2}?`, `And for ${c2}?`, `What about ${c2}?`, `How about ${c2}?`, `And ${c2}?`])
+      // Type B: 2-turn elliptical follow-on across ALL 9 diverse fields (uses real Turn 1 lookup state!)
+      const spec = bFieldSpecs[i % bFieldSpecs.length]
+      const c1 = pick(spec.pool)
+      let c2 = pick(spec.pool); if (c1 === c2) c2 = spec.pool[(spec.pool.indexOf(c1) + 1) % spec.pool.length]
+      const q1 = spec.q1(c1)
+      const q2 = pick([`Same for ${c2}?`, `And for ${c2}?`, `What about ${c2}?`, `How about ${c2}?`, `And ${c2}?`])
+      const topic = spec.src === 'knowledge.places' ? 'place' : 'animals'
       rows.push({
-        id: `s8-b-ell-${i}`,
+        id: `s8-b-ell-${spec.fld.slice(3)}-${i}`,
         family: 'B_followon_register',
-        turns: [mkTurn(say, {
-          topic: 'place',
-          knowledgeFocus: {term: c1, source: 'knowledge.places', field: fld, direction: dir, turn: 0},
-          calls: [
-            {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: c2}},
-            {type: 'tool.knowledge-get', args: {field: fld, direction: dir}}
-          ]
-        })]
+        field: spec.fld,
+        turns: [
+          mkTurn(q1, {
+            topic,
+            calls: [
+              {type: 'tool.knowledge-find', args: {source: spec.src, query: c1}},
+              {type: 'tool.knowledge-get', args: {field: spec.fld, direction: spec.dir}}
+            ]
+          }),
+          mkTurn(q2, {
+            topic,
+            calls: [
+              {type: 'tool.knowledge-find', args: {source: spec.src, query: c2}},
+              {type: 'tool.knowledge-get', args: {field: spec.fld, direction: spec.dir}}
+            ]
+          })
+        ]
       })
     } else if (mode < 5) {
       // Off-schema KB abstention (mayor/president/GDP/anthem -> knowledge-find + kb.other!)
@@ -593,41 +633,67 @@ function buildTypeBCAndAbout(count = 5000) {
   return rows
 }
 
-function buildTypeDChains(cs, count = 2500) {
+function buildTypeDChains(cs, count = 3000) {
+  // Break the "All" = entails / "Every" = non-entails shortcut:
+  // For the SAME deductive chains, emit BOTH "All" and "Every" across yes, unknown, and negated (no)!
   const rows = []
-  for (let i = 0; i < count; i++) {
-    const steps = 3 + (i % 3) // 3, 4, or 5 steps
+  const variants = [
+    ['All', 'yes'], ['Every', 'yes'],
+    ['All', 'unknown'], ['Every', 'unknown'],
+    ['All', 'no'], ['Every', 'no']
+  ]
+  const chainCount = Math.floor(count / variants.length)
+  for (let ci = 0; ci < chainCount; ci++) {
+    const steps = 3 + (ci % 3) // 3, 4, or 5 steps
     const person = pick(PEOPLE)
     const prop = pick(PROPS)
+    let otherProp = pick(PROPS); if (otherProp === prop) otherProp = PROPS[(PROPS.indexOf(prop) + 1) % PROPS.length]
     const classes = []
-    for (let k = 0; k < steps; k++) classes.push(`${pick(NONCE_STEMS)}d${k}x${i % 9}`)
-    const sents = [`${person} is a ${classes[0]}.`]
-    const tok = k => k === 0 ? classes[0] : `${classes[k]}s`
-    const reason = [{type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: tok(0)}}]
-    for (let k = 0; k < steps - 1; k++) {
-      sents.push(`All ${classes[k]}s are ${classes[k + 1]}s.`)
-      reason.push({type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: `${classes[k]}s`, object: tok(k + 1)}})
-    }
-    sents.push(`All ${classes.at(-1)}s are ${prop}.`)
-    reason.push({type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.pos', weight: 'wt.all', subject: tok(steps - 1), object: prop}})
-    const qStep = reason.length + 1
-    reason.push({type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: person, object: prop}})
-    reason.push({type: 'tool.reason-render', args: {format: 'rout.explain', verdict: `verdict.${qStep}`}})
-    sents.push(`Is ${person} ${prop}?`)
+    for (let k = 0; k < steps; k++) classes.push(`${pick(NONCE_STEMS)}d${k}x${ci % 9}`)
+    for (const [quant, wantVerdict] of variants) {
+      const sents = [`${person} is a ${classes[0]}.`]
+      const tok = k => (quant === 'All' ? (k === 0 ? classes[0] : `${classes[k]}s`) : classes[k])
+      const reason = [{type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: quant === 'All' ? classes[0] : classes[0]}}]
+      for (let k = 0; k < steps - 1; k++) {
+        if (quant === 'All') {
+          sents.push(`All ${classes[k]}s are ${classes[k + 1]}s.`)
+          reason.push({type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: `${classes[k]}s`, object: `${classes[k + 1]}s`}})
+        } else {
+          sents.push(`Every ${classes[k]} is a ${classes[k + 1]}.`)
+          reason.push({type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: classes[k], object: classes[k + 1]}})
+        }
+      }
+      const lastSubj = tok(steps - 1)
+      if (wantVerdict === 'no') {
+        sents.push(quant === 'All' ? `All ${lastSubj} are not ${prop}.` : `Every ${lastSubj} is not ${prop}.`)
+        reason.push({type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: lastSubj, object: prop}})
+      } else {
+        sents.push(quant === 'All' ? `All ${lastSubj} are ${prop}.` : `Every ${lastSubj} is ${prop}.`)
+        reason.push({type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.pos', weight: 'wt.all', subject: lastSubj, object: prop}})
+      }
+      const qProp = wantVerdict === 'unknown' ? otherProp : prop
+      const qStep = reason.length + 1
+      reason.push({type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: person, object: qProp}})
+      reason.push({type: 'tool.reason-render', args: {format: 'rout.explain', verdict: `verdict.${qStep}`}})
+      sents.push(`Is ${person} ${qProp}?`)
 
-    let rs = emptyReasonState(), v = null
-    for (const c of reason) {
-      if (c.type === 'tool.reason-assert') rs = applyReasonAssert(rs, c.args, {cs}).reason
-      if (c.type === 'tool.reason-query') v = solveReasonQuery(rs, c.args, {cs})
+      let rs = emptyReasonState(), v = null
+      for (const c of reason) {
+        if (c.type === 'tool.reason-assert') rs = applyReasonAssert(rs, c.args, {cs}).reason
+        if (c.type === 'tool.reason-query') v = solveReasonQuery(rs, c.args, {cs})
+      }
+      if (!v || v.verdict !== wantVerdict) continue
+      rows.push({
+        id: `s8-d-${quant.toLowerCase()}-${wantVerdict}-s${steps}-${ci}`,
+        family: 'D_deductive_chains',
+        quantifier: quant,
+        verdict: wantVerdict,
+        steps,
+        entails: wantVerdict !== 'unknown',
+        expectUnknown: wantVerdict === 'unknown',
+        turns: [mkTurn(sents.join(' '), {topic: 'science', reason})]
+      })
     }
-    if (!v || v.verdict !== 'yes') continue
-    rows.push({
-      id: `s8-d-s${steps}-${i}`,
-      family: 'D_deductive_chains',
-      steps,
-      entails: true,
-      turns: [mkTurn(sents.join(' '), {topic: 'science', reason})]
-    })
   }
   return rows
 }
@@ -665,7 +731,7 @@ async function main() {
     ...buildTypeG(cs, 4500),
     ...buildTypeAAndIdentity(5000),
     ...buildTypeBCAndAbout(5000),
-    ...buildTypeDChains(cs, 2500),
+    ...buildTypeDChains(cs, 3000),
     ...buildBoardSafety(1500)
   ]
   const clean = []

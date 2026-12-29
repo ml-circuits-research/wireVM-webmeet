@@ -421,68 +421,70 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           const batchId=lastBatch?.id??raw.args?.batch
           const field=raw.args?.field
           const dir=raw.args?.direction
-          if(field==='kb.other'){
-            const matched=lastBatch?(get(lastBatch,'matched')||''):''
-            const total=lastBatch?Number(get(lastBatch,'total')??0):0
-            const qTerm=(lastBatch?get(lastBatch,'term'):'')||lastFindQuery||'that'
-            const unified=inferred?lookupInferredKnowledge(inferred,matched||qTerm,field):null
-            if(unified&&unified.kind!=='nothing'){
-              customKbReply=unified.body
-              citations=[...new Set([...citations,...unified.citations])]
-              mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+          const isExtField=field==='kb.other'||field==='kb.currency'
+          if(isExtField){
+            const dirValid=field==='kb.other'?dir==='direction.value':(dir==='direction.out'||dir==='direction.in')
+            const batchWire=lastBatch??tx.observations.find(w=>w.type==='knowledge.batch'&&w.id===batchId)??null
+            if(!batchWire)throw Error('Missing knowledge.batch handle for '+field)
+            if(!dirValid)throw Error('Unsupported direction '+String(dir)+' for '+field)
+            mapped={type:'tool.knowledge-get',args:{batch:batchWire.id,field,direction:dir}}
+            if(field==='kb.other'){
+              const matched=get(batchWire,'matched')||''
+              const total=Number(get(batchWire,'total')??0)
+              const qTerm=get(batchWire,'term')||lastFindQuery||'that'
+              const unified=inferred?lookupInferredKnowledge(inferred,matched||qTerm,field):null
               lastGet=mapped
               getCalls.push(mapped)
               getCount++
+              if(unified&&unified.kind!=='nothing'){
+                customKbReply=unified.body
+                citations=[...new Set([...citations,...unified.citations])]
+                calls.push({...mapped,origin})
+                receipts.push({position:calls.length,type:mapped.type,status:'done',field,direction:dir,batch:batchWire.id,proofCount:unified.citations.length,citations:unified.citations,origin})
+                continue
+              }
+              const display=matched?capFirst(matched):qTerm
+              customKbReply=total>0
+                ?`I don’t know — I know ${display}, but I don’t have that on record about it.`
+                :`I don’t know — I have nothing on record about “${qTerm}”.`
+              if(matched){
+                knowledgeFocus={
+                  term:matched,
+                  source:lastSource??get(batchWire,'source'),
+                  field,
+                  direction:dir,
+                  turn:baseIndex
+                }
+              }
               calls.push({...mapped,origin})
-              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'missing',field,direction:dir,batch:batchWire.id,proofCount:0,origin})
               continue
             }
-            const display=matched?capFirst(matched):qTerm
-            customKbReply=total>0
-              ?`I don’t know — I know ${display}, but I don’t have that on record about it.`
-              :`I don’t know — I have nothing on record about “${qTerm}”.`
-            mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
-            lastGet=mapped
-            getCalls.push(mapped)
-            getCount++
-            if(lastBatch&&matched){
-              knowledgeFocus={
-                term:matched,
-                source:lastSource??get(lastBatch,'source'),
-                field,
-                direction:dir,
-                turn:baseIndex
-              }
-            }
-            calls.push({...mapped,origin})
-            receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
-            continue
-          }
-          if(field==='kb.currency'){
             const csIdx=await loadDefaultCommonsense().catch(()=>emptyCommonsense())
-            const matched=lastBatch?(get(lastBatch,'matched')||''):''
-            const term=matched||(lastBatch?get(lastBatch,'term'):'')||lastFindQuery
+            const matched=get(batchWire,'matched')||''
+            const term=matched||get(batchWire,'term')||lastFindQuery
             const hit=csIdx.lookupCurrency(term,dir)??(lastFindQuery&&lastFindQuery!==term?csIdx.lookupCurrency(lastFindQuery,dir):null)
-            mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
             lastGet=mapped
             getCalls.push(mapped)
             getCount++
             if(hit){
               customKbReply=hit.body
               citations=[...new Set([...citations,...hit.citations])]
-              knowledgeFocus={
-                term:hit.matched||term,
-                source:lastSource??'knowledge.basics',
-                field,
-                direction:dir,
-                turn:baseIndex
+              if(!hit.ambiguous){
+                knowledgeFocus={
+                  term:hit.matched||term,
+                  source:lastSource??'knowledge.basics',
+                  field,
+                  direction:dir,
+                  turn:baseIndex
+                }
               }
               calls.push({...mapped,origin})
-              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+              receipts.push({position:calls.length,type:mapped.type,status:hit.ambiguous?'ambiguous':'done',field,direction:dir,batch:batchWire.id,proofCount:hit.citations.length,citations:hit.citations,origin})
             }else{
               customKbReply=`I don’t know — I have no currency on record for “${term||'that'}”.`
               calls.push({...mapped,origin})
-              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'missing',field,direction:dir,batch:batchWire.id,proofCount:0,origin})
             }
             continue
           }
@@ -495,7 +497,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               citations=[...new Set([...citations,...(miss.source?[miss.source]:[])])]
               lastGet=mapped;getCalls.push(mapped);getCount++
               calls.push({...mapped,origin})
-              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'missing',field,direction:dir,batch:lastBatch?.id??batchId,proofCount:0,origin})
               continue
             }
           }
@@ -516,7 +518,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               }
             }
             calls.push({...mapped,origin})
-            receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+            receipts.push({position:calls.length,type:mapped.type,status:'done',field,direction:dir,batch:lastBatch?.id??batchId,proofCount:unifiedKb.citations.length,citations:unifiedKb.citations,origin})
             continue
           }
           await tx.step(mapped)
@@ -554,11 +556,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}
       }
     }
-    const res=customKbReply&&!getCalls.some(c=>c.args.field!=='kb.other'&&c.args.field!=='kb.currency')
-      ?{session:current,receipts:[],observations:tx.observations,response:''}
-      :customKbReply&&inferred
-        ?{session:current,receipts:[],observations:tx.observations,response:''}
-        :tx.finish()
+    const res=tx.finish()
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
     const allObs=tx.observations?.length?tx.observations:(res.observations??[])
     if(allObs.length)observations.push(...allObs)

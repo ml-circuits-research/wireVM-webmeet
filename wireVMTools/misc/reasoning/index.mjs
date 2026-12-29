@@ -1,7 +1,7 @@
 // Barrel export for the smallTalk neuro-symbolic reasoning engine.
 export {
   REASON_RELS,normalizeTerm,termForms,canonicalTerm,
-  buildCommonsenseIndex,loadCommonsense,loadDefaultCommonsense,setDefaultCommonsense,emptyCommonsense
+  buildCommonsenseIndex,loadCommonsense,loadDefaultCommonsense,setDefaultCommonsense,getDefaultCommonsense,emptyCommonsense
 } from './commonsense.mjs'
 export {
   WEIGHT_VALUES,emptyReasonState,ensureReasonState,parseWeight,normalizeModality,

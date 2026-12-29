@@ -8,7 +8,7 @@ import {emptyWorld,view as worldView} from '../../wireVMTools/profiling/facts.mj
 import reportBook from '../../wireVMTools/profiling/report-book.mjs'
 import {
   emptyReasonState,ensureReasonState,applyReasonScope,applyReasonAssert,
-  applyReasonKb,journalToFacts,solveReasonQuery,renderReasoning,loadDefaultCommonsense,emptyCommonsense,
+  applyReasonKb,journalToFacts,solveReasonQuery,renderReasoning,loadDefaultCommonsense,getDefaultCommonsense,emptyCommonsense,
   CALC_OPS,computeReasonCalc
 } from '../../wireVMTools/misc/reasoning/index.mjs'
 import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
@@ -557,7 +557,7 @@ export function talkTarget(config,enc,call){
   return result
 }
 
-export function encodeTalkReading(config,session,reading,drawn,extra={}){
+function computeTalkTurnInvariant(session,reading,extra={}){
   const rs=ensureReasonState(session?.world)
   const hasRefPronoun=Array.isArray(reading)&&reading.some(rows=>(rows?.sourceOrder??[]).some(o=>{
     if(o?.literal)return false
@@ -569,24 +569,104 @@ export function encodeTalkReading(config,session,reading,drawn,extra={}){
     worldView(session?.world??emptyWorld()).facts.size>0||
     (hasRefPronoun&&(session?.knowledgeFocus?.term||rs.lastSubject))
   )
-  const turnInvariant=Boolean(extra.turnInvariant)&&!hasActiveFocus
-  const stateWires=talkStateWires(session,drawn,config.labels,{reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy),turnInvariant})
+  return Boolean(extra.turnInvariant)&&!hasActiveFocus
+}
+
+function encodeTalkInput(config,session,input,drawn,extra={}){
+  const turnInvariant=computeTalkTurnInvariant(session,input.reading,extra)
+  const stateWires=talkStateWires(session,drawn,config.labels,{reading:input.reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy),turnInvariant})
   const registerWires=stateWires.filter(w=>w.type==='vm.value')
-  const input=talkInputFromReading(reading,turnInvariant?0:(session?.turnIndex??session?.index??0))
-  const enc=encodeCircuit(config,stateWires,input.wires)
-  enc.message={wires:input.wires,words:input.words,pauses:input.pauses}
+  const effIndex=turnInvariant?0:(session?.turnIndex??session?.index??0)
+  const inputWires=input.reading?.length
+    ?input.wires
+    :input.wires.map(w=>w.id==='user'&&w.type==='channel.turn'
+      ?wire(w.id,w.type,...w.slots.map(([k,t,v])=>k==='index'?atom('index',effIndex):[k,t,v]))
+      :w)
+  const enc=encodeCircuit(config,stateWires,inputWires)
+  enc.message={wires:inputWires,words:input.words,pauses:input.pauses}
   enc.disabledOps=drawn==='nothing'?null:new Set(['tool.draw-sketch'])
-  return {enc,stateWires,...input,wires:[...registerWires,...input.wires]}
+  return {enc,stateWires,...input,wires:[...registerWires,...inputWires]}
+}
+
+export function encodeTalkReading(config,session,reading,drawn,extra={}){
+  const turnInvariant=computeTalkTurnInvariant(session,reading,extra)
+  const input=talkInputFromReading(reading,turnInvariant?0:(session?.turnIndex??session?.index??0))
+  return encodeTalkInput(config,session,input,drawn,extra)
 }
 
 export function encodeTalkTurn(config,session,message,drawn,chunker,extra={}){
-  const input=talkInputWires(message,chunker,session?.turnIndex??session?.index??0)
-  const stateWires=talkStateWires(session,drawn,config.labels,{reading:input.reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy)})
-  const registerWires=stateWires.filter(w=>w.type==='vm.value')
-  const enc=encodeCircuit(config,stateWires,input.wires)
-  enc.message={wires:input.wires,words:input.words,pauses:input.pauses}
-  enc.disabledOps=drawn==='nothing'?null:new Set(['tool.draw-sketch'])
-  return {enc,stateWires,...input,wires:[...registerWires,...input.wires]}
+  const preview=talkInputWires(message,chunker,session?.turnIndex??session?.index??0)
+  const turnInvariant=computeTalkTurnInvariant(session,preview.reading,extra)
+  const input=turnInvariant&&preview.reading?.length
+    ?{...talkInputFromReading(preview.reading,0),chunked:preview.chunked}
+    :preview
+  return encodeTalkInput(config,session,input,drawn,extra)
+}
+
+// Shared step-outcome helper used by BOTH pack-talk.mjs and runtime decodeEncoded()
+// so intermediate vm.result / reason.verdict wires match exactly with the real commonsense index.
+export function computeTalkStepOutcome(call,state,{wires=[],reading=null,cs=null,knowledgeFacts=[],turn=0,textOfWire=null,checkDeclarative=false}={}){
+  if(!call)return {outcome:undefined,reason:state?.reason??null,rejected:null}
+  const facts=state?.facts??null
+  let reason=state?.reason??null
+  const csIdx=cs??emptyCommonsense()
+  const readText=typeof textOfWire==='function'?textOfWire:(id=>{
+    if(!id)return ''
+    const w=wires?.find(x=>x.id===id&&x.type==='vm.value')
+    return w?String(get(w,'text')??''):String(id)
+  })
+  if(call.type==='tool.frame-lookup'&&facts){
+    const subj=String(call.args?.subject??'party.user').replace(/^party\./,'')
+    const fld=String(call.args?.field??'').replace(/^field\./,'')
+    const hit=facts.get(JSON.stringify([subj,fld]))
+    return {outcome:{status:hit?.positive?'known':'unknown'},reason,rejected:null}
+  }
+  if(call.type==='tool.reason-scope'&&reason){
+    reason=applyReasonScope(reason,{
+      mode:call.args.mode,
+      agent:call.args.agent?readText(call.args.agent):null,
+      anchor:call.args.anchor?readText(call.args.anchor):null
+    })
+    return {outcome:{status:'answer'},reason,rejected:null}
+  }
+  if(call.type==='tool.reason-assert'&&reason){
+    const subj=readText(call.args.subject),obj=readText(call.args.object)
+    if(checkDeclarative&&!isStatedInDeclarativeSentence(reading,subj,obj,call.args.subject)){
+      return {outcome:undefined,reason,rejected:'Premise not stated in one declarative sentence'}
+    }
+    const res=applyReasonAssert(reason,{
+      rel:call.args.rel,polarity:call.args.polarity,weight:call.args.weight,
+      subject:subj,object:obj,
+      ...(call.args.prop?{prop:readText(call.args.prop)}:{})
+    },{cs:csIdx,turn})
+    reason=res.reason
+    const isPronoun=reportBook.knowledgeRef.includes(subj.trim().toLowerCase())
+    if(subj&&!isPronoun)reason={...reason,lastSubject:subj}
+    return {outcome:{status:res.added?'added':'duplicate'},reason,rejected:null}
+  }
+  if(call.type==='tool.reason-kb'&&reason){
+    const subj=readText(call.args.subject)
+    const res=applyReasonKb(reason,{
+      domain:call.args.domain,subject:subj,rel:call.args.rel
+    },{cs:csIdx})
+    reason=res.reason
+    const isPronoun=reportBook.knowledgeRef.includes(subj.trim().toLowerCase())
+    if(subj&&!isPronoun)reason={...reason,lastSubject:subj}
+    return {outcome:{status:res.entry?.count>0?'known':'unknown'},reason,rejected:null}
+  }
+  if(call.type==='tool.reason-query'&&reason){
+    const subj=readText(call.args.subject)
+    const res=solveReasonQuery(reason,{
+      op:call.args.op,rel:call.args.rel,
+      subject:subj,
+      object:call.args.object?readText(call.args.object):'',
+      ...(call.args.prop?{prop:readText(call.args.prop)}:{})
+    },{cs:csIdx,knowledgeFacts})
+    const isPronoun=reportBook.knowledgeRef.includes(subj.trim().toLowerCase())
+    if(subj&&!isPronoun)reason={...reason,lastSubject:subj}
+    return {outcome:{status:res.verdict,verdict:res.verdict},reason,rejected:null}
+  }
+  return {outcome:undefined,reason,rejected:null}
 }
 
 export function findLiteralWire(inputWires,text){
@@ -1701,9 +1781,14 @@ export function extractRoleAdditions(pack){
   return out
 }
 
-export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,reusePrefix=false,trace,menu=null,
+export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunker,compose=composeReply,commonsense=null,reusePrefix=false,trace,menu=null,
   sure=defaultThresholds.sure,sureTopic=defaultThresholds.sureTopic,sureFact=defaultThresholds.sureFact,sureAbout=defaultThresholds.sureAbout,
   besideSure=defaultBesideSure,allowProfile=false,profileSure=defaultProfileSure,requireAbout=true,seedOffset=0,hideReasonState=false,useTurnIndex=true,turnInvariant=false,roleAdditions=null}={}){
+  let csIndex=commonsense??getDefaultCommonsense()??null
+  if(!csIndex){
+    csIndex=await loadDefaultCommonsense().catch(()=>emptyCommonsense())
+  }
+  const getCS=()=>commonsense??getDefaultCommonsense()??csIndex
   if(runtime?.host&&!runtime.host.roleAdditions){
     if(roleAdditions)runtime.host.roleAdditions=roleAdditions
     else if(typeof load==='function'){
@@ -1811,36 +1896,22 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
       const callMargins=next.type==='tool.frame-set'?factMargins(encoded.wires):next.type==='tool.profile-infer'?profileMargins():next.type==='tool.draw-sketch'?sketchMargins(encoded.wires):null
       calls.push({...next,origin:'smallTalk',...(callMargins?{margins:callMargins}:{})})
       steps.push({step:k,call:next})
-      let outcome=undefined
-      if(next.type==='tool.frame-lookup'&&liveFacts){
-        const subj=String(next.args?.subject??'party.user').replace(/^party\./,'')
-        const fld=String(next.args?.field??'').replace(/^field\./,'')
-        const hit=liveFacts.get(JSON.stringify([subj,fld]))
-        outcome={status:hit?.positive?'known':'unknown'}
-      }else if(next.type==='tool.reason-assert'&&liveReason){
-        const subj=textOfWire(next.args.subject),obj=textOfWire(next.args.object)
-        if(!isStatedInDeclarativeSentence(encoded.reading,subj,obj,next.args.subject)){
-          encoded.enc.add(talkCallWires(k,next,'Premise not stated in one declarative sentence'))
-          last=next
-          continue
-        }
-        const res=applyReasonAssert(liveReason,{
-          rel:next.args.rel,polarity:next.args.polarity,weight:next.args.weight,
-          subject:subj,object:obj,
-          ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
-        },{cs:emptyCommonsense(),turn:session?.turnIndex??session?.index??0})
-        liveReason=res.reason
-        outcome={status:res.added?'added':'duplicate'}
-      }else if(next.type==='tool.reason-query'&&liveReason){
-        const res=solveReasonQuery(liveReason,{
-          op:next.args.op,rel:next.args.rel,
-          subject:textOfWire(next.args.subject),
-          object:next.args.object?textOfWire(next.args.object):'',
-          ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
-        },{cs:emptyCommonsense(),knowledgeFacts:encoded.knowledgeFacts??session?.inferred?.knowledgeFacts?.()??[]})
-        outcome={status:res.verdict,verdict:res.verdict}
+      const stepRes=computeTalkStepOutcome(next,{facts:liveFacts,reason:liveReason},{
+        wires:encoded.wires,
+        reading:encoded.reading,
+        cs:getCS(),
+        knowledgeFacts:encoded.knowledgeFacts??session?.inferred?.knowledgeFacts?.()??[],
+        turn:session?.turnIndex??session?.index??0,
+        textOfWire,
+        checkDeclarative:true
+      })
+      if(stepRes.rejected){
+        encoded.enc.add(talkCallWires(k,next,stepRes.rejected))
+        last=next
+        continue
       }
-      encoded.enc.add(talkCallWires(k,next,undefined,outcome))
+      liveReason=stepRes.reason
+      encoded.enc.add(talkCallWires(k,next,undefined,stepRes.outcome))
       last=next
       if(next.type==='tool.dialog-say'){margins=sayMargins(encoded.wires);break}
     }
@@ -1856,7 +1927,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     return decodeEncoded({...encodeTalkReading(config,session,reading,drawn,{...extra,turnInvariant:extra.turnInvariant??turnInvariant}),knowledgeFacts},session)
   }
   const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
-  const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset,hideReasonState,useTurnIndex})
+  const mod=smallTalkModule({config,predictReading,compose,commonsense:commonsense??(csIndex.size?csIndex:null),sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset,hideReasonState,useTurnIndex})
   async function talk(session,message,drawn='nothing'){
     if(!runtime?.host?.smallTalk){
       return {enabled:false,session,calls:[],receipts:[],observations:[],say:null,reply:'',response:'',changed:false,origin:'smallTalk'}

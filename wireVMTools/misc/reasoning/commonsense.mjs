@@ -270,6 +270,10 @@ export function setDefaultCommonsense(index){
   return cachedDefault
 }
 
+export function getDefaultCommonsense(){
+  return cachedDefault
+}
+
 export async function loadDefaultCommonsense(url){
   if(!url&&cachedDefault)return cachedDefault
   const res=await fetch(url??'./commonsense.json.gz')

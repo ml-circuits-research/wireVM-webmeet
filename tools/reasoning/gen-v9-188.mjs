@@ -17,10 +17,13 @@ import {loadCommonsense, emptyReasonState, applyReasonAssert, solveReasonQuery} 
 
 const ROOT = resolve(import.meta.dirname, '../..')
 const WS = resolve(ROOT, '..')
-const BATCH_R = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/reasoning-v9-188/authored')
-const BATCH_S = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/smalltalk-v9-188/authored')
+const DS_ROOT = process.env.SOP_LLM_DATASET ? resolve(process.env.SOP_LLM_DATASET) : join(WS, 'sop-llm-dataset')
+const CASES_DIR = process.env.CASES_DIR ? resolve(process.env.CASES_DIR) : join(WS, 'nlu-demo/benchmarks/webmeet/cases')
+const ONLY_REASONING = process.argv.includes('--only-reasoning')
+const BATCH_R = join(DS_ROOT, 'datasets/common/simulation/batches/reasoning-v9-188/authored')
+const BATCH_S = join(DS_ROOT, 'datasets/common/simulation/batches/smalltalk-v9-188/authored')
 mkdirSync(BATCH_R, {recursive: true})
-mkdirSync(BATCH_S, {recursive: true})
+if (!ONLY_REASONING) mkdirSync(BATCH_S, {recursive: true})
 
 const csRaw = readFileSync(join(ROOT, 'models/textVSA/weights/commonsense.json.gz'))
 const cs = await loadCommonsense(csRaw)
@@ -68,7 +71,7 @@ function collectEvalNgrams() {
       }
     }
   }
-  walk(join(WS, 'nlu-demo/benchmarks/webmeet/cases'))
+  walk(CASES_DIR)
   return {exact, grams, tok}
 }
 
@@ -1262,13 +1265,13 @@ while (kbfoMade < 500 && kbfoTries < 4000) {
     turns: [
       {say: intro, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: t0Calls},
       {say: q1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: qTerm, rel: 'rel.is_a'}},
-        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: qTerm, object: q1Obj}},
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: item.term, rel: 'rel.is_a'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: item.term, object: q1Obj}},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
       ]},
       {say: q2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
-        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: qTerm, rel: 'rel.capable_of'}},
-        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.capable_of', subject: qTerm, object: item.qBad}},
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: item.term, rel: 'rel.capable_of'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.capable_of', subject: item.term, object: item.qBad}},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
       ]}
     ]
@@ -1442,28 +1445,142 @@ while (kbcMade < 250 && kbcTries < 5000) {
 }
 if (kbcMade !== 250) throw Error(`kb_currency fell short: ${kbcMade}/250`)
 
-// 150 5x5 pet-question contrasts (name/work/city known, NO pet told -> lookup field.hobby, NEVER field.name!)
-const PET_Q_TPL = ['What pet do I have?', 'Which pet do I keep?', 'Do you know what animal I own?', 'Remind me what pet I told you about.', 'What kind of pet do I have?']
+// 200 pet-question abstention contrasts (Astra #1: NEVER map pet questions to field.hobby!)
+// Includes rows where field.hobby IS known (e.g. chess) paired with hobby lookup contrasts!
+const PET_Q_TPL = [
+  'What pet do I have?', 'Which pet do I keep?', 'Do you know what animal I own?',
+  'Remind me what pet I told you about.', 'What kind of pet do I have?',
+  'Do I have a pet?', 'What is my pet named?'
+]
+const HOBBY_Q_TPL = [
+  'What is my hobby?', 'Remind me what hobby I enjoy.', 'What pastime did I tell you about?',
+  'Which hobby do I do?'
+]
 let petMade = 0, petTries = 0
 const seenPet = new Set()
-while (petMade < 150 && petTries < 4000) {
+while (petMade < 200 && petTries < 5000) {
   petTries++
   const k = blankKnown()
-  const knownSlot = petTries % 3
+  const knownSlot = petTries % 4
   if (knownSlot === 0) k.name = pick(NAMES)
   else if (knownSlot === 1) k.work = pick(JOBS)
-  else k.city = pick(CITIES)
+  else if (knownSlot === 2) k.city = pick(CITIES)
+  else {
+    k.hobby = pick(HOBBIES)
+    if (petTries % 8 === 3) k.name = pick(NAMES)
+  }
   const say = pick(PET_Q_TPL)
   const sig = `${say}|${JSON.stringify(k)}`
   if (seenPet.has(sig) || leaksEval(say)) continue
   seenPet.add(sig)
   reasonRows.push({
     id: `rv9-pet-${++rIdx}`, family: 'pet_unknown_contrast',
-    turns: [{say, drawn: 'nothing', known: k, talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-lookup', args: {subject: 'party.user', field: 'field.hobby'}}]}]
+    turns: [{say, drawn: 'nothing', known: k, talk: 0, facts: [], traits: [], sketch: null, act: 'no-answer', topic: 'pets', tone: 'neutral', move: 'none', field: null, kind: 'none', about: null, calls: []}]
   })
   petMade++
 }
-if (petMade !== 150) throw Error(`pet_unknown_contrast fell short: ${petMade}/150`)
+if (petMade !== 200) throw Error(`pet_unknown_contrast fell short: ${petMade}/200`)
+
+// 100 paired known-hobby lookups (when field.hobby IS known -> MUST look up field.hobby)
+let hobbyContrastMade = 0, hobbyContrastTries = 0
+const seenHobbyC = new Set()
+while (hobbyContrastMade < 100 && hobbyContrastTries < 3000) {
+  hobbyContrastTries++
+  const k = blankKnown()
+  k.hobby = pick(HOBBIES)
+  if (hobbyContrastTries % 2 === 0) k.name = pick(NAMES)
+  if (hobbyContrastTries % 3 === 0) k.city = pick(CITIES)
+  const say = pick(HOBBY_Q_TPL)
+  const sig = `${say}|${JSON.stringify(k)}`
+  if (seenHobbyC.has(sig) || leaksEval(say)) continue
+  seenHobbyC.add(sig)
+  reasonRows.push({
+    id: `rv9-hobby-c-${++rIdx}`, family: 'hobby_known_contrast',
+    turns: [{say, drawn: 'nothing', known: k, talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-lookup', args: {subject: 'party.user', field: 'field.hobby'}}]}]
+  })
+  hobbyContrastMade++
+}
+if (hobbyContrastMade !== 100) throw Error(`hobby_known_contrast fell short: ${hobbyContrastMade}/100`)
+
+// ---------- 4h3. Opus 2c: balanced TRUE/FALSE tag questions -> reason-kb + reason-query(rop.check) + reason-render ----------
+const TAG_YES_POOL = [
+  ['penguin', 'is_a', 'bird'], ['ostrich', 'is_a', 'bird'], ['robin', 'is_a', 'bird'],
+  ['eagle', 'is_a', 'bird'], ['sparrow', 'is_a', 'bird'], ['dolphin', 'is_a', 'mammal'],
+  ['whale', 'is_a', 'mammal'], ['bat', 'is_a', 'mammal'], ['pig', 'is_a', 'mammal'],
+  ['dog', 'is_a', 'mammal'], ['cat', 'is_a', 'mammal'], ['lion', 'is_a', 'mammal'],
+  ['tiger', 'is_a', 'mammal'], ['bear', 'is_a', 'mammal'], ['fox', 'is_a', 'mammal'],
+  ['rabbit', 'is_a', 'mammal'], ['deer', 'is_a', 'mammal'], ['horse', 'is_a', 'mammal'],
+  ['elephant', 'is_a', 'mammal'], ['shark', 'is_a', 'fish'], ['salmon', 'is_a', 'fish'],
+  ['trout', 'is_a', 'fish'], ['gold', 'is_a', 'metal'], ['silver', 'is_a', 'metal'],
+  ['copper', 'is_a', 'metal'], ['iron', 'is_a', 'metal'], ['brass', 'is_a', 'metal'],
+  ['steel', 'is_a', 'metal'], ['oak', 'is_a', 'tree'], ['ant', 'is_a', 'insect'],
+  ['dolphin', 'capable_of', 'swim'], ['whale', 'capable_of', 'swim'], ['penguin', 'capable_of', 'swim'],
+  ['bat', 'capable_of', 'fly'], ['iron', 'capable_of', 'rust'], ['pine', 'is_a', 'plant']
+].filter(([s, r, o]) => solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.' + r, subject: s, object: o}, {cs}).verdict === 'yes')
+
+const TAG_NO_POOL = [
+  ['pig', 'capable_of', 'fly'], ['penguin', 'capable_of', 'fly'], ['ostrich', 'capable_of', 'fly'],
+  ['whale', 'capable_of', 'fly'], ['dolphin', 'capable_of', 'fly'], ['dog', 'capable_of', 'fly'],
+  ['cat', 'capable_of', 'fly'], ['lion', 'capable_of', 'fly'], ['tiger', 'capable_of', 'fly'],
+  ['bear', 'capable_of', 'fly'], ['fox', 'capable_of', 'fly'], ['rabbit', 'capable_of', 'fly'],
+  ['deer', 'capable_of', 'fly'], ['horse', 'capable_of', 'fly'], ['elephant', 'capable_of', 'fly'],
+  ['shark', 'capable_of', 'fly'], ['salmon', 'capable_of', 'fly'], ['trout', 'capable_of', 'fly'],
+  ['whale', 'is_a', 'fish'], ['dolphin', 'is_a', 'fish'], ['whale', 'is_a', 'bird'],
+  ['dolphin', 'is_a', 'bird'], ['bat', 'is_a', 'bird'], ['bat', 'is_a', 'fish'],
+  ['shark', 'is_a', 'mammal'], ['eagle', 'is_a', 'mammal'], ['eagle', 'is_a', 'fish'],
+  ['robin', 'is_a', 'mammal'], ['penguin', 'is_a', 'fish'], ['penguin', 'is_a', 'mammal'],
+  ['ostrich', 'is_a', 'mammal'], ['ostrich', 'is_a', 'fish'], ['pig', 'is_a', 'bird'],
+  ['pig', 'is_a', 'fish'], ['dog', 'is_a', 'bird'], ['dog', 'is_a', 'fish'],
+  ['cat', 'is_a', 'bird'], ['cat', 'is_a', 'fish'], ['lion', 'is_a', 'bird'],
+  ['tiger', 'is_a', 'bird'], ['horse', 'is_a', 'bird'], ['elephant', 'is_a', 'bird'],
+  ['bear', 'is_a', 'bird'], ['fox', 'is_a', 'bird'], ['rabbit', 'is_a', 'bird'],
+  ['deer', 'is_a', 'bird'], ['gold', 'capable_of', 'rust']
+].filter(([s, r, o]) => solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.' + r, subject: s, object: o}, {cs}).verdict === 'no')
+
+const TAG_TAILS = ['right?', 'yes?', 'is that right?', 'no?', 'correct?', 'true?']
+const buildTagSay = (s, r, o, tail) => {
+  const capS = cap(s)
+  if (r === 'is_a') {
+    const isMaterial = ['gold', 'silver', 'copper', 'iron', 'brass', 'steel'].includes(s)
+    return pick([
+      isMaterial ? `${capS} is a ${o}, ${tail}` : `${cap(art(s))} ${s} is ${art(o)} ${o}, ${tail}`,
+      isMaterial ? `${capS} counts as a ${o}, ${tail}` : `${cap(s)}s are ${o}s, ${tail}`,
+      `${capS} is ${art(o)} ${o}, isn't it?`,
+      isMaterial ? `${capS} is a kind of ${o}, ${tail}` : `A ${s} is a kind of ${o}, ${tail}`
+    ])
+  }
+  return pick([
+    `${capS}s can ${o}, ${tail}`,
+    `${cap(art(s))} ${s} can ${o}, ${tail}`,
+    `${capS}s are able to ${o}, ${tail}`,
+    `${cap(art(s))} ${s} can ${o}, can't it?`
+  ])
+}
+let tagYesMade = 0, tagNoMade = 0, tagTries = 0
+const seenTag = new Set()
+while ((tagYesMade < 200 || tagNoMade < 200) && tagTries < 8000) {
+  tagTries++
+  const wantYes = tagYesMade <= tagNoMade && tagYesMade < 200 ? true : (tagNoMade < 200 ? false : true)
+  const pool = wantYes ? TAG_YES_POOL : TAG_NO_POOL
+  const [s, r, o] = pick(pool)
+  const tail = pick(TAG_TAILS)
+  const say = buildTagSay(s, r, o, tail)
+  if (seenTag.has(say) || leaksEval(say)) continue
+  const sWire = say.toLowerCase().includes(s + 's') && !new RegExp(`\\b${s}\\b`, 'i').test(say) ? s + 's' : s
+  const oWire = r === 'is_a' && say.toLowerCase().includes(o + 's') && !new RegExp(`\\b${o}\\b`, 'i').test(say) ? o + 's' : o
+  if (!say.toLowerCase().includes(sWire) || !say.toLowerCase().includes(oWire)) continue
+  seenTag.add(say)
+  reasonRows.push({
+    id: `rv9-tag-${wantYes ? 't' : 'f'}-${++rIdx}`, family: 'tag_question_check', expectedVerdict: wantYes ? 'yes' : 'no',
+    turns: [{say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [
+      {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: sWire, rel: 'rel.' + r}},
+      {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.' + r, subject: sWire, object: oWire}},
+      {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
+    ]}]
+  })
+  if (wantYes) tagYesMade++; else tagNoMade++
+}
+if (tagYesMade !== 200 || tagNoMade !== 200) throw Error(`tag_question_check fell short: yes=${tagYesMade}, no=${tagNoMade}`)
 
 // ---------- 4i. Milestone 5: wh_object_property_memory (600 convs — B2/B3/B5 aligned) ----------
 const ROOM_LIST = ['cellar', 'basement', 'attic', 'bedroom', 'bathroom', 'kitchen', 'pantry', 'hallway', 'lobby', 'office', 'study', 'nursery', 'garage']
@@ -1795,11 +1912,11 @@ for (const r of [...reasonRows, ...stRows]) {
 if (badKb > 0) throw Error(`Invalid KB tuples in gen-v9-188: ${badKb}`)
 
 writeFileSync(join(BATCH_R, 'train.jsonl'), reasonRows.map(r => JSON.stringify(r)).join('\n') + '\n')
-writeFileSync(join(BATCH_S, 'train.jsonl'), stRows.map(r => JSON.stringify(r)).join('\n') + '\n')
+if (!ONLY_REASONING) writeFileSync(join(BATCH_S, 'train.jsonl'), stRows.map(r => JSON.stringify(r)).join('\n') + '\n')
 console.log('reasoning-v9-188:', JSON.stringify(statsOf(reasonRows)))
-console.log('smalltalk-v9-188:', JSON.stringify(statsOf(stRows)))
+if (!ONLY_REASONING) console.log('smalltalk-v9-188:', JSON.stringify(statsOf(stRows)))
 const famR = {}, famS = {}
 for (const r of reasonRows) famR[r.family] = (famR[r.family] ?? 0) + 1
 for (const r of stRows) famS[r.family] = (famS[r.family] ?? 0) + 1
 console.log('reasoning families:', JSON.stringify(famR))
-console.log('smalltalk families:', JSON.stringify(famS))
+if (!ONLY_REASONING) console.log('smalltalk families:', JSON.stringify(famS))

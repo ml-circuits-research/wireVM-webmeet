@@ -5,14 +5,15 @@ import {open} from 'node:fs/promises'
 import {createInterface} from 'node:readline'
 import {resolve} from 'node:path'
 import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
-import {emptyWorld} from '../../../wireVMTools/profiling/facts.mjs'
+import {emptyWorld,view as worldView} from '../../../wireVMTools/profiling/facts.mjs'
 import reportBook from '../../../wireVMTools/profiling/report-book.mjs'
 import {
-  drawnValues,talkMenu,encodeTalkTurn,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,
+  drawnValues,talkMenu,encodeTalkTurn,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,computeTalkStepOutcome,
   isReasonOp,isKnowledgeOp,knowledgeSources,knowledgeFields,knowledgeDirections,
   reasonRels,reasonModalities,reasonWeights,reasonScopes,reasonKbDomains,reasonOps,reasonOutputs,reasonCalcOps
 } from '../../../models/textVSA/smalltalk.mjs'
-import {ensureReasonState,applyReasonAssert,applyReasonScope} from '../../../wireVMTools/misc/reasoning/solver.mjs'
+import {ensureReasonState,applyReasonAssert,applyReasonScope,applyReasonKb} from '../../../wireVMTools/misc/reasoning/solver.mjs'
+import {loadCommonsense,canonicalTerm} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {encoder} from '../../context/encode.mjs'
 
@@ -21,6 +22,7 @@ const opt=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fal
 const root=resolve(import.meta.dirname,'../../..')
 const labelsPath=resolve(opt('--labels',resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')))
 const chunkerPath=resolve(opt('--chunker',resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')))
+const csPath=resolve(opt('--commonsense',resolve(root,'models/textVSA/weights/commonsense.json.gz')))
 const axesPath=resolve(opt('--axes',resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')))
 const auditPath=resolve(opt('--audit'))
 const wordsPath=resolve(opt('--words'))
@@ -29,6 +31,7 @@ const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
 const axes=JSON.parse(readFileSync(axesPath,'utf8'))
 const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
 const chunker=await loadChunker(readFileSync(chunkerPath),{wasm})
+const cs=await loadCommonsense(readFileSync(csPath))
 const config=await talkMenu(labels,axes)
 const codec=encoder({lib:{config}})
 
@@ -87,7 +90,7 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
       }
       const subjText=wireText(s),objText=wireText(o)
       const isPronoun=reportBook.knowledgeRef.includes(subjText.trim().toLowerCase())
-      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:subjText,object:objText,...(propText?{prop:propText}:{})}).reason
+      rs=applyReasonAssert(rs,{rel:args.rel,polarity:args.polarity,weight:args.weight,subject:subjText,object:objText,...(propText?{prop:propText}:{})},{cs}).reason
       if(subjText&&!isPronoun)rs={...rs,lastSubject:subjText}
     }else if(rc.type==='tool.reason-scope'){
       const mode=stripPref(a.mode,'scope.')
@@ -106,6 +109,7 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
       const s=lit(a.subject);if(!s)return {error:'missingText'}
       args.domain='kbdom.'+domain;args.subject=s;args.rel='rel.'+rel
       const subjText=wireText(s)
+      rs=applyReasonKb(rs,{domain:args.domain,subject:subjText,rel:args.rel},{cs}).reason
       if(subjText&&!reportBook.knowledgeRef.includes(subjText.trim().toLowerCase()))rs={...rs,lastSubject:subjText}
     }else if(rc.type==='tool.reason-query'){
       const op=stripPref(a.op,'rop.'),rel=stripPref(a.rel,'rel.')
@@ -226,7 +230,9 @@ function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
   let nextLastSubj=session.world?.reason?.lastSubject??null
   for(const c of (Array.isArray(turn.calls)?turn.calls:[])){
     if(c?.type==='tool.knowledge-find'&&c.args?.query&&c.args?.source){
-      kf={term:String(c.args.query),source:String(c.args.source),field:kf?.field??null,direction:kf?.direction??null,turn:session.index}
+      const rawTerm=String(c.args.query).trim()
+      const matchedTerm=canonicalTerm(rawTerm,cs?.terms)||rawTerm.toLowerCase()
+      kf={term:matchedTerm,source:String(c.args.source),field:kf?.field??null,direction:kf?.direction??null,turn:session.index}
     }else if(c?.type==='tool.knowledge-get'&&kf){
       kf={...kf,field:c.args?.field??kf.field,direction:c.args?.direction??kf.direction,turn:session.index}
     }else if((c?.type==='tool.reason-assert'||c?.type==='tool.reason-query'||c?.type==='tool.reason-kb')&&c.args?.subject){
@@ -240,9 +246,13 @@ function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
     for(const c of reasonOps){
       if(c?.type==='tool.reason-assert'&&c.args?.subject&&c.args?.object){
         const st=String(c.args.subject).trim()
-        nextReason=applyReasonAssert(ensureReasonState(nextReason),c.args).reason
+        nextReason=applyReasonAssert(ensureReasonState(nextReason),c.args,{cs}).reason
         if(st&&!reportBook.knowledgeRef.includes(st.toLowerCase()))nextReason={...nextReason,lastSubject:st}
-      }else if((c?.type==='tool.reason-query'||c?.type==='tool.reason-kb')&&c.args?.subject){
+      }else if(c?.type==='tool.reason-kb'&&c.args?.subject){
+        const st=String(c.args.subject).trim()
+        nextReason=applyReasonKb(ensureReasonState(nextReason),c.args,{cs}).reason
+        if(st&&!reportBook.knowledgeRef.includes(st.toLowerCase()))nextReason={...nextReason,lastSubject:st}
+      }else if(c?.type==='tool.reason-query'&&c.args?.subject){
         const st=String(c.args.subject).trim()
         if(st&&!reportBook.knowledgeRef.includes(st.toLowerCase()))nextReason={...(nextReason??{}),lastSubject:st}
       }
@@ -415,10 +425,19 @@ try{
         calls.push({type:'tool.dialog-say',args:sayArgs})
       }
 
+      const liveFacts=worldView(session.world??emptyWorld()).facts
+      let liveReason=ensureReasonState(session.world)
       const targets=[]
       for(const [ci,call] of calls.entries()){
         targets.push(talkTarget(config,encoded.enc,call))
-        encoded.enc.add(talkCallWires(ci+1,call))
+        const stepRes=computeTalkStepOutcome(call,{facts:liveFacts,reason:liveReason},{
+          wires:encoded.wires,
+          reading:encoded.reading,
+          cs,
+          turn:session.turnIndex??session.index??0
+        })
+        liveReason=stepRes.reason
+        encoded.enc.add(talkCallWires(ci+1,call,undefined,stepRes.outcome))
       }
       targets.push(talkTarget(config,encoded.enc,null))
 
