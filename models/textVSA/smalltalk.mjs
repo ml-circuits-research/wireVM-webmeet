@@ -11,6 +11,7 @@ import {
   applyReasonKb,journalToFacts,solveReasonQuery,renderReasoning,loadDefaultCommonsense,emptyCommonsense,
   CALC_OPS,computeReasonCalc
 } from '../../wireVMTools/misc/reasoning/index.mjs'
+import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
@@ -558,7 +559,11 @@ export function talkTarget(config,enc,call){
 
 export function encodeTalkReading(config,session,reading,drawn,extra={}){
   const rs=ensureReasonState(session?.world)
-  const hasRefPronoun=Array.isArray(reading)&&reading.some(rows=>(rows?.sourceOrder??[]).some(o=>!o?.literal&&reportBook.knowledgeRef.includes(lower(String(o?.value??'')))))
+  const hasRefPronoun=Array.isArray(reading)&&reading.some(rows=>(rows?.sourceOrder??[]).some(o=>{
+    if(o?.literal)return false
+    const tok=lower(String(o?.value??''))
+    return reportBook.knowledgeRef.includes(tok)||PLURAL_KNOWLEDGE_REFS.has(tok)
+  }))
   const hasActiveFocus=Boolean(
     rs.premises.length||
     worldView(session?.world??emptyWorld()).facts.size>0||
@@ -743,11 +748,7 @@ export function canCloseAtStart(ctx,calls,rawSay,thresholded){
 const FIRST_PERSON_TOKENS=new Set(['i','me','my','mine','myself','we','us','our','ours','ourselves',"i'm","i've","i'd","i'll","we're","we've",'im'])
 const SECOND_PERSON_TOKENS=new Set(['you','your','yours','yourself','yourselves',"you're","you've","you'd","you'll"])
 const OCCUPATION_CUE_TOKENS=new Set(['work','works','working','worked','job','profession','occupation','career','employed','trade','living'])
-const NON_OCCUPATION_HEADS=new Set([
-  'alien','human','person','robot','bot','man','woman','boy','girl','child','kid','adult','teenager','baby',
-  'guy','lady','gentleman','friend','neighbor','neighbour','stranger','visitor','tourist','guest',
-  'mother','mom','mum','father','dad','parent','brother','sister','son','daughter','husband','wife','partner','spouse','uncle','aunt','cousin'
-])
+const isKnowledgeAnaphor=tok=>reportBook.knowledgeRef.includes(tok)||PLURAL_KNOWLEDGE_REFS.has(tok)
 
 function hasPersonToken(reading,person){
   if(!Array.isArray(reading)||!reading.length)return true
@@ -762,7 +763,15 @@ function hasPersonToken(reading,person){
   return false
 }
 
-function isNonOccupationWorkValue(reading,val){
+function isOccupationInCommonsense(cs,term){
+  const low=String(term??'').trim().toLowerCase()
+  if(!low)return false
+  const stem=lightStem(low)
+  const hasOcc=t=>(cs?.bySubject?.get(t)??[]).some(e=>e.rel==='is_a'&&e.object==='occupation'&&e.polarity>0)
+  return hasOcc(low)||(stem!==low&&hasOcc(stem))
+}
+
+function isNonOccupationWorkValue(reading,val,cs=null){
   const parts=String(val??'').trim().toLowerCase().split(/\s+/u).filter(Boolean)
   if(!parts.length)return false
   let hasCue=false
@@ -776,8 +785,6 @@ function isNonOccupationWorkValue(reading,val){
     }
   }
   if(hasCue)return false
-  const headStem=lightStem(parts.at(-1))
-  if(NON_OCCUPATION_HEADS.has(parts.at(-1))||NON_OCCUPATION_HEADS.has(headStem))return true
   if(Array.isArray(reading)){
     const targetLow=parts.join(' ')
     for(const rows of reading){
@@ -788,6 +795,12 @@ function isNonOccupationWorkValue(reading,val){
         if(txt===targetLow)return true
       }
     }
+  }
+  // Data-driven occupation taxonomy check from loaded commonsense graph (WordNet 3.1 + k.people.role).
+  if(cs?.byObject?.has('occupation')){
+    const phrase=parts.join(' ')
+    const head=parts.at(-1)
+    return !isOccupationInCommonsense(cs,phrase)&&!isOccupationInCommonsense(cs,head)
   }
   return false
 }
@@ -823,7 +836,7 @@ function isHandledReasonOp(opName){
   return Boolean(opName&&(isKnowledgeOp(opName)||isReasonOp(opName)||opName==='tool.frame-lookup'||opName==='tool.frame-confirm'))
 }
 
-function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,allowProfile=false,thresholds,profileSure=defaultProfileSure}={}){
+function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,allowProfile=false,thresholds,profileSure=defaultProfileSure,cs=null}={}){
   const facts=worldView(ctx.world??emptyWorld()).facts
   const priorCalls=ctx.calls??[]
   const seenFacts=new Set()
@@ -856,7 +869,7 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
       if(Array.isArray(ctx.reading)&&ctx.reading.length&&!isStatedInNonQuestionSentence(ctx.reading,val))continue
       const fieldName=call.args.field.slice(6)
       const subjectKey=call.args.subject?.startsWith('party.')?call.args.subject.slice(6):'user'
-      if(fieldName==='work'&&!call.args.role&&subjectKey==='user'&&isNonOccupationWorkValue(ctx.reading,val))continue
+      if(fieldName==='work'&&!call.args.role&&subjectKey==='user'&&isNonOccupationWorkValue(ctx.reading,val,cs))continue
       if(!call.args.role){
         const old=facts.get(JSON.stringify([subjectKey,fieldName]))
         if(old?.positive&&lower(old.value)===lower(val))continue
@@ -1009,13 +1022,14 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
   }
   const resolveRef=(text,curReason)=>{
     const s=String(text??'').trim()
-    if(reportBook.knowledgeRef.includes(lower(s)))return String(knowledgeFocus?.term||curReason?.lastSubject||s)
+    if(isKnowledgeAnaphor(lower(s)))return String(knowledgeFocus?.term||curReason?.lastSubject||s)
     return s
   }
   const whOpenTokens=['what','where','which','who']
   const sentList=Array.isArray(reading)?sentenceReadings(reading).filter(Array.isArray):[]
   const targetSent=sentList.length?sentList.findLast(sr=>hasQuestion({reading:sr,chunks:sr.map(r=>r.chunks??[])}))??sentList.at(-1):reading
   const isWhQuestion=Boolean((targetSent??[]).some(rows=>(rows?.sourceOrder??[]).some(o=>whOpenTokens.includes(lower(String(o?.value??''))))))
+  const isSelectQuestion=isEntitySelectionQuestion(targetSent)
   const combinedFacts=[...journalToFacts(baseWorld,cs),...(Array.isArray(knowledgeFacts)?knowledgeFacts:[])]
   const executed=[],verdicts=new Map()
   let lastVerdict=null,reply='',drawCalls=[],calcFailed=false
@@ -1035,7 +1049,7 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
         executed.push({...call,origin:'smallTalk',added:false,rejected:'not-stated-in-declarative-sentence'})
         continue
       }
-      const isPronounSubj=reportBook.knowledgeRef.includes(lower(rawSubj))
+      const isPronounSubj=isKnowledgeAnaphor(lower(rawSubj))
       const subj=resolveRef(rawSubj,reason)
       const checkedWeight=call.args.weight==='wt.all'&&hasExistentialSubjectQuantifier(reading,rawSubj)?'wt.some':call.args.weight
       const res=applyReasonAssert(reason,{
@@ -1050,7 +1064,7 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       executed.push({...call,origin:'smallTalk',added:res.added,duplicate:res.duplicate})
     }else if(call.type==='tool.reason-kb'){
       const rawSubj=textOf(call.args.subject)
-      const isPronounSubj=reportBook.knowledgeRef.includes(lower(rawSubj))
+      const isPronounSubj=isKnowledgeAnaphor(lower(rawSubj))
       const subj=resolveRef(rawSubj,reason)
       const res=applyReasonKb(reason,{
         domain:call.args.domain,
@@ -1061,7 +1075,7 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       executed.push({...call,origin:'smallTalk',kbCount:res.entry.count})
     }else if(call.type==='tool.reason-query'){
       const rawSubj=textOf(call.args.subject)
-      const isPronounSubj=reportBook.knowledgeRef.includes(lower(rawSubj))
+      const isPronounSubj=isKnowledgeAnaphor(lower(rawSubj))
       const subj=resolveRef(rawSubj,reason)
       const qObj=call.args.object?resolveRef(textOf(call.args.object),reason):''
       const hasMoves=reason.premises?.some(p=>p.rel==='moves_to'&&lower(p.subject)===lower(subj))
@@ -1070,19 +1084,25 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
         continue
       }
       const existentialQuery=hasExistentialSubjectQuantifier(targetSent,rawSubj)
-      const res=solveReasonQuery(reason,{
+      const rawRes=solveReasonQuery(reason,{
         op:call.args.op,
         rel:call.args.rel,
         subject:subj,
         object:qObj,
         ...(call.args.prop?{prop:textOf(call.args.prop)}:{})
       },{cs,knowledgeFacts:combinedFacts,isWhQuestion,existentialQuery})
+      const res=proofMatchesQuestion(rawRes,targetSent)?rawRes:{...rawRes,verdict:'unknown',openQuery:false,values:undefined,rejectedProof:true}
       const vid='verdict.'+step
       verdicts.set(vid,res)
       lastVerdict=res
       reason={...reason,lastVerdict:res,...(subj&&!isPronounSubj?{lastSubject:subj}:{})}
-      executed.push({...call,origin:'smallTalk',verdictId:vid,verdict:res.verdict})
+      executed.push({...call,origin:'smallTalk',verdictId:vid,verdict:res.verdict,...(res.rejectedProof?{rejected:'proof-mismatch'}:{})})
     }else if(call.type==='tool.reason-calc'){
+      if(isSelectQuestion){
+        calcFailed=true
+        executed.push({...call,origin:'smallTalk',ok:false,error:'entity-selection-question'})
+        continue
+      }
       const calcRes=computeReasonCalc(call.args.op,textOf(call.args.a),textOf(call.args.b))
       if(calcRes.ok){
         reply=calcRes.text
@@ -1092,14 +1112,14 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       executed.push({...call,origin:'smallTalk',ok:calcRes.ok,...(calcRes.ok?{value:calcRes.value}:{error:calcRes.error})})
     }else if(call.type==='tool.reason-render'){
       const target=verdicts.get(call.args.verdict)??lastVerdict
-      const rendered=renderReasoning(target,call.args.format,{mentionsBoardNode,sceneEmpty})
+      const rendered=renderReasoning(target,call.args.format,{mentionsBoardNode,sceneEmpty,reading:targetSent})
       reply=rendered.text
       drawCalls=rendered.drawCalls
       executed.push({...call,origin:'smallTalk',format:rendered.format})
     }
   }
   if(lastVerdict&&!reply){
-    const rendered=renderReasoning(lastVerdict,'rout.explain',{mentionsBoardNode,sceneEmpty})
+    const rendered=renderReasoning(lastVerdict,'rout.explain',{mentionsBoardNode,sceneEmpty,reading:targetSent})
     reply=rendered.text
     drawCalls=rendered.drawCalls
   }else if(!lastVerdict&&executed.some(c=>c.type==='tool.reason-assert')&&!reply){
@@ -1183,12 +1203,29 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit,inferred:ctx.inferred,knowledgeFacts})
     const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx)&&!ctx.messageQuestion)
     const allowFacts=!ctx.changed&&canExtractFacts(ctx)
-    const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure})
+    const csForWork=calls.some(c=>c.type==='tool.frame-set'&&c.args?.field==='field.work')?await getCS():null
+    const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure,cs:csForWork})
     // Handle delegated knowledge, reasoning, & identity/confirm ops ONLY when textVSA delegated this part (nothing && !protectedReply).
     // Note: mentionsBoardNode only blocks proof_graph inside explain.mjs; it NEVER blocks knowledge/factual questions (e.g. "Paris" on board).
     if(ctx.nothing&&!ctx.protectedReply){
       const bumpSince=(Number(ctx.talk?.sinceDraw??0)|0)+1
-      const kbCalls=calls.filter(c=>isKnowledgeOp(c.type))
+      const rawKbCalls=calls.filter(c=>isKnowledgeOp(c.type))
+      const textOfWire=id=>{
+        const w=wires.find(x=>x.id===id&&x.type==='vm.value')
+        return w?String(get(w,'text')??''):String(id??'')
+      }
+      const kbFindValid=rawKbCalls.some(c=>{
+        if(c.type!=='tool.knowledge-find')return false
+        const q=lower(textOfWire(c.args?.query))
+        const resolved=(isKnowledgeAnaphor(q)&&ctx.knowledgeFocus?.term)?lower(ctx.knowledgeFocus.term):q
+        return Boolean(resolved)&&!isFunctionWordQuery(resolved)
+      })
+      const kbCalls=kbFindValid?rawKbCalls.filter(c=>{
+        if(c.type!=='tool.knowledge-find')return true
+        const q=lower(textOfWire(c.args?.query))
+        const resolved=(isKnowledgeAnaphor(q)&&ctx.knowledgeFocus?.term)?lower(ctx.knowledgeFocus.term):q
+        return Boolean(resolved)&&!isFunctionWordQuery(resolved)
+      }):[]
       if(kbCalls.length){
         const nextTalk={...(ctx.talk??{}),sinceDraw:bumpSince}
         return {
@@ -1205,7 +1242,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       const reasonCalls=calls.filter(c=>isReasonOp(c.type))
       const wholeIsCalc=reasonCalls.some(c=>c.type==='tool.reason-calc')
       const sents=sentenceReadings(ctx.reading)
-      const csForReason=reasonCalls.length||(sents.length>1&&!calls.some(c=>isKnowledgeOp(c.type)))?await getCS():null
+      const csForReason=csForWork||(reasonCalls.length||(sents.length>1&&!kbCalls.length)?await getCS():null)
       const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
       const wholeRan=reasonCalls.length?executeReasonPlan(ctx.world,reasonCalls,wires,{
         cs:csForReason,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
@@ -1218,7 +1255,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       //  1) wholeRan reached a decided verdict while per-sentence did not (e.g. Darii syllogisms),
       //  2) neither decided, wholeRan offers a partial proof explanation while per-sentence does not,
       //  3) wholeRan produced a temporal fluent chain covering strictly more movement steps.
-      if(sents.length>1&&!wholeIsCalc&&!calls.some(c=>isKnowledgeOp(c.type))){
+      if(sents.length>1&&!wholeIsCalc&&!kbCalls.length){
         const cs=csForReason
         let workWorld=ctx.world,lastRan=null,bestOpMargin=margins?.op,anyCalcFailed=false
         const allReasonCalls=[]

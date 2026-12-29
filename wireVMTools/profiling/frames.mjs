@@ -10,6 +10,7 @@ import {validateWire} from '../common/sop-world-instance.mjs'
 import {constantFeatures} from '../../models/common/encoder.mjs'
 import reportBook from './report-book.mjs'
 import {lookupInferredKnowledge} from '../diagram/grounded-step2.mjs'
+import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
 const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))
@@ -203,8 +204,14 @@ export function bindEditor(c,lib,s,vm){
       if(type==='tool.knowledge-find'){
         const termText=literal(args.query)
         let findInputs=vm.inputs
-        if(c.conversationRegister&&s?.knowledgeFocus?.term&&reportBook.knowledgeRef.includes(termText)&&!s.scene.objects.some(o=>fold(o.label)===termText)){
+        let resolvedTerm=termText
+        const isAnaphor=reportBook.knowledgeRef.includes(termText)||PLURAL_KNOWLEDGE_REFS.has(termText)
+        if(c.conversationRegister&&s?.knowledgeFocus?.term&&isAnaphor&&!s.scene.objects.some(o=>fold(o.label)===termText)){
+          resolvedTerm=fold(s.knowledgeFocus.term)
           findInputs=vm.inputs.map(w=>w.id===args.query?wire(w.id,w.type,...w.slots.map(([k,t,v])=>k==='text'?str('text',s.knowledgeFocus.term):[k,t,v])):w)
+        }
+        if(isFunctionWordQuery(resolvedTerm)){
+          throw Error('Refused function-word knowledge query: '+resolvedTerm)
         }
         const found=await lib.library.find(call,findInputs,undefined,compose)
         need(!aborted,'Transaction was cancelled')

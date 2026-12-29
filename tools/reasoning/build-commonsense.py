@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKSPACE = ROOT.parent
+WORKSPACE = ROOT.parent.parent if ROOT.parent.name == ".worktrees" else ROOT.parent
 
 RELS = [
     "is_a", "has_prop", "has_part", "capable_of", "at_loc", "made_of",
@@ -104,6 +104,49 @@ BAD_ISA = {
 BAD_AT_LOC = {
     ("bridge", "mouth"),
     ("bridge", "circuit"),
+}
+
+GEO_KINDS = {
+    "city", "town", "capital", "country", "nation", "state", "province",
+    "island", "mountain", "river", "lake", "sea", "ocean", "continent",
+    "village", "county", "region", "peninsula", "valley", "desert",
+}
+
+NAMED_PLACE_ROOTS = {
+    "state", "us state", "american state", "province", "continent",
+    "country", "nation", "city", "capital", "region", "territory",
+    "administrative district", "geographical area", "geographic area",
+}
+
+NAMED_PLACE_FALLBACK = {
+    "germany", "austria", "canada", "colorado", "michigan", "africa",
+}
+
+OCCUPATION_SEEDS = {
+    "worker", "skilled worker", "craftsman", "professional", "health professional",
+    "medical practitioner", "educator", "businessperson", "merchant", "scientist",
+    "artist", "writer", "performer", "entertainer", "musician", "athlete",
+    "serviceman", "military officer", "police officer", "lawman", "clergyman",
+    "aviator", "employee", "laborer", "labourer", "technician", "operator",
+    "designer", "architect", "journalist", "photographer", "cook", "waiter",
+    "driver", "librarian", "lawyer", "judge", "accountant", "engineer",
+    "farmer", "gardener", "mechanic", "electrician", "plumber", "carpenter",
+    "baker", "butcher", "tailor", "barber", "hairdresser", "dentist", "nurse",
+    "physician", "surgeon", "veterinarian", "pharmacist", "therapist",
+    "politician", "diplomat", "official", "civil servant", "clerk", "secretary",
+    "salesperson", "shopkeeper", "banker", "broker", "economist",
+    "historian", "psychologist", "teacher", "professor", "coach", "trainer",
+    "translator", "interpreter", "pilot", "sailor", "soldier", "firefighter",
+    "postman", "caretaker", "janitor", "guard", "detective", "reporter", "editor",
+    "programmer", "analyst", "developer", "author", "barista", "brewer", "monk", "nun",
+    "bartender", "cashier", "receptionist", "waitress", "cleaner", "welder", "roofer", "mason",
+}
+
+NON_OCCUPATION_HYPERNYMS = {
+    "adult", "male", "female", "parent", "male sibling", "female sibling",
+    "sibling", "offspring", "child", "relative", "kinsman", "kinswoman",
+    "spouse", "ancestor", "descendant", "juvenile", "friend", "associate",
+    "acquaintance", "visitor", "guest", "stranger", "intruder",
 }
 
 BAD_ANTONYMS = {
@@ -913,6 +956,82 @@ def load_currencies(db_path: Path) -> list[dict]:
     return out
 
 
+def load_occupations(wn_path: Path, types_path: Path, store, src_counts) -> int:
+    """Derive occupation roles from WordNet 3.1 noun.person hierarchy (sense 001) + k.people.role."""
+    children: dict[str, set[str]] = defaultdict(set)
+    sense1_hyper: dict[str, set[str]] = defaultdict(set)
+    if wn_path.exists():
+        with gzip.open(wn_path, "rt", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                if not line.startswith("@wordnet31.1"):
+                    continue
+                m = WN_LINE_RE.match(line)
+                if not m:
+                    continue
+                _pos, syn, sense, _tag, label_raw, rel, value_raw = m.groups()
+                if rel != "hypernym":
+                    continue
+                s = clean_term(label_raw, max_spaces=2)
+                o = clean_term(value_raw, max_spaces=2)
+                if not s or not o or s == o:
+                    continue
+                if sense == "001":
+                    sense1_hyper[s].add(o)
+                    if (syn.startswith("09") or syn.startswith("10")) and " " not in s:
+                        children[o].add(s)
+
+    from collections import deque
+    occ: set[str] = set()
+    q = deque((seed, 0) for seed in OCCUPATION_SEEDS)
+    while q:
+        cur, depth = q.popleft()
+        if cur in occ or depth > 3:
+            continue
+        # Skip kinship/demographic/social-relationship nouns whose primary sense is non-occupational
+        if cur not in OCCUPATION_SEEDS and (sense1_hyper.get(cur, set()) & NON_OCCUPATION_HYPERNYMS):
+            continue
+        occ.add(cur)
+        for ch in children.get(cur, ()):
+            if ch not in occ:
+                q.append((ch, depth + 1))
+
+    # Also include curated k.people.role entries from types.json
+    core_roles: set[str] = set()
+    if types_path.exists():
+        rows = json.loads(types_path.read_text(encoding="utf-8"))
+        for row in rows:
+            if isinstance(row, list) and len(row) >= 2 and row[1] == "k.people.role":
+                name = clean_term(row[0], max_spaces=2)
+                if name and name not in STOP_TERMS:
+                    core_roles.add(name)
+
+    added = 0
+    for term in sorted(core_roles):
+        if add_triple(store, src_counts, term, "is_a", "occupation", 1, 1.0, "commonsense-core", 0, override=True):
+            added += 1
+    for term in sorted(occ - core_roles):
+        if add_triple(store, src_counts, term, "is_a", "occupation", 1, 1.0, "wordnet-3.1", 0):
+            added += 1
+    return added
+
+
+def geo_key_variants(raw: str) -> list[str]:
+    """Return normalized geographic term keys (ASCII-folded + original lowercased if distinct)."""
+    import unicodedata
+    s = raw.strip().lower().replace("\u2019", "'").replace("_", " ").replace(",", " ").replace(".", "")
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s or s in STOP_TERMS or len(s) > 48 or s.count(" ") > 4:
+        return []
+    folded = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
+    folded = re.sub(r"\s+", " ", folded).strip()
+    out: list[str] = []
+    if folded and folded not in STOP_TERMS and re.match(r"^[a-z][a-z' -]{0,47}$", folded):
+        out.append(folded)
+    if s != folded and re.match(r"^[^\W\d_][^\d_=;\"()]{0,47}$", s, re.UNICODE):
+        out.append(s)
+    return out
+
+
 def load_places_kb(db_path: Path, store, src_counts) -> tuple[dict[str, str], dict[str, str], set[str], dict[str, int]]:
     """Load sourced Natural Earth 5.1.2 / GeoNames city->country and capital_of facts from places-2.sqlite.gz."""
     if not db_path.exists():
@@ -941,8 +1060,7 @@ def load_places_kb(db_path: Path, store, src_counts) -> tuple[dict[str, str], di
             slots[m.group(1)] = m.group(3) if m.group(3) is not None else m.group(2)
         if kind == "k.geo.country":
             c_raw = slots.get("name", "").strip()
-            c_key = clean_term(c_raw, max_spaces=2)
-            if c_key and c_key not in STOP_TERMS:
+            for c_key in geo_key_variants(c_raw):
                 if add_triple(store, src_counts, c_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True):
                     countries_n += 1
                 geo_terms.add(c_key)
@@ -950,24 +1068,29 @@ def load_places_kb(db_path: Path, store, src_counts) -> tuple[dict[str, str], di
             city_raw = slots.get("name", "").strip()
             country_raw = slots.get("country", "").strip()
             cap_of = slots.get("capital_of", "").strip()
-            city_key = clean_term(city_raw, max_spaces=2)
-            country_key = clean_term(country_raw, max_spaces=2)
-            if not city_key or city_key in STOP_TERMS:
+            city_keys = geo_key_variants(city_raw)
+            country_keys = geo_key_variants(country_raw)
+            if not city_keys:
                 continue
-            add_triple(store, src_counts, city_key, "is_a", "city", 1, 1.0, "commonsense-core", 0, override=True)
-            geo_terms.add(city_key)
-            if country_key and country_key not in STOP_TERMS and country_key != city_key:
-                add_triple(store, src_counts, city_key, "at_loc", country_key, 1, 1.0, "commonsense-core", 0, override=True)
-                add_triple(store, src_counts, country_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
-                geo_terms.add(country_key)
-                cities_n += 1
-            if cap_of:
-                cap_country_key = clean_term(cap_of, max_spaces=2)
-                if cap_country_key and city_key not in capitals:
-                    capitals[city_key] = cap_of
-                    countries_capital[cap_country_key] = city_raw
-                    add_triple(store, src_counts, city_key, "at_loc", cap_country_key, 1, 1.0, "commonsense-core", 0, override=True)
-                    add_triple(store, src_counts, cap_country_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
+            for city_key in city_keys:
+                add_triple(store, src_counts, city_key, "is_a", "city", 1, 1.0, "commonsense-core", 0, override=True)
+                geo_terms.add(city_key)
+                for country_key in country_keys:
+                    if country_key == city_key:
+                        continue
+                    add_triple(store, src_counts, city_key, "at_loc", country_key, 1, 1.0, "commonsense-core", 0, override=True)
+                    add_triple(store, src_counts, country_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
+                    geo_terms.add(country_key)
+                    cities_n += 1
+                if cap_of:
+                    cap_country_keys = geo_key_variants(cap_of)
+                    if cap_country_keys and city_key not in capitals:
+                        capitals[city_key] = cap_of
+                        for cck in cap_country_keys:
+                            countries_capital[cck] = city_raw
+                            add_triple(store, src_counts, city_key, "at_loc", cck, 1, 1.0, "commonsense-core", 0, override=True)
+                            add_triple(store, src_counts, cck, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
+                            geo_terms.add(cck)
 
     # Purge non-geographic WordNet/ConceptNet is_a senses on pure place names (e.g. rome -> leadership,
     # paris -> plant genus), while preserving homonyms that are everyday English common nouns.
@@ -1017,9 +1140,54 @@ def load_places_kb(db_path: Path, store, src_counts) -> tuple[dict[str, str], di
     }
 
 
+def purge_geo_kind_at_loc(
+    store: dict[tuple[str, int, str], list],
+    src_counts: Counter,
+    geo_terms: set[str],
+) -> list[tuple[str, str]]:
+    """Remove at_loc triples where subject is a geographic kind and object is a named place (Opus 2a)."""
+    isa_ri = REL_IDX["is_a"]
+    at_loc_ri = REL_IDX["at_loc"]
+    parents: dict[str, set[str]] = defaultdict(set)
+    for s, ri, o, pol, _wt, _si, _def in store.values():
+        if ri == isa_ri and pol == 1:
+            parents[s].add(o)
+
+    def is_named_place(term: str) -> bool:
+        if term in GEO_KINDS or term == "earth":
+            return False
+        if term in geo_terms or term in NAMED_PLACE_FALLBACK:
+            return True
+        seen = {term}
+        stack = list(parents.get(term, ()))
+        for _ in range(80):
+            if not stack:
+                break
+            cur = stack.pop()
+            if cur in NAMED_PLACE_ROOTS and term not in NAMED_PLACE_ROOTS:
+                return True
+            if cur not in seen:
+                seen.add(cur)
+                stack.extend(parents.get(cur, ()))
+        return False
+
+    removed: list[tuple[str, str]] = []
+    for key in list(store.keys()):
+        s, ri, o, _pol, _wt, si, _def = store[key]
+        if ri == at_loc_ri and s in GEO_KINDS and is_named_place(o):
+            del store[key]
+            src_counts[SOURCES[si]] -= 1
+            removed.append((s, o))
+    return removed
+
+
 def main():
+    default_places = WORKSPACE / ".worktrees/sop-kb-repair/worlds/common/catalog/places-2.sqlite.gz"
+    if not default_places.exists():
+        default_places = WORKSPACE / "nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz"
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=ROOT / "models/textVSA/weights/commonsense.json.gz")
+    p.add_argument("--places-db", type=Path, default=default_places)
     p.add_argument("--wn-max", type=int, default=20000)
     p.add_argument("--cn-max", type=int, default=24000)
     args = p.parse_args()
@@ -1029,20 +1197,24 @@ def main():
 
     load_core(store, src_counts)
     load_pubchem(WORKSPACE / "external-data/pubchem-elements-2026-12-10/elements.csv", store, src_counts)
-    wn_parent = load_wordnet(WORKSPACE / "external-data/wordnet-3.1/wordnet31.sop.gz", store, src_counts, max_triples=args.wn_max)
+    wn_path = WORKSPACE / "external-data/wordnet-3.1/wordnet31.sop.gz"
+    wn_parent = load_wordnet(wn_path, store, src_counts, max_triples=args.wn_max)
     load_sop_commons(WORKSPACE / "sop-llm-dataset/datasets/knowledge", store, src_counts)
     cn_per_rel, cn_seen, cn_isa = load_conceptnet(
         WORKSPACE / "external-data/conceptnet-5.7/conceptnet-assertions-5.7.0.csv.gz",
         store, src_counts, max_triples=args.cn_max,
     )
     backfill_stats = backfill_everyday_parents(store, src_counts, wn_parent, cn_isa)
-    geo_added = load_geo_types(ROOT / "models/common/assets/knowledge/types.json", store, src_counts)
-    capitals, countries_capital, _geo_terms, places_stats = load_places_kb(
-        WORKSPACE / "nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz",
+    types_path = ROOT / "models/common/assets/knowledge/types.json"
+    geo_added = load_geo_types(types_path, store, src_counts)
+    capitals, countries_capital, geo_terms, places_stats = load_places_kb(
+        args.places_db,
         store,
         src_counts,
     )
+    occ_added = load_occupations(wn_path, types_path, store, src_counts)
     purged_human = purge_nonhuman_to_human_isa(store, src_counts)
+    purged_geo_at_loc = purge_geo_kind_at_loc(store, src_counts, geo_terms)
     at_loc_ri = REL_IDX["at_loc"]
     purged_at_loc = 0
     for key in list(store.keys()):
@@ -1073,6 +1245,7 @@ def main():
     rel_counts = Counter(RELS[t[1]] for t in triples)
     print(json.dumps({
         "out": str(args.out),
+        "placesDb": str(args.places_db),
         "totalTriples": len(triples),
         "currenciesCount": len(currencies),
         "rawBytes": len(raw),
@@ -1084,8 +1257,10 @@ def main():
         "conceptnetPerRel": dict(sorted(cn_per_rel.items())),
         "backfill": backfill_stats,
         "geoTypesAdded": geo_added,
+        "occupationsAdded": occ_added,
         "placesKb": places_stats,
         "purgedNonhumanToHuman": purged_human,
+        "purgedGeoKindAtLoc": sorted(purged_geo_at_loc),
         "purgedBadAtLoc": purged_at_loc,
     }, indent=2))
 
