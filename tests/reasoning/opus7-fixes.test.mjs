@@ -21,9 +21,13 @@ const sopRoot=existsSync(resolve(root,'../sop-llm-dataset'))?resolve(root,'../so
 const labels=JSON.parse(readFileSync(resolve(sopRoot,'datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
 const axes=JSON.parse(readFileSync(resolve(sopRoot,'worlds/profiling/discovery/axes.json'),'utf8'))
 const cs=await loadCommonsense(readFileSync(resolve(root,'models/textVSA/weights/commonsense.json.gz')))
-const placesDb=existsSync(resolve(workspace,'.worktrees/sop-kb-repair/worlds/common/catalog/places-2.sqlite.gz'))
-  ?resolve(workspace,'.worktrees/sop-kb-repair/worlds/common/catalog/places-2.sqlite.gz')
-  :resolve(workspace,'nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz')
+const placesDb=[
+  resolve(sopRoot,'worlds/common/catalog/places-2.sqlite.gz'),
+  resolve(workspace,'.worktrees/sop-kb-repair/worlds/common/catalog/places-2.sqlite.gz'),
+  resolve(root,'dist/build/knowledge/places-2.sqlite.gz'),
+  resolve(root,'../nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz'),
+  resolve(workspace,'nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz')
+].find(p=>existsSync(p))
 
 // Helper to build minimal reading wire objects matching soplang-nlu syntactic-chunk shape.
 function makeReading(text,chunkSpecs=null){

@@ -33,9 +33,10 @@ export function parseNumberValue(raw) {
   return null
 }
 
-// Parse clock times ("9:30", "14:05", "9:30 am", "2:15 pm") or durations ("3 hours", "45 min") to minutes.
-export function parseTimeMinutes(raw) {
-  const s = String(raw ?? '').trim().toLowerCase().replace(/^(?:at|from|until|by|for|about)\s+/, '')
+// Parse clock times ("9:30", "14:05", "9:30 am", "2:15 pm") or durations ("3 hours", "45 min", "2 days")
+// with explicit type separation so durations are never misread as clock times (e.g. "45 minutes" != 00:45).
+export function parseTemporalOperand(raw) {
+  const s = String(raw ?? '').trim().toLowerCase().replace(/^(?:at|from|until|by|for|about|in|after)\s+/, '')
   if (!s) return null
   const clock = s.match(/^(\d{1,2}):(\d{2})(?:\s*(am|pm))?$/)
   if (clock) {
@@ -47,7 +48,7 @@ export function parseTimeMinutes(raw) {
       if (ap === 'pm' && h !== 12) h += 12
       if (ap === 'am' && h === 12) h = 0
     }
-    return h * 60 + m
+    return {kind: 'clock', minutes: h * 60 + m, use12h: Boolean(ap)}
   }
   const hourOnly = s.match(/^(\d{1,2})\s*(am|pm)$/)
   if (hourOnly) {
@@ -55,25 +56,31 @@ export function parseTimeMinutes(raw) {
     if (h < 1 || h > 12) return null
     if (hourOnly[2] === 'pm' && h !== 12) h += 12
     if (hourOnly[2] === 'am' && h === 12) h = 0
-    return h * 60
+    return {kind: 'clock', minutes: h * 60, use12h: true}
   }
-  const dur = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)$/)
+  const durUnit = u => (u.startsWith('d') ? 1440 : u.startsWith('h') ? 60 : 1)
+  const dur = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)$/)
   if (dur) {
     const val = Number(dur[1])
-    return dur[2].startsWith('h') ? val * 60 : val
+    if (!Number.isFinite(val)) return null
+    return {kind: 'duration', minutes: val * durUnit(dur[2])}
   }
   if (!s.includes(':')) {
     let total = 0, found = false
-    for (const m of s.matchAll(/([+-]?\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\b/g)) {
+    for (const m of s.matchAll(/([+-]?\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\b/g)) {
       const val = Number(m[1])
       if (Number.isFinite(val)) {
-        total += m[2].startsWith('h') ? val * 60 : val
+        total += val * durUnit(m[2])
         found = true
       }
     }
-    if (found) return total
+    if (found) return {kind: 'duration', minutes: total}
   }
   return null
+}
+
+export function parseTimeMinutes(raw) {
+  return parseTemporalOperand(raw)?.minutes ?? null
 }
 
 function fmtClock(totalMinutes, use12h = false) {
@@ -103,29 +110,39 @@ export function computeReasonCalc(opRaw, aRaw, bRaw) {
     return {ok: false, error: `Invalid calc op: ${String(opRaw)}`}
   }
   if (op === 'time_diff') {
-    const ta = parseTimeMinutes(aRaw), tb = parseTimeMinutes(bRaw)
-    if (ta === null || tb === null) return {ok: false, error: 'Invalid time operand'}
-    let diff = tb - ta
-    if (diff < 0 && /\b(am|pm|:)\b/i.test(String(aRaw)) && /\b(am|pm|:)\b/i.test(String(bRaw))) {
-      // Same-day clock wrap only when both are clock times and end is earlier than start.
+    const oa = parseTemporalOperand(aRaw), ob = parseTemporalOperand(bRaw)
+    if (!oa || !ob) return {ok: false, error: 'Invalid time operand'}
+    if (oa.kind !== ob.kind) {
+      return {ok: false, error: 'Incompatible time and duration operands'}
+    }
+    let diff = ob.minutes - oa.minutes
+    if (diff < 0 && oa.kind === 'clock' && ob.kind === 'clock') {
+      // Same-day clock wrap only when both operands are clock times and end is earlier than start.
       diff += 24 * 60
     }
     const text = fmtDuration(diff)
-    return {ok: true, op, a: ta, b: tb, value: diff, unit: 'minutes', text}
+    return {ok: true, op, a: oa.minutes, b: ob.minutes, value: diff, unit: 'minutes', text}
   }
   if (op === 'time_add') {
-    const aStr = String(aRaw ?? ''), bStr = String(bRaw ?? '')
-    const aIsClock = /(?::|\b(?:am|pm)\b)/i.test(aStr)
-    const bIsClock = /(?::|\b(?:am|pm)\b)/i.test(bStr)
-    const clockStr = aIsClock ? aStr : bIsClock ? bStr : aStr
-    const durStr = aIsClock ? bStr : bIsClock ? aStr : bStr
-    const baseMins = parseTimeMinutes(clockStr)
-    const durMins = parseTimeMinutes(durStr) ?? parseNumberValue(durStr)
-    if (baseMins === null || durMins === null) return {ok: false, error: 'Invalid time operand'}
-    const total = ((Math.round(baseMins + durMins) % 1440) + 1440) % 1440
-    const use12h = /\b(am|pm)\b/i.test(clockStr)
-    const text = fmtClock(total, use12h)
-    return {ok: true, op, a: baseMins, b: durMins, value: total, unit: 'clock', text}
+    const oa = parseTemporalOperand(aRaw), ob = parseTemporalOperand(bRaw)
+    if (oa?.kind === 'clock' && ob?.kind === 'clock') {
+      return {ok: false, error: 'Incompatible time and duration operands'}
+    }
+    let clockOp = null, durMins = null
+    if (oa?.kind === 'clock') {
+      clockOp = oa
+      durMins = ob?.kind === 'duration' ? ob.minutes : parseNumberValue(bRaw)
+    } else if (ob?.kind === 'clock') {
+      clockOp = ob
+      durMins = oa?.kind === 'duration' ? oa.minutes : parseNumberValue(aRaw)
+    } else if (oa?.kind === 'duration' && ob?.kind === 'duration') {
+      const sum = oa.minutes + ob.minutes
+      return {ok: true, op, a: oa.minutes, b: ob.minutes, value: sum, unit: 'minutes', text: fmtDuration(sum)}
+    }
+    if (!clockOp || durMins === null) return {ok: false, error: 'Invalid time operand'}
+    const total = ((Math.round(clockOp.minutes + durMins) % 1440) + 1440) % 1440
+    const text = fmtClock(total, clockOp.use12h)
+    return {ok: true, op, a: clockOp.minutes, b: durMins, value: total, unit: 'clock', text}
   }
   const a = parseNumberValue(aRaw), b = parseNumberValue(bRaw)
   if (a === null || b === null) return {ok: false, error: 'Invalid numeric operand'}

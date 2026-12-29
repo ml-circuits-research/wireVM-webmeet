@@ -218,6 +218,20 @@ export function buildCommonsenseIndex(data){
       if(String(direction??'direction.out')==='direction.in'){
         const hits=currenciesByName.get(q)
         if(!hits?.length)return null
+        const byCode=new Map()
+        for(const h of hits){if(!byCode.has(h.code))byCode.set(h.code,h)}
+        if(byCode.size>1){
+          const options=[...byCode.values()]
+          const shown=options.slice(0,8).map(h=>`${h.name} (${h.code})`)
+          const more=options.length>8?` (and ${options.length-8} more)`:''
+          return {
+            ambiguous:true,
+            options:options.map(h=>({code:h.code,name:h.name,countries:h.countries})),
+            body:`“${term}” is ambiguous and matches ${options.length} currencies: ${fmt(shown)}${more}. Which country or currency code do you mean?`,
+            citations:options.slice(0,8).map(h=>`${h.id} (${h.source})`),
+            matched:q
+          }
+        }
         const rec=hits[0],shown=rec.countries.slice(0,8)
         const more=rec.countries.length>shown.length?` (and ${rec.countries.length-shown.length} more)`:''
         return {

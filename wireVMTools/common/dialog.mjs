@@ -439,7 +439,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
             }
             const display=matched?capFirst(matched):qTerm
             customKbReply=total>0
-              ?`I know ${display}, but I don’t have that on record about it.`
+              ?`I don’t know — I know ${display}, but I don’t have that on record about it.`
               :`I don’t know — I have nothing on record about “${qTerm}”.`
             mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
             lastGet=mapped
@@ -548,7 +548,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           }else{
             toolResponse=total===0
               ?`I don’t know — I have nothing on record about “${qDisplay}”.`
-              :`I know ${capFirst(matched||qDisplay)}, but I don’t have that detail on record.`
+              :`I don’t know — I know ${capFirst(matched||qDisplay)}, but I don’t have that detail on record.`
           }
         }
         return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}

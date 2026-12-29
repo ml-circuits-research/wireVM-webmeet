@@ -349,6 +349,8 @@ function verdictSentence(res){
     if(res.openQuery&&Array.isArray(res.values)&&res.values.length){
       if(res.isGeoPlace){
         if(res.rel==='at_loc'){
+          const fromSession=Array.isArray(res.sources)&&res.sources.includes('session')&&!res.sources.includes('commonsense')&&!res.sources.includes('places-2')
+          if(fromSession)return `${titlePlace(s,false)} is in ${res.values.map(v=>titlePlace(v,true)).join(', ')} (from what you told me).`
           if(res.capitalOf)return `${titlePlace(s,false)} is the capital of ${titlePlace(res.capitalOf,true)}.`
           return `${titlePlace(s,false)} is in ${res.values.map(v=>titlePlace(v,true)).join(', ')}.`
         }

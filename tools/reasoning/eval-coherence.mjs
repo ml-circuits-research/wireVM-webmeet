@@ -4,8 +4,11 @@
 // and emit predictions JSONL compatible with nlu-demo/benchmarks/webmeet/cases/dialogue/evaluate.mjs.
 // STRICTLY NEVER touches context/independent/.
 
-import {readFileSync, writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync} from 'node:fs'
 import {resolve, join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {gunzipSync} from 'node:zlib'
+import {DatabaseSync} from 'node:sqlite'
 import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
 import {messageReading} from '../../models/common/chunker-reading.mjs'
 import {installCircuits} from '../../models/common/circuit-policy.mjs'
@@ -32,6 +35,7 @@ const reasoningPath = resolve(opt('--reasoning', join(ROOT, 'models/textVSA/weig
 const casesPath = resolve(opt('--cases', join(WS, 'nlu-demo/benchmarks/webmeet/cases/dialogue/coherence.jsonl')))
 const outPath = resolve(opt('--out', join(ROOT, 'runs/v45/coherence-preds.jsonl')))
 const mode = opt('--mode', 'delegated') // 'delegated' | 'full-page'
+const grounded = args.includes('--grounded')
 const reasonSure = Number(opt('--reason-sure', String(defaultReasonSure)))
 const labelsPath = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
 const axesPath = join(WS, 'sop-llm-dataset/worlds/profiling/discovery/axes.json')
@@ -44,6 +48,44 @@ const mkRd = (chunker, msg) => {
   const r = messageReading(msg, chunker.read(msg))
   for (const row of r) row.fromChunker = true
   return r
+}
+
+function makeDiskKbProvider() {
+  const dir = join(ROOT, 'dist/build/knowledge')
+  if (!existsSync(join(dir, 'catalog.json'))) return null
+  const catalog = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'))
+  const tmp = mkdtempSync(join(tmpdir(), 'wvm-coh-kb-'))
+  const openDbs = new Map()
+  const getDb = file => {
+    if (openDbs.has(file)) return openDbs.get(file)
+    const raw = gunzipSync(readFileSync(join(dir, file)))
+    const p = join(tmp, file.replace(/\.gz$/, ''))
+    writeFileSync(p, raw)
+    const db = new DatabaseSync(p, {readOnly: true})
+    openDbs.set(file, db)
+    return db
+  }
+  const shardFiles = new Map()
+  for (const s of (catalog.shards ?? [])) {
+    if (s.file && !shardFiles.has(s.file)) shardFiles.set(s.file, s)
+  }
+  return {
+    catalog,
+    async query(sql, params = [], opts = {}) {
+      const files = opts?.shard ? [opts.shard] : [...shardFiles.keys()]
+      const out = []
+      for (const f of files) {
+        if (!existsSync(join(dir, f))) continue
+        const db = getDb(f)
+        for (const r of db.prepare(sql).all(...params)) out.push({...r, _shard: f})
+      }
+      return out
+    },
+    close() {
+      for (const db of openDbs.values()) try { db.close() } catch {}
+      try { rmSync(tmp, {recursive: true, force: true}) } catch {}
+    }
+  }
 }
 
 async function main() {
@@ -64,11 +106,16 @@ async function main() {
   const rMenu = await resolveTalkMenu(labels, axes, rArch.get('manifest.json')?.dataset)
 
   let rt, closeFn, runTurn
+  let kbProvider = null
   if (mode === 'full-page') {
     const cand = await loadCandidate('textVSA', sharedPath, undefined, undefined, {
       reusePrefix: false, circuits: false, syntacticChunker: true
     })
     installCircuits(cand.model)
+    if (grounded) {
+      kbProvider = makeDiskKbProvider()
+      if (!kbProvider) throw Error('Missing dist/build/knowledge for --grounded')
+    }
     const stMod = await openSmallTalk({
       runtime: cand.runtime, menu: stMenu, hideReasonState: true,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
@@ -79,9 +126,13 @@ async function main() {
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('reasoning.zip') || n.endsWith('smallTalk.zip') ? rBuf : sharedBuf,
       labels, axes, chunker
     })
-    cand.runtime.host = {...cand.runtime.host, smallTalk: true}
+    cand.runtime.host = {...cand.runtime.host, smallTalk: true, groundedContext: grounded}
+    if (kbProvider) {
+      cand.runtime.knowledge = {catalog: kbProvider.catalog, query: (sql, params, opts) => kbProvider.query(sql, params, opts)}
+      cand.runtime.host.knowledge = cand.runtime.knowledge
+    }
     cand.runtime.dialog = [rMod, stMod]
-    closeFn = () => cand.runtime.lib.close()
+    closeFn = () => { cand.runtime.lib.close(); kbProvider?.close() }
     runTurn = async (state, msg) => await cand.model.run(cand.runtime, state, mkRd(chunker, msg), msg)
   } else {
     const {runtime} = await openModel('wireVSS', {weights: false, tools: withAcknowledgement, observer: 'typed'})
@@ -126,10 +177,12 @@ async function main() {
       for (const turn of c.turns) {
         const msg = typeof turn === 'string' ? turn : String(turn.say ?? turn.text ?? '')
         const beforeObjs = JSON.stringify((state?.scene?.objects ?? []))
+        const beforeBars = JSON.stringify((state?.scene?.bars ?? []))
         lastRes = await runTurn(state, msg)
         const nextSession = (!lastRes.error && !lastRes.cancelled && lastRes.session) ? lastRes.session : state
         const afterObjs = JSON.stringify((nextSession?.scene?.objects ?? []))
-        mutatedLast = beforeObjs !== afterObjs
+        const afterBars = JSON.stringify((nextSession?.scene?.bars ?? []))
+        mutatedLast = beforeObjs !== afterObjs || beforeBars !== afterBars
         turnLog.push({
           origin: lastRes?.dialog?.findLast(d => d.replaced || d.action === 'reply')?.origin ?? lastRes?.origin ?? 'none',
           mutated: mutatedLast,
@@ -146,7 +199,7 @@ async function main() {
       })
     }
     writeFileSync(outPath, preds.map(p => JSON.stringify(p)).join('\n') + '\n')
-    console.log(`Wrote ${preds.length} predictions (${mode}, reasonSure=${reasonSure}) to ${outPath}`)
+    console.log(`Wrote ${preds.length} predictions (${mode}, grounded=${grounded}, reasonSure=${reasonSure}) to ${outPath}`)
   } finally {
     await closeFn()
   }

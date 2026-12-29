@@ -135,28 +135,38 @@ async function withDialog(runtime,state,reading,runPolicy){
   }
 }
 
+function withHistoryReading(runtime,state,reading,result){
+  if(runtime?.host?.groundedContext!==true)return result
+  if(!result||result.error||result.cancelled||!result.session)return result
+  if(!Array.isArray(reading)||!reading.length)return result
+  const prev=Array.isArray(state?.talk?.historyReadings)?state.talk.historyReadings:[]
+  const nextHistory=[...prev,reading].slice(-12)
+  const talk={...(result.session.talk??{}),historyReadings:nextHistory}
+  return {...result,session:{...result.session,talk}}
+}
+
 export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
   model.run=async(runtime,state,reading,text)=>{
     if(!activeModules(runtime).length){
-      return withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text)))
+      return withHistoryReading(runtime,state,reading,withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text))))
     }
     const {parts}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1){
-      return withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text)))))
+      return withHistoryReading(runtime,state,reading,await withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text))))))
     }
     const inferredWhole=runtime?.host?.groundedContext===true?await prepareGroundedContext(runtime,state,reading):null
     const rtWhole=inferredWhole?{...runtime,grounded:inferredWhole}:runtime
     const whole=withNoted(withUntouched(rtWhole,state,reading,await parted(rtWhole,state,reading,text,{useDialogParts:false})))
     const prior=whole?.presentation?.text??whole?.response
     const out=await dialogReply(rtWhole,state,reading,whole,{calls:[],receipts:[],observations:[],events:[]},prior)
-    if(out===whole)return whole
-    return {
+    if(out===whole)return withHistoryReading(runtime,state,reading,whole)
+    return withHistoryReading(runtime,state,reading,{
       ...out,
       ...(whole?.presentation&&out.dialogSpoke?{presentation:{...basePresentation(whole),text:out.response}}:{})
-    }
+    })
   }
   function basePresentation(whole){return whole.presentation}
   async function parted(runtime,state,reading,text,{useDialogParts=false}={}){

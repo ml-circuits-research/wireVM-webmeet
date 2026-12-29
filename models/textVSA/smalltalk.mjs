@@ -845,55 +845,65 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
   for(const call of calls){
     if(call.type==='tool.dialog-say')continue
     if(call.type==='tool.draw-sketch'){
-      if(!allowSketch)continue
+      if(!allowSketch){held.push({type:call.type,reason:'sketch-disallowed'});continue}
       if(thresholds&&call.margins?.subject!==undefined&&call.margins.subject<thresholds.sureAbout){
-        held.push({type:call.type,ahead:{subject:call.margins.subject}})
+        held.push({type:call.type,reason:'below-threshold',ahead:{subject:call.margins.subject}})
         continue
       }
       if(!out.some(c=>c.type==='tool.draw-sketch'&&c.args?.subject===call.args?.subject))out.push(call)
+      else held.push({type:call.type,reason:'duplicate-in-turn'})
       continue
     }
     if(call.type==='tool.frame-set'){
-      if(!allowFacts)continue
+      if(!allowFacts){held.push({type:call.type,field:call.args.field,reason:'facts-disallowed'});continue}
       if(thresholds&&call.margins){
         const fm=call.margins.field??Infinity,vm=call.margins.value??Infinity
         const needFact=thresholds.sureFact??thresholds.sureTopic
         if(fm<needFact||vm<needFact){
-          held.push({type:call.type,field:call.args.field,ahead:{field:fm,value:vm}})
+          held.push({type:call.type,field:call.args.field,reason:'below-threshold',ahead:{field:fm,value:vm}})
           continue
         }
       }
       const lit=wires.find(w=>w.id===call.args.value&&w.type==='vm.value')
       const val=lit?get(lit,'text'):null
-      if(!val)continue
-      if(Array.isArray(ctx.reading)&&ctx.reading.length&&!isStatedInNonQuestionSentence(ctx.reading,val))continue
+      if(!val){held.push({type:call.type,field:call.args.field,reason:'empty-value'});continue}
+      if(Array.isArray(ctx.reading)&&ctx.reading.length&&!isStatedInNonQuestionSentence(ctx.reading,val)){
+        held.push({type:call.type,field:call.args.field,reason:'not-stated-declarative',value:val})
+        continue
+      }
       const fieldName=call.args.field.slice(6)
       const subjectKey=call.args.subject?.startsWith('party.')?call.args.subject.slice(6):'user'
-      if(fieldName==='work'&&!call.args.role&&subjectKey==='user'&&isNonOccupationWorkValue(ctx.reading,val,cs))continue
+      if(fieldName==='work'&&!call.args.role&&subjectKey==='user'&&isNonOccupationWorkValue(ctx.reading,val,cs)){
+        held.push({type:call.type,field:call.args.field,reason:'non-occupation-work',value:val})
+        continue
+      }
       if(!call.args.role){
         const old=facts.get(JSON.stringify([subjectKey,fieldName]))
-        if(old?.positive&&lower(old.value)===lower(val))continue
+        if(old?.positive&&lower(old.value)===lower(val)){
+          held.push({type:call.type,field:call.args.field,reason:'already-known',value:val})
+          continue
+        }
       }
       const roleLit=call.args.role?wires.find(w=>w.id===call.args.role&&w.type==='vm.value'):null
       const roleKey=roleLit?lower(get(roleLit,'text')):''
       const key=subjectKey+(roleKey?':'+roleKey:'')+'.'+fieldName+'='+lower(val)
-      if(seenFacts.has(key))continue
+      if(seenFacts.has(key)){held.push({type:call.type,field:call.args.field,reason:'duplicate-in-turn',value:val});continue}
       seenFacts.add(key)
       out.push(call)
       continue
     }
     if(call.type==='tool.profile-infer'){
-      if(!allowFacts||!allowProfile)continue
+      if(!allowFacts||!allowProfile){held.push({type:call.type,axis:call.args.axis,reason:'profile-disallowed'});continue}
       if(call.margins){
         const am=call.margins.axis??-Infinity,sm=call.margins.score??-Infinity
         if(am<(thresholds?.sureTopic??0)||sm<profileSure){
-          held.push({type:call.type,axis:call.args.axis,ahead:{axis:am,score:sm}})
+          held.push({type:call.type,axis:call.args.axis,reason:'below-threshold',ahead:{axis:am,score:sm}})
           continue
         }
       }
-      if(seenAxes.has(call.args.axis))continue
+      if(seenAxes.has(call.args.axis)){held.push({type:call.type,axis:call.args.axis,reason:'duplicate-axis'});continue}
       const scoreNum=Number(call.args.score.slice(6))
-      if(ctx.interview?.axes?.[call.args.axis.slice(5)]===scoreNum)continue
+      if(ctx.interview?.axes?.[call.args.axis.slice(5)]===scoreNum){held.push({type:call.type,axis:call.args.axis,reason:'unchanged-score'});continue}
       seenAxes.add(call.args.axis)
       out.push(call)
     }
