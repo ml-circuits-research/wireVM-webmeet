@@ -1178,7 +1178,9 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const talkForPredict=hideReasonState&&!ctx.talk?.lastAct?{...(ctx.talk??{}),sinceDraw:0}:ctx.talk
     const session={world:worldForPredict,talk:talkForPredict,index:ctx.index,turnIndex:effTurn,knowledgeFocus:ctx.knowledgeFocus??null}
     const drawn=ctx.nothing?'nothing':'changed'
-    const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
+    const rawKnowledgeFacts=ctx.knowledgeFacts??ctx.inferred?.knowledgeFacts?.()??[]
+    const knowledgeFacts=Array.isArray(rawKnowledgeFacts)?rawKnowledgeFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity})):[]
+    const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit,inferred:ctx.inferred,knowledgeFacts})
     const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx)&&!ctx.messageQuestion)
     const allowFacts=!ctx.changed&&canExtractFacts(ctx)
     const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure})
@@ -1207,7 +1209,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       const sceneEmpty=ctx.sceneEmpty!==undefined?Boolean(ctx.sceneEmpty):!((ctx.scene?.objects??[]).length)
       const wholeRan=reasonCalls.length?executeReasonPlan(ctx.world,reasonCalls,wires,{
         cs:csForReason,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-        knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
+        knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
       }):null
       const wholeDecided=Boolean(wholeRan&&((wholeRan.lastVerdict&&wholeRan.lastVerdict.verdict!=='unknown')||wholeRan.calls.some(c=>c.type==='tool.reason-calc'&&c.ok)))
       const wholeAdded=wholeRan?wholeRan.calls.filter(c=>c.added).length:0
@@ -1226,7 +1228,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           if(!sReason.length)continue
           const ran=executeReasonPlan(workWorld,sReason,sPred.wires,{
             cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-            knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead
+            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:sRead
           })
           workWorld=ran.world
           allReasonCalls.push(...ran.calls)
@@ -1240,7 +1242,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           const tailQuery=reasonCalls.filter(c=>c.type!=='tool.reason-assert'&&c.type!=='tool.reason-scope')
           const tailRan=executeReasonPlan(workWorld,tailQuery,wires,{
             cs,turn:ctx.turnIndex??ctx.index??0,mentionsBoardNode:boardHit?'yes':'no',sceneEmpty,
-            knowledgeFacts:ctx.knowledgeFacts??[],knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
+            knowledgeFacts,knowledgeFocus:ctx.knowledgeFocus??null,reading:ctx.reading
           })
           workWorld=tailRan.world
           allReasonCalls.push(...tailRan.calls)
@@ -1788,7 +1790,7 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
           subject:textOfWire(next.args.subject),
           object:next.args.object?textOfWire(next.args.object):'',
           ...(next.args.prop?{prop:textOfWire(next.args.prop)}:{})
-        },{cs:emptyCommonsense()})
+        },{cs:emptyCommonsense(),knowledgeFacts:encoded.knowledgeFacts??session?.inferred?.knowledgeFacts?.()??[]})
         outcome={status:res.verdict,verdict:res.verdict}
       }
       encoded.enc.add(talkCallWires(k,next,undefined,outcome))
@@ -1802,7 +1804,9 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     return decodeEncoded(encodeTalkTurn(config,session,message,drawn,chunker,extra),session)
   }
   function predictReading(session,reading,drawn='nothing',extra={}){
-    return decodeEncoded(encodeTalkReading(config,session,reading,drawn,{...extra,turnInvariant:extra.turnInvariant??turnInvariant}),session)
+    const rawKnowledgeFacts=extra.knowledgeFacts??extra.inferred?.knowledgeFacts?.()??session?.inferred?.knowledgeFacts?.()??[]
+    const knowledgeFacts=Array.isArray(rawKnowledgeFacts)?rawKnowledgeFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity})):[]
+    return decodeEncoded({...encodeTalkReading(config,session,reading,drawn,{...extra,turnInvariant:extra.turnInvariant??turnInvariant}),knowledgeFacts},session)
   }
   const thresholds={sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout}
   const mod=smallTalkModule({config,predictReading,compose,sure,sureTopic,sureFact,sureAbout,besideSure,allowProfile,profileSure,requireAbout,seedOffset,hideReasonState,useTurnIndex})

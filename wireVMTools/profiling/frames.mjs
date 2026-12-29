@@ -9,6 +9,7 @@ import {checkDeclaredEffect} from '../common/tool-contract.mjs'
 import {validateWire} from '../common/sop-world-instance.mjs'
 import {constantFeatures} from '../../models/common/encoder.mjs'
 import reportBook from './report-book.mjs'
+import {lookupInferredKnowledge} from '../diagram/grounded-step2.mjs'
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
 const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))
@@ -207,8 +208,33 @@ export function bindEditor(c,lib,s,vm){
         }
         const found=await lib.library.find(call,findInputs,undefined,compose)
         need(!aborted,'Transaction was cancelled')
-        snapshots.set(found.results[0].id,found.snapshot)
-        results=found.results
+        let foundResults=found.results
+        const inferred=vm.inferred??s?.inferred
+        const batch=foundResults[0]
+        if(inferred&&batch&&Number(get(batch,'total')??0)===0){
+          const unified=lookupInferredKnowledge(inferred,termText,'')
+          if(unified&&unified.kind==='facts'&&unified.facts?.length){
+            const extraFacts=[]
+            const fields=(lib.config?.public??[]).filter(w=>w.type==='knowledge.field')
+            for(const f of unified.facts){
+              const rel=String(f?.relation??'').trim().toLowerCase()
+              const fieldWire=fields.find(fw=>fold(fw.id)===rel||fold(fw.id)==='kb.'+rel||fold(get(fw,'key'))===rel)
+              const val=String(f?.value??'').trim()
+              const src=String(f?.source||f?.origin||'inferred').trim()
+              if(!fieldWire||!val)continue
+              extraFacts.push(wire('fact.'+call.id+'.'+(extraFacts.length+1),'knowledge.fact',
+                ref('batch',batch.id),str('record',f.id||('inferred.'+extraFacts.length)),
+                str('source',src),atom('partial',false),
+                str('subject',f.subject||termText),ref('field',fieldWire.id),str('value',val)))
+            }
+            if(extraFacts.length){
+              const nextBatch=wire(batch.id,batch.type,...batch.slots.map(([k,t,v])=>k==='total'?atom('total',extraFacts.length):[k,t,v]))
+              foundResults=[nextBatch,...extraFacts]
+            }
+          }
+        }
+        snapshots.set(foundResults[0].id,found.snapshot)
+        results=foundResults
       }else{
         need(snapshots.has(args.batch),'Unpublished library handle')
         results=[lib.library.answer(call,mem,undefined,compose)]

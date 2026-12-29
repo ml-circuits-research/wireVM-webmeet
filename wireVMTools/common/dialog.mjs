@@ -9,6 +9,7 @@ import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
+import {groundedReply,lookupInferredKnowledge,lookupInferredFrame} from '../diagram/grounded-step2.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -91,6 +92,8 @@ function buildContext(state,reading,chunks,extra){
     index:state?.index??0,
     interview:state?.interviewView??null,
     knowledgeFocus:state?.knowledgeFocus??null,
+    inferred:state?.inferred??null,
+    groundedContext:Boolean(state?.groundedContext),
     pending:Boolean(state?.pending||state?.world?.waiting?.length),
     ...extra
   }
@@ -353,7 +356,7 @@ function formatKnowledgeSentence(rawResponse,{lastBatch,lastGet,getCalls,batchFa
   return {body:clean,citations}
 }
 
-async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=false,stage='start',turnIndex,initialHistoryLen}={}){
+async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=false,stage='start',turnIndex,initialHistoryLen,inferred=null}={}){
   if(!Array.isArray(proposed)||!proposed.length){
     return {session,calls:[],receipts:[],observations:[],changed:false,sketchResponse:'',toolResponse:'',knowledgeFocus:null,citations:[]}
   }
@@ -412,6 +415,18 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
             const matched=lastBatch?(get(lastBatch,'matched')||''):''
             const total=lastBatch?Number(get(lastBatch,'total')??0):0
             const qTerm=(lastBatch?get(lastBatch,'term'):'')||lastFindQuery||'that'
+            const unified=inferred?lookupInferredKnowledge(inferred,matched||qTerm,field):null
+            if(unified&&unified.kind!=='nothing'){
+              customKbReply=unified.body
+              citations=[...new Set([...citations,...unified.citations])]
+              mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+              lastGet=mapped
+              getCalls.push(mapped)
+              getCount++
+              calls.push({...mapped,origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+              continue
+            }
             const display=matched?capFirst(matched):qTerm
             customKbReply=total>0
               ?`I know ${display}, but I don’t have that on record about it.`
@@ -462,6 +477,26 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
             continue
           }
           mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+          const unifiedKb=inferred?lookupInferredKnowledge(inferred,(lastBatch?(get(lastBatch,'matched')||get(lastBatch,'term')):'')||lastFindQuery,field):null
+          if(unifiedKb&&unifiedKb.kind!=='nothing'){
+            customKbReply=unifiedKb.body
+            citations=[...new Set([...citations,...unifiedKb.citations])]
+            lastGet=mapped
+            getCalls.push(mapped)
+            getCount++
+            if(lastBatch){
+              knowledgeFocus={
+                term:unifiedKb.matched||get(lastBatch,'matched')||get(lastBatch,'term')||'',
+                source:lastSource??get(lastBatch,'source'),
+                field,
+                direction:dir,
+                turn:baseIndex
+              }
+            }
+            calls.push({...mapped,origin})
+            receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+            continue
+          }
           await tx.step(mapped)
           lastGet=mapped
           getCalls.push(mapped)
@@ -493,7 +528,9 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
     const res=customKbReply&&!getCalls.some(c=>c.args.field!=='kb.other'&&c.args.field!=='kb.currency')
       ?{session:current,receipts:[],observations:tx.observations,response:''}
-      :tx.finish()
+      :customKbReply&&inferred
+        ?{session:current,receipts:[],observations:tx.observations,response:''}
+        :tx.finish()
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
     const allObs=tx.observations?.length?tx.observations:(res.observations??[])
     if(allObs.length)observations.push(...allObs)
@@ -625,6 +662,13 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         current=keepTurnHistory(current,next)
         if(res.response)toolResponse=res.response
       }
+      if(inferred&&mapped.type==='tool.frame-lookup'&&status==='unknown'){
+        const subjKey=String(mapped.args?.subject??'').startsWith('party.')?mapped.args.subject.slice(6):mapped.args?.subject
+        const unifiedFrame=lookupInferredFrame(inferred,subjKey,mapped.args?.field)
+        if(unifiedFrame&&unifiedFrame.status==='known'&&unifiedFrame.value){
+          toolResponse=unifiedFrame.value+(unifiedFrame.source?' ['+unifiedFrame.source+']':'')
+        }
+      }
       if(mapped.type==='tool.frame-confirm')confirmStatuses.push(status)
       continue
     }
@@ -686,7 +730,8 @@ export async function dialogStart(runtime,state,reading){
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
     if(typeof mod.start!=='function')continue
-    const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length)})
+    const inferred=runtime?.inferred??current?.inferred??null
+    const ctx=buildContext(current,reading,chunks,{sceneEmpty:!((state?.scene?.objects??[]).length),inferred,groundedContext:Boolean(runtime?.host?.groundedContext??current?.groundedContext)})
     const decision=await mod.start(ctx)
     if(!decision||decision.action==='pass'){
       if(decision?.talk)current={...current,talk:decision.talk}
@@ -694,7 +739,7 @@ export async function dialogStart(runtime,state,reading){
       continue
     }
     if(decision.action==='prepare'){
-      const ran=await runCalls(runtime,current,reading,decision.calls,mod.name,{allowSketch:false,stage:'prepare',turnIndex:state?.index??0})
+      const ran=await runCalls(runtime,current,reading,decision.calls,mod.name,{allowSketch:false,stage:'prepare',turnIndex:state?.index??0,inferred})
       current=decision.talk?{...ran.session,talk:decision.talk}:ran.session
       calls.push(...ran.calls)
       receipts.push(...ran.receipts)
@@ -706,7 +751,7 @@ export async function dialogStart(runtime,state,reading){
       const proposed=decision.calls??[]
       const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
       const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
-      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0})
+      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0,inferred})
       const finalReply=decision.useToolReply&&ran.toolResponse?ran.toolResponse:decision.reply
       if(typeof finalReply!=='string'||!finalReply.trim()){
         if(decision.useToolReply)continue
@@ -757,11 +802,14 @@ export async function dialogStartPart(runtime,state,reading,meta={}){
   for(const mod of modules){
     const hook=typeof mod.startPart==='function'?mod.startPart:mod.start
     if(typeof hook!=='function')continue
+    const inferred=meta.inferred??runtime?.inferred??current?.inferred??null
     const ctx=buildContext(current,reading,chunks,{
       scene:meta.scene??state?.scene??null,
       partIndex:meta.partIndex??0,
       partCount:meta.partCount??1,
-      mentionsBoardNode:meta.mentionsBoardNode
+      mentionsBoardNode:meta.mentionsBoardNode,
+      inferred,
+      groundedContext:Boolean(meta.groundedContext??runtime?.host?.groundedContext??current?.groundedContext)
     })
     const decision=await hook(ctx)
     if(!decision||decision.action==='pass'){
@@ -774,7 +822,7 @@ export async function dialogStartPart(runtime,state,reading,meta={}){
       const proposed=decision.calls??[]
       const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
       const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
-      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0})
+      const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{allowSketch:false,stage:'close',turnIndex:state?.index??0,inferred})
       const finalReply=decision.useToolReply&&ran.toolResponse?ran.toolResponse:decision.reply
       if(typeof finalReply!=='string'||!finalReply.trim()){
         if(decision.useToolReply)continue
@@ -853,6 +901,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       let partReasonPrepared=false
       for(const mod of modules){
         if(typeof mod.reply!=='function')continue
+        const pInferred=result.inferred??runtime?.inferred??current?.inferred??null
         const pCtx=buildContext(current,part.reading,part.chunks,{
           mentionsBoardNode:partMentionsBoardNode(part.reading,current?.scene??before?.scene??null),
           sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
@@ -868,6 +917,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
           partCount:result.circuits.length,
           hasReply:Boolean(response.trim()),
           replyState:current?.story?.reply??null,
+          inferred:pInferred,
+          groundedContext:Boolean(runtime?.host?.groundedContext??current?.groundedContext),
           outcome:'nothing',changed:false,answered:false,refused:false,nothing:true,
           unchanged:false,question:false,error:false,protectedReply:false
         })
@@ -892,7 +943,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         if(decision.action==='prepare'&&reasonProposed.length>0)partReasonPrepared=true
         const allowSketch=runtime?.host?.sketching!==false&&!messageQuestion
         const ran=await runCalls(runtime,current,part.reading,ordinaryProposed,mod.name,{
-          allowSketch,stage:'reply',turnIndex,initialHistoryLen
+          allowSketch,stage:'reply',turnIndex,initialHistoryLen,inferred:pInferred
         })
         current=ran.session
         if(decision.world)current={...current,world:decision.world}
@@ -957,6 +1008,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   let turnReasonPrepared=false
   for(const mod of modules){
     if(typeof mod.reply!=='function')continue
+    const turnInferred=result.inferred??runtime?.inferred??current?.inferred??null
     const ctx=buildContext(current,reading,chunks,{
       mentionsBoardNode:partMentionsBoardNode(reading,current?.scene??before?.scene??null),
       sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
@@ -969,6 +1021,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       reasonPrepared:turnReasonPrepared,
       hasReply:Boolean(response.trim()),
       replyState:current?.story?.reply??null,
+      inferred:turnInferred,
+      groundedContext:Boolean(runtime?.host?.groundedContext??current?.groundedContext),
       ...status
     })
     const decision=await mod.reply(ctx)
@@ -994,7 +1048,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     if(decision.action==='prepare'&&reasonProposed.length>0)turnReasonPrepared=true
     const allowSketch=status.nothing&&runtime?.host?.sketching!==false&&!messageQuestion
     const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{
-      allowSketch,stage:'reply',turnIndex,initialHistoryLen
+      allowSketch,stage:'reply',turnIndex,initialHistoryLen,inferred:turnInferred
     })
     current=ran.session
     if(decision.world)current={...current,world:decision.world}
@@ -1082,7 +1136,10 @@ export function ackFallbackModule(acknowledge){
     name:'ack-fallback',
     reply(ctx){
       const onlyAck=ctx.policyCalls?.length?ctx.policyCalls.every(c=>c.type==='tool.dialog-reply'):!ctx.hasReply
-      if(typeof acknowledge!=='function'||!ctx.nothing||ctx.protectedReply||!onlyAck)return {action:'pass'}
+      if(!ctx.nothing||ctx.protectedReply||!onlyAck)return {action:'pass'}
+      const grounded=ctx.inferred&&ctx.groundedContext!==false?groundedReply(ctx.inferred):null
+      if(grounded)return {action:'reply',reply:grounded.reply,replace:true}
+      if(typeof acknowledge!=='function')return {action:'pass'}
       if(readingHasQuestion(ctx.reading,ctx.chunks)){
         return {action:'reply',reply:'I’m not sure — I don’t have enough information to answer that.',replace:true}
       }

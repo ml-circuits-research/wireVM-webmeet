@@ -11,6 +11,7 @@ import {describedNodes,isEdge,isPossessiveNeighbor,looksIn,negates} from './desc
 import {describedArrows} from './arrow-phrase.mjs'
 import said from '../described-book.mjs'
 import {numberOf} from '../../common/words/index.mjs'
+import {groundedLookup} from '../grounded-step1.mjs'
 
 // Whether a word begins a phrase that the lookup passes over, such as "all the way": there "all" is no word for the nodes.
 const passedOver=(c,parts,p)=>{const i=parts.indexOf(p);return i>=0&&defaults.ignore.some(term=>term.includes(' ')&&term.split(' ').every((k,j)=>parts[i+j]?.key===k))}
@@ -149,6 +150,14 @@ function lookedUp(c,scene,query,focus,context){
       context.references.push({id:result.objects[0],query:value})
     // Looked up again in another way, a node is no longer one of all of a kind: see below.
     for(const id of result.objects)context.allOfKind?.delete(id)
+    return result
+  }
+  const exactLabel=direct.status==='found'&&!direct.guessed&&direct.basis.some(b=>b.split(' ').includes('label'))
+  const grounded=context?.inferred&&!exactLabel?groundedLookup(context.inferred,query,scene):null
+  if(grounded){
+    const result=receipt({status:grounded.status,objects:grounded.objects,basis:grounded.basis},
+      hits.length?{span:hits}:null,'rule',grounded.reason,!segment)
+    if(grounded.objects.length>1)context.allOfKind=new Set([...(context.allOfKind??[]),...grounded.objects])
     return result
   }
   const others=c.parameterRules?.lookup&&c.describedLookup?keptAlone(context,scene,hits):undefined
