@@ -14,7 +14,7 @@ import {
 const root = resolve(import.meta.dirname, '../..')
 const dsRoot = process.env.SOP_LLM_DATASET
   ? resolve(process.env.SOP_LLM_DATASET)
-  : [resolve(root, '../sop-hygiene'), resolve(root, '../sop-llm-dataset')].find(p =>
+  : [resolve(root, '../sop-rev10'), resolve(root, '../sop-hygiene'), resolve(root, '../sop-llm-dataset')].find(p =>
       existsSync(join(p, 'datasets/common/simulation/batches/reasoning-v9-188/authored/train.jsonl'))
     )
 const batchesDir = join(dsRoot, 'datasets/common/simulation/batches')
@@ -144,4 +144,54 @@ test('scrubbed smalltalk-coherence186, smalltalk-plausible187, and smalltalk181 
     }
   }
   assert.equal(badConvAge, 0, 'smalltalk181/authored/conversations.jsonl must have 0 non-numeric age facts')
+})
+
+test('Astra #10 §2: 0 Turn-0 (say, known, drawn) call-plan collisions in reasoning-v9-188 and reason-s16-train.jsonl', () => {
+  const fields = ['age', 'city', 'feeling', 'goal', 'hobby', 'likes', 'name', 'work']
+  const canonKnown = k => Object.fromEntries(fields.map(f => [f, k?.[f] ?? null]))
+  const cleanSay = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
+  const canonCall = c => {
+    const a = {...(c?.args ?? {})}
+    if (c?.type === 'tool.knowledge-get' && (!a.batch || a.batch === 'batch.t1')) a.batch = 'batch.1'
+    return {type: c?.type ?? '', args: Object.fromEntries(Object.keys(a).sort().map(k => [k, a[k]]))}
+  }
+  const canonToolPlan = t => {
+    const list = [...(t.calls ?? []), ...(t.reason ?? [])].map(canonCall)
+    const seenFs = new Set(
+      list
+        .filter(c => c.type === 'tool.frame-set')
+        .map(c => `${c.args.subject ?? 'party.user'}|${String(c.args.role ?? '').toLowerCase()}|${String(c.args.field ?? '').replace(/^field\./, '')}|${String(c.args.value ?? '').trim().toLowerCase()}`)
+    )
+    for (const pair of (t.facts ?? [])) {
+      const [fld, val, role] = Array.isArray(pair) ? pair : [pair?.field, pair?.value, pair?.role]
+      if (!fld || val == null) continue
+      const fk = `party.user|${String(role ?? '').toLowerCase()}|${fld}|${String(val).trim().toLowerCase()}`
+      if (seenFs.has(fk)) continue
+      seenFs.add(fk)
+      const a = {field: 'field.' + fld, subject: 'party.user', value: String(val)}
+      if (role) a.role = String(role)
+      list.push(canonCall({type: 'tool.frame-set', args: a}))
+    }
+    return JSON.stringify(list)
+  }
+  const countCollisions = rows => {
+    const byKey = new Map()
+    for (const r of rows) {
+      const t0 = r.turns?.[0]
+      if (!t0) continue
+      const key = JSON.stringify([cleanSay(t0.say), canonKnown(t0.known), t0.drawn ?? 'nothing'])
+      if (!byKey.has(key)) byKey.set(key, new Set())
+      byKey.get(key).add(canonToolPlan(t0))
+    }
+    return [...byKey.values()].filter(s => s.size > 1).length
+  }
+
+  const rv9 = readJsonl(join(batchesDir, 'reasoning-v9-188/authored/train.jsonl'))
+  assert.equal(countCollisions(rv9), 0, 'reasoning-v9-188 must have 0 Turn-0 call-plan collisions')
+
+  const s16Path = join(root, 'runs/v54/reason-s16-train.jsonl')
+  if (existsSync(s16Path)) {
+    const s16 = readJsonl(s16Path)
+    assert.equal(countCollisions(s16), 0, 'reason-s16-train.jsonl must have 0 Turn-0 call-plan collisions')
+  }
 })
