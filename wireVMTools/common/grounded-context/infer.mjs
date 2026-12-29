@@ -1,80 +1,30 @@
 // Stage 3: inferred-context closure over local-context and kb-context.
 // Produces frozen referents, facts, sets, conclusions, nothings, doubts, graph, and lookup helpers.
+// Uses canonical grammar.mjs and knowledgeBase (`kb`) APIs (no UNKNOWN_PUBLIC_KINDS or open-class lists).
 // Browser-bundleable: zero node: imports, zero regex literals, zero raw-text routing lists.
 import {freezeInferred,normKey,stripLeading,singularizeSimple,parseNumberStr} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {solveReasonQuery,emptyReasonState} from '../../misc/reasoning/solver.mjs'
+import {
+  NUMBER_WORDS,
+  SHELL_HEADS,
+  COPULA_VERBS,
+  CLOSED_CLASS_WORDS,
+  NEAR_DEICTIC
+} from '../knowledge-base/grammar.mjs'
 
-const NUMBER_WORDS=Object.freeze({
-  one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
-  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20
-})
-const FALLBACK_COMPARATIVES=Object.freeze({
-  largest:{scale:'size',way:'up',degree:'superlative'},
-  biggest:{scale:'size',way:'up',degree:'superlative'},
-  smallest:{scale:'size',way:'down',degree:'superlative'},
-  longest:{scale:'length',way:'up',degree:'superlative'},
-  shortest:{scale:'length',way:'down',degree:'superlative'},
-  highest:{scale:'height',way:'up',degree:'superlative'},
-  tallest:{scale:'height',way:'up',degree:'superlative'},
-  lowest:{scale:'height',way:'down',degree:'superlative'},
-  oldest:{scale:'age',way:'up',degree:'superlative'},
-  youngest:{scale:'age',way:'down',degree:'superlative'},
-  earliest:{scale:'time',way:'up',degree:'superlative'},
-  latest:{scale:'time',way:'down',degree:'superlative'},
-  larger:{scale:'size',way:'up',degree:'comparative'},
-  bigger:{scale:'size',way:'up',degree:'comparative'},
-  smaller:{scale:'size',way:'down',degree:'comparative'},
-  longer:{scale:'length',way:'up',degree:'comparative'},
-  shorter:{scale:'length',way:'down',degree:'comparative'},
-  further:{scale:'length',way:'up',degree:'comparative'},
-  farther:{scale:'length',way:'up',degree:'comparative'},
-  higher:{scale:'height',way:'up',degree:'comparative'},
-  lower:{scale:'height',way:'down',degree:'comparative'},
-  lighter:{scale:'weight',way:'down',degree:'comparative'},
-  heavier:{scale:'weight',way:'up',degree:'comparative'},
-  faster:{scale:'speed',way:'up',degree:'comparative'},
-  slower:{scale:'speed',way:'down',degree:'comparative'},
-  older:{scale:'age',way:'up',degree:'comparative'},
-  younger:{scale:'age',way:'down',degree:'comparative'},
-  more:{scale:'amount',way:'up',degree:'comparative'},
-  most:{scale:'amount',way:'up',degree:'superlative'},
-  less:{scale:'amount',way:'down',degree:'comparative'},
-  fewer:{scale:'amount',way:'down',degree:'comparative'},
-  least:{scale:'amount',way:'down',degree:'superlative'}
-})
-const COLLECTION_KINDS=Object.freeze({
-  capital:'capital',
-  capitals:'capital',
-  city:'city',
-  cities:'city',
-  country:'country',
-  countries:'country',
-  river:'river',
-  rivers:'river',
-  island:'island',
-  islands:'island',
-  mountain:'mountain',
-  mountains:'mountain',
-  lake:'lake',
-  lakes:'lake'
-})
-const UNKNOWN_PUBLIC_KINDS=new Set(['restaurant','restaurants','cafe','cafes','hotel','hotels','shop','shops','store','stores','hospital','hospitals','bar','bars','pub','pubs','pharmacy','pharmacies','bakery','bakeries'])
-const SHELL_HEADS=new Set(['one','ones','node','nodes','item','items','thing','things','anything','everything','which','those','these','them'])
 const TIMELINE_WORDS=new Set(['timeline','chronology','order','sequence','when'])
 const BORN_WORDS=new Set(['born','birth','birthdate'])
 const LIVE_VERBS=new Set(['live','lives','lived','living','dwell','dwells','inhabit','inhabits'])
 const EAT_VERBS=new Set(['eat','eats','ate','eating'])
 const MODAL_CAN=new Set(['can','could','able'])
-const COPULA_WORDS=new Set(['is','are','was','were','be','been','being'])
-const SKIP_MENTION_WORDS=new Set([
-  'i','me','my','you','your','we','our','it','this','that','these','those','they','them','he','she','him','her',
-  'the','a','an','only','just','all','some','any','anything','nothing','everything','one','ones','board','drawing',
-  'timeline','list','chart','diagram','map','graph','group','node','nodes','item','items','thing','things',
-  'city','cities','country','countries','capital','capitals','river','rivers','island','islands','mountain','mountains','lake','lakes',
-  'water','ground','land','air','desert','sea','forest','field','where','when','what','which','who','how','why'
+const COPULA_WORDS=COPULA_VERBS
+const SKIP_CANVAS_WORDS=new Set([
+  'board','drawing','timeline','list','chart','diagram','map','graph','group','node','nodes','item','items','thing','things',
+  'water','ground','land','air','desert','sea','forest','field'
 ])
-const NEAR_DEICTIC=new Set(['near','nearby','around','close'])
+const isSkippedMention=ck=>!ck||CLOSED_CLASS_WORDS.has(ck)||SKIP_CANVAS_WORDS.has(ck)
+const PUBLIC_COLLECTION_KINDS=new Set(['capital','city','country','river','island','mountain','lake'])
 
 function chunkWords(c,order){
   return (c.parts??[]).map(i=>String(order[i]?.value??'')).filter(Boolean)
@@ -94,8 +44,12 @@ function getReadingsParts(reading){
 function findComparative(words,kb){
   for(const raw of words){
     const w=normKey(raw)
-    if(kb.comparatives?.has(w))return kb.comparatives.get(w)
-    if(Object.hasOwn(FALLBACK_COMPARATIVES,w))return {label:w,...FALLBACK_COMPARATIVES[w],source:'fallback'}
+    if(typeof kb.comparativeOf==='function'){
+      const c=kb.comparativeOf(w)
+      if(c)return c
+    }else if(kb.comparatives?.has(w)){
+      return kb.comparatives.get(w)
+    }
   }
   return null
 }
@@ -213,7 +167,9 @@ export function inferGroundedContext(local,kb,reading){
       const rawSpan=chunkWords(c,order).join(' ')
       const clean=stripLeading(rawSpan)
       const ck=normKey(clean)
-      if(!ck||SKIP_MENTION_WORDS.has(ck))continue
+      if(isSkippedMention(ck))continue
+      const singCk=typeof kb.singularOf==='function'?kb.singularOf(ck):singularizeSimple(ck)
+      if(PUBLIC_COLLECTION_KINDS.has(singCk)||PUBLIC_COLLECTION_KINDS.has(ck))continue
       // Board & told already win for the speaker's life.
       if(local.boardNodes.some(n=>normKey(n.label)===ck))continue
       if(local.referents.some(r=>r.kind==='told'&&normKey(r.label)===ck))continue
@@ -353,8 +309,8 @@ export function inferGroundedContext(local,kb,reading){
       const ws=chunkWords(c,order)
       const low=ws.map(normKey)
       const headRaw=low.at(-1)??''
-      const kindKey=COLLECTION_KINDS[headRaw]
-      if(kindKey){
+      const headSing=typeof kb.singularOf==='function'?kb.singularOf(headRaw):singularizeSimple(headRaw)
+      if(PUBLIC_COLLECTION_KINDS.has(headSing)){
         // Scope comes from an attached PP nominal ("of Europe", "in Europe", "of Malta") or an immediately following PP nominal.
         const pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===c.id)
           ??(chunks[i+1]?.kind==='marker'&&chunks[i+2]?.kind==='nominal'?chunks[i+2]:null)
@@ -362,62 +318,67 @@ export function inferGroundedContext(local,kb,reading){
         const fullSpan=pp?ws.join(' ')+' '+(pp.marker||chunkWords(chunks[i+1],order).join(' '))+' '+chunkWords(pp,order).join(' '):ws.join(' ')
         const comp=findComparative(ws,kb)
         const limit=findLimit(ws,c.meta)
-        const {items,axis,unit,scale}=collectionItems(kindKey,scopeName,kb)
+        const qRes=typeof kb.queryEntities==='function'
+          ?kb.queryEntities({kind:headSing,scopeName,orderByScale:comp?.scale||'',way:comp?.way||'',limit})
+          :(()=>{
+            const {items,axis,unit,scale}=collectionItems(headSing,scopeName,kb)
+            if(!items.length)return {status:'no-records',items:[],measures:[],axis,unit,scale,way:comp?.way||'up',source:'places-2'}
+            const measured=items.filter(x=>x.measure!==null&&x.measure!==undefined&&Number.isFinite(x.measure))
+            const way=comp?.way??kb.scaleFor(axis)?.way??'up'
+            let chosen=measured.length?measured.slice().sort((a,b)=>way==='down'?a.measure-b.measure:b.measure-a.measure):items
+            if(limit!==null&&limit>0)chosen=chosen.slice(0,limit)
+            return {status:'found',items:chosen,measures:chosen.map(x=>x.measure).filter(Number.isFinite),axis,unit,scale,way,source:'places-2'}
+          })()
         const sk=normKey(scopeName)
         const knownScope=Boolean(sk&&(kb.places?.continents?.has(sk)||kb.places?.groups?.has(sk)||kb.lookupCountry(sk)))
-        if(items.length===0&&knownScope&&kb.places){
+        if(qRes.status==='no-records'&&knownScope&&kb.places){
           addNothing({
             spanLabel:fullSpan,normSpan:normKey(fullSpan),
-            reason:'no-records',knownKind:kindKey,
-            detail:'No '+kindKey+' records found for '+scopeName+'.',
+            reason:'no-records',knownKind:headSing,
+            detail:'No '+headSing+' records found for '+scopeName+'.',
             source:'places-2'
           })
           continue
         }
-        if(items.length>0){
-          const measureScale=kb.scaleFor(axis)
-          const way=comp?.way??measureScale?.way??'up'
-          const measured=items.filter(x=>x.measure!==null&&x.measure!==undefined&&Number.isFinite(x.measure))
-          let chosen=items
-          let op='find'
-          if(comp&&measured.length){
-            op='rank'
-            chosen=measured.slice().sort((a,b)=>way==='down'?a.measure-b.measure:b.measure-a.measure)
-          }else if(measured.length){
-            chosen=measured.slice().sort((a,b)=>b.measure-a.measure)
-          }
-          if(limit!==null&&limit>0)chosen=chosen.slice(0,limit)
+        if(qRes.status==='found'&&qRes.items.length>0){
+          const chosen=qRes.items
+          const op=comp&&qRes.measures.length?'rank':'find'
           const names=chosen.map(x=>x.label)
-          const measures=chosen.map(x=>x.measure).filter(m=>Number.isFinite(m))
           addSet({
             spanLabel:fullSpan,normSpan:normKey(fullSpan),
-            op,kind:kindKey,items:names,measures,
-            axis,scale:comp?.scale||scale,unit,way,limit,
-            origin:'public',confidence:'strong',source:'places-2',
-            summary:(names.length+' '+kindKey+(names.length===1?'':'s')+(scopeName?' of '+scopeName:'')+(op==='rank'?' ranked by '+axis:''))
+            op,kind:headSing,items:names,measures:qRes.measures,
+            axis:qRes.axis,scale:comp?.scale||qRes.scale,unit:qRes.unit,way:qRes.way,limit,
+            origin:'public',confidence:'strong',source:qRes.source||'places-2',
+            summary:(names.length+' '+headSing+(names.length===1?'':'s')+(scopeName?' of '+scopeName:'')+(op==='rank'?' ranked by '+qRes.axis:''))
           })
           if(op==='rank'&&names.length){
             addConclusion({
-              verdict:'value',subject:scopeName||kindKey,rel:axis,
+              verdict:'value',subject:scopeName||headSing,rel:qRes.axis,
               answer:names.join(', '),
-              explanation:names.join(', ')+' (by '+axis+', from places-2).',
-              sources:['places-2'],
-              steps:chosen.map(x=>x.label+': '+x.measure+(unit?' '+unit:''))
+              explanation:names.join(', ')+' (by '+qRes.axis+', from '+(qRes.source||'places-2')+').',
+              sources:[qRes.source||'places-2'],
+              steps:chosen.map(x=>x.label+': '+x.measure+(qRes.unit?' '+qRes.unit:''))
             })
           }
         }
         continue
       }
-      // Known external kind with no KB records (e.g. "best restaurants near me")
-      if(UNKNOWN_PUBLIC_KINDS.has(headRaw)){
+      // Any common noun recognized by language-0 / taxonomy / commonsense with no entity table (e.g. "best restaurants/bakeries/pharmacies near me").
+      if(headRaw&&!isSkippedMention(headRaw)&&!SHELL_HEADS.has(headRaw)&&typeof kb.queryEntities==='function'){
         const hasNear=allWords.some(w=>NEAR_DEICTIC.has(w))
-        const tail=hasNear?' (location is unknown)':''
-        addNothing({
-          spanLabel:ws.join(' '),normSpan:normKey(ws.join(' ')),
-          reason:'no-records',knownKind:singularizeSimple(headRaw),
-          detail:'No records of '+headRaw+' in my knowledge base'+tail+'.',
-          source:'kb'
-        })
+        const hasComp=Boolean(findComparative(ws,kb))
+        if((hasNear||hasComp)&&!kb.lookupCountry(headRaw)&&!kb.lookupCity(headRaw).length&&!kb.lookupPerson(headRaw).length&&!kb.lookupAnimal(headRaw)){
+          const qRes=kb.queryEntities({kind:headRaw})
+          if(qRes.status==='no-records'&&qRes.knownKind){
+            const tail=hasNear?' (location is unknown)':''
+            addNothing({
+              spanLabel:ws.join(' '),normSpan:normKey(ws.join(' ')),
+              reason:'no-records',knownKind:qRes.kind,
+              detail:'No records of '+headRaw+' in my knowledge base'+tail+'.',
+              source:'kb'
+            })
+          }
+        }
       }
     }
     void byId
@@ -434,7 +395,7 @@ export function inferGroundedContext(local,kb,reading){
       if(c.kind!=='nominal')continue
       const raw=chunkWords(c,order).join(' ')
       const ck=normKey(stripLeading(raw))
-      if(!ck||SKIP_MENTION_WORDS.has(ck))continue
+      if(isSkippedMention(ck))continue
       const hits=kb.lookupPerson(ck)
       if(hits.length&&hits[0].birthYear!==null){
         if(!people.some(p=>p.name===hits[0].name))people.push(hits[0])
@@ -696,7 +657,7 @@ export function inferGroundedContext(local,kb,reading){
         if(targetChunk){
           const rawTarget=stripLeading(chunkWords(targetChunk,order).join(' '))
           const tKey=normKey(rawTarget)
-          if(tKey&&!SKIP_MENTION_WORDS.has(tKey)){
+          if(tKey&&!isSkippedMention(tKey)){
             const matched=local.boardNodes.filter(n=>!kb.isA(normKey(n.label),tKey)&&!kb.isA(normKey(n.label),singularizeSimple(tKey)))
             const spanLabel='not '+chunkWords(targetChunk,order).join(' ')
             if(matched.length){
@@ -813,7 +774,7 @@ export function inferGroundedContext(local,kb,reading){
       if(!subjChunk||!compChunk)continue
       const sText=stripLeading(chunkWords(subjChunk,order).join(' '))
       const oText=stripLeading(chunkWords(compChunk,order).join(' '))
-      if(!sText||!oText||SKIP_MENTION_WORDS.has(normKey(sText)))continue
+      if(!sText||!oText||isSkippedMention(normKey(sText)))continue
       try{
         const solved=solveReasonQuery(emptyReasonState(),{subject:sText,rel:'rel.is_a',object:oText},{cs:kb.commonsense,knowledgeFacts:kFacts})
         if(solved&&(solved.verdict==='yes'||solved.verdict==='no')){

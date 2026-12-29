@@ -39,6 +39,18 @@ One home for each kind of data. The layout already exists: use it, do not invent
 - Record which batches a model was trained on. If a source cannot be traced to a home, list it as missing. Do not call the run reproducible.
 - Sources of wording for training data (owner, 25 December 2026): to give training requests the real variety of how people speak, a writer may be shown lines from any source that fits, as models of phrasing, without asking first. The owner's approval is needed only where a source with an unusual licence is used whole. The README of the batch says where the lines came from. The lines stay with the brief: a written conversation that repeats five words in a row of a line is left out. An evaluation case is never shown to a writer.
 
+## KnowledgeBase (`kb`) component & anti-hardcoding rule
+
+No ad-hoc open-class word lists (`Set`/`Map`/arrays of roles, nouns, verbs, unknown kinds, units, or comparatives) are allowed in runtime code. Use these three mechanisms exclusively:
+
+1. **One canonical `grammar.mjs` (`wireVMTools/common/knowledge-base/grammar.mjs`)** for strictly closed-class English grammar (pronouns, possessives, articles, demonstratives, quantifiers, copulas, auxiliaries, modals, negations, wh-words, prepositions, conjunctions, correction cues, number words, shell heads, light reporting verbs). Do not duplicate pronoun or closed-class sets in other modules.
+2. **One unified `knowledgeBase` (`kb`) component (`wireVMTools/common/knowledge-base/`)** hiding all SQLite/SOP/storage details behind clean semantic business APIs (`openKnowledgeBase(runtime)` / alias `loadKbContext(runtime)`):
+   - Lexical & measurements: `kb.wordInfo(term)`, `kb.isPluralForm(term)`, `kb.singularOf(term)`, `kb.comparativeOf(token)`, `kb.measureOf(num, unitToken)`, `kb.durationOf(num, unitToken)`, `kb.relationsFor(predicateOrNoun, subjectKind)`, `kb.scaleFor(rel)`.
+   - Entities: `kb.resolveEntity(mention, opts)`, `kb.lookupCountry(nameOrCode)`, `kb.lookupCity(name)`, `kb.lookupPerson(nameOrSurname)`, `kb.lookupAnimal(name)`, `kb.lookupCurrency(query, dir)`, `kb.factsOf(entityOrName, opts)`.
+   - Semantic queries: `kb.queryEntities({ kind, scopeName, filters, orderByScale, way, limit })`, `kb.isAStatus(name, target, opts)`, `kb.canDo(name, ability, opts)`, `kb.hasHabitat(name, habitat)`, `kb.habitatsOf(name)`, `kb.checkPredicate(name, rel, val)`, `kb.oddOneOut(terms)`, `kb.synonymsAmong(target, candidates)`, `kb.diagramAdvice({ relationship, count, kind, series })`.
+   - All open-class vocabulary lives in the knowledge data sources (`language`, `general`, `taxonomy`, `basics`, `places`, `biography`, `design`, `commonsense`). The `language` shard is loaded lazily via its indexed `term` table; default shard LRU capacity in `knowledge-context.mjs` is `10`.
+3. **Small learned VSA probes over `said`** for open-vocabulary nuance that neither closed-class grammar nor structured knowledge sources settle.
+
 ## Language
 
 Write code, identifiers, comments and developer notes in English. Maintain the WebMeet documentation in English and Romanian, with English as the default. Preserve original source data, language fixtures, and dictionary entries.

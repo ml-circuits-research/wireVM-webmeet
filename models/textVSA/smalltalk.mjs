@@ -12,6 +12,7 @@ import {
   CALC_OPS,computeReasonCalc
 } from '../../wireVMTools/misc/reasoning/index.mjs'
 import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
+import {FIRST_PERSON,SECOND_PERSON} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
@@ -825,14 +826,12 @@ export function canCloseAtStart(ctx,calls,rawSay,thresholded){
   return calls.some(c=>c.type==='tool.frame-set'&&c.args.field==='field.'+t.lastField)
 }
 
-const FIRST_PERSON_TOKENS=new Set(['i','me','my','mine','myself','we','us','our','ours','ourselves',"i'm","i've","i'd","i'll","we're","we've",'im'])
-const SECOND_PERSON_TOKENS=new Set(['you','your','yours','yourself','yourselves',"you're","you've","you'd","you'll"])
 const OCCUPATION_CUE_TOKENS=new Set(['work','works','working','worked','job','profession','occupation','career','employed','trade','living'])
 const isKnowledgeAnaphor=tok=>reportBook.knowledgeRef.includes(tok)||PLURAL_KNOWLEDGE_REFS.has(tok)
 
 function hasPersonToken(reading,person){
   if(!Array.isArray(reading)||!reading.length)return true
-  const want=person===1?FIRST_PERSON_TOKENS:SECOND_PERSON_TOKENS
+  const want=person===1?FIRST_PERSON:SECOND_PERSON
   for(const rows of reading){
     for(const o of (rows?.sourceOrder??[])){
       if(o?.literal)continue

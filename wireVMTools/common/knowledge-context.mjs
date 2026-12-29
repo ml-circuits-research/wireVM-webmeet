@@ -60,7 +60,7 @@ function query(db,sql,params){
   }finally{s.free()}
 }
 
-export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=2,lemmatiseWord}={}){
+export function knowledgeTool(catalog,SQL,fetchBytes,{capacity=10,lemmatiseWord}={}){
   require(typeof lemmatiseWord==='function','Missing soplang-nlu morphology')
   require(catalog.version===3&&Number.isSafeInteger(capacity)&&capacity>0,'Invalid catalog or cache size')
   const cache=new Map(),labels=new Map()

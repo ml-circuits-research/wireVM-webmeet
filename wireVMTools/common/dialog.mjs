@@ -10,6 +10,7 @@ import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
 import {getCachedGroundedContext} from './grounded-context/index.mjs'
+import {FIRST_PERSON} from './knowledge-base/grammar.mjs'
 import {groundedReply,lookupInferredKnowledge,lookupInferredFrame} from '../diagram/grounded-step2.mjs'
 
 function partMentionsBoardNode(reading,scene){
@@ -250,9 +251,8 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
       }
     }
     if(hasThirdPersonSubject){
-      const firstPerson=new Set(['i','me','my','mine','myself','we','us','our','ours','ourselves',"i'm","i've","i'd","i'll","we're","we've",'im'])
       const tokens=reading.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>lower(String(o?.value??'').replaceAll('’',"'"))))
-      if(tokens.length&&!tokens.some(t=>firstPerson.has(t))){
+      if(tokens.length&&!tokens.some(t=>FIRST_PERSON.has(t))){
         return {roleWireId:null,roleName:'third-person',blocked:true}
       }
     }

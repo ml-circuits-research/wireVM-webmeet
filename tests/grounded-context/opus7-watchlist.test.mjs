@@ -20,8 +20,13 @@ const chunker=await loadChunker(readFileSync(join(ROOT,'models/textVSA/weights/c
 setDefaultCommonsense(await loadCommonsense(readFileSync(join(ROOT,'models/textVSA/weights/commonsense.json.gz'))))
 
 function makeDiskKbProvider(){
-  const dir=join(ROOT,'dist/build/knowledge')
-  if(!existsSync(join(dir,'catalog.json')))return null
+  const candidates=[
+    join(ROOT,'dist/build/knowledge'),
+    join(ROOT,'..','wireVM-webmeet/dist/build/knowledge'),
+    join(ROOT,'../..','wireVM-webmeet/dist/build/knowledge')
+  ]
+  const dir=candidates.find(p=>existsSync(join(p,'catalog.json')))
+  if(!dir)return null
   const catalog=JSON.parse(readFileSync(join(dir,'catalog.json'),'utf8'))
   const tmp=mkdtempSync(join(tmpdir(),'wvm-wl-'))
   const opened=new Map()

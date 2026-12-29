@@ -1,41 +1,11 @@
 // Concise, intelligible explanations & optional proof_graph draw call emitter.
 // Emits ordinary tool.draw-node / tool.draw-arrow calls ONLY when mentionsBoardNode==='no'.
 
-// Grammatical closed-class function words (used by knowledge-find guard and proof validation).
-export const CLOSED_CLASS_WORDS=new Set([
-  // Articles & determiners
-  'a','an','the','this','that','these','those','some','any','each','every',
-  'either','neither','both','no','none','all','another','other',
-  // Pronouns
-  'i','me','my','mine','myself','you','your','yours','yourself','yourselves',
-  'he','him','his','himself','she','her','hers','herself','it','its','itself',
-  'we','us','our','ours','ourselves','they','them','their','theirs','themselves',
-  'one','ones','someone','somebody','something','anyone','anybody','anything',
-  'everyone','everybody','everything','nobody','nothing',
-  // Auxiliaries & modals
-  'be','am','is','are','was','were','been','being',
-  'do','does','did','done','doing',
-  'have','has','had','having',
-  'can','could','will','would','shall','should','may','might','must',
-  // Wh-question words
-  'who','whom','whose','what','which','where','when','why','how',
-  // Prepositions, conjunctions & particles
-  'in','on','at','to','for','of','with','by','from','as','into','about','over',
-  'under','after','before','between','through','during','without','against',
-  'within','along','around','than','and','or','but','if','then','else','nor',
-  'so','yet','because','although','though','while','unless','until','not',
-  'very','just','also','too','there','here','now','yes','ok','okay','please',
-  // Light reporting / deictic verbs
-  'say','said','says','saying','tell','told','take','took','taken',
-  'get','got','go','went','come','came','make','made','know','knew'
-])
+import {CLOSED_CLASS_WORDS,PLURAL_PRONOUNS,ANAPHOR_WORDS,REPORT_VERBS} from '../../common/knowledge-base/grammar.mjs'
 
-export const PLURAL_KNOWLEDGE_REFS=new Set(['they','them','their','theirs','themselves'])
-
-const ANAPHOR_WORDS=new Set([
-  'it','its','itself','this','that','these','those','there',
-  'they','them','their','theirs','themselves','one','ones','he','she','him','her','his'
-])
+// Re-exported for callers that check function words and plural knowledge references.
+export {CLOSED_CLASS_WORDS}
+export const PLURAL_KNOWLEDGE_REFS=PLURAL_PRONOUNS
 
 const LOW_ST=w=>String(w??'').toLowerCase().replace(/\u2019/g,"'").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'')
 
@@ -121,8 +91,6 @@ const REL_FRAME_VERBS=Object.freeze({
   same_as:new Set(['mean','means','call','called']),
   antonym_of:new Set(['mean','means','oppose','opposed'])
 })
-
-const REPORT_VERBS=new Set(['say','said','says','tell','told','think','thought','believe','know','knew','mean','means','remember','recall','ask','asked'])
 
 // Validate that a yes/no/openQuery proof actually establishes the queried subject AND relation/object.
 // Pure structural validation against the proof steps and soplang-nlu syntactic-chunk wires.

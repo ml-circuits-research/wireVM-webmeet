@@ -1,75 +1,93 @@
 // Stage 1: local-context extraction from world.journal (with corrections), world.reason.premises,
 // multi-sentence/multi-turn reading clauses (third-party entities, pronoun coref, durations),
-// and live scene.objects. Browser-bundleable: zero node: imports, zero regex literals.
+// and live scene.objects. Uses canonical grammar.mjs and knowledgeBase (`kb`) APIs.
+// Browser-bundleable: zero node: imports, zero regex literals.
 import {normKey,stripLeading,parseNumberStr,isCapitalized} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
+import {
+  NUMBER_WORDS,
+  LEADING_ART,
+  FIRST_PERSON_POSSESSIVES,
+  FIRST_PERSON_PRONOUNS,
+  SECOND_PERSON,
+  FEMALE_PRONOUNS,
+  MALE_PRONOUNS,
+  PLURAL_PRONOUNS,
+  LOC_PRONOUNS,
+  OBJ_PRONOUNS,
+  COPULA_VERBS,
+  CORRECTION_CUES
+} from '../knowledge-base/grammar.mjs'
 
-const NUMBER_WORDS=Object.freeze({
-  a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
-  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,
-  thirty:30,forty:40,fifty:50,sixty:60,hundred:100
-})
-const DURATION_DAYS=Object.freeze({
-  second:1/86400,seconds:1/86400,
-  minute:1/1440,minutes:1/1440,
-  hour:1/24,hours:1/24,
-  day:1,days:1,
-  week:7,weeks:7,
-  fortnight:14,fortnights:14,
-  month:30,months:30,
-  year:365,years:365
-})
-const LEADING_ART=new Set(['the','a','an','only','just','all'])
+const POSSESSIVES=FIRST_PERSON_POSSESSIVES
+const FIRST_PERSON=FIRST_PERSON_PRONOUNS
 function stripLeadingText(raw){
   const parts=String(raw??'').trim().split(' ').filter(Boolean)
   let i=0
   while(i<parts.length-1&&LEADING_ART.has(parts[i].toLowerCase()))i++
   return parts.slice(i).join(' ')
 }
-const POSSESSIVES=new Set(['my','our'])
-const FIRST_PERSON=new Set(['i','me','myself','we','us'])
-const SECOND_PERSON=new Set(['you','your','yours','yourself'])
-const FEMALE_PRONOUNS=new Set(['she','her','hers'])
-const MALE_PRONOUNS=new Set(['he','him','his'])
-const PLURAL_PRONOUNS=new Set(['they','them','their'])
-const LOC_PRONOUNS=new Set(['there'])
-const OBJ_PRONOUNS=new Set(['it','this','that'])
-const QUANT_VERBS=new Set(['ran','run','runs','walked','walk','walks','cycled','cycle','drove','drive','swam','swim','jumped','jump','has','have','had','contains','contain','weighs','weigh','costs','cost','measures','measure','earned','earn','scored','score','took','take','read','reads'])
-const PLURAL_STOP=new Set(['this','is','was','as','his','its','us','yes','gas','bus','plus','thus','less','more','news','lens','class','glass','grass','moss','loss','cross','pass','mass','dress','press','across','chess','stress','focus','status','campus','radius','virus','atlas','alias','basis','axis','crisis','analysis','thesis'])
-function looksPluralWord(raw){
+const isPluralWord=(raw,kb)=>{
+  if(kb&&typeof kb.isPluralForm==='function')return kb.isPluralForm(raw)
   const w=normKey(raw)
   if(!w||w.length<=3||w.includes(' '))return false
-  if(PLURAL_STOP.has(w))return false
-  if(w.endsWith('ss')||w.endsWith('us')||w.endsWith('is')||w.endsWith('os')&&w.length<=4)return false
+  if(w.endsWith('ss')||w.endsWith('us')||w.endsWith('is'))return false
   return w.endsWith('s')
 }
-function parseNumberUnit(tokens){
+const isRoleWord=(raw,kb)=>{
+  if(!kb||typeof kb.wordInfo!=='function')return false
+  const k=normKey(raw)
+  if(!k)return false
+  return Boolean(kb.wordInfo(k).isPersonRole)
+}
+const genderOfRoleOrName=(role,name,kb)=>{
+  if(!kb||typeof kb.wordInfo!=='function')return ''
+  if(role){
+    const rg=kb.wordInfo(role).roleGender
+    if(rg)return rg
+  }
+  if(name){
+    const first=String(name).trim().split(' ')[0]
+    if(first){
+      const gg=kb.wordInfo(first).givenNameGender
+      if(gg)return gg
+    }
+  }
+  return ''
+}
+const isPlaceKindWord=(raw,kb)=>{
+  if(!kb||typeof kb.wordInfo!=='function')return false
+  return Boolean(kb.wordInfo(raw).isPlaceKind)
+}
+function parseNumberUnit(tokens,kb,{allowUnknownUnit=false}={}){
   if(!tokens?.length)return null
   for(let i=0;i<tokens.length;i++){
     const q=numOfWord(tokens[i])
     if(q===null||!Number.isFinite(q))continue
-    const unit=i+1<tokens.length?normKey(tokens[i+1]):''
-    if(unit&&Object.hasOwn(DURATION_DAYS,unit))return null // durations handled separately
-    return {value:q,unit:unit||'',label:q+(unit?' '+unit:'')}
+    const unitRaw=i+1<tokens.length?normKey(tokens[i+1]):''
+    if(unitRaw&&kb&&typeof kb.durationOf==='function'&&kb.durationOf(q,unitRaw))return null // durations handled separately
+    if(unitRaw&&kb&&typeof kb.measureOf==='function'){
+      const m=kb.measureOf(q,unitRaw)
+      if(m)return {value:q,canonicalValue:m.canonicalValue,unit:unitRaw,quantity:m.quantity,scale:m.scale,label:q+' '+unitRaw}
+    }
+    if(unitRaw&&kb&&typeof kb.wordInfo==='function'){
+      const info=kb.wordInfo(unitRaw)
+      if(info.isCommonNoun&&(info.supersenses.includes('noun.quantity')||kb.isA?.(kb.singularOf?.(unitRaw)||unitRaw,'work unit')||kb.isA?.(kb.singularOf?.(unitRaw)||unitRaw,'unit'))){
+        return {value:q,canonicalValue:q,unit:unitRaw,quantity:'quantity',scale:'amount',label:q+' '+unitRaw}
+      }
+    }
+    if(allowUnknownUnit){
+      return {value:q,canonicalValue:q,unit:unitRaw||'',quantity:'',scale:'',label:q+(unitRaw?' '+unitRaw:'')}
+    }
   }
   return null
 }
-const ROLE_WORDS=new Set([
-  'sister','brother','mother','mom','mum','father','dad','wife','husband','partner',
-  'friend','colleague','boss','manager','teacher','doctor','daughter','son','aunt',
-  'uncle','cousin','neighbour','neighbor','grandmother','grandfather','roommate','cat','dog','pet'
-])
-const FEMALE_ROLES=new Set(['sister','mother','mom','mum','wife','daughter','aunt','grandmother'])
-const MALE_ROLES=new Set(['brother','father','dad','husband','son','uncle','grandfather'])
-const COPULA_VERBS=new Set(['is','am','are','was','were'])
 const STAY_VERBS=new Set(['spent','spend','stayed','stay','visited','visit','lived','live','remained','remain'])
 const WORK_VERBS=new Set(['works','work','worked','working'])
 const LIVE_VERBS=new Set(['lives','live','lived','living'])
 const BORN_VERBS=new Set(['born'])
 const SINGLE_VALUED_RELS=new Set(['city','works_in','lives_in','at_loc','name','age','duration','occupation'])
-const CORRECTION_CUES=new Set(['actually','instead','correction','sorry','no'])
 const SKIP_GENERIC=new Set(['city','place','country','town','person','thing','node','nodes','one','ones','anything','everything','something','nothing','board','drawing'])
-const PLACE_NOUNS=new Set(['city','town','place','country','village','island','capital'])
 const JOURNAL_REL_MAP=Object.freeze({
   city:'at_loc',
   work:'occupation',
@@ -87,23 +105,16 @@ function numOfWord(raw){
   return parseNumberStr(k)
 }
 
-function parseDurationFromTokens(tokens){
+function parseDurationFromTokens(tokens,kb){
   if(!tokens.length)return null
   for(let i=0;i<tokens.length;i++){
     const u=normKey(tokens[i])
-    if(!Object.hasOwn(DURATION_DAYS,u))continue
-    if(u==='fortnight'||u==='fortnights'){
-      const q=i>0?numOfWord(tokens[i-1]):1
-      const count=q!==null&&q>0?q:1
-      return {count,unit:'day',days:count*14,label:(count*14)+' days'}
+    if(!u)continue
+    const prevQ=i>0?numOfWord(tokens[i-1]):null
+    if(kb&&typeof kb.durationOf==='function'){
+      const d=kb.durationOf(prevQ,u)
+      if(d)return {count:d.count,unit:d.unit,days:d.days,label:d.label}
     }
-    const q=i>0?numOfWord(tokens[i-1]):null
-    if(q===null||q<=0)continue
-    const factor=DURATION_DAYS[u]
-    const days=q*factor
-    const dispUnit=q===1?'day':'days'
-    const label=factor>=1?(Number.isInteger(days)?days+' '+dispUnit:days.toFixed(1)+' days'):q+' '+u
-    return {count:q,unit:factor>=1?'day':u,days,label}
   }
   return null
 }
@@ -130,7 +141,7 @@ function splitSentences(reading){
   return out
 }
 
-export function extractLocalContext(state,reading){
+export function extractLocalContext(state,reading,kb=null){
   const referents=[]
   const facts=[]
   const doubts=[]
@@ -225,8 +236,9 @@ export function extractLocalContext(state,reading){
     if(meta?.role&&!isUser){
       const parentLabel=meta.parent==='user'||meta.parent==='party.user'?'user':(entMeta.get(meta.parent)?.name||meta.parent)
       addEdge(parentLabel,label,meta.role,'told','world.journal')
-      if(FEMALE_ROLES.has(normKey(meta.role)))lastFemale=label
-      else if(MALE_ROLES.has(normKey(meta.role)))lastMale=label
+      const g=genderOfRoleOrName(meta.role,meta.name||label,kb)
+      if(g==='female')lastFemale=label
+      else if(g==='male')lastMale=label
       lastPerson=label
     }
     const rel=JOURNAL_REL_MAP[entry.field]??entry.field
@@ -390,23 +402,31 @@ export function extractLocalContext(state,reading){
     const hasCorrection=chunks.some(c=>chunkWords(c,fullOrder).some(w=>CORRECTION_CUES.has(normKey(w))))
     const sentIsQuestion=chunks.some(c=>c.kind==='verb'&&c.form==='interrogative')||fullOrder.some((p,i)=>p?.ask&&(p.sent??0)===sent.sentId)
 
-    // Register possessive role + proper name introductions (e.g. "My sister Irina")
+    // Register possessive role + proper name introductions (e.g. "My sister Irina", "My mentor Elena")
+    // Handles both single-chunk ("My sister Irina") and appositive two-chunk ("My mentor" + "Elena" attached to it).
+    const appositiveNameFor=(roleChunk)=>{
+      const app=chunks.find(x=>x.kind==='nominal'&&!x.marker&&x.verb===roleChunk.id)
+      if(!app)return []
+      const aws=chunkWords(app,fullOrder)
+      return aws.length&&isCapitalized(aws[0])?aws:[]
+    }
     for(const c of chunks){
       if(c.kind!=='nominal')continue
       const ws=chunkWords(c,fullOrder)
       const low=ws.map(normKey)
       if(low.length>=2&&POSSESSIVES.has(low[0])){
-        const roleIdx=low.findIndex(w=>ROLE_WORDS.has(w))
+        const roleIdx=low.findIndex(w=>isRoleWord(w,kb))
         if(roleIdx>0){
           const role=low[roleIdx]
-          const nameParts=ws.slice(roleIdx+1)
+          const inlineNameParts=ws.slice(roleIdx+1)
+          const nameParts=inlineNameParts.length?inlineNameParts:appositiveNameFor(c)
           const personLabel=nameParts.length?nameParts.join(' '):role
           const pid='told:'+normKey(personLabel)
           ensureEntity(pid,personLabel,'person',role)
           addEdge('user',personLabel,role,'told','session.clause')
           addRef({
-            spanLabel:ws.join(' '),
-            normSpan:normKey(ws.join(' ')),
+            spanLabel:inlineNameParts.length?ws.join(' '):[...ws,...nameParts].join(' '),
+            normSpan:normKey(inlineNameParts.length?ws.join(' '):[...ws,...nameParts].join(' ')),
             entityId:pid,
             kind:'told',
             label:personLabel,
@@ -427,8 +447,9 @@ export function extractLocalContext(state,reading){
               source:'session.clause'
             })
           }
-          if(FEMALE_ROLES.has(role))lastFemale=personLabel
-          else if(MALE_ROLES.has(role))lastMale=personLabel
+          const g=genderOfRoleOrName(role,nameParts.join(' '),kb)
+          if(g==='female')lastFemale=personLabel
+          else if(g==='male')lastMale=personLabel
           lastPerson=personLabel
           if(!mentionedPeople.includes(personLabel))mentionedPeople.push(personLabel)
         }
@@ -456,7 +477,7 @@ export function extractLocalContext(state,reading){
       if(c.kind!=='nominal')continue
       const ws=chunkWords(c,fullOrder)
       const low=ws.map(normKey)
-      if(low.length>=2&&(low[0]==='the'||low[0]==='that')&&PLACE_NOUNS.has(low.at(-1))&&lastPlace){
+      if(low.length>=2&&(low[0]==='the'||low[0]==='that')&&isPlaceKindWord(low.at(-1),kb)&&lastPlace){
         const next=chunks[i+1]
         const nextWords=next?chunkWords(next,fullOrder).map(normKey):[]
         const nextNext=chunks[i+2]
@@ -477,6 +498,14 @@ export function extractLocalContext(state,reading){
           })
         }
       }
+    }
+
+    // Count verb lemmas in this sentence so paired clauses sharing a verb allow OOV units (e.g. "has 300 calories ... has 180").
+    const sentVerbCounts=new Map()
+    for(const vc of chunks){
+      if(vc.kind!=='verb'||vc.form==='interrogative'||vc.form==='imperative')continue
+      const vl=chunkWords(vc,fullOrder).map(normKey).join(' ')
+      if(vl)sentVerbCounts.set(vl,(sentVerbCounts.get(vl)??0)+1)
     }
 
     // Walk declarative verbs for facts & durations
@@ -512,8 +541,9 @@ export function extractLocalContext(state,reading){
             })
           }
         }else if(sws.length>=2&&POSSESSIVES.has(normKey(sws[0]))){
-          const roleIdx=sws.findIndex(w=>ROLE_WORDS.has(normKey(w)))
-          subjLabel=roleIdx>=0&&sws.length>roleIdx+1?sws.slice(roleIdx+1).join(' '):sws.slice(1).join(' ')
+          const roleIdx=sws.findIndex(w=>isRoleWord(normKey(w),kb))
+          const appName=roleIdx>=0&&sws.length<=roleIdx+1?appositiveNameFor(subjChunk):[]
+          subjLabel=roleIdx>=0&&sws.length>roleIdx+1?sws.slice(roleIdx+1).join(' '):(appName.length?appName.join(' '):sws.slice(1).join(' '))
           subjId='told:'+normKey(subjLabel)
         }else{
           subjLabel=sws.join(' ')
@@ -522,26 +552,29 @@ export function extractLocalContext(state,reading){
             ensureEntity(subjId,subjLabel,'person','')
             lastPerson=subjLabel
           }else if(!SKIP_GENERIC.has(sNorm)&&!PLURAL_PRONOUNS.has(sNorm)&&!OBJ_PRONOUNS.has(sNorm)&&!FIRST_PERSON.has(sNorm)&&!SECOND_PERSON.has(sNorm)){
-            if(sws.length===1&&looksPluralWord(sws[0]))lastPlural=stripLeading(subjLabel)
-            else if(sws.length>=2&&looksPluralWord(sws.at(-1))&&!sws.some(w=>normKey(w)==='and'))lastPlural=stripLeading(subjLabel)
+            if(sws.length===1&&isPluralWord(sws[0],kb))lastPlural=stripLeading(subjLabel)
+            else if(sws.length>=2&&isPluralWord(sws.at(-1),kb)&&!sws.some(w=>normKey(w)==='and'))lastPlural=stripLeading(subjLabel)
             else if(sws.length>=3&&sws.some(w=>normKey(w)==='and'))lastPlural=stripLeading(subjLabel)
             else if(!lastObject)lastObject=stripLeading(subjLabel)
           }
         }
       }
 
-      // Quantitative facts: "Lidia ran 5 km and Marco ran 8 km.", "The soup has 300 calories and the salad has 180."
-      if(subjLabel&&QUANT_VERBS.has(vLow)&&compChunks.length){
+      // Quantitative facts for ANY declarative verb with subject + number + valid unit (no QUANT_VERBS list!).
+      // Paired clauses sharing a verb in the same sentence also accept count/OOV units (e.g. "has 300 calories and ... has 180").
+      if(subjLabel&&compChunks.length&&!COPULA_VERBS.has(vLow)&&!STAY_VERBS.has(vLow)&&!WORK_VERBS.has(vLow)&&!LIVE_VERBS.has(vLow)&&!BORN_VERBS.has(vLow)){
+        const allowUnknownUnit=(sentVerbCounts.get(vLow)??0)>=2
         let lastUnit=quantities.at(-1)?.unit??''
         for(const cc of compChunks){
-          const q=parseNumberUnit(chunkWords(cc,fullOrder))
+          const q=parseNumberUnit(chunkWords(cc,fullOrder),kb,{allowUnknownUnit})
           if(!q)continue
           const unit=q.unit||lastUnit
           const cleanSubj=stripLeadingText(subjLabel)
           if(SKIP_GENERIC.has(normKey(cleanSubj)))continue
+          if(!unit)continue
           lastUnit=unit
           const label=q.value+(unit?' '+unit:'')
-          quantities.push({subject:cleanSubj,verb:vLow,value:q.value,unit,label,source:'session.quantity'})
+          quantities.push({subject:cleanSubj,verb:vLow,value:q.value,canonicalValue:q.canonicalValue??q.value,unit,quantity:q.quantity||'',scale:q.scale||'',label,source:'session.quantity'})
           addFact({
             subject:cleanSubj,
             subjectId:subjId,
@@ -616,7 +649,7 @@ export function extractLocalContext(state,reading){
         const usedPPs=new Set()
         const durPairs=[]
         for(const cc of compChunks){
-          const d=parseDurationFromTokens(chunkWords(cc,fullOrder))
+          const d=parseDurationFromTokens(chunkWords(cc,fullOrder),kb)
           if(!d)continue
           const ccIdx=chunks.indexOf(cc)
           // First prefer a PP directly attached to this duration nominal, else nearest following PP chunk.
@@ -701,7 +734,7 @@ export function extractLocalContext(state,reading){
       const clean=stripLeading(ws.join(' '))
       const ck=normKey(clean)
       if(!ck||SKIP_GENERIC.has(ck))continue
-      if(c.meta?.number==='plural'||looksPluralWord(low.at(-1))||(low.includes('and')&&ws.length>=3)){
+      if(c.meta?.number==='plural'||isPluralWord(low.at(-1),kb)||(low.includes('and')&&ws.length>=3)){
         lastPlural=clean
       }else if(!isCapitalized(ws[0])&&!sentIsQuestion){
         lastObject=clean

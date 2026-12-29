@@ -1,0 +1,561 @@
+// Lexical & measurement APIs for knowledge-base.
+// Uses lazy per-term SQLite lookup on language-0 (term index) so cold start stays fast,
+// plus pre-loaded small structured tables from general-0, basics-0, and taxonomy-0.
+// Browser-bundleable: zero node: imports, zero regex literals.
+import {baseForms,looksPlural} from '../words/index.mjs'
+import {normKey,parseSopRecord,addToIndex,safeQueryDomain,foldSpelling,ukUnitSpelling,uniqueStrings,asciiWords} from './util.mjs'
+
+const FALLBACK_SCALES=Object.freeze({
+  population:{scale:'size',unit:'people',way:'up'},
+  area:{scale:'size',unit:'km²',way:'up'},
+  area_about:{scale:'size',unit:'km²',way:'up'},
+  length_about:{scale:'length',unit:'km',way:'up'},
+  length:{scale:'length',unit:'km',way:'up'},
+  elevation:{scale:'height',unit:'m',way:'up'},
+  birth_year:{scale:'time',unit:'year',way:'up'},
+  legs:{scale:'count',unit:'legs',way:'up'}
+})
+
+// Single-word grammatical gender cues used ONLY to read WordNet glosses / taxonomy parent labels.
+const FEMALE_GLOSS_MARKERS=new Set(['female','woman','women','girl','mother','wife','daughter','sister','aunt','kinswoman'])
+const MALE_GLOSS_MARKERS=new Set(['male','man','men','boy','father','husband','son','brother','uncle','kinsman'])
+const PERSON_TAX_ROOTS=new Set(['person','relative','worker','educator','parent','grandparent','offspring','sibling','spouse','kinswoman','kinsman','pet'])
+const PLACE_TAX_ROOTS=new Set(['place','location','settlement','landform','region','country','municipality','city','town','village','island','capital','administrative'])
+const QUANTITY_SCALE_MAP=Object.freeze({
+  length:'length',
+  mass:'weight',
+  time:'duration',
+  volume:'volume',
+  area:'size',
+  temperature:'temperature',
+  speed:'speed',
+  frequency:'frequency',
+  energy:'energy',
+  power:'power',
+  force:'force',
+  pressure:'pressure',
+  data:'size'
+})
+
+function normalizeLanguageEntry(word,senses,freq){
+  const pos=uniqueStrings(senses.map(s=>s.pos))
+  const supersenses=uniqueStrings(senses.map(s=>s.supersense))
+  const synonyms=uniqueStrings(senses.flatMap(s=>s.synonyms))
+  const opposites=uniqueStrings(senses.flatMap(s=>s.opposites))
+  const isAs=uniqueStrings(senses.flatMap(s=>s.isAs))
+  const glosses=senses.map(s=>s.gloss).filter(Boolean)
+  return {
+    word,
+    senses,
+    pos,
+    supersenses,
+    synonyms,
+    opposites,
+    isAs,
+    glosses,
+    frequencyZipf:freq?.zipf??null,
+    frequencyBand:freq?.band??null
+  }
+}
+
+function buildDurationDaysMap(basics){
+  const map=new Map()
+  if(!basics?.durations)return map
+  // Seed canonical base unit 'day' = 1
+  map.set('day',1)
+  const raw=new Map()
+  for(const [k,list] of basics.durations.entries()){
+    raw.set(k,list)
+  }
+  // Iteratively resolve every k.time.duration entry into days.
+  for(let pass=0;pass<6;pass++){
+    let changed=false
+    for(const [k,list] of raw.entries()){
+      if(map.has(k))continue
+      for(const row of list){
+        if(row.count===null||!row.unit)continue
+        if(map.has(row.unit)){
+          map.set(k,row.count*map.get(row.unit))
+          changed=true
+          break
+        }
+      }
+    }
+    // Reverse resolve (e.g. day=24 hour -> hour=1/24 day, hour=60 minute -> minute=1/1440 day, minute=60 second -> second=1/86400 day)
+    for(const [k,list] of raw.entries()){
+      if(!map.has(k))continue
+      const kDays=map.get(k)
+      for(const row of list){
+        if(row.count===null||row.count<=0||!row.unit||map.has(row.unit))continue
+        map.set(row.unit,kDays/row.count)
+        changed=true
+      }
+    }
+    if(!changed)break
+  }
+  return map
+}
+
+function genderFromMarkers(words){
+  let hasF=false,hasM=false
+  for(const w of words){
+    if(FEMALE_GLOSS_MARKERS.has(w))hasF=true
+    if(MALE_GLOSS_MARKERS.has(w))hasM=true
+  }
+  if(hasF&&!hasM)return 'female'
+  if(hasM&&!hasF)return 'male'
+  return ''
+}
+
+function stripComparativeSuffix(w){
+  if(w.length>=5&&w.endsWith('iest'))return {bases:[w.slice(0,-4)+'y'],degree:'superlative'}
+  if(w.length>=4&&w.endsWith('est')){
+    const stem=w.slice(0,-3)
+    const bases=[stem,w.slice(0,-2)]
+    if(stem.length>=3&&stem.at(-1)===stem.at(-2))bases.push(stem.slice(0,-1))
+    return {bases,degree:'superlative'}
+  }
+  if(w.length>=4&&w.endsWith('ier'))return {bases:[w.slice(0,-3)+'y'],degree:'comparative'}
+  if(w.length>=3&&w.endsWith('er')){
+    const stem=w.slice(0,-2)
+    const bases=[stem,w.slice(0,-1)]
+    if(stem.length>=3&&stem.at(-1)===stem.at(-2))bases.push(stem.slice(0,-1))
+    return {bases,degree:'comparative'}
+  }
+  return null
+}
+
+export function createLexicalHelpers({provider,langCache,general,taxonomy,basics,commonsense,lemmaFn,ancestorSet}){
+  const rawLemma=typeof lemmaFn==='function'?lemmaFn:baseForms
+  const hasLang=Array.isArray(provider?.domains)&&provider.domains.includes('language')
+  const durationDays=buildDurationDaysMap(basics)
+
+  const lemmasOf=term=>{
+    const k=normKey(term)
+    if(!k)return []
+    const out=[],seen=new Set()
+    const add=x=>{const nx=normKey(x);if(nx&&!seen.has(nx)){seen.add(nx);out.push(nx)}}
+    add(k)
+    if(!k.includes(' ')){
+      for(const f of rawLemma(k))add(f)
+      for(const f of baseForms(k))add(f)
+    }else{
+      const parts=k.split(' ')
+      const last=parts.at(-1)
+      const head=parts.slice(0,-1).join(' ')
+      for(const f of rawLemma(last))add(head+' '+f)
+      for(const f of baseForms(last))add(head+' '+f)
+    }
+    return out
+  }
+
+  function parseLangRowsIntoCache(rows,requestedKeys){
+    const byWord=new Map()
+    const freqByWord=new Map()
+    for(const row of rows){
+      const rec=parseSopRecord(row.sop)
+      if(!rec)continue
+      const w=normKey(rec.one('word')??'')
+      if(!w)continue
+      if(rec.type==='k.words.sense'){
+        const sense={
+          id:rec.id,
+          word:w,
+          pos:normKey(rec.one('pos')??''),
+          n:Number(rec.one('n')??1),
+          supersense:rec.one('supersense')||'',
+          gloss:rec.one('gloss')||'',
+          synonyms:rec.many('synonym'),
+          opposites:[...rec.many('opposite'),...rec.many('near_opposite')],
+          isAs:rec.many('is_a'),
+          source:'language-0'
+        }
+        addToIndex(byWord,w,sense)
+      }else if(rec.type==='k.words.frequency'){
+        const zipf=Number(rec.one('zipf'))
+        const band=Number(rec.one('band'))
+        freqByWord.set(w,{zipf:Number.isFinite(zipf)?zipf:null,band:Number.isFinite(band)?band:null})
+      }
+    }
+    for(const key of requestedKeys){
+      const senses=byWord.get(key)??[]
+      const freq=freqByWord.get(key)??null
+      langCache.set(key,senses.length||freq?normalizeLanguageEntry(key,senses,freq):null)
+    }
+    for(const [w,senses] of byWord.entries()){
+      if(!langCache.has(w))langCache.set(w,normalizeLanguageEntry(w,senses,freqByWord.get(w)??null))
+    }
+    for(const [w,freq] of freqByWord.entries()){
+      if(!langCache.has(w))langCache.set(w,normalizeLanguageEntry(w,[],freq))
+    }
+  }
+
+  async function prefetchTerms(terms){
+    if(!hasLang||!Array.isArray(terms)||!terms.length)return 0
+    const missing=new Set()
+    for(const raw of terms){
+      const k=normKey(raw)
+      if(!k||k.length>48)continue
+      const forms=[...lemmasOf(k)]
+      const folded=foldSpelling(k)
+      if(folded&&folded!==k)forms.push(folded)
+      const comp=stripComparativeSuffix(k)
+      if(comp)for(const b of comp.bases)forms.push(b)
+      for(const f of forms){
+        if(f&&!f.includes(' ')&&!langCache.has(f))missing.add(f)
+      }
+    }
+    if(!missing.size)return 0
+    const list=[...missing]
+    const chunkSize=80
+    for(let i=0;i<list.length;i+=chunkSize){
+      const slice=list.slice(i,i+chunkSize)
+      const placeholders=slice.map(()=>'?').join(',')
+      const sql='SELECT DISTINCT f.id, f.sop FROM term t JOIN fact f ON t.hit=f.rowid WHERE t.key IN ('+placeholders+')'
+      const rows=await safeQueryDomain(provider,'language',sql,slice,0)
+      parseLangRowsIntoCache(rows,slice)
+    }
+    return list.length
+  }
+
+  async function ensureLanguageWord(term){
+    const k=normKey(term)
+    if(!k)return null
+    if(langCache.has(k))return langCache.get(k)
+    await prefetchTerms([k])
+    return langCache.get(k)??null
+  }
+
+  function langEntry(term){
+    const k=normKey(term)
+    if(!k)return null
+    if(langCache.has(k))return langCache.get(k)
+    const folded=foldSpelling(k)
+    if(folded!==k&&langCache.has(folded))return langCache.get(folded)
+    return null
+  }
+
+  function bestLangEntry(term){
+    const direct=langEntry(term)
+    if(direct?.senses?.length)return direct
+    for(const l of lemmasOf(term)){
+      const e=langEntry(l)
+      if(e?.senses?.length)return e
+    }
+    return direct
+  }
+
+  function hasTaxonomyRoot(key,roots){
+    if(!taxonomy?.parents?.has(key))return false
+    const ancs=ancestorSet(key,3)
+    for(const r of roots)if(ancs.has(r))return true
+    return false
+  }
+
+  function wordInfo(term){
+    const k=normKey(term)
+    if(!k){
+      return {
+        known:false,lemmas:[],pos:[],supersenses:[],
+        isCommonNoun:false,isVerb:false,isOccupation:false,isPersonRole:false,
+        roleGender:'',givenNameGender:'',isPlaceKind:false,isAnimalKind:false,
+        frequencyZipf:null,synonyms:[],opposites:[],glosses:[]
+      }
+    }
+    const lemmas=lemmasOf(k)
+    const le=bestLangEntry(k)
+    const canonical=le?.word??lemmas.find(l=>general?.roles?.has(l)||general?.animals?.has(l)||taxonomy?.parents?.has(l))??k
+    const pos=le?.pos??[]
+    const supersenses=le?.supersenses??[]
+    const hasNounSense=pos.includes('noun')
+    const isVerb=pos.includes('verb')
+
+    const csRows=commonsense?.lookup?commonsense.lookup(canonical,'is_a'):[]
+    const csIsA=new Set(csRows.filter(r=>r.polarity>0).map(r=>normKey(r.object)))
+    const roleHit=general?.roles?.get(k)??general?.roles?.get(canonical)??null
+    const animalHit=general?.animals?.get(k)??general?.animals?.get(canonical)??null
+    const isOcc=csIsA.has('occupation')||Boolean(roleHit&&roleHit.kindOf==='person'&&!hasTaxonomyRoot(canonical,new Set(['relative'])))
+    const isPersonRole=Boolean(
+      roleHit||
+      supersenses.includes('noun.person')||
+      hasTaxonomyRoot(canonical,PERSON_TAX_ROOTS)||
+      csIsA.has('person')||csIsA.has('relative')||csIsA.has('occupation')||csIsA.has('pet')
+    )
+
+    // Gender of a role/kinship word derived purely from taxonomy parents and WordNet glosses/is_a.
+    let roleGender=''
+    if(isPersonRole||roleHit){
+      const taxParents=(taxonomy?.parents?.get(canonical)??taxonomy?.parents?.get(k)??[]).flatMap(p=>asciiWords(p.isA))
+      roleGender=genderFromMarkers(taxParents)
+      if(!roleGender&&le?.senses?.length){
+        const personSenses=le.senses.filter(s=>s.supersense==='noun.person')
+        const pick=personSenses.length?personSenses:le.senses
+        // Inspect primary sense first so secondary figurative senses don't pollute gender.
+        const primary=pick.slice().sort((a,b)=>a.n-b.n)[0]
+        if(primary){
+          roleGender=genderFromMarkers([...asciiWords(primary.isAs.join(' ')),...asciiWords(primary.gloss)])
+        }
+      }
+    }
+
+    const gn=general?.givenNames?.get(k)??null
+    const givenNameGender=gn?.sex==='female'||gn?.sex==='male'?gn.sex:''
+
+    const isPlaceKind=Boolean(
+      supersenses.includes('noun.location')||
+      hasTaxonomyRoot(canonical,PLACE_TAX_ROOTS)||
+      csIsA.has('city')||csIsA.has('country')||csIsA.has('place')||csIsA.has('location')
+    )
+    const isAnimalKind=Boolean(
+      animalHit||
+      supersenses.includes('noun.animal')||
+      hasTaxonomyRoot(canonical,new Set(['animal','mammal','bird','fish','reptile','amphibian','insect']))||
+      csIsA.has('animal')
+    )
+    const isCommonNoun=Boolean(
+      hasNounSense||roleHit||animalHit||
+      taxonomy?.parents?.has(canonical)||
+      csIsA.size>0
+    )
+    const known=Boolean(
+      le||roleHit||animalHit||gn||
+      taxonomy?.parents?.has(k)||taxonomy?.parents?.has(canonical)||
+      csIsA.size>0||
+      basics?.units?.has(k)||basics?.units?.has(ukUnitSpelling(k))
+    )
+
+    return {
+      known,
+      lemmas,
+      pos,
+      supersenses,
+      isCommonNoun,
+      isVerb,
+      isOccupation:isOcc,
+      isPersonRole,
+      roleGender,
+      givenNameGender,
+      isPlaceKind,
+      isAnimalKind,
+      frequencyZipf:le?.frequencyZipf??null,
+      synonyms:le?.synonyms??[],
+      opposites:le?.opposites??[],
+      glosses:le?.glosses??[]
+    }
+  }
+
+  function hasExactNounLemma(w){
+    const le=langEntry(w)
+    if(le?.pos?.includes('noun'))return true
+    if(general?.roles?.has(w)||general?.animals?.has(w)||taxonomy?.parents?.has(w))return true
+    if(commonsense?.hasTerm?.(w)){
+      const rows=commonsense.lookup?.(w,'is_a')??[]
+      if(rows.some(r=>r.polarity>0))return true
+    }
+    return false
+  }
+
+  function hasExactLexicalLemma(w){
+    const le=langEntry(w)
+    if(le?.senses?.length)return true
+    if(general?.roles?.has(w)||general?.animals?.has(w)||taxonomy?.parents?.has(w))return true
+    if(commonsense?.hasTerm?.(w))return true
+    return false
+  }
+
+  function singularOf(term){
+    const k=normKey(term)
+    if(!k)return ''
+    if(k.includes(' ')){
+      const parts=k.split(' ')
+      return [...parts.slice(0,-1),singularOf(parts.at(-1))].join(' ')
+    }
+    if(k.length<=3)return k
+    // Check lexical tables: if the exact surface form is itself a known singular noun lemma (e.g. lens, news,
+    // campus, radius, virus, status, atlas, alias, basis, axis, crisis, analysis, thesis, glass, bus),
+    // keep it unchanged rather than stripping trailing 's' into a non-noun (like "news" -> adjective "new")!
+    if(looksPlural(k)===false&&!k.endsWith('s'))return k
+    if(!k.endsWith('s')){
+      const cands=rawLemma(k).map(normKey).filter(c=>c&&c!==k)
+      for(const c of cands)if(hasExactNounLemma(c))return c
+      return k
+    }
+    if(k.endsWith('ss')||k.endsWith('us')||k.endsWith('is'))return k
+    const strippedCands=[]
+    if(k.endsWith('ies')&&k.length>4)strippedCands.push(k.slice(0,-3)+'y')
+    if(k.endsWith('ves')&&k.length>4){strippedCands.push(k.slice(0,-3)+'f');strippedCands.push(k.slice(0,-3)+'fe')}
+    if(k.length>4&&(k.endsWith('ches')||k.endsWith('shes')||k.endsWith('xes')||k.endsWith('zes')||k.endsWith('sses')||k.endsWith('oes'))){
+      strippedCands.push(k.slice(0,-2))
+    }
+    strippedCands.push(k.slice(0,-1))
+    const exactNoun=hasExactNounLemma(k)
+    const exactKnown=exactNoun||hasExactLexicalLemma(k)
+    for(const c of strippedCands){
+      if(c.length>=2&&hasExactNounLemma(c))return c
+    }
+    if(exactKnown)return k
+    for(const f of rawLemma(k)){
+      const nf=normKey(f)
+      if(nf&&nf!==k&&hasExactNounLemma(nf))return nf
+    }
+    return strippedCands[0]??k
+  }
+
+  function isPluralForm(term){
+    const k=normKey(term)
+    if(!k||k.length<=2||k.includes(' '))return false
+    const sing=singularOf(k)
+    if(sing&&sing!==k)return true
+    if(looksPlural(k)){
+      // If exact word is a known singular lemma in language-0/taxonomy/commonsense and has no plural stem, it's singular.
+      if(hasExactLexicalLemma(k))return false
+      return true
+    }
+    return false
+  }
+
+  function comparativeOf(token){
+    const w=normKey(token)
+    if(!w)return null
+    if(basics?.comparatives?.has(w)){
+      return basics.comparatives.get(w)
+    }
+    const stripped=stripComparativeSuffix(w)
+    if(!stripped)return null
+    for(const base of stripped.bases){
+      const steps=basics?.stepsByName?.get(base)
+      if(steps?.length){
+        const st=steps[0]
+        const scaleInfo=basics?.scales?.get(st.scale)
+        const mid=scaleInfo?.steps?(scaleInfo.steps+1)/2:2
+        const way=st.rank<mid?'down':'up'
+        return {label:w,scale:st.scale,way,degree:stripped.degree,source:'basics-0'}
+      }
+      const le=langEntry(base)
+      if(le?.senses?.length){
+        const adj=le.senses.find(s=>s.pos==='adjective')
+        if(adj){
+          const gWords=new Set(asciiWords(adj.gloss+' '+adj.isAs.join(' ')))
+          const scale=gWords.has('time')||gWords.has('hour')||gWords.has('before')||gWords.has('after')||gWords.has('early')||gWords.has('late')?'time'
+            :gWords.has('size')||gWords.has('area')||gWords.has('big')||gWords.has('large')||gWords.has('small')?'size'
+            :gWords.has('length')||gWords.has('long')||gWords.has('short')?'length'
+            :gWords.has('height')||gWords.has('tall')||gWords.has('high')||gWords.has('low')?'height'
+            :gWords.has('weight')||gWords.has('heavy')?'weight'
+            :gWords.has('speed')||gWords.has('fast')||gWords.has('slow')?'speed'
+            :gWords.has('age')||gWords.has('old')||gWords.has('young')?'age'
+            :gWords.has('price')||gWords.has('cost')||gWords.has('cheap')||gWords.has('expensive')?'price'
+            :''
+          if(scale){
+            const way=(gWords.has('less')||gWords.has('small')||gWords.has('short')||gWords.has('low')||gWords.has('slow')||gWords.has('young')||gWords.has('before')||gWords.has('preceding')||gWords.has('cheap'))?'down':'up'
+            return {label:w,scale,way,degree:stripped.degree,source:'language-0'}
+          }
+        }
+      }
+    }
+    return null
+  }
+
+  function lookupUnit(unitToken){
+    const raw=normKey(unitToken)
+    if(!raw||!basics?.units)return null
+    const candidates=[raw,ukUnitSpelling(raw),foldSpelling(raw)]
+    if(raw.endsWith('s')&&raw.length>2){
+      candidates.push(raw.slice(0,-1),ukUnitSpelling(raw.slice(0,-1)),foldSpelling(raw.slice(0,-1)))
+    }
+    for(const c of candidates){
+      if(basics.units.has(c))return basics.units.get(c)
+    }
+    // Also check k.units.measure counts/keys (398 rows) for countable unit nouns
+    for(const c of candidates){
+      if(basics.measureUnits?.has(c)){
+        const unitName=normKey(basics.measureUnits.get(c))
+        if(basics.units.has(unitName))return basics.units.get(unitName)
+        return {name:unitName,symbol:c,quantity:'count',factor:1,offset:0,system:'count',source:'basics-0'}
+      }
+    }
+    return null
+  }
+
+  function measureOf(num,unitToken){
+    const value=typeof num==='number'?num:Number(num)
+    if(!Number.isFinite(value))return null
+    const unit=lookupUnit(unitToken)
+    if(!unit)return null
+    const canonicalValue=value*unit.factor+unit.offset
+    const scale=QUANTITY_SCALE_MAP[unit.quantity]??unit.quantity??'amount'
+    return {
+      value,
+      canonicalValue,
+      unit:unit.symbol||unit.name,
+      name:unit.name,
+      symbol:unit.symbol,
+      quantity:unit.quantity,
+      scale,
+      factor:unit.factor,
+      system:unit.system,
+      source:unit.source
+    }
+  }
+
+  function durationOf(num,unitToken){
+    const rawUnit=normKey(unitToken)
+    if(!rawUnit)return null
+    const candidates=[rawUnit]
+    if(rawUnit.endsWith('s')&&rawUnit.length>3)candidates.push(rawUnit.slice(0,-1))
+    let factor=null,canonicalUnit=''
+    for(const c of candidates){
+      if(durationDays.has(c)){factor=durationDays.get(c);canonicalUnit=c;break}
+    }
+    if(factor===null)return null
+    const count=num===null||num===undefined?(canonicalUnit==='fortnight'?1:null):Number(num)
+    if(count===null||!Number.isFinite(count)||count<=0)return null
+    const days=count*factor
+    const dispUnit=count===1?'day':'days'
+    const label=factor>=1?(Number.isInteger(days)?days+' '+dispUnit:days.toFixed(1)+' days'):count+' '+rawUnit
+    return {
+      count,
+      value:count,
+      canonicalValue:days,
+      unit:factor>=1?'day':rawUnit,
+      quantity:'time',
+      scale:'duration',
+      days,
+      label,
+      source:'basics-0'
+    }
+  }
+
+  function relationsFor(predicateOrNoun,subjectKind=''){
+    const k=normKey(predicateOrNoun)
+    if(!k||!taxonomy)return []
+    const hits=taxonomy.relationsByKey?.get(k)??[]
+    if(!subjectKind)return hits
+    const sk=normKey(subjectKind)
+    const filtered=hits.filter(r=>normKey(r.subject)===sk||normKey(r.type).includes(sk))
+    return filtered.length?filtered:hits
+  }
+
+  function scaleFor(rel){
+    const k=normKey(rel)
+    const fromTax=taxonomy?.relationScales?.get(k)
+    const fb=FALLBACK_SCALES[k]??null
+    if(fromTax)return {scale:fromTax.scale,unit:fb?.unit??basics?.measures?.get(k)??'',way:fb?.way??'up',source:'taxonomy-0'}
+    if(fb)return {...fb,source:'fallback'}
+    const unitInfo=lookupUnit(k)
+    if(unitInfo)return {scale:QUANTITY_SCALE_MAP[unitInfo.quantity]??unitInfo.quantity,unit:unitInfo.symbol||unitInfo.name,way:'up',source:'basics-0'}
+    return null
+  }
+
+  return {
+    prefetchTerms,
+    ensureLanguageWord,
+    wordInfo,
+    isPluralForm,
+    singularOf,
+    comparativeOf,
+    measureOf,
+    durationOf,
+    relationsFor,
+    scaleFor
+  }
+}
