@@ -42,9 +42,10 @@ export function exchangeProjection(active,condition,readReply){
     // A hidden wire keeps its place, so a tool result can still point at it, and loses its content.
     const hidden=w=>view.world==='rest'&&w.type.startsWith('draw.')
     const shown=world.map(w=>hidden(w)?wire(w.id,'opaque'):w),some=world.some(hidden)
-    const encode=()=>{
+    const encode=outer=>{
       const now=[...tx.inputs,...live]
-      const extra=active.host?.groundedContext===true&&active.host?.inferredSummary===true&&Array.isArray(tx.inferredSummary)?tx.inferredSummary:[]
+      const sum=Array.isArray(outer?.inferredSummary)?outer.inferredSummary:tx.inferredSummary
+      const extra=Array.isArray(sum)&&(Array.isArray(outer?.inferredSummary)||(active.host?.groundedContext===true&&active.host?.inferredSummary===true))?sum:[]
       const input=[...base.markers,...extra,...before,...now]
       // Keep address positions to make every supervised pointer reachable.
       // Domain types are available only to the legal argument mask.
@@ -78,7 +79,7 @@ export function exchangeProjection(active,condition,readReply){
     }
     return {...tx,finish,encode}
   }
-  active.projection={encode:tx=>tx.encode()}
+  active.projection={encode:tx=>tx.encode(tx)}
   active.remember=async result=>{
     if(result.error||result.cancelled)return result
     const presentation=presentedReply(result,{activeMemory,get,evidence,catalog:active.host.public})

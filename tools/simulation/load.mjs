@@ -46,6 +46,10 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const active=await policy(runtime,info.simulation.arm,available)
   const run=use(version,active.host,active.lib.config,info.simulation.shown)
   if(useChunker)active.host.syntacticChunker=true
+  if(info.said?.inferredSummary===true){
+    active.host.groundedContext=true
+    active.host.inferredSummary=true
+  }
   if(!active.host.roleAdditions){
     try{
       const pack=JSON.parse(new TextDecoder('utf-8').decode(await asset('role-observations.json')))

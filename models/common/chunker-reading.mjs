@@ -9,27 +9,40 @@ const COMPOUND=/[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
 
 const SYMBOL=/^[\p{Sm}\u2190-\u21ff]+$/u
 const CLAUSE_SLOT=new Set(['auxiliary','modifier','negation','discourse'])
-const PP_MARKERS=new Set(['of','in','on','at','from','to','with','without','for','by','about','under','over','between','among','near','through','into','onto','before','after','during','except','besides','beyond','like','around','across'])
-const NOMINAL_PP_MARKERS=new Set(['of','without','besides','among'])
-const REL_MARKERS=new Set(['that','which','who','whom','whose'])
-const REL_ADVERB_MARKERS=new Set(['where','when','why'])
-const EXCLUSIVE_WORDS=new Set(['only','just','solely','merely','exclusively'])
-const NEG_WORDS=new Set(['not',"n't",'no','none','neither','never'])
-const QUANT_WORDS=Object.freeze({
-  a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
-  eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,
-  thirty:30,forty:40,fifty:50,hundred:100
-})
-const COMPARATIVE_KNOWN=new Set(['more','less','better','worse','further','farther','greater','fewer'])
-const SUPERLATIVE_KNOWN=new Set(['most','least','best','worst','furthest','farthest','greatest','fewest','largest','smallest','biggest','longest','shortest','tallest','highest','lowest','oldest','youngest','earliest','latest','fastest','slowest','heaviest','lightest','widest','narrowest','deepest','richest','poorest','strongest','weakest','hottest','coldest','warmest','coolest'])
+const ZERO_ARG_CONTROLS=new Set(['undo','redo','clear','reset'])
 
 import {
+  FIRST_PERSON,
   FIRST_PERSON_PRONOUNS,
   SECOND_PERSON,
   FEMALE_PRONOUNS,
   MALE_PRONOUNS,
-  PLURAL_PRONOUNS
+  PLURAL_PRONOUNS,
+  OBJ_PRONOUNS,
+  DEMONSTRATIVES,
+  THIRD_PERSON_ANAPHORS,
+  ANAPHOR_FORMS,
+  SHELL_HEADS,
+  COORD_CONJUNCTIONS,
+  SUBORDINATORS,
+  CONTINUATION_ADVERBS,
+  PP_MARKERS,
+  NOMINAL_PP_MARKERS,
+  REL_MARKERS,
+  REL_ADVERB_MARKERS,
+  EXCLUSIVE_WORDS,
+  NEG_WORDS,
+  COURTESY_PARTICLES,
+  REPORT_VERBS,
+  WH_WORDS,
+  CLOSED_CLASS_WORDS,
+  NUMBER_WORDS
 } from '../../wireVMTools/common/knowledge-base/grammar.mjs'
+import {stemMorphWord,detectComparativeForm} from '../../wireVMTools/common/knowledge-base/lexical.mjs'
+import {numberOf,formAmong,baseForms} from '../../wireVMTools/common/words/index.mjs'
+import lookupBook from '../../wireVMTools/diagram/lookup-book.mjs'
+import describedBook from '../../wireVMTools/diagram/described-book.mjs'
+import registerBook from '../../wireVMTools/diagram/register-book.mjs'
 
 const PERSONAL_OBJ_PRONOUNS=new Set([
   ...FIRST_PERSON_PRONOUNS,
@@ -133,23 +146,25 @@ function annotateChunkMeta(chunks,parts){
       let q=null
       for(const w of words){
         if(/^\d+$/u.test(w)){q=Number(w);break}
-        if(Object.hasOwn(QUANT_WORDS,w)&&w!=='a'&&w!=='an'){q=QUANT_WORDS[w];break}
+        if(Object.hasOwn(NUMBER_WORDS,w)&&w!=='a'&&w!=='an'){q=NUMBER_WORDS[w];break}
       }
       if(q===null&&(words[0]==='a'||words[0]==='an')&&words.length>1)q=1
       if(q!==null)meta.quantifier=q
       if(words.some(w=>EXCLUSIVE_WORDS.has(w)))meta.exclusive=true
     }
     if(c.negated||words.some(w=>NEG_WORDS.has(w)))meta.negated=true
-    for(const w of words){
-      if(SUPERLATIVE_KNOWN.has(w)||(w.length>4&&w.endsWith('est')&&w!=='forest'&&w!=='interest'&&w!=='request'&&w!=='honest'&&w!=='modest'&&w!=='contest'&&w!=='protest'&&w!=='harvest'&&w!=='suggest'&&w!=='digest'&&w!=='invest')){
-        meta.comparative={label:w,degree:'superlative'}
-        break
-      }
-      if(COMPARATIVE_KNOWN.has(w)||(w.length>4&&w.endsWith('er')&&(w==='longer'||w==='shorter'||w==='larger'||w==='smaller'||w==='bigger'||w==='higher'||w==='lower'||w==='older'||w==='younger'||w==='faster'||w==='slower'||w==='earlier'||w==='later'||w==='deeper'||w==='wider'||w==='richer'||w==='poorer'||w==='hotter'||w==='colder'||w==='warmer'||w==='cooler'||w==='taller'||w==='heavier'||w==='lighter'||w==='stronger'||w==='weaker'))){
-        meta.comparative={label:w,degree:'comparative'}
+    for(let wi=0;wi<words.length;wi++){
+      const w=words[wi]
+      const inModifierSlot=c.kind==='modifier'||(c.kind==='nominal'&&wi<words.length-1)
+      const comp=detectComparativeForm(w,{inModifierSlot})
+      if(comp){
+        meta.comparative=comp
         break
       }
     }
+    const p0=c.parts.length?parts[c.parts[0]]:null
+    if((p0?.sent??0)>0)meta.sent=p0.sent
+    if(p0?.ask)meta.ask=true
     if(Object.keys(meta).length)c.meta=meta
   }
 }
@@ -494,22 +509,17 @@ export function sentenceReadings(reading){
 }
 
 // Divide a message by syntactic and semantic independence rather than an arbitrary word-count cap:
-// keep elliptical fragments, subordinate/epistemic clauses, anaphoric continuations, and entity-cohesive
-// follow-ups attached, while splitting independent sentences, questions, greetings, and clear run-ons.
-const COORD_WORDS=new Set(['and','or','but','nor','plus'])
-const SUBORDINATORS=new Set(['while','because','although','though','since','unless','until','if','when','whenever','where','whereas','whether','after','before'])
-const UNPUNCT_FRAME_WORDS=new Set([...SUBORDINATORS,'wonder','wondering','who','whom','whose','what','which','how','why','so'])
-const EPISTEMIC_I_VERBS=new Set(['think','guess','suppose','believe','wonder','asked','meant','mean','feel','hope','doubt','assume','recall','remember','reckon','imagine','expect','know','forget','forgot','notice','noticed','suspect','bet','see'])
-const STANDALONE_COMMANDS=new Set(['undo','redo','clear','reset','help','stop','start','yes','no','ok','okay','thanks','thank'])
-const ANAPHOR_PRONOUNS=new Set(['it','its','itself','they','them','their','theirs','themselves','he','him','his','she','her','hers'])
-const ANAPHOR_DEMONSTRATIVES=new Set(['that','this','these','those'])
-const ANAPHOR_FORMS=new Set([...ANAPHOR_PRONOUNS,...ANAPHOR_DEMONSTRATIVES,'both','same','other','others','another','either','neither','rest','former','latter','everything','such'])
-const SHELL_NOUNS=new Set(['one','ones','other','others','same','rest','first','second','third','fourth','fifth','last','former','latter','pair','two','three','four','five','group','bundle','copy','arrow','arrows','link','links','line','lines','connector','node','nodes','box','boxes','end','place','way','kind','type'])
-const CONTINUATION_LEAD=new Set(['so','instead','also','too','otherwise','therefore','thus','hence','anyway','likewise','equally'])
-const TRANSITIVE_EDIT_VERBS=new Set(['delete','remove','erase','update','rename','move','copy','apply','color','colour','paint','make','set','change','turn','flip','shrink','grow','connect','link','group','ungroup','bundle','split','label','write','put','point','send','add','draw','mark','do','show','keep','leave','scoot','bring'])
-const CONTENT_STOPWORDS=new Set([
-  'the','and','for','are','but','not','you','your','yours','all','can','had','her','was','one','our','ours','out','day','get','has','him','his','how','its','may','new','now','old','see','two','way','who','did','let','put','say','she','too','use','will','with','from','that','this','these','those','they','them','their','there','here','what','when','where','which','while','would','could','should','shall','must','have','been','being','into','onto','over','under','more','most','some','such','than','then','very','just','also','only','well','back','even','still','both','each','same','make','made','call','called','want','need','needs','keep','stay','stays','give','take','show','tell','look','like','find','know','think','please','sorry','thanks','thank','hello','okay','yeah','yes','nope','nah','hmm','oops','hey','sure','maybe','really','actually','honestly','simply','just','here','very','bit','lot','much','many','next','last','first','second','third'
-])
+// keep elliptical fragments, subordinate/epistemic clauses, anaphoric continuations, paired endpoint clauses,
+// and entity-cohesive follow-ups attached, while splitting independent sentences, questions, greetings, and clear run-ons.
+const UNPUNCT_FRAME_WORDS=new Set([...SUBORDINATORS,...WH_WORDS,'so'])
+const isShellWord=w=>{
+  const s=stemMorphWord(w)
+  return SHELL_HEADS.has(w)||ANAPHOR_FORMS.has(w)||Boolean(numberOf(w))||
+    Object.hasOwn(lookupBook.kind,w)||Object.hasOwn(lookupBook.kind,s)||
+    describedBook.head.includes(w)||describedBook.head.includes(s)||
+    Object.hasOwn(registerBook.order,w)
+}
+const isStopToken=w=>CLOSED_CLASS_WORDS.has(w)||COURTESY_PARTICLES.has(w)||Boolean(numberOf(w))
 const hasVerb=list=>list.some(x=>x.kind==='verb')
 const hasFiniteVerb=list=>list.some(x=>x.kind==='verb'&&Boolean(x.form))
 const hasPredicate=list=>list.some(x=>x.kind==='verb'||x.kind==='discourse')
@@ -520,7 +530,7 @@ function isCoordEllipsis(list,words){
   if(!hasVerb(list))return true
   const first=list[0]
   if(first.kind!=='conjunction')return false
-  if(!COORD_WORDS.has(words[first.first].toLowerCase()))return false
+  if(!COORD_CONJUNCTIONS.has(words[first.first].toLowerCase()))return false
   const ids=new Set(list.map(x=>x.id))
   const v=list.find(x=>x.kind==='verb')
   if(!v)return true
@@ -534,10 +544,13 @@ function isEpistemicI(slice,words){
   if(!slice.length||words[slice[0].first]!=='I')return false
   const low=wordsOfSlice(slice,words).slice(0,5)
   const w1=low[1]??'',w2=low[2]??'',w3=low[3]??''
-  if(EPISTEMIC_I_VERBS.has(w1))return true
+  if(baseForms(w1).some(f=>REPORT_VERBS.has(f))){
+    const rv=slice.find(x=>x.kind==='verb')
+    if(!rv||!slice.some(x=>x.kind==='nominal'&&x.role==='complement'&&x.verb===rv.id))return true
+  }
   if((w1==="'m"||w1==='am')&&(w2==='sure'||(w2==='not'&&w3==='sure')))return true
   if((w1==='do'||w1==='did')&&(w2==="n't"||w2==='not')&&w3==='know')return true
-  if(w1==="'d"&&(w2==='say'||w2==='call'))return true
+  if(w1==="'d"&&baseForms(w2).some(f=>REPORT_VERBS.has(f)))return true
   return false
 }
 function isDanglingCommand(right,words){
@@ -546,53 +559,77 @@ function isDanglingCommand(right,words){
   const root=verbs.find(x=>x.form==='imperative'||x.form==='interrogative'||x.form==='declarative')
   if(!root)return true
   const low=wordsOfSlice(right,words)
-  if(low.length===1&&STANDALONE_COMMANDS.has(low[0]))return false
-  const vWord=words[root.first]?.toLowerCase()
+  if(low.length===1&&(ZERO_ARG_CONTROLS.has(low[0])||COURTESY_PARTICLES.has(low[0])))return false
   const after=right.filter(x=>x.first>root.last)
   const hasArg=after.some(x=>x.kind==='nominal'||x.kind==='modifier'||x.kind==='verb')
-  if(!hasArg&&TRANSITIVE_EDIT_VERBS.has(vWord))return true
+  if(!hasArg&&root.form==='imperative')return true
   return false
 }
-const IRREG_STEM={men:'man',women:'woman',children:'child',mice:'mouse',geese:'goose',teeth:'tooth',feet:'foot',people:'person'}
-function stemWord(w){
-  if(IRREG_STEM[w])return IRREG_STEM[w]
-  if(w.length>=5&&w.endsWith('ies'))return w.slice(0,-3)+'y'
-  if(w.length>=5&&/(ss|sh|ch|x|z)es$/u.test(w))return w.slice(0,-2)
-  if(w.length>=4&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1)
-  return w
+function nominalTokensOf(slice,words){
+  const out=[]
+  for(const ch of slice){
+    if(ch.kind!=='nominal'&&ch.kind!=='modifier')continue
+    for(let k=ch.first;k<=ch.last;k++){
+      const w=String(words[k]??'').toLowerCase()
+      if(w.length>=3&&/^[a-z]/u.test(w)&&!isStopToken(w))out.push(stemMorphWord(w))
+    }
+  }
+  return out
 }
 function hasLexicalOverlap(left,right,words){
-  const leftSet=new Set(wordsOfSlice(left,words).filter(w=>w.length>=3&&/^[a-z]/u.test(w)&&!CONTENT_STOPWORDS.has(w)).map(stemWord))
+  const leftSet=new Set(nominalTokensOf(left,words))
   if(!leftSet.size)return false
-  return wordsOfSlice(right,words).some(w=>leftSet.has(stemWord(w)))
+  return nominalTokensOf(right,words).some(w=>leftSet.has(w))
 }
-const isShellNP=cw=>(cw[0]==='the'||cw[0]==='a'||cw[0]==='an')&&cw.length>=2&&SHELL_NOUNS.has(cw.at(-1))
-function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
+const isShellNP=cw=>(cw[0]==='the'||cw[0]==='a'||cw[0]==='an')&&cw.length>=2&&isShellWord(cw.at(-1))
+function isPairedEndpointClause(leftSent,right,words){
+  if(!leftSent.length||!right.length)return false
+  const lv=leftSent.find(x=>x.kind==='verb'&&!x.verb)
+  const rv=right.find(x=>x.kind==='verb'&&!x.verb)
+  if(!lv||!rv||lv.form==='interrogative'||rv.form==='interrogative')return false
+  if(leftSent.some(x=>x.kind==='nominal'&&x.role==='subject')||right.some(x=>x.kind==='nominal'&&x.role==='subject'))return false
+  const lNoms=leftSent.filter(x=>x.kind==='nominal')
+  const rNoms=right.filter(x=>x.kind==='nominal')
+  if(lNoms.length!==1||rNoms.length!==1)return false
+  const ln=lNoms[0],rn=rNoms[0]
+  const lvWord=String(words[lv.first]??'').toLowerCase()
+  const rvWord=String(words[rv.first]??'').toLowerCase()
+  const lMarkers=String(ln.marker??'').toLowerCase().split(/\s+/).filter(Boolean)
+  const rMarkers=String(rn.marker??'').toLowerCase().split(/\s+/).filter(Boolean)
+  const leftHasAway=!ln.role&&lMarkers.some(m=>describedBook.away.includes(m)&&m!=='by')
+  const leftHasOutVerb=!ln.role&&Boolean(formAmong(lvWord,describedBook.outgoing))&&lMarkers.length>0
+  if(!leftHasAway&&!leftHasOutVerb)return false
+  const rightHasInVerb=Boolean(formAmong(rvWord,describedBook.incoming))&&(!rn.role||rn.role==='complement')
+  const rightHasToward=!rn.role&&rMarkers.some(m=>describedBook.toward.includes(m))
+  return rightHasInVerb||rightHasToward
+}
+function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion,leftSent=left){
   const rWords=wordsOfSlice(right,words)
   if(!rWords.length)return false
-  if(!rightIsQuestion&&CONTINUATION_LEAD.has(rWords[0]))return true
+  if(!rightIsQuestion&&CONTINUATION_ADVERBS.has(rWords[0]))return true
+  if(!hasStrongBoundary(gap)&&!rightIsQuestion&&isPairedEndpointClause(leftSent,right,words))return true
   // Leading nominal/non-verbal chunk is an anaphoric pronoun, demonstrative, or "the <shell/repeated noun>".
   const leftAll=new Set(wordsOfSlice(left,words))
   const leadNom=right.find(x=>x.kind==='nominal')
   if(leadNom){
     const lw=words.slice(leadNom.first,leadNom.last+1).map(w=>w.toLowerCase())
     if(ANAPHOR_FORMS.has(lw[0])&&!(lw.length===1&&lw[0]==='other'))return true
-    if(lw.some(w=>ANAPHOR_PRONOUNS.has(w)||ANAPHOR_DEMONSTRATIVES.has(w)))return true
-    if(lw[0]==='the'&&lw.length>=2&&(SHELL_NOUNS.has(lw.at(-1))||leftAll.has(lw.at(-1))))return true
+    if(lw.some(w=>THIRD_PERSON_ANAPHORS.has(w)||DEMONSTRATIVES.has(w)))return true
+    if(lw[0]==='the'&&lw.length>=2&&(isShellWord(lw.at(-1))||leftAll.has(lw.at(-1))))return true
   }
-  // Definite anaphoric shell noun referring back to left (e.g. "I'd call the group Notice Board", "Mark the two in gold").
+  // Definite anaphoric shell/count noun referring back to left (e.g. "I'd call the group Notice Board", "Mark the two in gold").
   for(const ch of right){
     if(ch.kind!=='nominal')continue
     const cw=words.slice(ch.first,ch.last+1).map(w=>w.toLowerCase())
     if(cw[0]==='the'&&cw.length>=2){
       const head=cw.at(-1)
-      if(['two','three','four','five','other','others','same','rest','pair','group','bundle'].includes(head))return true
+      if(ANAPHOR_FORMS.has(head)||numberOf(head)?.kind==='cardinal'||numberOf(head)?.kind==='group'||lookupBook.kind[head]==='group')return true
     }
   }
   // Anaphoric pronoun/demonstrative occurring before any fresh non-shell entity noun, OR as a PP pronoun complement.
   let seenFreshEntity=false
   let seenLocationNoun=false
-  const clauseEnd=right.findIndex(x=>x.kind==='conjunction'&&COORD_WORDS.has(words[x.first]?.toLowerCase()))
+  const clauseEnd=right.findIndex(x=>x.kind==='conjunction'&&COORD_CONJUNCTIONS.has(words[x.first]?.toLowerCase()))
   const scan=clauseEnd>0?right.slice(0,clauseEnd):right
   for(let idx=0;idx<scan.length;idx++){
     const ch=scan[idx]
@@ -600,14 +637,14 @@ function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
     if(ch.kind==='nominal'){
       const first=cw[0]
       const prevChunk=scan[idx-1]
-      const inPP=prevChunk?.kind==='marker'&&['after','before','from','on','to','with','for','of','in','by','into','onto','at','about','between'].includes(words[prevChunk.first]?.toLowerCase())
-      if(ANAPHOR_PRONOUNS.has(first)){
+      const inPP=prevChunk?.kind==='marker'&&PP_MARKERS.has(words[prevChunk.first]?.toLowerCase())
+      if(THIRD_PERSON_ANAPHORS.has(first)){
         if(!seenFreshEntity||inPP)return true
-      }else if(ANAPHOR_DEMONSTRATIVES.has(first)){
+      }else if(DEMONSTRATIVES.has(first)){
         if(!seenFreshEntity)return true
       }else if(isShellNP(cw)){
         // shell noun does not introduce a fresh antecedent
-      }else if(!['i','me','my','you','your','we','us','our','who','what','which','all','over'].includes(first)){
+      }else if(!FIRST_PERSON.has(first)&&!SECOND_PERSON.has(first)&&!WH_WORDS.has(first)&&first!=='all'&&first!=='over'){
         seenFreshEntity=true
         seenLocationNoun=true
       }
@@ -624,7 +661,7 @@ function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
   if(scan.some((ch,idx)=>{
     const cw=words.slice(ch.first,ch.last+1).map(w=>w.toLowerCase())
     if(ch.kind==='nominal'&&!cw.includes('there')&&cw[0]!=='over'){
-      if(!['i','me','my','you','your','we','us','our','it','this','that','these','those'].includes(cw[0]))sawNoun=true
+      if(!FIRST_PERSON.has(cw[0])&&!SECOND_PERSON.has(cw[0])&&!OBJ_PRONOUNS.has(cw[0])&&!DEMONSTRATIVES.has(cw[0]))sawNoun=true
       return false
     }
     if(ch.kind!=='nominal'||!cw.includes('there'))return false
@@ -634,19 +671,20 @@ function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
     return !isExistential&&!isLocalOver
   }))return true
   // Lexical entity repetition across a plain period: keep 3rd-person declarative premises attached to a following
-  // question that shares entities (Opus Type D), while keeping imperative drawing commands,
+  // clause/question that shares entities (Opus Type D), while keeping imperative drawing commands,
   // discourse-opened corrections ("Sorry, my name is Clara."), and 1st-person statement -> question pairs separate
   // so sessionState updates commit before the question runs (Astra #9 §3).
   const leftHasImperative=left.some(x=>x.kind==='verb'&&x.form==='imperative')
+  const rightHasImperative=right.some(x=>x.kind==='verb'&&x.form==='imperative')
   const rightOpensDiscourse=right[0]?.kind==='discourse'
-  const isFirstPersonTok=w=>w==='i'||w==='me'||w==='my'||w==='mine'||w==='myself'||w==='we'||w==='us'||w==='our'||w==='ours'||w==='ourselves'
-  const firstPersonStmtToQ=rightIsQuestion&&rWords.some(isFirstPersonTok)&&wordsOfSlice(left,words).some(isFirstPersonTok)
-  if(!hasStrongBoundary(gap)&&!rightOpensDiscourse&&!firstPersonStmtToQ&&hasLexicalOverlap(left,right,words)&&(!rightIsQuestion||!leftHasImperative))return true
+  const firstPersonStmtToQ=rightIsQuestion&&rWords.some(w=>FIRST_PERSON.has(w))&&wordsOfSlice(left,words).some(w=>FIRST_PERSON.has(w))
+  if(!hasStrongBoundary(gap)&&!rightOpensDiscourse&&!firstPersonStmtToQ&&hasLexicalOverlap(left,right,words)&&!leftHasImperative&&!rightHasImperative)return true
   return false
 }
 export function messageReading(text,chunked){
-  const {words=[],spans=[]}=chunked??{}
+  const {words=[]}=chunked??{}
   if(!words.length||!chunked?.chunks?.length)return chunkReading(text,chunked)
+  const spans=chunked.spans??(()=>{let at=0;return words.map(w=>{const i=text.indexOf(w,at),s=i>=0?i:at;at=s+w.length;return [s,at]})})()
   const ordered=[...chunked.chunks].sort((a,b)=>a.first-b.first)
   const gapBefore=i=>i>0?text.slice(spans[ordered[i-1].last][1],spans[ordered[i].first][0]):''
   const rightSlice=i=>{
@@ -668,7 +706,7 @@ export function messageReading(text,chunked){
     if(prev.kind==='conjunction'||prev.kind==='marker'||prev.kind==='auxiliary'||prev.kind==='negation'){
       // Split independent clauses joined by a coordinating conjunction when their grammatical moods shift
       // (imperative vs declarative-with-subject/interrogative) with no back-referring anaphora.
-      if(prev.kind==='conjunction'&&COORD_WORDS.has(words[prev.first]?.toLowerCase())&&i>=2&&hasVerb(right)&&!isCoordEllipsis(right,words)){
+      if(prev.kind==='conjunction'&&COORD_CONJUNCTIONS.has(words[prev.first]?.toLowerCase())&&i>=2&&hasVerb(right)&&!isCoordEllipsis(right,words)){
         const leftCore=left.slice(0,-1)
         const leftIdsCore=new Set(leftCore.map(x=>x.id))
         const leftHasImp=leftCore.some(x=>x.kind==='verb'&&x.form==='imperative')
@@ -704,7 +742,12 @@ export function messageReading(text,chunked){
         const rootVerb=right.find(x=>x.kind==='verb'&&(!x.verb||!leftIds.has(x.verb)))
         const isIndependentForm=Boolean(rootVerb&&(rootVerb.form==='imperative'||rootVerb.form==='interrogative'||right.some(x=>x.kind==='nominal'&&x.role==='subject'&&x.verb===rootVerb.id&&rightIds.has(rootVerb.id))))
         const rightIsQuestion=rootVerb?.form==='interrogative'
-        if((reqChanged||hasStrongBoundary(gap)||c.kind==='discourse'||isIndependentForm)&&!isAnaphoricContinuation(left,right,words,gap,rightIsQuestion)){
+        let lastSentStart=start
+        for(let k=i-1;k>start;k--){
+          if(hasBoundary(gapBefore(k))){lastSentStart=k;break}
+        }
+        const leftSent=ordered.slice(lastSentStart,i)
+        if((reqChanged||hasStrongBoundary(gap)||c.kind==='discourse'||isIndependentForm)&&!isAnaphoricContinuation(left,right,words,gap,rightIsQuestion,leftSent)){
           cut=true
         }
       }

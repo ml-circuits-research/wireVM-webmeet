@@ -1,39 +1,126 @@
 // pack-talk.mjs: encode smallTalk JSONL conversations into textVSA wire arrays + words.jsonl
 // using syntacticChunker (no syntax reader). Driven by pack-talk.py.
-import {readFileSync} from 'node:fs'
+import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {open} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
 import {createInterface} from 'node:readline'
-import {resolve} from 'node:path'
+import {resolve,join} from 'node:path'
+import {gunzipSync} from 'node:zlib'
+import {DatabaseSync} from 'node:sqlite'
 import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
+import {lemmatiseWord} from '../../../models/common/assets/nlu/morph.mjs'
+import {sentenceReadings} from '../../../models/common/chunker-reading.mjs'
+import {normalizeTerm} from '../../../wireVMTools/common/knowledge-context.mjs'
 import {emptyWorld,view as worldView} from '../../../wireVMTools/profiling/facts.mjs'
 import reportBook from '../../../wireVMTools/profiling/report-book.mjs'
+import {PLURAL_KNOWLEDGE_REFS} from '../../../wireVMTools/misc/reasoning/explain.mjs'
 import {
-  drawnValues,talkMenu,encodeTalkTurn,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,computeTalkStepOutcome,
+  drawnValues,talkMenu,encodeTalkTurn,encodeTalkReading,findLiteralWire,talkCallWires,talkTarget,normalizeTalkCall,
+  computeTalkStepOutcome,isStatedInDeclarativeSentence,
   isReasonOp,isKnowledgeOp,knowledgeSources,knowledgeFields,knowledgeDirections,
   reasonRels,reasonModalities,reasonWeights,reasonScopes,reasonKbDomains,reasonOps,reasonOutputs,reasonCalcOps
 } from '../../../models/textVSA/smalltalk.mjs'
 import {ensureReasonState,applyReasonAssert,applyReasonScope,applyReasonKb} from '../../../wireVMTools/misc/reasoning/solver.mjs'
-import {loadCommonsense,canonicalTerm} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
+import {loadCommonsense} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
 import {applyTurnBefore} from './talk-before.mjs'
 import {encoder} from '../../context/encode.mjs'
 
 const args=process.argv.slice(2)
 const opt=(flag,fallback)=>{const i=args.indexOf(flag);return i>=0?args[i+1]:fallback}
+const boolFlag=(flag,fallback=false)=>{
+  const i=args.indexOf(flag)
+  if(i<0)return fallback
+  const next=args[i+1]
+  if(next===undefined||next.startsWith('--'))return true
+  return next==='true'||next==='1'
+}
 const root=resolve(import.meta.dirname,'../../..')
 const labelsPath=resolve(opt('--labels',resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')))
 const chunkerPath=resolve(opt('--chunker',resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')))
 const csPath=resolve(opt('--commonsense',resolve(root,'models/textVSA/weights/commonsense.json.gz')))
 const axesPath=resolve(opt('--axes',resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json')))
+const catalogDir=resolve(opt('--catalog-dir',resolve(root,'../sop-llm-dataset/worlds/common/catalog')))
 const auditPath=resolve(opt('--audit'))
 const wordsPath=resolve(opt('--words'))
+const turnInvariant=boolFlag('--turn-invariant',false)
+const perSentence=boolFlag('--per-sentence',false)
+const inferredSummary=boolFlag('--inferred-summary',false)
 
 const labels=JSON.parse(readFileSync(labelsPath,'utf8'))
 const axes=JSON.parse(readFileSync(axesPath,'utf8'))
 const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
 const chunker=await loadChunker(readFileSync(chunkerPath),{wasm})
 const cs=await loadCommonsense(readFileSync(csPath))
-const config=await talkMenu(labels,axes)
+const config=await talkMenu(labels,axes,{inferredSummary})
 const codec=encoder({lib:{config}})
+
+// Real SQLite catalog.json validator for tool.knowledge-find parity in advanceSession & step outcomes.
+function openCatalogFinder(dir){
+  const catPath=join(dir,'catalog.json')
+  if(!existsSync(catPath))return {lookup:()=>({total:0,matched:''}),close(){}}
+  const catalog=JSON.parse(readFileSync(catPath,'utf8'))
+  const labelMap=new Map()
+  for(const [domain,form,lemma,id] of (catalog.labels??[])){
+    const key=JSON.stringify([domain,form])
+    if(!labelMap.has(key))labelMap.set(key,new Map())
+    labelMap.get(key).set(lemma,id)
+  }
+  const tmp=mkdtempSync(join(tmpdir(),'wvm-pack-kb-'))
+  const dbs=new Map(),stmts=new Map(),memo=new Map()
+  const getDb=file=>{
+    if(dbs.has(file))return dbs.get(file)
+    const dst=join(tmp,file.replaceAll('/','_').replace(/\.gz$/,''))
+    const raw=file.endsWith('.gz')?gunzipSync(readFileSync(join(dir,file))):readFileSync(join(dir,file))
+    writeFileSync(dst,raw)
+    const db=new DatabaseSync(dst,{readOnly:true})
+    dbs.set(file,db)
+    stmts.set(file,db.prepare('SELECT min(t.priority) AS p, count(DISTINCT f.id) AS cnt FROM term t JOIN fact f ON t.hit=f.rowid WHERE t.key=?'))
+    return db
+  }
+  function lookup(rawQuery,sourceId){
+    const domain=String(sourceId??'').startsWith('knowledge.')?String(sourceId).slice(10):String(sourceId??'')
+    const cleanRaw=String(rawQuery??'').replace(/^literal\./,'').replace(/_20/g,' ').trim()
+    const term=normalizeTerm(cleanRaw)
+    if(!term||!domain||!Array.isArray(catalog.domains?.[domain]))return {total:0,matched:''}
+    const cacheKey=domain+'|'+term
+    if(memo.has(cacheKey))return memo.get(cacheKey)
+    const forms=[...new Set([term,...lemmatiseWord(term).map(normalizeTerm)])]
+    const variants=new Map(forms.map(f=>[f,'']))
+    const declared=labelMap.get(JSON.stringify([domain,term]))
+    if(declared?.size===1)for(const [form,id] of declared)if(!variants.has(form))variants.set(form,id)
+    let best=Infinity,matched='',bestCount=0
+    const countsByForm=new Map()
+    for(const item of catalog.domains[domain]){
+      if(!existsSync(join(dir,item.file)))continue
+      getDb(item.file)
+      const st=stmts.get(item.file)
+      for(const [form] of variants){
+        if(!form)continue
+        const row=st.get(form)
+        const cnt=Number(row?.cnt??0)
+        if(!cnt)continue
+        countsByForm.set(form,(countsByForm.get(form)??0)+cnt)
+        const rank=Number(row.p)
+        if(rank<best||rank===best&&forms.indexOf(form)>=0&&(forms.indexOf(matched)<0||forms.indexOf(form)<forms.indexOf(matched))){
+          best=rank;matched=form
+        }
+      }
+    }
+    bestCount=matched?(countsByForm.get(matched)??0):0
+    const res={total:Math.min(bestCount,catalog.maxFacts??bestCount),matched:bestCount>0?matched:''}
+    memo.set(cacheKey,res)
+    return res
+  }
+  return {
+    lookup,
+    close(){
+      for(const db of dbs.values())try{db.close()}catch{}
+      dbs.clear();stmts.clear()
+      try{rmSync(tmp,{recursive:true,force:true})}catch{}
+    }
+  }
+}
+const catalogFinder=openCatalogFinder(catalogDir)
 
 const validActs=new Set(config.labels.act)
 const validTopics=new Set(config.labels.topic)
@@ -130,7 +217,10 @@ function resolveReasonCalls(rawCalls,wires,reasonState){
     }else if(rc.type==='tool.reason-render'){
       const format=stripPref(a.format,'rout.')
       if(!validReasonOuts.has(format))return {error:'invalidLabel'}
-      const verdict=a.verdict&&String(a.verdict).startsWith('verdict.')?String(a.verdict):lastVerdictId
+      const rawV=a.verdict&&String(a.verdict).startsWith('verdict.')?String(a.verdict):null
+      const vIdx=rawV?Number(rawV.slice(8)):NaN
+      const validExplicit=Number.isInteger(vIdx)&&vIdx>=1&&vIdx<=idx&&rawCalls[vIdx-1]?.type==='tool.reason-query'
+      const verdict=validExplicit?rawV:lastVerdictId
       if(!verdict)return {error:'invalidLabel'}
       args.format='rout.'+format;args.verdict=verdict
       if(a.focus!=null&&a.focus!==''){
@@ -160,7 +250,7 @@ function normalizeConversation(row){
     const sketch=m.sketch!==undefined?m.sketch:(segs.find(s=>s.sketch)?.sketch??null)
     const drawn=m.drawn??m.did??'nothing'
     return {say,facts,traits,sketch,drawn,act:m.act,topic:m.topic,tone:m.tone,move:m.move,field:m.field??null,
-      kind:m.kind??null,about:m.about??null,known:m.known,assistantKnown:m.assistantKnown??null,knowledgeFocus:m.knowledgeFocus??null,
+      kind:m.kind??null,about:m.about??null,known:m.known,assistantKnown:m.assistantKnown??null,knowledgeFocus:m.knowledgeFocus,
       mentionsBoardNode:Boolean(m.mentionsBoardNode),talk:m.talk,before:m.before,
       calls:m.calls??null,reason:m.reason??null,scene:m.scene??null}
   }
@@ -228,12 +318,21 @@ function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
   const askedField=turn.move==='ask'&&validFields.has(turn.field)?turn.field:null
   let kf=turn.knowledgeFocus!==undefined?turn.knowledgeFocus:(session.knowledgeFocus??null)
   let nextLastSubj=session.world?.reason?.lastSubject??null
+  let lastFindValid=true
   for(const c of (Array.isArray(turn.calls)?turn.calls:[])){
     if(c?.type==='tool.knowledge-find'&&c.args?.query&&c.args?.source){
-      const rawTerm=String(c.args.query).trim()
-      const matchedTerm=canonicalTerm(rawTerm,cs?.terms)||rawTerm.toLowerCase()
-      kf={term:matchedTerm,source:String(c.args.source),field:kf?.field??null,direction:kf?.direction??null,turn:session.index}
-    }else if(c?.type==='tool.knowledge-get'&&kf){
+      const rawTerm=String(c.args.query).replace(/^literal\./,'').replace(/_20/g,' ').trim()
+      const lowTerm=rawTerm.toLowerCase()
+      const isAnaphor=reportBook.knowledgeRef.includes(lowTerm)||PLURAL_KNOWLEDGE_REFS.has(lowTerm)
+      const queryTerm=isAnaphor&&kf?.term?String(kf.term):rawTerm
+      const found=catalogFinder.lookup(queryTerm,String(c.args.source))
+      if(found.total>0&&found.matched){
+        kf={term:found.matched,source:String(c.args.source),field:null,direction:null,turn:session.index}
+        lastFindValid=true
+      }else{
+        lastFindValid=false
+      }
+    }else if(c?.type==='tool.knowledge-get'&&kf&&lastFindValid){
       kf={...kf,field:c.args?.field??kf.field,direction:c.args?.direction??kf.direction,turn:session.index}
     }else if((c?.type==='tool.reason-assert'||c?.type==='tool.reason-query'||c?.type==='tool.reason-kb')&&c.args?.subject){
       nextLastSubj=String(c.args.subject)
@@ -277,6 +376,142 @@ function advanceSession(session,turn,{reasonAlreadyAdvanced=false}={}){
   }
 }
 
+const readingIsQuestion=sRead=>sRead.some(rows=>
+  (rows?.sourceOrder??[]).some(p=>p?.ask||p?.value==='?')||
+  (rows?.chunks??[]).some(c=>c?.kind==='verb'&&c.form==='interrogative')
+)
+
+// Partition a multi-sentence reasoning turn across sentenceReadings() in exact sequential order
+// matching live smalltalk.mjs:1354 (advancing subWorld after each sentence). Returns null if calls
+// span sentences elliptically and cannot be cleanly partitioned (falling back to whole-turn encoding).
+function buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn){
+  let subWorld=session.world
+  let cursor=0
+  const subTurns=[]
+  for(let si=0;si<sents.length;si++){
+    const sRead=sents[si]
+    const sEnc=encodeTalkReading(config,{...session,world:subWorld},sRead,drawn,{
+      scene:turn.scene??null,
+      mentionsBoardNode:Boolean(turn.mentionsBoardNode),
+      turnInvariant
+    })
+    const isQ=readingIsQuestion(sRead)
+    const isLast=si===sents.length-1
+    const litInSub=v=>{
+      if(v==null||v==='')return null
+      const s=String(v)
+      if(sEnc.wires.some(w=>w.id===s&&w.type==='vm.value'))return s
+      return findLiteralWire(sEnc.wires,s)?.id??null
+    }
+    const textInSub=id=>{
+      const w=sEnc.wires.find(x=>x.id===id&&x.type==='vm.value')
+      return w?String(w.slots?.find(sl=>sl[0]==='text')?.[2]??''):String(id??'')
+    }
+    const slice=[]
+    let sawQueryInSlice=false
+    while(cursor<rawReason.length){
+      const rc=rawReason[cursor]
+      const a=rc?.args??{}
+      if(rc.type==='tool.reason-scope'){
+        if((a.agent!=null&&a.agent!==''&&!litInSub(a.agent))||(a.anchor!=null&&a.anchor!==''&&!litInSub(a.anchor)))break
+        slice.push(rc);cursor++;continue
+      }
+      if(rc.type==='tool.reason-assert'){
+        if(isQ&&!isLast)break
+        const sid=litInSub(a.subject),oid=litInSub(a.object)
+        if(!sid||!oid)break
+        if(a.prop!=null&&a.prop!==''&&!litInSub(a.prop))break
+        if(!isStatedInDeclarativeSentence(sRead,textInSub(sid),textInSub(oid),sid))break
+        slice.push(rc);cursor++;continue
+      }
+      if(rc.type==='tool.reason-kb'){
+        if(!isQ&&!isLast)break
+        if(!litInSub(a.subject))break
+        slice.push(rc);cursor++;continue
+      }
+      if(rc.type==='tool.reason-query'){
+        if(!isQ&&!isLast)break
+        if(!litInSub(a.subject))break
+        if(a.object!=null&&a.object!==''&&!litInSub(a.object))break
+        if(a.prop!=null&&a.prop!==''&&!litInSub(a.prop))break
+        slice.push(rc);sawQueryInSlice=true;cursor++;continue
+      }
+      if(rc.type==='tool.reason-render'){
+        if(!sawQueryInSlice)break
+        if(a.focus!=null&&a.focus!==''&&!litInSub(a.focus))break
+        slice.push(rc);cursor++;continue
+      }
+      break
+    }
+    const resolved=slice.length?resolveReasonCalls(slice,sEnc.wires,subWorld?.reason):{calls:[],nextReason:ensureReasonState(subWorld)}
+    if(resolved.error)return null
+    subWorld={...subWorld,reason:resolved.nextReason}
+    const sSay=sRead.flatMap(rows=>(rows?.sourceOrder??[]).map(o=>o.value)).join(' ')
+    subTurns.push({si,say:sSay,encoded:sEnc,calls:resolved.calls,sessionBefore:{...session,world:si===0?session.world:subTurns[si-1].worldAfter},worldAfter:subWorld})
+  }
+  if(cursor!==rawReason.length)return null
+  return subTurns
+}
+
+async function emitPackedSample({sampleId,parentId,turnIdx,say,drawn,encoded,calls,sampleSession}){
+  const liveFacts=worldView(sampleSession.world??emptyWorld()).facts
+  let liveReason=ensureReasonState(sampleSession.world)
+  const targets=[]
+  for(const [ci,call] of calls.entries()){
+    targets.push(talkTarget(config,encoded.enc,call))
+    let stepOutcome=undefined
+    if(call.type==='tool.knowledge-find'){
+      const qWire=encoded.wires.find(w=>w.id===call.args?.query&&w.type==='vm.value')
+      const qText=qWire?String(qWire.slots?.find(sl=>sl[0]==='text')?.[2]??''):String(call.args?.query??'')
+      const found=catalogFinder.lookup(qText,String(call.args?.source??''))
+      stepOutcome={status:found.total>0?'answer':'empty',total:found.total}
+      encoded.enc.add(talkCallWires(ci+1,call,undefined,stepOutcome))
+      continue
+    }
+    const stepRes=computeTalkStepOutcome(call,{facts:liveFacts,reason:liveReason},{
+      wires:encoded.wires,
+      reading:encoded.reading,
+      cs,
+      turn:sampleSession.turnIndex??sampleSession.index??0,
+      checkDeclarative:true
+    })
+    if(stepRes.rejected){
+      encoded.enc.add(talkCallWires(ci+1,call,stepRes.rejected))
+      continue
+    }
+    liveReason=stepRes.reason
+    encoded.enc.add(talkCallWires(ci+1,call,undefined,stepRes.outcome))
+  }
+  targets.push(talkTarget(config,encoded.enc,null))
+
+  const knownCount=encoded.enc.handles.length-encoded.enc.features.length
+  const at=new Map(encoded.enc.handles.map((h,i)=>[h,i-knownCount]).filter(([,i])=>i>=0))
+  const wires=[]
+  for(const w of encoded.wires){
+    if(!at.has(w.id)||w.type!=='vm.value')continue
+    const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
+    wires.push([at.get(w.id),w.type,String(w.slots.find(s=>s[0]==='text')?.[2]??''),refs])
+  }
+  if(Array.isArray(encoded.summaryWires)){
+    for(const w of encoded.summaryWires){
+      if(at.has(w.id))wires.push([at.get(w.id),w.type,'',[]])
+    }
+  }
+  wires.sort((a,b)=>a[0]-b[0])
+  const wordsEntry={
+    id:sampleId,cells:encoded.enc.features.length,world:encoded.enc.worldCount,say,
+    ...(config.inferredSummary?{inferredSummary:true}:{}),
+    words:encoded.words.map((w,k)=>[w,[],encoded.pauses[k]?1:0]),
+    wires
+  }
+  await wordsFile.writeFile(JSON.stringify(wordsEntry)+'\n')
+  await auditFile.writeFile(JSON.stringify({
+    id:sampleId,parent:parentId,turn:turnIdx,say,drawn,
+    calls:calls.map(normalizeTalkCall)
+  })+'\n')
+  return {enc:encoded.enc,targets,worldCount:encoded.enc.worldCount}
+}
+
 const auditFile=await open(auditPath,'wx')
 const wordsFile=await open(wordsPath,'wx')
 const output=x=>console.log(JSON.stringify(x))
@@ -317,7 +552,36 @@ try{
       else if(drawn!=='nothing'&&(turn.sketch||turn.sketches?.length))dropReason='sketchWhenDrawn'
       if(dropReason){dropped[dropReason]++;break}
 
-      const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{scene:turn.scene??null,mentionsBoardNode:Boolean(turn.mentionsBoardNode)})
+      const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{scene:turn.scene??null,mentionsBoardNode:Boolean(turn.mentionsBoardNode),turnInvariant})
+      const canSplitPerSentence=perSentence&&hasReason&&!hasKbCalls&&!hasFrameCalls&&!hasSayLabel&&
+        !(turn.facts?.length)&&!(turn.traits?.length)&&!turn.sketch&&!(turn.sketches?.length)&&
+        !rawReason.some(c=>c?.type==='tool.reason-calc')
+      if(canSplitPerSentence){
+        const sents=sentenceReadings(encoded.reading)
+        if(sents.length>1){
+          const subTurns=buildPerSentenceSubTurns(sents,rawReason,session,drawn,turn)
+          if(subTurns){
+            for(const sub of subTurns){
+              const packed=await emitPackedSample({
+                sampleId:`${rowId}-s${sub.si}`,
+                parentId:conv.id,
+                turnIdx:ti,
+                say:sub.say,
+                drawn,
+                encoded:sub.encoded,
+                calls:sub.calls,
+                sampleSession:sub.sessionBefore
+              })
+              kept.push({enc:packed.enc,targets:packed.targets})
+              memories.push(packed.worldCount)
+            }
+            const finalReason=subTurns.at(-1)?.worldAfter?.reason??session.world?.reason
+            if(finalReason)session={...session,world:{...session.world,reason:finalReason}}
+            session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(finalReason)})
+            continue
+          }
+        }
+      }
       const calls=[]
       let nextReasonState=session.world?.reason
       if(hasKbCalls){
@@ -425,43 +689,18 @@ try{
         calls.push({type:'tool.dialog-say',args:sayArgs})
       }
 
-      const liveFacts=worldView(session.world??emptyWorld()).facts
-      let liveReason=ensureReasonState(session.world)
-      const targets=[]
-      for(const [ci,call] of calls.entries()){
-        targets.push(talkTarget(config,encoded.enc,call))
-        const stepRes=computeTalkStepOutcome(call,{facts:liveFacts,reason:liveReason},{
-          wires:encoded.wires,
-          reading:encoded.reading,
-          cs,
-          turn:session.turnIndex??session.index??0
-        })
-        liveReason=stepRes.reason
-        encoded.enc.add(talkCallWires(ci+1,call,undefined,stepRes.outcome))
-      }
-      targets.push(talkTarget(config,encoded.enc,null))
-
-      const knownCount=encoded.enc.handles.length-encoded.enc.features.length
-      const at=new Map(encoded.enc.handles.map((h,i)=>[h,i-knownCount]).filter(([,i])=>i>=0))
-      const wires=[]
-      for(const w of encoded.wires){
-        if(!at.has(w.id)||w.type!=='vm.value')continue
-        const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
-        wires.push([at.get(w.id),w.type,String(w.slots.find(s=>s[0]==='text')?.[2]??''),refs])
-      }
-      wires.sort((a,b)=>a[0]-b[0])
-      const wordsEntry={
-        id:rowId,cells:encoded.enc.features.length,world:encoded.enc.worldCount,say,
-        words:encoded.words.map((w,k)=>[w,[],encoded.pauses[k]?1:0]),
-        wires
-      }
-      await wordsFile.writeFile(JSON.stringify(wordsEntry)+'\n')
-      await auditFile.writeFile(JSON.stringify({
-        id:rowId,parent:conv.id,turn:ti,say,drawn,
-        calls:calls.map(normalizeTalkCall)
-      })+'\n')
-      kept.push({enc:encoded.enc,targets})
-      memories.push(encoded.enc.worldCount)
+      const packed=await emitPackedSample({
+        sampleId:rowId,
+        parentId:conv.id,
+        turnIdx:ti,
+        say,
+        drawn,
+        encoded,
+        calls,
+        sampleSession:session
+      })
+      kept.push({enc:packed.enc,targets:packed.targets})
+      memories.push(packed.worldCount)
       if(nextReasonState)session={...session,world:{...session.world,reason:nextReasonState}}
       session=advanceSession(session,turn,{reasonAlreadyAdvanced:Boolean(nextReasonState)})
     }
@@ -472,6 +711,7 @@ try{
     }
   }
 }finally{
+  catalogFinder.close()
   await auditFile.close()
   await wordsFile.close()
 }

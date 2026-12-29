@@ -13,12 +13,13 @@ import {
 } from '../../wireVMTools/misc/reasoning/index.mjs'
 import {isFunctionWordQuery,isEntitySelectionQuestion,proofMatchesQuestion,PLURAL_KNOWLEDGE_REFS} from '../../wireVMTools/misc/reasoning/explain.mjs'
 import {FIRST_PERSON,SECOND_PERSON} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
+import {getCachedWorkingMemory,summarizeWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
 import {record,rejection} from '../../wireVMTools/common/receipts.mjs'
 import {composeReply} from '../../wireVMTools/misc/talk.mjs'
 import {hash} from '../../wireVMTools/misc/acknowledge.mjs'
 import {encodeCircuit} from '../common/encoder.mjs'
-import {chunkReading,sentenceReadings} from '../common/chunker-reading.mjs'
+import {messageReading,sentenceReadings} from '../common/chunker-reading.mjs'
 import {unpack} from '../common/archive.mjs'
 import {createStrategy} from './inference.mjs'
 import {vsaFactorPerplexity} from './plausibility.mjs'
@@ -166,7 +167,7 @@ async function sha256(data){
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
 }
 
-export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=1024,limit=12}={}){
+export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=1024,limit=12,inferredSummary=false}={}){
   const labels=normalizeLabels(rawLabels),axes=normalizeAxes(rawAxes)
   const constants=[
     wire('party.user','dialog.subject',str('key','user'),str('category','person')),
@@ -192,9 +193,10 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
     ...knowledgeFields.map(v=>wire(v,'knowledge.field',str('name',v.slice(3)))),
     ...knowledgeDirections.map(v=>wire(v,'frames.direction',str('name',v.slice(10))))
   ]
+  const menuClasses=inferredSummary?[...baseClasses,'inferred.summary']:[...baseClasses]
   const refSlot=to=>({kind:['ref'],to:[to],required:['true']})
   const optRefSlot=to=>({kind:['ref'],to:[to==='vm.value'?'talk.opt.value':'talk.opt.predicate'],required:['true']})
-  const bases=Object.fromEntries(baseClasses.filter(Boolean).map(t=>[t,[t]]))
+  const bases=Object.fromEntries(menuClasses.filter(Boolean).map(t=>[t,[t]]))
   bases['vm.value']=['vm.value','talk.opt.value']
   bases['dialog.predicate']=['dialog.predicate','talk.opt.predicate']
   bases['talk.none']=['talk.none','talk.opt.value','talk.opt.predicate']
@@ -247,12 +249,12 @@ export async function talkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=
     'tool.reason-query':['object','prop'],
     'tool.reason-render':['focus']
   }
-  const compiled=compileMenu({bins,dim,positions,limit,classes:[...baseClasses],public:constants},[...menuOps],profile)
+  const compiled=compileMenu({bins,dim,positions,limit,classes:menuClasses,public:constants},[...menuOps],profile)
   const dataset=await sha256({
     version:smallTalkVersion,ops:compiled.ops,slots:compiled.slots,classes:compiled.classes,
-    public:compiled.public,optional,positions,dim,bins,limit
+    public:compiled.public,optional,positions,dim,bins,limit,...(inferredSummary?{inferredSummary:true}:{})
   })
-  return {...compiled,dataset,talk:true,hasArgNone:true,optional,labels,axes,dialogSay:dialogSayContract(rawLabels)}
+  return {...compiled,dataset,talk:true,hasArgNone:true,...(inferredSummary?{inferredSummary:true}:{}),optional,labels,axes,dialogSay:dialogSayContract(rawLabels)}
 }
 
 export async function legacyV9TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16384,dim=1024,limit=12}={}){
@@ -457,7 +459,7 @@ export function talkInputFromReading(reading,index=0){
 export function talkInputWires(message,chunker,index=0){
   const text=String(message??'')
   const chunked=chunker.read(text)
-  const reading=chunkReading(text,chunked)
+  const reading=messageReading(text,chunked)
   if(reading.length)return {...talkInputFromReading(reading,index),chunked}
   const offered=new Map((chunked.words??[]).map(w=>[w,new Set(['user'])]))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index))
@@ -591,10 +593,17 @@ function encodeTalkInput(config,session,input,drawn,extra={}){
     :input.wires.map(w=>w.id==='user'&&w.type==='channel.turn'
       ?wire(w.id,w.type,...w.slots.map(([k,t,v])=>k==='index'?atom('index',effIndex):[k,t,v]))
       :w)
-  const enc=encodeCircuit(config,stateWires,inputWires)
-  enc.message={wires:inputWires,words:input.words,pauses:input.pauses}
+  const summary=config?.inferredSummary===true
+    ?(()=>{
+      const wm=extra.workingMemory??extra.inferred??session?.workingMemory??session?.inferred??getCachedWorkingMemory(session,input.reading)??null
+      return wm?summarizeWorkingMemory(wm):[]
+    })()
+    :[]
+  const encodedInputs=summary.length?[...summary,...inputWires]:inputWires
+  const enc=encodeCircuit(config,stateWires,encodedInputs)
+  enc.message={wires:encodedInputs,words:input.words,pauses:input.pauses,...(summary.length?{summary}:{})}
   enc.disabledOps=drawn==='nothing'?null:new Set(['tool.draw-sketch'])
-  return {enc,stateWires,...input,wires:[...registerWires,...inputWires]}
+  return {enc,stateWires,...input,...(summary.length?{summaryWires:summary}:{}),wires:[...registerWires,...inputWires]}
 }
 
 export function encodeTalkReading(config,session,reading,drawn,extra={}){
@@ -1297,7 +1306,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const drawn=ctx.nothing?'nothing':'changed'
     const rawKnowledgeFacts=ctx.knowledgeFacts??ctx.inferred?.knowledgeFacts?.()??[]
     const knowledgeFacts=Array.isArray(rawKnowledgeFacts)?rawKnowledgeFacts.map(f=>({...f,polarity:f?.polarity==='neg'?-1:f?.polarity==='pos'?1:f?.polarity})):[]
-    const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit,inferred:ctx.inferred,knowledgeFacts})
+    const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit,workingMemory:ctx.workingMemory,inferred:ctx.inferred,knowledgeFacts})
     const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx)&&!ctx.messageQuestion)
     const allowFacts=!ctx.changed&&canExtractFacts(ctx)
     const csForWork=calls.some(c=>c.type==='tool.frame-set'&&c.args?.field==='field.work')?await getCS():null
@@ -1357,7 +1366,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         let workWorld=ctx.world,lastRan=null,bestOpMargin=margins?.op,anyCalcFailed=false
         const allReasonCalls=[]
         for(const sRead of sents){
-          const sPred=predictReading({...session,world:workWorld},sRead,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
+          const sPred=predictReading({...session,world:workWorld},sRead,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit,workingMemory:ctx.workingMemory,inferred:ctx.inferred})
           const sReason=sPred.calls.filter(c=>isReasonOp(c.type))
           if(!sReason.length)continue
           const ran=executeReasonPlan(workWorld,sReason,sPred.wires,{
@@ -1481,7 +1490,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     if(sayCall){try{rawSay=config.dialogSay.validate(sayCall.args,wires)}catch{rawSay=null}}
     const thresholded=applyThresholds(rawSay,margins,thresholds)
     if(!thresholded.sure){
-      const doubt=sayCall?{call:sayCall,...(thresholded.doubt??{})}:null
+      const doubt=sayCall?{call:sayCall,...(margins?{margins}:{}),...(thresholded.doubt??{})}:null
       if(ctx.nothing&&!ctx.protectedReply&&extraCalls.some(c=>c.type==='tool.frame-set'||canRescueSketch(c)))return returnExtraCalls(doubt)
       return {action:'pass',...(doubt?{doubt}:{})}
     }
@@ -1508,6 +1517,8 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
       reply:wording,
       replace:Boolean(ctx.nothing&&!ctx.protectedReply),
       say:thresholded.say,
+      ...(sayCall?{sayCall}:{}),
+      margins,
       talk,
       ...(thresholded.doubt?{doubt:thresholded.doubt}:{})
     }
@@ -1763,6 +1774,8 @@ export async function legacyV8TalkMenu(rawLabels,rawAxes,{positions=4096,bins=16
 export async function resolveTalkMenu(rawLabels,rawAxes,datasetId){
   const current=await talkMenu(rawLabels,rawAxes)
   if(!datasetId||current.dataset===datasetId)return current
+  const v10Summary=await talkMenu(rawLabels,rawAxes,{inferredSummary:true})
+  if(v10Summary.dataset===datasetId)return v10Summary
   const v9=await legacyV9TalkMenu(rawLabels,rawAxes)
   if(v9.dataset===datasetId)return v9
   const v8=await legacyV8TalkMenu(rawLabels,rawAxes)
@@ -1811,8 +1824,9 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
     try{
       const archName=(item?.name??'smallTalk')+'.zip'
       const buf=await load(archName)
-      const ds=(await unpack(buf.slice(0))).get('manifest.json')?.dataset
-      if(ds)config=await resolveTalkMenu(labels,axes,ds)
+      const head=(await unpack(buf.slice(0))).get('manifest.json')
+      if(head?.dataset)config=await resolveTalkMenu(labels,axes,head.dataset)
+      if(config&&head?.said?.inferredSummary===true&&!config.inferredSummary)config={...config,inferredSummary:true}
     }catch{}
   }
   if(!config)config=await talkMenu(labels,axes)
@@ -2007,28 +2021,60 @@ export async function openSmallTalk({runtime,item,load,shared,labels,axes,chunke
 // in runtime.dialog = [reasoning, smallTalk]. It only handles tool.knowledge-*, tool.reason-*, frame-lookup,
 // frame-confirm, and assistant frame-set calls (origin: 'reasoning') when confident above `sure`,
 // passing uncertain turns and all social/user-fact/drawing turns through to smallTalk untouched.
-export function wrapReasoningModule(mod,{sure=defaultReasonSure}={}){
+export function wrapReasoningModule(mod,{sure=defaultReasonSure,allowQuestionAbstention=true}={}){
   const handlesCall=c=>Boolean(c&&(isKnowledgeOp(c.type)||isReasonOp(c.type)||c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm'||(c.type==='tool.frame-set'&&c.args?.subject==='party.assistant')))
-  const retag=res=>{
-    if(!res||(res.action!=='reply'&&res.action!=='prepare')||!(res.calls??[]).some(handlesCall))return {action:'pass'}
-    const gateMargin=res.margins?.handledOp??res.margins?.op
-    if(gateMargin!==undefined&&gateMargin<sure)return {action:'pass',doubt:{origin:'reasoning',opMargin:res.margins?.op,handledOpMargin:res.margins?.handledOp,sure}}
-    const calls=res.calls.filter(handlesCall).map(c=>({...c,origin:'reasoning'}))
-    if(!calls.length)return {action:'pass'}
-    return {...res,calls}
+  const isCourtesyOrAssistantMetaQuestion=(ctx,res)=>{
+    if((ctx?.policyCalls??[]).some(c=>c?.type==='tool.dialog-reply'&&c.args?.choice&&c.args.choice!=='speech.ack'))return true
+    if(res?.say?.topic==='assistant'||res?.sayCall?.args?.topic==='topic.assistant')return true
+    if(Array.isArray(ctx?.reading)&&ctx.reading.length&&hasPersonToken(ctx.reading,2)&&!hasPersonToken(ctx.reading,1))return true
+    return false
+  }
+  const retag=(res,ctx)=>{
+    if(!res)return {action:'pass'}
+    if((res.action==='reply'||res.action==='prepare')&&(res.calls??[]).some(handlesCall)){
+      const gateMargin=res.margins?.handledOp??res.margins?.op
+      if(gateMargin!==undefined&&gateMargin<sure)return {action:'pass',doubt:{origin:'reasoning',opMargin:res.margins?.op,handledOpMargin:res.margins?.handledOp,sure}}
+      const calls=res.calls.filter(handlesCall).map(c=>({...c,origin:'reasoning'}))
+      if(!calls.length)return {action:'pass'}
+      return {...res,calls}
+    }
+    const isQuestion=Boolean(ctx?.isQuestion??hasQuestion(ctx??{}))
+    if(allowQuestionAbstention&&isQuestion&&!isCourtesyOrAssistantMetaQuestion(ctx,res)){
+      const sayCall=res.sayCall??res.doubt?.call
+      if(sayCall?.type==='tool.dialog-say'&&sayCall.args?.act==='act.no-answer'){
+        const m=res.margins??res.doubt?.margins
+        const opMargin=m?.op
+        const actMargin=m?.act
+        const minAct=Math.max(sure,defaultThresholds.sure)
+        if((opMargin===undefined||opMargin>=sure)&&(actMargin===undefined||actMargin>=minAct)){
+          const bumpSince=(Number(ctx?.talk?.sinceDraw??0)|0)+1
+          const say=res.say??{act:'no-answer',topic:'other',tone:'neutral',move:'none',field:null,kind:'none',about:null}
+          return {
+            action:'reply',
+            calls:[],
+            reply:'I don’t know.',
+            replace:Boolean((ctx?.nothing??true)&&!ctx?.protectedReply),
+            say:{...say,move:'none',field:null,kind:'none',about:null},
+            talk:{...(ctx?.talk??{}),sinceDraw:bumpSince,lastAct:'no-answer',lastMove:'none',lastField:null,lastQuestion:null,askedQuestion:false,askedTurn:null},
+            ...(m?{margins:m}:{})
+          }
+        }
+      }
+    }
+    return {action:'pass'}
   }
   return {
     name:'reasoning',
     sure,
     async start(){return {action:'pass'}},
     async startPart(){return {action:'pass'}},
-    async reply(ctx){return retag(await mod.reply(ctx))}
+    async reply(ctx){return retag(await mod.reply(ctx),ctx)}
   }
 }
 
 export async function openReasoning(opts){
   const sure=opts?.sure??defaultReasonSure
-  const opened=await openSmallTalk({...opts,useTurnIndex:opts?.useTurnIndex??true,turnInvariant:opts?.turnInvariant??true,item:{name:'reasoning',mode:'textVSA',variant:'twice',...(opts?.item??{})}})
-  const wrapped=wrapReasoningModule(opened,{sure})
+  const opened=await openSmallTalk({...opts,sure:opts?.sure??defaultThresholds.sure,useTurnIndex:opts?.useTurnIndex??true,turnInvariant:opts?.turnInvariant??true,item:{name:'reasoning',mode:'textVSA',variant:'twice',...(opts?.item??{})}})
+  const wrapped=wrapReasoningModule(opened,{sure,allowQuestionAbstention:opts?.allowQuestionAbstention??true})
   return {...opened,name:'reasoning',sure,start:wrapped.start,startPart:wrapped.startPart,reply:wrapped.reply}
 }

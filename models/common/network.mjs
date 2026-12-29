@@ -4,6 +4,7 @@ import {wireKeys} from './wires.mjs'
 import {holes} from './holes.mjs'
 import {allowedPointer,argumentWidth} from '../../wireVMTools/common/policy-contract.mjs'
 import {request} from '../../wireVMTools/common/inference.mjs'
+import {buildWorkingMemory,getCachedWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
 import {encodeCircuit,constantFeatures,bundle,atomBytes} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages,marks,apart,byDependency} from './propagation.mjs'
@@ -50,8 +51,17 @@ export function localStrategy(mode,architecture,writer,reader){
       }
     }
     const cache=reusePrefix??(info.keyCache==='exact-prefix')
+    if(info.said?.inferredSummary===true&&runtime?.host&&!runtime.host.talk){
+      if(runtime.host.groundedContext!==false)runtime.host.groundedContext=true
+      if(runtime.host.inferredSummary!==false)runtime.host.inferredSummary=true
+    }
     const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost,writer,reader,shared:saidFiles})
-    model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
+    model.run=async(runtime,state,reading)=>{
+      if(runtime?.host?.groundedContext===true&&!runtime.workingMemory&&!runtime.grounded&&!getCachedWorkingMemory(state,reading)){
+        await buildWorkingMemory(runtime,state,reading)
+      }
+      return request(runtime,state,reading).predict(model)
+    }
     if(info.interview){
       const {extend}=await import('../profiling/interview.mjs')
       extend(model,info.interview)
@@ -202,7 +212,7 @@ async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,p
     return result
   }
   const saidFiles=files.has('said')?files:shared
-  return {mode,interviewFeatures,mat,...saidFiles?{saidFiles}:{},...writer?{}:{literalPriorVersion:1},begin(){
+  return {mode,interviewFeatures,mat,...saidFiles?{saidFiles}:{},...(metadata.said?.inferredSummary===true?{inferredSummary:true}:{}),...writer?{}:{literalPriorVersion:1},begin(){
     let keys,input,prefix,fixed,pooled,projection,sourceScores,worldLogits,literalPrior
     // With marks on keys: where the calls and results of the request begin, what the sequence gave for each
     // position, and the positions that carried a mark at the step before.

@@ -21,6 +21,7 @@ import {encoder} from '../../context/encode.mjs'
 import {policy} from '../arms.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {prepareGroundedContext} from '../../../wireVMTools/common/grounded-context/index.mjs'
+import {spans} from '../../../models/textVSA/words.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
 
 const [condition, path] = process.argv.slice(2)
@@ -74,8 +75,8 @@ function queryDigest(enc, end) {
   return sha(inputRoles(values,input,base.length + enc.worldCount,base.length + end))
 }
 
-async function execute(state, reading, calls, expectedStart, expectedInput, wordRow) {
-  if(useGrounded){
+async function execute(state, reading, calls, expectedStart, expectedInput, wordRow, skipGrounded=false) {
+  if(useGrounded&&!skipGrounded){
     active.host.groundedContext=true;active.host.inferredSummary=true
     await prepareGroundedContext(active,state,reading)
   }
@@ -89,32 +90,33 @@ async function execute(state, reading, calls, expectedStart, expectedInput, word
     const at=new Map(tx.enc.handles.map((h,i)=>[h,i-known]).filter(([,i])=>i>=0))
     const wanted=t=>t==='vm.value'||t==='vm.evidence'||t.startsWith('syntax.')
     const wires=[]
+    const msg=tx.enc.message
+    const saidWords=msg.words,quotedFlags=msg.quoted,quotedWords=msg.quotedWords
+    const quotedCells=[]
     for(const w of tx.inputWires)if(at.has(w.id)&&wanted(w.type)){
+      const cell=at.get(w.id)
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
-      wires.push([at.get(w.id),w.type,w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):'',refs])
+      const valText=w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):''
+      wires.push([cell,w.type,valText,refs])
+      if(w.type==='vm.value'&&quotedWords?.has(valText)){
+        const found=spans(saidWords,valText)
+        const allQuoted=Array.isArray(quotedFlags)&&quotedFlags.length===saidWords.length&&found.length>0&&found.every(([from,to])=>{
+          for(let k=from;k<=to;k++)if(!quotedFlags[k])return false
+          return true
+        })
+        if(Array.isArray(quotedFlags)&&quotedFlags.length===saidWords.length?allQuoted:true)quotedCells.push(cell)
+      }
     }
     if(useChunker)for(const w of tx.markers)if(w.type==='profile.live-source'&&at.has(w.id)){
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
       wires.push([at.get(w.id),w.type,'',refs])
     }
-    const words=[],orderRows=[]
-    const quotedWires=new Set(),unquotedWires=new Set()
+    const words=[]
     for(const [s,rows] of reading.entries())for(const [k,o] of (rows.sourceOrder??[]).entries()){
-      const isQ=o?.literal==='quote'
-      for(const x of (o.wires??[])){const wid='u'+s+'.'+x;if(isQ)quotedWires.add(wid);else unquotedWires.add(wid)}
-      orderRows.push([o,s,+(!k||!!o.boundary),+isQ])
-      words.push([o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),+(!k||!!o.boundary),+isQ])
-    }
-    const exclusivelyQuotedWires=new Set([...quotedWires].filter(w=>!unquotedWires.has(w)))
-    const evMap=new Map(),quotedCells=[],inside=active.lib.config.nominalWords
-    for(const w of tx.inputWires)if(w.type==='vm.evidence')evMap.set(w.id,w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').map(s=>s[2]))
-    for(const w of tx.inputWires)if(at.has(w.id)&&w.type==='vm.value'&&inside?.size){
-      const valText=String(w.slots.find(s=>s[0]==='text')?.[2]??'')
-      const toks=valText.toLowerCase().split(' ').filter(Boolean)
-      const srcRefs=w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').flatMap(s=>evMap.has(s[2])?evMap.get(s[2]):[s[2]])
-      if(toks.length&&toks.every(t=>inside.has(t))&&srcRefs.length&&srcRefs.every(id=>exclusivelyQuotedWires.has(id)))quotedCells.push(at.get(w.id))
+      words.push([o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),+(!k||!!o.boundary),+(o?.literal==='quote')])
     }
     if(useGrounded&&Array.isArray(tx.inferredSummary))for(const w of tx.inferredSummary)if(at.has(w.id))wires.push([at.get(w.id),w.type,'',[]])
+    wires.sort((a,b)=>a[0]-b[0])
     wordsEntry={id:wordRow.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:wordRow.say,...(useChunker?{noLiveSource:true}:{}),...(useGrounded?{inferredSummary:true}:{}),...(quotedCells.length?{quotedCells}:{}),words,wires}
   }
   const targets = []
@@ -196,18 +198,26 @@ async function prepare(row) {
     // recorded the last reply only.
     const result = !useChunker&&process.env.WEBMEET_COMMITTED_HISTORY==='1'&&(past.id&&past.expectedStart||!run)
       ? await (await import('../paths100/recorded.mjs')).recorded(active,state,past)
-      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder,past.chunks),past.calls,useChunker?undefined:past.expectedStart))
+      : await active.remember(await execute(state,sentences(past.syntax,past.sourceOrder,past.chunks,past.say),past.calls,useChunker?undefined:past.expectedStart,undefined,null,true))
     assert.deepEqual(past.after,result.session.scene)
     if(ordered&&past.afterDigest)assert.equal(sha(result.session.scene),past.afterDigest)
     if(!useChunker)assert(past.reply === result.presentation.text || past.reply === result.response)
     state = result.session
   }
   if(run&&row.history.length)asRecorded(false)
+  if(row.history.length){
+    const histReadings=row.history.slice(-12).map(p=>sentences(p.syntax,p.sourceOrder,p.chunks,p.say))
+    state={...state,talk:{...(state.talk??{}),historyReadings:histReadings}}
+  }
+  if(useGrounded){
+    active.host.groundedContext=true
+    active.host.inferredSummary=true
+  }
   assert.deepEqual(state.scene,row.scene)
   assert.equal(state.focus,row.focus ?? '')
   const snapshot = sha(state.scene)
   if(useChunker)assert(row.chunks,'Chunker mode requires row.chunks')
-  const syntax = sentences(row.syntax,row.sourceOrder,row.chunks)
+  const syntax = sentences(row.syntax,row.sourceOrder,row.chunks,row.say)
   // The recorded hash of the input is that of 23 December; a row built for a later version carries its own.
   // A row whose taught calls a correcting rule of the tool would change is carried out without those rules: build.mjs.
   const rules=active.host.parameterRules

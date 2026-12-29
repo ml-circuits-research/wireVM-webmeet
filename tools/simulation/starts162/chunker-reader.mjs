@@ -3,7 +3,7 @@
 // {syntax, sourceOrder, chunks} for JSONL rows.
 import {readFileSync} from 'node:fs'
 import {loadChunker} from '../../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
-import {chunkReading} from '../../../models/common/chunker-reading.mjs'
+import {messageReading} from '../../../models/common/chunker-reading.mjs'
 import {serialize} from '../../../wireVMTools/common/wires.mjs'
 
 const weights=process.env.WEBMEET_CHUNKER
@@ -12,7 +12,7 @@ const chunker=await loadChunker(readFileSync(weights))
 const cache=new Map()
 export const readerId={model:'syntacticChunker',bundle:chunker.mode}
 export function readChunked(text){
-  if(!cache.has(text))cache.set(text,chunkReading(text,chunker.read(text)))
+  if(!cache.has(text))cache.set(text,messageReading(text,chunker.read(text)))
   return cache.get(text)
 }
 export function packReading(reading){

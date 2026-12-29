@@ -83,6 +83,43 @@ export const REPORT_VERBS=freezeSet([
 ])
 export const NEAR_DEICTIC=freezeSet(['near','nearby','around','close'])
 
+// Additional closed-class sets used by syntactic-chunk reading and boundary splitting
+export const THIRD_PERSON_ANAPHORS=freezeSet([
+  ...FEMALE_PRONOUNS,
+  ...MALE_PRONOUNS,
+  ...PLURAL_PRONOUNS,
+  'it','its','itself'
+])
+export const ANAPHOR_FORMS=freezeSet([
+  ...THIRD_PERSON_ANAPHORS,
+  ...DEMONSTRATIVES,
+  'both','same','other','others','another','either','neither','rest','former','latter','everything','such'
+])
+export const COORD_CONJUNCTIONS=freezeSet(['and','or','but','nor','plus','yet'])
+export const SUBORDINATORS=freezeSet([
+  'while','because','although','though','since','unless','until','if',
+  'when','whenever','where','whereas','whether','after','before'
+])
+export const CONTINUATION_ADVERBS=freezeSet([
+  'so','instead','also','too','otherwise','therefore','thus','hence','anyway','likewise','equally'
+])
+export const PP_MARKERS=freezeSet([
+  'of','in','on','at','from','to','with','without','for','by','about','under','over',
+  'between','among','near','through','into','onto','before','after','during',
+  'except','besides','beyond','like','around','across'
+])
+export const NOMINAL_PP_MARKERS=freezeSet(['of','without','besides','among'])
+export const REL_MARKERS=freezeSet(['that','which','who','whom','whose'])
+export const REL_ADVERB_MARKERS=freezeSet(['where','when','why'])
+export const EXCLUSIVE_WORDS=freezeSet(['only','just','solely','merely','exclusively'])
+export const NEG_WORDS=freezeSet(['not',"n't",'no','none','neither','never'])
+export const DEGREE_COMPARATIVES=freezeSet(['more','less','fewer'])
+export const DEGREE_SUPERLATIVES=freezeSet(['most','least','fewest'])
+export const COURTESY_PARTICLES=freezeSet([
+  'yes','no','ok','okay','yeah','yep','nope','nah','hmm','oops','hey','hello','hi',
+  'please','sorry','thanks','thank','sure','well','maybe','really','actually'
+])
+
 export const CLOSED_CLASS_WORDS=freezeSet([
   ...ARTICLES,
   ...DEMONSTRATIVES,
@@ -144,6 +181,20 @@ export const GRAMMAR=Object.freeze({
   LIGHT_VERBS,
   REPORT_VERBS,
   NEAR_DEICTIC,
+  THIRD_PERSON_ANAPHORS,
+  ANAPHOR_FORMS,
+  COORD_CONJUNCTIONS,
+  SUBORDINATORS,
+  CONTINUATION_ADVERBS,
+  PP_MARKERS,
+  NOMINAL_PP_MARKERS,
+  REL_MARKERS,
+  REL_ADVERB_MARKERS,
+  EXCLUSIVE_WORDS,
+  NEG_WORDS,
+  DEGREE_COMPARATIVES,
+  DEGREE_SUPERLATIVES,
+  COURTESY_PARTICLES,
   CLOSED_CLASS_WORDS,
   NUMBER_WORDS
 })

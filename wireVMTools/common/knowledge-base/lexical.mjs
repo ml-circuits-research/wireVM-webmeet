@@ -3,7 +3,12 @@
 // plus pre-loaded small structured tables from general-0, basics-0, and taxonomy-0.
 // Browser-bundleable: zero node: imports, zero regex literals.
 import {baseForms,looksPlural} from '../words/index.mjs'
+import {irregular} from '../words/english-forms.mjs'
+import {getDefaultCommonsense} from '../../misc/reasoning/commonsense.mjs'
+import {CLOSED_CLASS_WORDS,DEGREE_COMPARATIVES,DEGREE_SUPERLATIVES} from './grammar.mjs'
 import {normKey,parseSopRecord,addToIndex,safeQueryDomain,foldSpelling,ukUnitSpelling,uniqueStrings,asciiWords} from './util.mjs'
+
+let cachedBasicsComparatives=null
 
 const FALLBACK_SCALES=Object.freeze({
   population:{scale:'size',unit:'people',way:'up'},
@@ -126,7 +131,36 @@ function stripComparativeSuffix(w){
   return null
 }
 
+export function stemMorphWord(rawWord){
+  const w=normKey(rawWord)
+  if(!w)return ''
+  const irregPl=(irregular[w]??[]).find(e=>e[1]==='plural')?.[0]
+  if(irregPl)return irregPl
+  if(w.length>=5&&w.endsWith('ies'))return w.slice(0,-3)+'y'
+  if(w.length>=5&&(w.endsWith('sses')||w.endsWith('shes')||w.endsWith('ches')||w.endsWith('xes')||w.endsWith('zes')))return w.slice(0,-2)
+  if(w.length>=4&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1)
+  return w
+}
+
+export function detectComparativeForm(rawWord,{inModifierSlot=false}={}){
+  const w=normKey(rawWord)
+  if(!w)return null
+  if(DEGREE_SUPERLATIVES.has(w))return {label:w,degree:'superlative'}
+  if(DEGREE_COMPARATIVES.has(w))return {label:w,degree:'comparative'}
+  if(cachedBasicsComparatives?.has(w)){
+    const hit=cachedBasicsComparatives.get(w)
+    return {label:w,degree:hit.degree??(w.endsWith('st')?'superlative':'comparative')}
+  }
+  if(!inModifierSlot||w.length<5||CLOSED_CLASS_WORDS.has(w))return null
+  const stripped=stripComparativeSuffix(w)
+  if(!stripped)return null
+  const cs=getDefaultCommonsense()
+  if(cs?.bySubject?.get(w)?.some(e=>e.rel==='is_a'&&e.polarity>0))return null
+  return {label:w,degree:stripped.degree}
+}
+
 export function createLexicalHelpers({provider,langCache,general,taxonomy,basics,commonsense,lemmaFn,ancestorSet}){
+  if(basics?.comparatives)cachedBasicsComparatives=basics.comparatives
   const rawLemma=typeof lemmaFn==='function'?lemmaFn:baseForms
   const hasLang=Array.isArray(provider?.domains)&&provider.domains.includes('language')
   const durationDays=buildDurationDaysMap(basics)

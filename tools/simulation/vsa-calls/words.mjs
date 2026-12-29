@@ -14,6 +14,7 @@ import {policy} from '../arms.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {closeReader} from '../exchanges/reader.mjs'
 import {prepareGroundedContext} from '../../../wireVMTools/common/grounded-context/index.mjs'
+import {spans} from '../../../models/textVSA/words.mjs'
 const useChunker=Boolean(process.env.WEBMEET_CHUNKER)
 const useGrounded=process.env.WEBMEET_GROUNDED==='1'||process.env.GROUNDED==='1'
 const currentReader=useChunker?null:await import('../contrasts74/reader.mjs')
@@ -42,34 +43,32 @@ for await(const line of createInterface({input:process.stdin})){
     if(row.initial)state.initial=row.initial
     if(row.initialQuestion)state=(await import('../connections86/context.mjs')).withInitialQuestion(active,state,row.initialQuestion)
     if(row.interviewLog&&!row.history.length)state=(await import('../connections86/context.mjs')).withInterviewLog(active,state,row.interviewLog)
-    const read=sentences(row.syntax,row.sourceOrder,row.chunks)
+    if(row.history?.length){
+      const histReadings=row.history.slice(-12).map(p=>sentences(p.syntax,p.sourceOrder,p.chunks,p.say))
+      state={...state,talk:{...(state.talk??{}),historyReadings:histReadings}}
+    }
+    const read=sentences(row.syntax,row.sourceOrder,row.chunks,row.say)
     if(useGrounded){
       active.host.groundedContext=true;active.host.inferredSummary=true
       await prepareGroundedContext(active,state,read)
     }
     const tx=request(active,state,read),known=tx.enc.handles.length-tx.enc.features.length,at=new Map(tx.enc.handles.map((h,i)=>[h,i-known]).filter(([,i])=>i>=0)),wires=[]
-    const orderRows=said(row.sourceOrder),inside=active.lib.config.nominalWords
-    const quotedWires=new Set(),unquotedWires=new Set()
-    for(const [o,s] of orderRows){
-      const isQ=o?.literal==='quote'
-      for(const x of (o.wires??[])){
-        const wid='u'+s+'.'+x
-        if(isQ)quotedWires.add(wid);else unquotedWires.add(wid)
-      }
-    }
-    const exclusivelyQuotedWires=new Set([...quotedWires].filter(w=>!unquotedWires.has(w)))
-    const evMap=new Map()
-    for(const w of tx.inputWires)if(w.type==='vm.evidence')evMap.set(w.id,w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').map(s=>s[2]))
+    const orderRows=said(row.sourceOrder)
+    const msg=tx.enc.message
+    const saidWords=msg.words,quotedFlags=msg.quoted,quotedWords=msg.quotedWords
     const quotedCells=[]
     for(const w of tx.inputWires)if(at.has(w.id)&&wanted(w.type)){
       const cell=at.get(w.id)
       const refs=w.slots.filter(s=>s[1]==='ref'&&at.has(s[2])).map(s=>at.get(s[2]))
       const valText=w.type==='vm.value'?String(w.slots.find(s=>s[0]==='text')?.[2]??''):''
       wires.push([cell,w.type,valText,refs])
-      if(w.type==='vm.value'&&inside?.size){
-        const toks=valText.toLowerCase().split(' ').filter(Boolean)
-        const srcRefs=w.slots.filter(s=>s[0]==='source'&&s[1]==='ref').flatMap(s=>evMap.has(s[2])?evMap.get(s[2]):[s[2]])
-        if(toks.length&&toks.every(t=>inside.has(t))&&srcRefs.length&&srcRefs.every(id=>exclusivelyQuotedWires.has(id)))quotedCells.push(cell)
+      if(w.type==='vm.value'&&quotedWords?.has(valText)){
+        const found=spans(saidWords,valText)
+        const allQuoted=Array.isArray(quotedFlags)&&quotedFlags.length===saidWords.length&&found.length>0&&found.every(([from,to])=>{
+          for(let k=from;k<=to;k++)if(!quotedFlags[k])return false
+          return true
+        })
+        if(Array.isArray(quotedFlags)&&quotedFlags.length===saidWords.length?allQuoted:true)quotedCells.push(cell)
       }
     }
     if(useChunker)for(const w of tx.markers)if(w.type==='profile.live-source'&&at.has(w.id)){
@@ -79,6 +78,7 @@ for await(const line of createInterface({input:process.stdin})){
     if(useGrounded&&Array.isArray(tx.inferredSummary))for(const w of tx.inferredSummary)if(at.has(w.id)){
       wires.push([at.get(w.id),w.type,'',[]])
     }
+    wires.sort((a,b)=>a[0]-b[0])
     console.log(JSON.stringify({id:row.id,cells:tx.enc.features.length,world:tx.enc.worldCount,say:row.say,...(useChunker?{noLiveSource:true}:{}),...(useGrounded?{inferredSummary:true}:{}),...(quotedCells.length?{quotedCells}:{}),words:orderRows.map(([o,s,pause])=>[o.value,(o.wires??[]).map(x=>at.get('u'+s+'.'+x)??-1),pause,+(o?.literal==='quote')]),wires}))
   }catch(e){console.log(JSON.stringify({id:row.id,error:String(e.message).slice(0,160)}))}
 }
