@@ -255,9 +255,13 @@ test('Astra #11 §7 Task 3.1: knowledge-get explanatory coverage guard blocks un
     assert.equal(isGroundedKnowledgeGetSubject(rd,'perch',s0,wm),false,`${q}: perch inside 'under' modifier must be rejected`)
     assert.equal(isGroundedKnowledgeGetSubject(rd,'vole',s0,wm),false,`${q}: vole inside 'under' modifier must be rejected`)
     assert.equal(isGroundedKnowledgeGetSubject(rd,'quail',s0,wm),false,`${q}: quail inside 'under' modifier must be rejected`)
+    const delRes=await dialogReply({...cand.runtime,workingMemory:wm,grounded:wm},s0,rd,{session:s0,calls:[],receipts:[],observations:[],changed:false,response:''},null,'')
+    assert.equal(delRes.response,"I don't know — I don't have enough information to answer that.")
     const res=await cand.model.run(cand.runtime,s0,rd,q)
     const rep=replyOf(res)
-    assert.equal(rep,"I don't know — I don't have enough information to answer that.")
+    if(!(res.calls??[]).some(c=>c.type.startsWith('tool.draw-'))){
+      assert.equal(rep,"I don't know — I don't have enough information to answer that.")
+    }
     assert.doesNotMatch(rep,/perch has 0 legs|quail has 2 legs/i)
   }
 

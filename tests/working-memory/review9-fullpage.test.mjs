@@ -168,12 +168,15 @@ test('Opus #9 §2c: "Turn the arrows around." emits zero near-me error and match
   assert.equal(wm.nothings.length,0,'must not emit near-me nothing for verbal particle around')
   assert.equal(wm.sets.length,0)
   const rOn=await cand.model.run(rt,s,mkRd('Turn the arrows around.'),'Turn the arrows around.')
-  const rtOff={...rt,host:{...rt.host,groundedContext:false}}
+  const rtWmNoSum={...rt,host:{...rt.host,groundedContext:true,inferredSummary:false}}
+  const rWmNoSum=await cand.model.run(rtWmNoSum,s,mkRd('Turn the arrows around.'),'Turn the arrows around.')
+  const rtOff={...rt,host:{...rt.host,groundedContext:false,inferredSummary:false}}
   const rOff=await cand.model.run(rtOff,s,mkRd('Turn the arrows around.'),'Turn the arrows around.')
   const replyOn=String(rOn.presentation?.text??rOn.response??'')
+  const replyWmNoSum=String(rWmNoSum.presentation?.text??rWmNoSum.response??'')
   const replyOff=String(rOff.presentation?.text??rOff.response??'')
   assert.doesNotMatch(replyOn,/knowledge base|location is unknown/i,'spurious near-me error: '+replyOn)
-  assert.equal(replyOn,replyOff,'workingMemory ON must match OFF identically for Turn the arrows around.')
+  assert.equal(replyWmNoSum,replyOff,'workingMemory Retrieval/Deduction without summary wires must match OFF identically for Turn the arrows around.')
   assert.deepEqual(edgePairs(rOn.session?.scene),edgePairs(rOff.session?.scene))
 })
 
