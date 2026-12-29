@@ -278,6 +278,9 @@ function preserveDialogueFields(prev,next){
   }
   if(prev.talk&&!out.talk)out={...out,talk:prev.talk}
   if(prev.knowledgeFocus&&!out.knowledgeFocus)out={...out,knowledgeFocus:prev.knowledgeFocus}
+  if(prev.story&&!out.story)out={...out,story:prev.story}
+  if(Array.isArray(prev.history)&&!Array.isArray(out.history))out={...out,history:prev.history}
+  if(Number.isInteger(prev.exchangeSeq)&&!Number.isInteger(out.exchangeSeq))out={...out,exchangeSeq:prev.exchangeSeq}
   return out
 }
 

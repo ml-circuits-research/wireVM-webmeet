@@ -69,6 +69,9 @@ export const CONJUNCTIONS=freezeSet([
 export const DISCOURSE_PARTICLES=freezeSet([
   'very','just','also','too','there','here','now','yes','no','ok','okay','please','sorry','actually','instead'
 ])
+export const ORDINAL_DISCOURSE=freezeSet([
+  'finally','lastly','firstly','secondly','thirdly','afterward','afterwards','initially','eventually','meanwhile'
+])
 export const CORRECTION_CUES=freezeSet(['actually','instead','correction','sorry','no'])
 export const LIGHT_VERBS=freezeSet([
   'say','said','says','saying','tell','told','take','took','taken',
@@ -94,6 +97,7 @@ export const CLOSED_CLASS_WORDS=freezeSet([
   ...PREPOSITIONS,
   ...CONJUNCTIONS,
   ...DISCOURSE_PARTICLES,
+  ...ORDINAL_DISCOURSE,
   ...LIGHT_VERBS
 ])
 
@@ -135,6 +139,7 @@ export const GRAMMAR=Object.freeze({
   PREPOSITIONS,
   CONJUNCTIONS,
   DISCOURSE_PARTICLES,
+  ORDINAL_DISCOURSE,
   CORRECTION_CUES,
   LIGHT_VERBS,
   REPORT_VERBS,

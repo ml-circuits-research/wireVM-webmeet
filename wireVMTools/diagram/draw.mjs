@@ -8,6 +8,7 @@ import {layoutParameters} from './parameters/layout.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
 import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,saidCount} from './said.mjs'
+import {speakerAliasResult} from './lookup.mjs'
 import {resolveReference} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {outOfReach} from './parameters/negation.mjs'
@@ -48,6 +49,25 @@ export function direction(s,op){
 }
 
 // Said where the policy found nothing to do for a request, in turn: no reason is given, since it covers what no tool does.
+function speakerAliases(s,story){
+  const aliases=new Set()
+  if(typeof story?.userName==='string'&&story.userName.trim())aliases.add(story.userName.trim().toLowerCase())
+  if(Array.isArray(story?.speakerAliases))
+    for(const n of story.speakerAliases)if(typeof n==='string'&&n.trim())aliases.add(n.trim().toLowerCase())
+  const journal=Array.isArray(s?.world?.journal)?s.world.journal:[]
+  const latestUserNames=journal.filter(e=>e&&(e.subject==='user'||e.subject==='party.user')&&e.field==='name')
+  if(latestUserNames.length){
+    const last=latestUserNames.at(-1)
+    if(last?.positive&&typeof last.value==='string'&&last.value.trim()){
+      aliases.add(last.value.trim().toLowerCase())
+    }
+  }else if(Array.isArray(s?.names)){
+    for(const entry of s.names)
+      if(Array.isArray(entry)&&entry[0]==='user'&&typeof entry[1]==='string'&&entry[1].trim())
+        aliases.add(entry[1].trim().toLowerCase())
+  }
+  return [...aliases]
+}
 const cannot=['Sorry, I can’t do that one, so I left the drawing as it was.','That’s not something I can do, I’m afraid. The drawing is unchanged.',
   'I can’t help with that here, sorry. Nothing on the drawing changed.','Sorry, that’s beyond what I can do. The drawing stays as it is.']
 export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},draft){
@@ -94,14 +114,27 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // An expression that points at what the conversation named before is resolved by the virtual machine from
     // its register. Everything else is looked up on the drawing.
     const meant=c.conversationRegister&&register?
-      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus,groups:register.groups,
+      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),
+        recent:register.recent?.filter(k=>scene.objects.some(o=>o.id===k)),
+        focus,groups:register.groups,
         made:scene.objects.filter(o=>o.kind==='node'&&!s.scene.objects.some(q=>q.id===o.id)).map(o=>o.id)},a.query,register.named):undefined
     // Without those that the message leaves out: "Pink for all of them but Kiln".
     const left=meant?.objects.length>1&&c.parameterRules?.negation&&scope?outOfReach(scope,scene,true):undefined
     if(left?.size)meant.objects=meant.objects.filter(k=>!left.has(k))
     const said=meant?.objects.length&&meant.objects.every(k=>scene.objects.some(o=>o.id===k))?meant:undefined
+    const speakerInfo=story?.speaker?{speakerId:story.speaker,aliases:speakerAliases(s,story)}:undefined
+    const aliasMatch=!said&&speakerInfo?speakerAliasResult(scene,a.query,speakerInfo):null
     const result=said?{status:'found',objects:said.objects,basis:said.objects.map(()=>said.basis)}:
-      resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
+      aliasMatch??resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
+    if(aliasMatch&&scope){
+      if(aliasMatch.status==='found'&&aliasMatch.objects.length===1)
+        scope.references.push({id:aliasMatch.objects[0],query:a.query})
+      if(Array.isArray(scope.notes))
+        scope.notes.push({rule:'lookup',decision:'rule',confidence:'strong',overrode:false,hint:{query:a.query},
+          resolved:{query:a.query,status:aliasMatch.status,objects:aliasMatch.objects},
+          reason:aliasMatch.status==='ambiguous'?'speaker alias matches both speaker node and distinct board node':'confirmed visitor name aliases speaker node',
+          segment:null,consumed:[],used:[],skipped:[]})
+    }
     // The name that was looked for in vain stays with the empty result.
     matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
     // What this part of the message has looked up, for the rule on a deletion beside a layout (parameters/index.mjs).

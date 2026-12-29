@@ -53,7 +53,12 @@ function plausible(parts,scene,stated,a){
     const listed=before&&gap.every(p=>p.kind==='conjunction'||p.symbol&&!Object.hasOwn(book.arrowSymbol,p.key)||book.listJoin.includes(p.key))
     const opens=(n,k)=>stated.some(p=>p.from===n.id&&p.markers.some(q=>q.index===k))
     const own=before&&stated.find(p=>p.from===m.id&&p.markers[0].index>first)
-    if(listed&&(!own||opens(before,own.markers[0].index)))groups.at(-1).push(m.id)
+    // Coordinated fan-in sources ("Combine A and B into C", "A, B and C all point into D",
+    // "Draw arrows from A, B, C, D into E") share a non-symbolic relation/verb marker with the
+    // final conjunct. Keep them in the same source group when the earlier conjunct has no prior arrow.
+    const sharedFanIn=own&&!own.markers.some(q=>q.symbol)&&
+      !stated.some(p=>(p.to===before.id||p.from===before.id)&&p.markers[0].index<first)
+    if(listed&&(!own||opens(before,own.markers[0].index)||sharedFanIn))groups.at(-1).push(m.id)
     else groups.push(Object.assign([m.id],{linked:!listed}))
   }
   return groups.some((g,i)=>i&&g.linked&&(groups[i-1].includes(a.from)&&g.includes(a.to)||

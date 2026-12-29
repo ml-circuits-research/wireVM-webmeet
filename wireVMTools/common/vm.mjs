@@ -98,7 +98,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   const state=context(c,s),inputs=[...perception(c,sentences,s.index,s.lastEdit),...provided]
   // The words of the message in order, and the nodes it names itself.
   const said=sentences.flatMap(rows=>(rows.sourceOrder??[]).flatMap(p=>String(p.value).split(' ')))
-  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups,...(c.conversationRegister&&s.lastSet?{lastSet:s.lastSet}:{}),...(c.conversationRegister&&s.lastEdit?{lastEdit:s.lastEdit}:{})}
+  const register={mentions:s.mentions??[],recent:s.recentMentions??s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups,...(c.conversationRegister&&s.lastSet?{lastSet:s.lastSet}:{}),...(c.conversationRegister&&s.lastEdit?{lastEdit:s.lastEdit}:{})}
   for(const w of provided)check(['vm.value','draw.selection'].includes(w.type)&&get(w,'source')==='user',
     'Controls can only supply current literal values and selections')
   const mem=new Map(),calls=[],events=[]
@@ -296,9 +296,12 @@ export function begin(c,parse,s,sentences,provided=[]){
     const back=events.some(w=>w.type==='tool.draw-undo'||w.type==='tool.draw-redo')
     const made=back?[]:scene.objects.filter(o=>o.kind==='node'&&!s.scene.objects.some(q=>q.id===o.id)).map(o=>o.id)
     // A message that names nothing, a thanks or a remark, leaves the register as it was.
-    const fresh=mentioned(scene.objects.filter(o=>o.kind==='node'),said,[...made,...worked])
-    const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>scene.objects.some(o=>o.id===k))
-    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
+    const liveNodes=scene.objects.filter(o=>o.kind==='node'),liveIds=new Set(liveNodes.map(o=>o.id))
+    const fresh=mentioned(liveNodes,said,[...made,...worked])
+    const mentions=fresh.length?fresh:(s.mentions??[]).filter(k=>liveIds.has(k))
+    const priorRecent=(s.recentMentions??s.mentions??[]).filter(k=>liveIds.has(k))
+    const recentMentions=[...new Set([...fresh,...priorRecent])].slice(0,6)
+    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,recentMentions,index:s.index+2}
     if(lastSet)session.lastSet=lastSet
     else delete session.lastSet
     if(changed&&lastEdit)session.lastEdit=lastEdit

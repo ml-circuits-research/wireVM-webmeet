@@ -209,8 +209,29 @@ export function findTarget(c,scene,query,focus=''){
   return findObjects(c,scene,query,focus)
 }
 
+// Resolve a confirmed visitor name to the live speaker node ("Me") unless a separate
+// distinct node on the board also carries that label, in which case ambiguity is preserved.
+export function speakerAliasResult(scene,query,speakerInfo){
+  const speakerId=speakerInfo?.speakerId
+  const aliases=speakerInfo?.aliases
+  if(!speakerId||!aliases?.length)return null
+  const speakerNode=scene.objects.find(o=>o.kind==='node'&&o.id===speakerId)
+  if(!speakerNode)return null
+  const text=unquote(normalize(query))
+  if(!text)return null
+  const foldedAliases=new Set(aliases.map(normalize).filter(Boolean))
+  if(!foldedAliases.has(text))return null
+  const distinct=scene.objects.filter(o=>o.kind==='node'&&o.id!==speakerId&&o.label&&normalize(o.label)===text)
+  if(distinct.length){
+    return {status:'ambiguous',objects:[speakerId,...distinct.map(o=>o.id)],basis:['speaker-alias',...distinct.map(()=>'label')]}
+  }
+  return {status:'found',objects:[speakerId],basis:['speaker-alias']}
+}
+
 // Default draw-find. Only the model-selected argument is available here.
-export function lookupObjects(c,scene,query,focus=''){
+export function lookupObjects(c,scene,query,focus='',speakerInfo=undefined){
+  const alias=speakerAliasResult(scene,query,speakerInfo)
+  if(alias)return alias
   const strict=findTarget(c,scene,query,focus)
   if(strict.status!=='missing')return strict
   const words=unquote(normalize(query)).split(' ').filter(Boolean)

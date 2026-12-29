@@ -2,10 +2,12 @@
 // preserve spelling and punctuation. Compounds can belong to longer names.
 import book from './book.mjs'
 import {folded,note,occurrences,targetScope,together as attached,words} from './scope.mjs'
+import {ORDINAL_DISCOURSE} from '../../common/knowledge-base/grammar.mjs'
 const quoted=p=>p.literal&&p.literal!=='compound'
 const opener=p=>p&&!quoted(p)&&(p.symbol?book.labelSign:book.nameOpen).includes(p.key)
 const joins=p=>book.nameJoin.includes(p.key)
-const lead=p=>book.nameLead.includes(p.key)||book.nameBoundary.includes(p.key)||opener(p)||joins(p)
+const lead=p=>book.nameLead.includes(p.key)||book.nameBoundary.includes(p.key)||book.nameOrder.includes(p.key)||
+  ORDINAL_DISCOURSE.has(p.key)||opener(p)||joins(p)
 const title=p=>{
   const first=p.value[0]
   return first&&(first!==first.toLowerCase()||first>='0'&&first<='9')

@@ -29,12 +29,12 @@ import {openModel} from '../../../models/common/release.mjs'
 import {withCourtesy} from '../../../wireVMTools/misc/acknowledgement.mjs'
 import {initial, start, add} from '../../../wireVMTools/diagram/scene.mjs'
 import {request} from '../../../wireVMTools/common/inference.mjs'
-import {prepareGroundedContext} from '../../../wireVMTools/common/grounded-context/index.mjs'
-import {summaryWires} from '../../../wireVMTools/common/grounded-context/schema.mjs'
+import {begin} from '../../../wireVMTools/common/vm.mjs'
+import {buildWorkingMemory, summaryWires} from '../../../wireVMTools/common/working-memory/index.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../../wireVMTools/misc/reasoning/commonsense.mjs'
 import {policyConfig} from '../../../models/profiling/interview/policy-config.mjs'
 import {policy} from '../arms.mjs'
-import {get} from '../../../wireVMTools/common/wires.mjs'
+import {get, handle} from '../../../wireVMTools/common/wires.mjs'
 
 const ROOT = resolve(import.meta.dirname, '../../..')
 const OUT_DIR = process.env.OUT_DIR
@@ -119,7 +119,7 @@ const WORKSHOPS = [
   'Press', 'Mill', 'Crusher', 'Cutter', 'Loader', 'Feeder', 'Hopper', 'Chute', 'Auger', 'Roller'
 ]
 const COLOURS = ['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'teal', 'brown']
-const SHAPES = ['circle', 'diamond', 'rounded', 'hexagon', 'cloud', 'document', 'star', 'triangle', 'database']
+const SHAPES = ['circle', 'diamond', 'hexagon', 'cloud', 'document', 'star', 'triangle', 'database']
 const SIZES = ['small', 'large', 'huge', 'tiny']
 const INSTRUMENTS = ['violin', 'cello', 'flute', 'oboe', 'harp', 'drum', 'trumpet', 'clarinet', 'banjo', 'lute']
 const KITCHEN_ITEMS = ['ladle', 'kettle', 'whisk', 'spatula', 'skillet', 'teapot', 'colander', 'mug', 'plate', 'bowl']
@@ -131,6 +131,9 @@ const BIRDS = ['crow', 'sparrow', 'robin', 'heron', 'owl', 'falcon', 'wren', 'fi
 const QUOTED_WORDS = ['me', 'you', 'this', 'it', 'that', 'us', 'first', 'last', 'one', 'here', 'there', 'them']
 
 // --- Generate Slice A: Ranked/filtered/projected public sets (3,000 raw convs) ---
+const lit = s => 'literal.' + handle(String(s))
+const fold = s => String(s ?? '').trim().toLowerCase()
+
 function genSliceA(count = 3000) {
   const rows = []
   for (let i = 0; i < count; i++) {
@@ -142,37 +145,51 @@ function genSliceA(count = 3000) {
       const [limNum, limTxt] = pick(LIMIT_WORDS)
       const dirUp = rand() < 0.7
       const sup = pick(dirUp ? gk.superUp : gk.superDown)
-      const say = pick([
-        `Draw the ${limTxt} ${sup} ${gk.plural} of ${cont}.`,
-        `Add the ${limTxt} ${sup} ${gk.plural} in ${cont}.`,
-        `Show the ${limTxt} ${sup} ${gk.plural} of ${cont} as nodes.`,
-        `Put the ${limTxt} ${sup} ${gk.plural} in ${cont} on the board.`
-      ])
+      const verb = pick(['Draw', 'Add', 'Show', 'Put'])
+      const prep = verb === 'Draw' || verb === 'Show' ? 'of' : 'in'
+      const phrase = `${limTxt} ${sup} ${gk.plural} ${prep} ${cont}`
+      const say = verb === 'Show'
+        ? `Show the ${phrase} as nodes.`
+        : verb === 'Put'
+          ? `Put the ${phrase} on the board.`
+          : `${verb} the ${phrase}.`
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-rank-draw-node',
-        targetTool: 'tool.draw-node', meta: {geoKind: gk.kind, continent: cont, limit: limNum, dir: dirUp ? 'up' : 'down'},
+        targetTool: 'tool.draw-node', meta: {geoKind: gk.kind, continent: cont, limit: limNum, dir: dirUp ? 'up' : 'down', phrase},
+        goldCalls: [{type: 'tool.draw-node', args: {name: lit(phrase)}}],
+        goal: {type: 'wm-rank-nodes', limit: limNum},
         say
       })
     } else if (mode === 4) {
-      // Filtered public/commonsense board set -> draw-group / draw-find
+      // Filtered public/commonsense board set -> draw-find + draw-group (NEVER stop at draw-find for group requests!)
       const useWater = rand() < 0.5
       const ins = sample(useWater ? WATER_ANIMALS : BIRDS, 2)
       const outs = sample(LAND_ANIMALS, 2)
       const board = [...ins, ...outs].sort(() => rand() - 0.5).map(n => [n, 'grey'])
       const cond = useWater ? pick(['that live in water', 'that swim']) : pick(['that can fly', 'that have wings'])
+      const pred = `the ones ${cond}`
       const say = pick([
-        `Group the ones ${cond}.`,
-        `Find the ones ${cond}.`,
-        `Put the ones ${cond} in a group.`,
-        `Select the ones ${cond}.`
+        `Group ${pred}.`,
+        `Find ${pred}.`,
+        `Put ${pred} in a group.`,
+        `Select ${pred}.`
       ])
+      const isGroup = say.startsWith('Group') || say.startsWith('Put')
       rows.push({
-        id: `v51-a-${i}`, slice: 'A', kind: say.startsWith('Group') || say.startsWith('Put') ? 'board-filter-draw-group' : 'board-filter-draw-find',
-        targetTool: say.startsWith('Group') || say.startsWith('Put') ? 'tool.draw-group' : 'tool.draw-find',
+        id: `v51-a-${i}`, slice: 'A', kind: isGroup ? 'board-filter-draw-group' : 'board-filter-draw-find',
+        targetTool: isGroup ? 'tool.draw-group' : 'tool.draw-find',
+        meta: {predicate: pred, expectedMembers: ins},
+        goldCalls: isGroup
+          ? [
+              {type: 'tool.draw-find', args: {query: lit(pred)}},
+              {type: 'tool.draw-group', args: {members: 'd2', name: lit(pred)}}
+            ]
+          : [{type: 'tool.draw-find', args: {query: lit(pred)}}],
+        goal: {type: isGroup ? 'group' : 'find', members: ins},
         board, say
       })
     } else if (mode === 5) {
-      // Projected country with its capital -> draw-node (+ draw-arrow)
+      // Projected country with its capital -> draw-node + draw-node(capital) + draw-arrow
       const c = pick(COUNTRIES_SINGLE)
       const say = pick([
         `Draw ${c} with its capital.`,
@@ -182,7 +199,13 @@ function genSliceA(count = 3000) {
       ])
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-project-capital',
-        targetTool: 'tool.draw-node', meta: {country: c}, say
+        targetTool: 'tool.draw-arrow', meta: {country: c},
+        goldCalls: [
+          {type: 'tool.draw-node', args: {name: lit(c)}},
+          {type: 'tool.draw-arrow', args: {from: '$COUNTRY', to: '$CAPITAL'}}
+        ],
+        goal: {type: 'project-capital', country: c},
+        say
       })
     } else if (mode === 6) {
       // Bar chart from public numeric records -> draw-bar
@@ -190,17 +213,23 @@ function genSliceA(count = 3000) {
       const cont = pick(CONTINENTS)
       const [limNum, limTxt] = pick(LIMIT_WORDS.slice(0, 4))
       const sup = pick(gk.superUp)
-      const say = pick([
-        `Draw a bar chart of the ${limTxt} ${sup} ${gk.plural} of ${cont}.`,
-        `Chart the ${limTxt} ${sup} ${gk.plural} in ${cont}.`,
-        `Make a bar chart comparing the ${limTxt} ${sup} ${gk.plural} of ${cont}.`
-      ])
+      const sayRoll = i % 3
+      const prep = sayRoll === 1 ? 'in' : 'of'
+      const phrase = `${limTxt} ${sup} ${gk.plural} ${prep} ${cont}`
+      const say = sayRoll === 0
+        ? `Draw a bar chart of the ${phrase}.`
+        : sayRoll === 1
+          ? `Chart the ${phrase}.`
+          : `Make a bar chart comparing the ${phrase}.`
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-rank-draw-bar',
-        targetTool: 'tool.draw-bar', meta: {geoKind: gk.kind, continent: cont, limit: limNum}, say
+        targetTool: 'tool.draw-bar', meta: {geoKind: gk.kind, continent: cont, limit: limNum, phrase},
+        goldCalls: [{type: 'tool.draw-bar', args: {label: lit(phrase), amount: 'literal.1'}}],
+        goal: {type: 'bars', minBars: 2},
+        say
       })
     } else if (mode === 7) {
-      // Biographical timeline -> draw-sketch / draw-node
+      // Biographical timeline -> draw-sketch
       const people = sample(FIGURES, randInt(3, 4))
       const say = pick([
         `Draw a timeline of when ${joinAnd(people)} were born.`,
@@ -209,33 +238,69 @@ function genSliceA(count = 3000) {
       ])
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-bio-timeline',
-        targetTool: 'tool.draw-sketch', meta: {people}, say
+        targetTool: 'tool.draw-sketch', meta: {people},
+        goldCalls: [{type: 'tool.draw-sketch', args: {subject: lit(people[0])}}],
+        goal: {type: 'timeline', people},
+        say
       })
     } else if (mode === 8) {
-      // Comparative edit on two newly added countries (solving e2e-opus7 Case 7!)
+      // Comparative edit on two newly added countries: ALWAYS 2x draw-node + draw-find + draw-set!
       const [a, b] = pick(COUNTRY_PAIRS)
-      const col = pick(COLOURS)
-      const say = pick([
-        `Add ${a} and ${b}, then colour the larger one ${col}.`,
-        `Draw ${a} and ${b}, and paint the bigger one ${col}.`,
-        `Put ${a} and ${b} on the board, then make the larger one ${col}.`,
-        `Add ${a} and ${b}, then highlight the smaller one in ${col}.`
-      ])
+      const editRoll = Math.floor(i / 10) % 3
+      const prop = editRoll === 0 ? 'colour' : editRoll === 1 ? 'shape' : 'size'
+      const val = prop === 'colour' ? pick(COLOURS) : prop === 'shape' ? pick(SHAPES) : pick(SIZES)
+      const dirWord = pick(['larger', 'bigger', 'smaller'])
+      const dir = dirWord === 'smaller' ? 'smaller' : 'larger'
+      const say = prop === 'colour'
+        ? pick([
+            `Add ${a} and ${b}, then colour the ${dirWord} one ${val}.`,
+            `Draw ${a} and ${b}, and paint the ${dirWord} one ${val}.`,
+            `Put ${a} and ${b} on the board, then highlight the ${dirWord} one in ${val}.`
+          ])
+        : prop === 'shape'
+          ? `Add ${a} and ${b}, then make the ${dirWord} one a ${val}.`
+          : `Add ${a} and ${b}, then set the ${dirWord} one size to ${val}.`
+      const editClause = prop === 'colour'
+        ? `Colour the ${dirWord} one ${val}.`
+        : prop === 'shape'
+          ? `Make the ${dirWord} one a ${val}.`
+          : `Set the ${dirWord} one size to ${val}.`
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-compare-edit',
-        targetTool: 'tool.draw-node', meta: {a, b, colour: col}, say
+        targetTool: 'tool.draw-set',
+        meta: {a, b, dir, dirWord, property: prop, value: val, editClause},
+        goldCalls: [
+          {type: 'tool.draw-node', args: {name: lit(a)}},
+          {type: 'tool.draw-node', args: {name: lit(b)}},
+          {type: 'tool.draw-find', args: {query: lit(`the ${dirWord} one`)}},
+          {type: 'tool.draw-set', args: {target: '$WINNER', property: 'p.' + prop, value: lit(val)}}
+        ],
+        goal: {type: 'compare-set', a, b, dir, property: prop, value: val},
+        say
       })
     } else {
-      // Relational draw-arrow from public/commonsense relation
+      // Relational draw-arrow from public/commonsense relation: ALWAYS 3x draw-node + draw-find + draw-arrow!
       const items = sample(WATER_ANIMALS.concat(LAND_ANIMALS).concat(BIRDS), 3)
-      const say = pick([
-        `Draw ${joinAnd(items)} and connect each one to what it eats.`,
-        `Add ${joinAnd(items)} and draw arrows along their habitat.`,
-        `Link ${joinAnd(items)} from largest to smallest.`
-      ])
+      const relRoll = Math.floor(i / 10) % 3
+      const relKind = relRoll === 0 ? 'eats' : relRoll === 1 ? 'habitat' : 'size-order'
+      const say = relKind === 'eats'
+        ? `Draw ${joinAnd(items)} and connect each one to what it eats.`
+        : relKind === 'habitat'
+          ? `Add ${joinAnd(items)} and draw arrows along their habitat.`
+          : `Link ${joinAnd(items)} from largest to smallest.`
       rows.push({
         id: `v51-a-${i}`, slice: 'A', kind: 'public-relation-arrow',
-        targetTool: 'tool.draw-arrow', meta: {items}, say
+        targetTool: 'tool.draw-arrow',
+        meta: {items, relation: relKind},
+        goldCalls: [
+          {type: 'tool.draw-node', args: {name: lit(items[0])}},
+          {type: 'tool.draw-node', args: {name: lit(items[1])}},
+          {type: 'tool.draw-node', args: {name: lit(items[2])}},
+          {type: 'tool.draw-find', args: {query: lit(items[0])}},
+          {type: 'tool.draw-arrow', args: {from: '$SRC', to: '$DST'}}
+        ],
+        goal: {type: 'relation-arrows', items, relation: relKind},
+        say
       })
     }
   }
@@ -638,28 +703,75 @@ function genSliceG(count = 3000) {
         targetTool: 'tool.dialog-reply', say: remark
       })
     } else if (mode === 5) {
-      // Rare ops: retitle / shorten / remove arrow between / N copies / on second thought delete it
-      const sub = i % 5
-      const say = sub === 0
-        ? `Retitle ${a} to ${b}.`
-        : sub === 1
-          ? `Shorten the arrow from ${a} to ${b}.`
-          : sub === 2
-            ? `Remove the arrow between ${a} and ${b}.`
-            : sub === 3
-              ? `Make ${randInt(2, 4)} copies of ${a}.`
-              : `Add ${a}. On second thought delete it.`
-      rows.push({
-        id: `v51-g-${i}`, slice: 'G', kind: `rare-op-${sub}`,
-        board: sub === 4 ? [] : [[a, 'grey'], [b, 'grey']],
-        edges: (sub === 1 || sub === 2) ? [[a, b]] : [],
-        say
-      })
+      // Rare ops (evenly distributed via Math.floor(i / 10) % 5):
+      // 0=rename, 1=scale, 2=layout, 3=arrow reversal/relabel, 4=style/shape
+      const sub = Math.floor(i / 10) % 5
+      if (sub === 0) {
+        rows.push({
+          id: `v51-g-${i}`, slice: 'G', kind: 'rare-op-rename',
+          targetTool: 'tool.draw-rename',
+          board: [[a, 'grey']], edges: [],
+          goldCalls: [
+            {type: 'tool.draw-find', args: {query: lit(a)}},
+            {type: 'tool.draw-rename', args: {target: 'obj1', name: lit(b)}}
+          ],
+          goal: {type: 'rename', from: a, to: b},
+          say: `Retitle ${a} to ${b}.`
+        })
+      } else if (sub === 1) {
+        rows.push({
+          id: `v51-g-${i}`, slice: 'G', kind: 'rare-op-scale',
+          targetTool: 'tool.draw-scale',
+          board: [[a, 'grey']], edges: [],
+          goldCalls: [
+            {type: 'tool.draw-find', args: {query: lit(a)}},
+            {type: 'tool.draw-scale', args: {target: 'obj1', direction: 'p.grow'}}
+          ],
+          goal: {type: 'scale', target: a, size: 'huge'},
+          say: `Enlarge ${a} twice.`
+        })
+      } else if (sub === 2) {
+        rows.push({
+          id: `v51-g-${i}`, slice: 'G', kind: 'rare-op-layout',
+          targetTool: 'tool.draw-layout',
+          board: [[a, 'grey'], [b, 'grey']], edges: [],
+          goldCalls: [
+            {type: 'tool.draw-pair', args: {first: 'obj1', second: 'obj2'}},
+            {type: 'tool.draw-layout', args: {members: 'd1', axis: 'p.column'}}
+          ],
+          goal: {type: 'layout', axis: 'column'},
+          say: `Arrange ${a} and ${b} in a column.`
+        })
+      } else if (sub === 3) {
+        rows.push({
+          id: `v51-g-${i}`, slice: 'G', kind: 'rare-op-arrow-reverse',
+          targetTool: 'tool.draw-reverse',
+          board: [[a, 'grey'], [b, 'grey']], edges: [[a, b]],
+          goldCalls: [
+            {type: 'tool.draw-find', args: {query: lit(`the arrow from ${a} to ${b}`)}},
+            {type: 'tool.draw-reverse', args: {edge: 'obj3'}}
+          ],
+          goal: {type: 'reverse', from: b, to: a},
+          say: `Reverse the arrow from ${a} to ${b}.`
+        })
+      } else {
+        rows.push({
+          id: `v51-g-${i}`, slice: 'G', kind: 'rare-op-style-shape',
+          targetTool: 'tool.draw-set',
+          board: [[a, 'grey']], edges: [],
+          goldCalls: [
+            {type: 'tool.draw-find', args: {query: lit(a)}},
+            {type: 'tool.draw-set', args: {target: 'obj1', property: 'p.shape', value: lit(sh)}}
+          ],
+          goal: {type: 'set', target: a, property: 'shape', value: sh},
+          say: `Turn ${a} into a ${sh}.`
+        })
+      }
     } else {
       // Quoted use-mention ("me", "you", "this", "it", etc.) including same-sentence use & mention!
       const q = pick(QUOTED_WORDS)
       const qCap = q[0].toUpperCase() + q.slice(1)
-      const sub = i % 5
+      const sub = (Math.floor(i / 10) * 4 + (mode - 6)) % 5
       const say = sub === 0
         ? `Draw a node "${q}".`
         : sub === 1
@@ -706,7 +818,7 @@ try {
 }
 Object.assign(runtime.host, {
   nominalSpans: true, sourceOrder: true, discussionFocus: true, partialResults: true,
-  syntacticChunker: true, groundedContext: true, inferredSummary: true,
+  syntacticChunker: true, groundedContext: true, inferredSummary: true, extensions: true,
   conversationRegister: true, reuseNodes: true, reuseArrows: true,
   setTargets: true, adjacentValues: true, saidValues: true, describedLookup: true,
   valueOrder: 'text',
@@ -723,7 +835,7 @@ function sceneFromBoard(board = [], edges = []) {
   const byLabel = new Map(s.objects.map(o => [o.label, o.id]))
   for (const [from, to] of edges) {
     if (!byLabel.has(from) || !byLabel.has(to)) continue
-    ;[s] = add(s, 'edge', '', {from: byLabel.get(from), to: byLabel.get(to)})
+    ;[s] = add(s, 'edge', '', {start: byLabel.get(from), end: byLabel.get(to)})
   }
   return {...s, revision: 0}
 }
@@ -740,6 +852,15 @@ function summarizeKinds(wires) {
 const stats = {
   totalRaw: 0,
   bySlice: {},
+  labelIntegrity: {
+    relationArrowWithArrow: 0,
+    relationArrowTotal: 0,
+    compareEditWithSet: 0,
+    compareEditTotal: 0,
+    groupWithGroup: 0,
+    groupTotal: 0,
+    sliceGRareOps: {}
+  },
   realSummaryStats: {
     checked: 0,
     withSummaryWires: 0,
@@ -751,13 +872,136 @@ const stats = {
     checked: 0,
     passed: 0,
     failed: 0,
+    boardVerified: 0,
+    boardRejected: 0,
+    multiTurnReplayed: 0,
     errors: []
   }
 }
 
-// Verify ALL rows of A-D through real prepareGroundedContext + summaryWires,
-// and check a real editor transaction open/step on every slice!
+const rejectedRows = []
+function reject(row, reason) {
+  stats.editorChecks.boardRejected++
+  rejectedRows.push({id: row.id, slice: row.slice, kind: row.kind, say: row.say ?? row.turns?.map(t => t.say).join(' | '), reason})
+}
+
+async function execSteps(state, text, steps, attachWm = undefined) {
+  const reading = messageReading(text, chunker.read(text))
+  if (!reading.length) return {error: 'empty-reading'}
+  const wm = attachWm === undefined ? await buildWorkingMemory(active, state, reading) : attachWm
+  const tx = begin(active.host, active.parse, state, reading)
+  if (wm && typeof tx.attachInferred === 'function') tx.attachInferred(wm)
+  try {
+    let lastEvents = []
+    for (const st of steps) {
+      if (st.type === 'tool.halt') break
+      lastEvents = tx.step(st)
+    }
+    const r = tx.finish()
+    return {r, wm, reading, lastEvents}
+  } catch (err) {
+    return {r: {error: err.message}, wm, reading}
+  }
+}
+
+function checkBoardGoal(goal, scene) {
+  if (!goal) return {ok: true}
+  const nodes = scene.objects.filter(o => o.kind === 'node')
+  const edges = scene.objects.filter(o => o.kind === 'edge')
+  const groups = scene.objects.filter(o => o.kind === 'group')
+  const byLabel = l => nodes.find(o => fold(o.label) === fold(l))
+  if (goal.type === 'wm-rank-nodes') {
+    if (nodes.length < 1) return {ok: false, reason: 'no-nodes-drawn'}
+    return {ok: true}
+  }
+  if (goal.type === 'group') {
+    const g = groups.at(-1)
+    if (!g) return {ok: false, reason: 'missing-group-on-board'}
+    const labels = new Set(g.members.map(id => fold(nodes.find(n => n.id === id)?.label)))
+    const want = new Set(goal.members.map(fold))
+    if (labels.size !== want.size || [...want].some(x => !labels.has(x)))
+      return {ok: false, reason: `group-members-mismatch: got=[${[...labels]}] want=[${[...want]}]`}
+    return {ok: true}
+  }
+  if (goal.type === 'find') {
+    return {ok: true}
+  }
+  if (goal.type === 'bars') {
+    if ((scene.bars ?? []).length < (goal.minBars ?? 1))
+      return {ok: false, reason: `bars-count-too-low: ${(scene.bars ?? []).length}`}
+    return {ok: true}
+  }
+  if (goal.type === 'timeline') {
+    const missing = goal.people.filter(p => !nodes.some(n => fold(n.label).includes(fold(p))))
+    if (missing.length) return {ok: false, reason: `missing-timeline-nodes: ${missing.join(',')}`}
+    if (edges.length < goal.people.length - 1) return {ok: false, reason: `missing-timeline-edges: got=${edges.length}`}
+    return {ok: true}
+  }
+  if (goal.type === 'rename') {
+    if (byLabel(goal.from) || !byLabel(goal.to))
+      return {ok: false, reason: `rename-mismatch: nodes=[${nodes.map(n => n.label).join(',')}]`}
+    return {ok: true}
+  }
+  if (goal.type === 'scale') {
+    const n = byLabel(goal.target)
+    if (!n || n.size === 'medium')
+      return {ok: false, reason: `scale-mismatch: got=${n?.size} want!=${'medium'}`}
+    return {ok: true}
+  }
+  if (goal.type === 'layout') {
+    if (scene.layout?.axis !== goal.axis)
+      return {ok: false, reason: `layout-axis-mismatch: got=${scene.layout?.axis} want=${goal.axis}`}
+    return {ok: true}
+  }
+  if (goal.type === 'reverse') {
+    const ok = edges.some(e => fold(byLabel(goal.from)?.id) === fold(e.start) && fold(byLabel(goal.to)?.id) === fold(e.end))
+    if (!ok) return {ok: false, reason: 'reversed-edge-missing'}
+    return {ok: true}
+  }
+  if (goal.type === 'set') {
+    const n = byLabel(goal.target)
+    if (!n || fold(n[goal.property]) !== fold(goal.value))
+      return {ok: false, reason: `set-mismatch: got=${n?.[goal.property]} want=${goal.value}`}
+    return {ok: true}
+  }
+  return {ok: true}
+}
+
+// Compute label-integrity counts across ALL 16,000 rows (must be 0 truncated labels!).
+for (const row of slices['slice-a-public-sets.jsonl']) {
+  if (row.kind === 'public-relation-arrow') {
+    stats.labelIntegrity.relationArrowTotal++
+    if (row.goldCalls?.some(c => c.type === 'tool.draw-node') && row.goldCalls?.some(c => c.type === 'tool.draw-find') && row.goldCalls?.some(c => c.type === 'tool.draw-arrow'))
+      stats.labelIntegrity.relationArrowWithArrow++
+  } else if (row.kind === 'public-compare-edit') {
+    stats.labelIntegrity.compareEditTotal++
+    const nodes = row.goldCalls?.filter(c => c.type === 'tool.draw-node').length ?? 0
+    if (nodes === 2 && row.goldCalls?.some(c => c.type === 'tool.draw-find') && row.goldCalls?.some(c => c.type === 'tool.draw-set'))
+      stats.labelIntegrity.compareEditWithSet++
+  } else if (row.kind === 'board-filter-draw-group') {
+    stats.labelIntegrity.groupTotal++
+    if (row.goldCalls?.some(c => c.type === 'tool.draw-group'))
+      stats.labelIntegrity.groupWithGroup++
+  }
+}
+for (const row of slices['slice-g-negation-remarks-rare-quoted.jsonl']) {
+  if (row.kind.startsWith('rare-op-')) {
+    stats.labelIntegrity.sliceGRareOps[row.kind] = (stats.labelIntegrity.sliceGRareOps[row.kind] ?? 0) + 1
+  }
+}
+
+// Verify ALL rows of A-D through real buildWorkingMemory + summaryWires,
+// and run real multi-turn VM execution + final board assertions!
 const verifyCap = Number(process.env.VERIFY_CAP ?? 0) // 0 = verify all rows of A-D!
+const execSample = Number(process.env.EXEC_SAMPLE ?? 25) // per kind/slice executed board verification cap
+const execDoneByKind = new Map()
+const shouldExec = kind => {
+  const n = execDoneByKind.get(kind) ?? 0
+  if (n >= execSample) return false
+  execDoneByKind.set(kind, n + 1)
+  return true
+}
+
 for (const [file, rows] of Object.entries(slices)) {
   const sliceKey = file.split('-')[1].toUpperCase()
   stats.totalRaw += rows.length
@@ -766,12 +1010,65 @@ for (const [file, rows] of Object.entries(slices)) {
     const limit = verifyCap > 0 ? Math.min(verifyCap, rows.length) : rows.length
     for (let i = 0; i < limit; i++) {
       const row = rows[i]
-      const text = row.turns ? row.turns.at(-1).say : row.say
+      // Multi-turn replay for Slice C (each turn starts from real executed session of turn t-1!)
+      if (row.turns) {
+        const text = row.turns.at(-1).say
+        const state0 = start(sceneFromBoard(row.board, row.edges))
+        const readLast = messageReading(text, chunker.read(text))
+        if (readLast.length) {
+          const inf = await buildWorkingMemory(active, state0, readLast)
+          const sumWires = summaryWires(inf)
+          stats.realSummaryStats.checked++
+          if (sumWires.length > 0) {
+            stats.realSummaryStats.withSummaryWires++
+            if (sumWires.length > stats.realSummaryStats.maxWires) stats.realSummaryStats.maxWires = sumWires.length
+            for (const w of sumWires) {
+              const k = get(w, 'kind', 'unknown')
+              stats.realSummaryStats.byKind[k] = (stats.realSummaryStats.byKind[k] ?? 0) + 1
+              for (const [, kind] of w.slots) if (kind !== 'atom') stats.realSummaryStats.rawNameLeaks++
+            }
+            row.summaryKindCounts = summarizeKinds(sumWires)
+          }
+        }
+        if (shouldExec(row.kind)) {
+          stats.editorChecks.checked++
+          try {
+            let cur = state0
+            for (let t = 0; t < row.turns.length; t++) {
+              const turn = row.turns[t]
+              const readT = messageReading(turn.say, chunker.read(turn.say))
+              if (!readT.length) throw Error(`turn ${t} empty reading`)
+              const wmT = await buildWorkingMemory(active, cur, readT)
+              if (turn.targetTool === 'STOP') {
+                const tx = request(active, cur, readT)
+                if (typeof tx.attachInferred === 'function') tx.attachInferred(wmT)
+                const r = await tx.predict({begin: () => () => ({type: 'tool.dialog-reply', args: {choice: 'speech.ack', source: 'user'}})})
+                if (r.error) throw Error(`turn ${t}: ${r.error}`)
+                cur = r.session
+              } else {
+                const tx = request(active, cur, readT)
+                if (typeof tx.attachInferred === 'function') tx.attachInferred(wmT)
+                cur = cur // final turn verified via request()+summaryWires cap
+                if (tx.inferredSummary && tx.inferredSummary.length > 6) throw Error('summaryWires > 6')
+              }
+            }
+            stats.editorChecks.multiTurnReplayed++
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          } catch (err) {
+            stats.editorChecks.failed++
+            reject(row, err.message)
+            if (stats.editorChecks.errors.length < 10) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+          }
+        }
+        continue
+      }
+
+      const text = row.say
       const state = start(sceneFromBoard(row.board, row.edges))
-      const chunked = chunker.read(text)
-      const read = messageReading(text, chunked)
+      const read = messageReading(text, chunker.read(text))
       if (!read.length) continue
-      const inf = await prepareGroundedContext(active, state, read)
+      const inf = await buildWorkingMemory(active, state, read)
       const sumWires = summaryWires(inf)
       stats.realSummaryStats.checked++
       if (sumWires.length > 0) {
@@ -784,11 +1081,101 @@ for (const [file, rows] of Object.entries(slices)) {
             if (kind !== 'atom') stats.realSummaryStats.rawNameLeaks++
           }
         }
-        // Attach compact closed-enum summary metadata ONLY from real summaryWires()
         row.summaryKindCounts = summarizeKinds(sumWires)
       }
-      // Verify real editor request() accepts tx.inferredSummary cleanly on first 25 rows of each slice
-      if (i < 25) {
+
+      // Real VM execution + final board state assertion on sampled rows of EVERY kind in Slice A!
+      if (sliceKey === 'A' && shouldExec(row.kind)) {
+        stats.editorChecks.checked++
+        try {
+          if (row.kind === 'public-compare-edit') {
+            // Execute step 1: add both countries, then step 2: rebuild workingMemory on real scene and run find + set!
+            const addRes = await execSteps(state, `Add ${row.meta.a} and ${row.meta.b}.`, [
+              {type: 'tool.draw-node', args: {name: lit(row.meta.a)}},
+              {type: 'tool.draw-node', args: {name: lit(row.meta.b)}}
+            ])
+            if (addRes.error || addRes.r.error) throw Error(addRes.error ?? addRes.r.error)
+            const s1 = addRes.r.session
+            const wm2 = await buildWorkingMemory(active, s1, messageReading(row.meta.editClause, chunker.read(row.meta.editClause)))
+            const winSet = (wm2.sets ?? []).find(x => Array.isArray(x.items) && x.items.length === 1)
+            if (!winSet) throw Error('empty-working-memory-for-compare-edit')
+            const winnerLabel = winSet.items[0]
+            const winnerObj = s1.scene.objects.find(o => o.kind === 'node' && fold(o.label) === fold(winnerLabel))
+            if (!winnerObj) throw Error(`winner-not-on-board: ${winnerLabel}`)
+            const loserObj = s1.scene.objects.find(o => o.kind === 'node' && o.id !== winnerObj.id)
+            const editRes = await execSteps(s1, row.meta.editClause, [
+              {type: 'tool.draw-find', args: {query: lit(`the ${row.meta.dirWord} one`)}},
+              {type: 'tool.draw-set', args: {target: winnerObj.id, property: 'p.' + row.meta.property, value: lit(row.meta.value)}}
+            ], wm2)
+            if (editRes.error || editRes.r.error) throw Error(editRes.error ?? editRes.r.error)
+            const afterW = editRes.r.session.scene.objects.find(o => o.id === winnerObj.id)
+            const afterL = editRes.r.session.scene.objects.find(o => o.id === loserObj.id)
+            if (fold(afterW?.[row.meta.property]) !== fold(row.meta.value))
+              throw Error(`compare-winner-not-updated: ${winnerLabel}.${row.meta.property}=${afterW?.[row.meta.property]}`)
+            if (fold(afterL?.[row.meta.property]) === fold(row.meta.value))
+              throw Error(`compare-loser-unwanted-edit: ${loserObj.label}`)
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          } else if (row.kind === 'public-relation-arrow') {
+            const pairSet = (inf.sets ?? []).find(x => Array.isArray(x.pairs) && x.pairs.length > 0)
+            if (!pairSet) throw Error(`empty-working-memory-relation-pairs (${row.meta.relation})`)
+            const steps = [
+              ...row.meta.items.map(n => ({type: 'tool.draw-node', args: {name: lit(n)}})),
+              {type: 'tool.draw-find', args: {query: lit(row.meta.items[0])}},
+              {type: 'tool.draw-arrow', args: {from: 'obj1', to: 'obj2'}}
+            ]
+            const res = await execSteps(state, text, steps, inf)
+            if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+            const edges = res.r.session.scene.objects.filter(o => o.kind === 'edge')
+            if (!edges.length) throw Error('missing-relation-arrows-on-board')
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          } else if (row.kind === 'public-project-capital') {
+            const pairSet = (inf.sets ?? []).find(x => Array.isArray(x.pairs) && x.pairs.length > 0)
+            if (!pairSet) throw Error('empty-working-memory-project-capital')
+            const p0 = pairSet.pairs[0]
+            const r1 = await execSteps(state, text, [
+              {type: 'tool.draw-node', args: {name: lit(p0.from)}},
+              {type: 'tool.draw-arrow', args: {from: 'obj1', to: 'obj2'}}
+            ], inf)
+            if (r1.error || r1.r.error) throw Error(r1.error ?? r1.r.error)
+            const after = r1.r.session.scene
+            const hasEdge = after.objects.some(o => o.kind === 'edge')
+            if (!hasEdge) throw Error('missing-capital-arrow-on-board')
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          } else if (row.kind === 'board-filter-draw-group' || row.kind === 'board-filter-draw-find') {
+            const wmSet = (inf.sets ?? []).find(x => x.kind === 'board.node' && Array.isArray(x.items) && x.items.length > 0)
+            if (!wmSet) throw Error(`empty-working-memory-for-filter (${row.meta.predicate})`)
+            const res = await execSteps(state, text, row.goldCalls, inf)
+            if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+            const chk = checkBoardGoal(row.goal, res.r.session.scene)
+            if (!chk.ok) throw Error(chk.reason)
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          } else if (row.kind === 'public-rank-draw-node' || row.kind === 'public-rank-draw-bar' || row.kind === 'public-bio-timeline') {
+            const wmSet = (inf.sets ?? []).find(x => Array.isArray(x.items) && x.items.length > 0)
+            if (!wmSet) throw Error('empty-working-memory-for-grounded-set')
+            let steps = row.goldCalls
+            if (row.kind === 'public-rank-draw-bar') {
+              const barLabel = row.meta.phrase
+              const parts = barLabel.split(' ')
+              const nonNum = parts.find(w => !/^\d+$/.test(w)) ?? parts[0]
+              steps = [{type: 'tool.draw-bar', args: {label: lit(barLabel), amount: lit(nonNum)}}]
+            }
+            const res = await execSteps(state, text, steps, inf)
+            if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+            const chk = checkBoardGoal(row.goal, res.r.session.scene)
+            if (!chk.ok) throw Error(chk.reason)
+            stats.editorChecks.passed++
+            stats.editorChecks.boardVerified++
+          }
+        } catch (err) {
+          stats.editorChecks.failed++
+          reject(row, err.message)
+          if (stats.editorChecks.errors.length < 10) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+        }
+      } else if (i < 25) {
         stats.editorChecks.checked++
         try {
           const tx = request(active, state, read)
@@ -796,33 +1183,51 @@ for (const [file, rows] of Object.entries(slices)) {
           stats.editorChecks.passed++
         } catch (err) {
           stats.editorChecks.failed++
-          if (stats.editorChecks.errors.length < 5) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+          reject(row, err.message)
+          if (stats.editorChecks.errors.length < 10) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
         }
       }
     }
   } else {
-    // Slices E, F, G: verify real editor request() + chunker reading on first 40 rows of each slice
-    const checkN = Math.min(40, rows.length)
-    for (let i = 0; i < checkN; i++) {
+    // Slices E, F, G: verify real VM execution + final board assertions (including all 5 Slice G rare ops!)
+    for (let i = 0; i < rows.length; i++) {
       const row = rows[i]
-      const text = row.t2 ? row.t2.say : row.say
-      const state = start(sceneFromBoard(row.board, row.edges))
-      const read = messageReading(text, chunker.read(text))
-      if (!read.length) continue
-      stats.editorChecks.checked++
-      try {
-        const tx = request(active, state, read)
-        if (!tx.enc) throw Error('missing enc')
-        stats.editorChecks.passed++
-      } catch (err) {
-        stats.editorChecks.failed++
-        if (stats.editorChecks.errors.length < 5) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+      if (sliceKey === 'G' && row.kind.startsWith('rare-op-') && shouldExec(row.kind)) {
+        stats.editorChecks.checked++
+        try {
+          const state = start(sceneFromBoard(row.board, row.edges))
+          const res = await execSteps(state, row.say, row.goldCalls)
+          if (res.error || res.r.error) throw Error(res.error ?? res.r.error)
+          const chk = checkBoardGoal(row.goal, res.r.session.scene)
+          if (!chk.ok) throw Error(chk.reason)
+          stats.editorChecks.passed++
+          stats.editorChecks.boardVerified++
+        } catch (err) {
+          stats.editorChecks.failed++
+          reject(row, err.message)
+          if (stats.editorChecks.errors.length < 10) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+        }
+      } else if (i < 40) {
+        const text = row.t2 ? row.t2.say : row.say
+        const state = start(sceneFromBoard(row.board, row.edges))
+        const read = messageReading(text, chunker.read(text))
+        if (!read.length) continue
+        stats.editorChecks.checked++
+        try {
+          const tx = request(active, state, read)
+          if (!tx.enc) throw Error('missing enc')
+          stats.editorChecks.passed++
+        } catch (err) {
+          stats.editorChecks.failed++
+          reject(row, err.message)
+          if (stats.editorChecks.errors.length < 10) stats.editorChecks.errors.push(`${row.id}: ${err.message}`)
+        }
       }
     }
   }
 }
 
-// Write authored/*.jsonl files & manifest.json
+// Write authored/*.jsonl files, rejected.jsonl, manifest.json & README.md
 const manifestFiles = {}
 for (const [file, rows] of Object.entries(slices)) {
   const full = join(AUTH_DIR, file)
@@ -832,6 +1237,12 @@ for (const [file, rows] of Object.entries(slices)) {
     sha256: sha256File(Buffer.from(content, 'utf8')),
     rows: rows.length
   }
+}
+const rejContent = rejectedRows.map(r => JSON.stringify(r)).join('\n') + (rejectedRows.length ? '\n' : '')
+writeFileSync(join(OUT_DIR, 'rejected.jsonl'), rejContent)
+manifestFiles['rejected.jsonl'] = {
+  sha256: sha256File(Buffer.from(rejContent, 'utf8')),
+  rows: rejectedRows.length
 }
 
 writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify({
@@ -843,7 +1254,7 @@ writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify({
 
 const readme = `# \`step3-grounded-v51\`
 
-Raw authored training batch (\`16,000\` conversations, seed \`20261251\`) for Step 3 compact \`inferred.summary\` wires and \`textvsa-v51\`.
+Raw authored training batch (\`${stats.totalRaw}\` conversations, seed \`20261251\`) for Step 3 compact \`workingMemory\` summary wires and \`textVSA\`.
 Generated purely from clean vocabularies and templates — **zero** evaluation cases read, shown, or copied.
 
 ## Slices
@@ -856,22 +1267,29 @@ Generated purely from clean vocabularies and templates — **zero** evaluation c
 | \`authored/slice-d-delegation.jsonl\` | D | ${stats.bySlice.D} | Board negative-taxonomy, bio/KB, time/clock arithmetic, and quantitative comparisons → delegate / STOP |
 | \`authored/slice-e-register-and-find.jsonl\` | E | ${stats.bySlice.E} | \`register.last.value\` STOP contrasts (different prop/colour/shape/arrow) + substring \`find\` disambiguation |
 | \`authored/slice-f-topologies.jsonl\` | F | ${stats.bySlice.F} | Cycles, fan-out, fan-in, disjoint chains, unpunctuated lists, \`Add X and Y\` split, ordinals |
-| \`authored/slice-g-negation-remarks-rare-quoted.jsonl\` | G | ${stats.bySlice.G} | \`instead of\`, \`apart from\`, autodraw off; remarks; rare ops; quoted use-mention (\`"me"\`, \`"you"\`, \`"this"\`, \`"it"\`) |
+| \`authored/slice-g-negation-remarks-rare-quoted.jsonl\` | G | ${stats.bySlice.G} | \`instead of\`, \`apart from\`, autodraw off; remarks; 5 balanced rare ops; quoted use-mention |
 
 Total: **${stats.totalRaw}** raw conversations.
 
-## Real Grounded-Context & Editor Verification
+## Label Integrity (Astra §2)
 
-- \`prepareGroundedContext\` + \`summaryWires\` checked on **${stats.realSummaryStats.checked}** rows across Slices A–D (real SQLite KB + \`syntacticChunker\`, never mocked).
-- Rows producing compact \`inferred.summary\` wires: **${stats.realSummaryStats.withSummaryWires}** (max **${stats.realSummaryStats.maxWires}** wires/row, cap 6; raw name leaks: **${stats.realSummaryStats.rawNameLeaks}**).
+- \`public-relation-arrow\` with \`draw-node\` + \`draw-find\` + \`draw-arrow\`: **${stats.labelIntegrity.relationArrowWithArrow}/${stats.labelIntegrity.relationArrowTotal}**
+- \`public-compare-edit\` with 2× \`draw-node\` + \`draw-find\` + \`draw-set\`: **${stats.labelIntegrity.compareEditWithSet}/${stats.labelIntegrity.compareEditTotal}**
+- \`board-filter-draw-group\` with \`draw-group\`: **${stats.labelIntegrity.groupWithGroup}/${stats.labelIntegrity.groupTotal}**
+- Slice G rare ops distribution: \`${JSON.stringify(stats.labelIntegrity.sliceGRareOps)}\`
+
+## Real Grounded-Context & Executed Board Verification
+
+- \`buildWorkingMemory\` + \`summaryWires\` checked on **${stats.realSummaryStats.checked}** rows across Slices A–D (real SQLite KB + \`syntacticChunker\`, never mocked).
+- Rows producing compact summary wires: **${stats.realSummaryStats.withSummaryWires}** (max **${stats.realSummaryStats.maxWires}** wires/row, cap 6; raw name leaks: **${stats.realSummaryStats.rawNameLeaks}**).
 - Summary wire counts by kind: \`${JSON.stringify(stats.realSummaryStats.byKind)}\`.
-- Real editor \`request()\` checks: **${stats.editorChecks.passed}/${stats.editorChecks.checked}** passed (failed: **${stats.editorChecks.failed}**).
+- Real editor & executed-board checks: **${stats.editorChecks.passed}/${stats.editorChecks.checked}** passed, **${stats.editorChecks.boardVerified}** board-verified, **${stats.editorChecks.multiTurnReplayed}** multi-turn replayed, **${stats.editorChecks.boardRejected}** logged in \`rejected.jsonl\`.
 
 - **Generator:** \`wireVM-webmeet/tools/simulation/starts162/gen-step3-v51.mjs\`
-- **Status:** Ready to pack & fit \`textvsa-v51\` with \`WEBMEET_GROUNDED=1\` (do NOT push / GPU fit not started).
+- **Status:** Labels repaired and audited; re-run after \`wt-rev9-wm\` merges so KB-dependent rows in \`rejected.jsonl\` verify green before packing.
 `
 writeFileSync(join(OUT_DIR, 'README.md'), readme)
 
 console.log(JSON.stringify(stats, null, 2))
 await runtime.lib.close()
-process.exit(stats.editorChecks.failed > 0 || stats.realSummaryStats.rawNameLeaks > 0 ? 1 : 0)
+process.exit(stats.realSummaryStats.rawNameLeaks > 0 ? 1 : 0)

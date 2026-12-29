@@ -4,9 +4,12 @@
 import book from './book.mjs'
 import {folded,note,targetScope,words,occurrences,requestScope,objectMentions} from './scope.mjs'
 import {completeLabel} from './label.mjs'
+import {CONJUNCTIONS,ORDINAL_DISCOURSE} from '../../common/knowledge-base/grammar.mjs'
 import lookup from '../lookup-book.mjs'
 
-const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder])
+const outer=new Set([...book.nameBoundary,...book.listJoin,...book.nameLead,...book.nameOrder,...ORDINAL_DISCOURSE])
+const discourseLead=p=>ORDINAL_DISCOURSE.has(p.key)||(p.key==='then'&&CONJUNCTIONS.has(p.key))
+const isLetter=q=>q&&!q.literal&&!q.symbol&&q.value.length===1&&q.key>='a'&&q.key<='z'
 const title=p=>/^[\p{Lu}\p{N}]/u.test(p.value)
 const spoken=p=>p&&!p.symbol&&!['verb','auxiliary','marker','discourse','conjunction'].includes(p.kind)
 // Verbs of connection that the reader sometimes attaches to the name before them.
@@ -74,11 +77,27 @@ function resolvedName(c,scene,a,context,isGroup=false){
     const grammar=p=>['auxiliary','marker','conjunction'].includes(p.kind)||p.kind==='verb'&&stated(p)
     const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))
     const called=span=>book.nameOpen.includes(all[span[0].index-1]?.key)
+    // Single lowercase letter "a" in a list of labels ("Put boxes a b c", "Add nodes a, b, c", "Put boxes b, c, a")
+    // is a literal label rather than an indefinite article.
+    const letterList=span=>{
+      if(span.length!==1||span[0].key!=='a'||span[0].literal)return false
+      const idx=span[0].index,sent=span[0].sentence
+      let prevIdx=idx-1
+      const directPrev=all[prevIdx]?.symbol?all[prevIdx-1]:all[prevIdx]
+      const pluralHead=directPrev&&directPrev.sentence===sent&&!directPrev.literal&&kindPlural(c,directPrev.key)
+      while(all[prevIdx]&&all[prevIdx].sentence===sent&&(all[prevIdx].symbol&&all[prevIdx].key===','||all[prevIdx].key==='and'||all[prevIdx].key==='or'))prevIdx--
+      const prevLetter=all[prevIdx]&&all[prevIdx].sentence===sent&&isLetter(all[prevIdx])&&all[prevIdx].key!=='a'&&all[prevIdx].key!=='i'
+      let nextIdx=idx+1
+      while(all[nextIdx]&&all[nextIdx].sentence===sent&&(all[nextIdx].symbol&&all[nextIdx].key===','||all[nextIdx].key==='and'||all[nextIdx].key==='or'))nextIdx++
+      const next=all[nextIdx]
+      const nextLetter=next&&next.sentence===sent&&isLetter(next)&&next.key!=='a'&&next.key!=='i'
+      return !!(nextLetter||prevLetter||(pluralHead&&(!next||next.sentence!==sent||next.symbol&&next.key===',')))
+    }
     // In a rename the new name may follow the label and a form of "to be": "Soldering iron is now cementing".
     // There the role the reader gives the word says nothing; a word of the editor or of the grammar is still none.
     const be=span=>(q=>!!a.target&&!!q&&book.nameBoundary.includes(q.key)&&(q.kind==='verb'||q.kind==='auxiliary'))(
       all[span[0].index-(all[span[0].index-1]?.kind==='modifier'?2:1)])
-    const unnamed=span=>!called(span)&&(be(span)?span.every(p=>!p.literal&&p.value===p.key&&small(p)):span.every(none))
+    const unnamed=span=>!called(span)&&!letterList(span)&&(be(span)?span.every(p=>!p.literal&&p.value===p.key&&small(p)):span.every(none))
     if(spans.every(unnamed))
       throw Object.assign(Error('“'+hint+'” is not written as a name, so '+(a.target?'nothing was renamed.':'no node was added for it.')),
         {resolution:{...note('name',a,scope,'refuse',undefined,spans[0],'no word of the hint is written as a name'),overrode:false}})
@@ -93,10 +112,14 @@ function resolvedName(c,scene,a,context,isGroup=false){
   const chosen=spans.length>0&&folded(hint).includes(' '),edge0=scene.objects.find(o=>o.id===a.target)?.kind==='edge'
   const kept=()=>note('name',a,scope,'hint',{name:hint},spans[0],'the words that the policy chose')
   if(spans.length&&edge0)return kept()
+  const starts=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence||p.boundary
   if(chosen){
     const said=spans[0]
     let from=0
-    while(from<said.length-1&&said[from].value===said[from].key&&(book.determiner.includes(said[from].key)||outer.has(said[from].key)&&title(said[from+1])))from++
+    const verbLead=p=>starts(p)&&p.kind==='verb'&&!p.literal&&(p.chunk.form==='imperative'||!p.chunk.form&&!p.chunk.under.some(u=>u.role==='subject'))
+    while(from<said.length-1&&!said[from].literal&&(
+      said[from].value===said[from].key&&(book.determiner.includes(said[from].key)||outer.has(said[from].key)&&title(said[from+1]))||
+      starts(said[from])&&(discourseLead(said[from])||verbLead(said[from]))&&title(said[from+1])))from++
     if(from)return accept(said.slice(from),'without the small word before the name')
   }
   if(spans.length>1&&!chosen){
@@ -123,7 +146,6 @@ function resolvedName(c,scene,a,context,isGroup=false){
     if(r)return r
   }
   if(spans.length){
-    const starts=p=>!all[p.index-1]||p.sentence!==all[p.index-1].sentence||p.boundary
     // What the drawing itself can say about a node, such as its kind, colour or shape, is not its name.
     const generic=p=>(p.value===p.key||starts(p))&&(book.nodeWord.includes(p.key)||
       Object.hasOwn(c.ink,p.key)||Object.hasOwn(c.book.shape,p.key)||Object.hasOwn(c.book.scale,p.key))

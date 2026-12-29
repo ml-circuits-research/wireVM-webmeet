@@ -16,11 +16,16 @@ export function isNumericAmount(val){
   return Number.isFinite(n)&&n>=0&&n<=1e9
 }
 
-function findNode(scene,key){
+function findNode(scene,key,speakerInfo=undefined){
   if(!key)return undefined
   const k=String(key).trim()
-  return scene.objects.find(o=>o.kind==='node'&&o.id===k)??
+  const direct=scene.objects.find(o=>o.kind==='node'&&o.id===k)??
     scene.objects.find(o=>o.kind==='node'&&fold(o.label)===fold(k))
+  if(direct)return direct
+  if(speakerInfo?.speakerId&&Array.isArray(speakerInfo.aliases)&&speakerInfo.aliases.some(a=>fold(a)===fold(k))){
+    return scene.objects.find(o=>o.kind==='node'&&o.id===speakerInfo.speakerId)
+  }
+  return undefined
 }
 
 function applyFitLayout(c,scene){

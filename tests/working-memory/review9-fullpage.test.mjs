@@ -429,4 +429,14 @@ test('Astra #9 §4: negative polarity separation in replies.mjs & eval-coherence
 
   const evalSrc=readFileSync(join(ROOT,'tools/reasoning/eval-coherence.mjs'),'utf8')
   assert.match(evalSrc,/ackFallbackModule\(cand\.runtime\.host\?\.acknowledge\)/,'eval-coherence must pass runtime.host?.acknowledge to ackFallbackModule')
+
+  // Astra #9 §4: end-to-end speaker alias on real full page ("My name is Ana." -> sketch "Me" -> "Make Ana blue.")
+  let stAna=start(initial([['Me','grey'],['Bay','grey']]),'')
+  stAna={...stAna,story:{speaker:'obj1',sketchIds:['obj1','obj2']}}
+  const rName=await cand.model.run(rt,stAna,mkRd('My name is Ana.'),'My name is Ana.')
+  stAna=rName.session??stAna
+  assert.equal(stAna.story?.speaker,'obj1','story.speaker must survive delegated frame-set turn')
+  const rEdit=await cand.model.run(rt,stAna,mkRd('Make Ana blue.'),'Make Ana blue.')
+  const meNode=(rEdit.session?.scene?.objects??[]).find(o=>o.id==='obj1')
+  assert.equal(meNode?.colour,'blue','confirmed visitor name Ana must alias speaker node Me end-to-end')
 })
