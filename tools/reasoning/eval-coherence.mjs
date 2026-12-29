@@ -65,19 +65,26 @@ function makeDiskKbProvider() {
     openDbs.set(file, db)
     return db
   }
-  const shardFiles = new Map()
-  for (const s of (catalog.shards ?? [])) {
-    if (s.file && !shardFiles.has(s.file)) shardFiles.set(s.file, s)
+  const getDb = file => {
+    if (openDbs.has(file)) return openDbs.get(file)
+    const raw = gunzipSync(readFileSync(join(dir, file)))
+    const p = join(tmp, file.replaceAll('/', '_').replace(/\.gz$/, ''))
+    writeFileSync(p, raw)
+    const db = new DatabaseSync(p, {readOnly: true})
+    openDbs.set(file, db)
+    return db
   }
   return {
-    catalog,
-    async query(sql, params = [], opts = {}) {
-      const files = opts?.shard ? [opts.shard] : [...shardFiles.keys()]
+    domains: Object.keys(catalog.domains ?? {}),
+    async queryDomain(domain, sql, params = [], shardIndex = null) {
+      const items = catalog.domains?.[domain]
+      if (!items?.length) return []
+      const slice = shardIndex === null ? items : (items[shardIndex] ? [items[shardIndex]] : [])
       const out = []
-      for (const f of files) {
-        if (!existsSync(join(dir, f))) continue
-        const db = getDb(f)
-        for (const r of db.prepare(sql).all(...params)) out.push({...r, _shard: f})
+      for (const item of slice) {
+        if (!existsSync(join(dir, item.file))) continue
+        const db = getDb(item.file)
+        for (const r of db.prepare(sql).all(...params)) out.push(r)
       }
       return out
     },
@@ -128,8 +135,8 @@ async function main() {
     })
     cand.runtime.host = {...cand.runtime.host, smallTalk: true, groundedContext: grounded}
     if (kbProvider) {
-      cand.runtime.knowledge = {catalog: kbProvider.catalog, query: (sql, params, opts) => kbProvider.query(sql, params, opts)}
-      cand.runtime.host.knowledge = cand.runtime.knowledge
+      cand.runtime.lib.knowledgeProvider = kbProvider
+      cand.runtime.host.kbProvider = kbProvider
     }
     cand.runtime.dialog = [rMod, stMod]
     closeFn = () => { cand.runtime.lib.close(); kbProvider?.close() }
