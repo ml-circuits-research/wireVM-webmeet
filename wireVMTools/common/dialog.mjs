@@ -217,7 +217,7 @@ function prepareCall(session,call,inputWires,subjectOverride){
   return {skip:false,mapped:call}
 }
 
-function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,isUserSubject,isUserSet){
+function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,isUserSubject,isUserSet,libIndex=null){
   const roleTypes=book?.['talk-role-types']??null
   const extraRoles=book?.['talk-person-roles']??null
   const roleKindOf=headLow=>{
@@ -292,17 +292,18 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
       }
     }
   }
-  if(isUserSet&&valLow&&Array.isArray(reading)&&!valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:'',valueText:valLow})){
+  const fieldName=typeof fieldRef==='string'&&fieldRef.startsWith('field.')?lower(fieldRef.slice(6)):''
+  const knownFields=new Set([
+    ...(fieldName?[fieldName]:[]),
+    ...Object.keys(book?.['talk-unique']??{}).map(lower),
+    ...Object.keys(book?.['talk-changeable']??{}).map(lower),
+    ...(libIndex?.keys?.()??[])
+  ])
+  if(isUserSet&&valLow&&Array.isArray(reading)&&!valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:'',valueText:valLow},knownFields)){
     return {roleWireId:null,roleName:'cross-clause',blocked:true}
   }
   // Step C: 3rd-person human subject guard only when writing a user fact without any 1st-person token.
   if(isUserSet&&Array.isArray(reading)){
-    const fieldName=typeof fieldRef==='string'&&fieldRef.startsWith('field.')?lower(fieldRef.slice(6)):''
-    const knownFields=new Set([
-      ...(fieldName?[fieldName]:[]),
-      ...Object.keys(book?.['talk-unique']??{}).map(lower),
-      ...Object.keys(book?.['talk-changeable']??{}).map(lower)
-    ])
     let hasThirdPersonSubject=false
     for(const rows of reading){
       if(!Array.isArray(rows))continue
@@ -796,7 +797,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     const tx=request(execRuntime,runState,reading)
     const isFrameOp=raw.type==='tool.frame-set'||raw.type==='tool.frame-lookup'||raw.type==='tool.frame-confirm'
     const isUserSubject=isFrameOp&&(!raw.args?.subject||raw.args?.subject==='party.user')
-    const roleInfo=isFrameOp?findRoleWire(tx,raw.args?.role,raw.args?.value,reading,talkBook,roleAdditions,raw.args?.field,isUserSubject,raw.type==='tool.frame-set'&&isUserSubject):null
+    const roleInfo=isFrameOp?findRoleWire(tx,raw.args?.role,raw.args?.value,reading,talkBook,roleAdditions,raw.args?.field,isUserSubject,raw.type==='tool.frame-set'&&isUserSubject,execRuntime?.lib?.index):null
     if(roleInfo?.blocked){
       receipts.push({issue:'Fact belongs to a third party ('+roleInfo.roleName+'), not the visitor',origin})
       continue

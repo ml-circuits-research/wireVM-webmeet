@@ -976,7 +976,7 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
       }
       const roleLit=call.args.role?wires.find(w=>w.id===call.args.role&&w.type==='vm.value'):null
       const roleRaw=roleLit?get(roleLit,'text'):''
-      if(Array.isArray(ctx.reading)&&ctx.reading.length&&!valueInSameClauseAsSubject(ctx.reading,{subjectKey,roleName:roleRaw,valueText:val})){
+      if(roleRaw&&Array.isArray(ctx.reading)&&ctx.reading.length&&!valueInSameClauseAsSubject(ctx.reading,{subjectKey,roleName:roleRaw,valueText:val})){
         held.push({type:call.type,field:call.args.field,reason:'cross-clause-subject',value:val})
         continue
       }
@@ -1465,7 +1465,18 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         }
         return true
       }
-      const directFrameOps=calls.filter(c=>((c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm')&&allowLookup&&groundedLookup(c))||(c.type==='tool.frame-set'&&extraCalls.includes(c)&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
+      const safeDirectSet=c=>{
+        const lit=wires.find(w=>w.id===c.args?.value&&w.type==='vm.value')
+        const val=lit?get(lit,'text'):''
+        if(!val)return false
+        if(c.args?.field==='field.name'&&isNumericNameValue(val))return false
+        const roleLit=c.args?.role?wires.find(w=>w.id===c.args.role&&w.type==='vm.value'):null
+        const roleRaw=roleLit?get(roleLit,'text'):''
+        const subjectKey=c.args?.subject?.startsWith('party.')?c.args.subject.slice(6):'user'
+        if(roleRaw&&Array.isArray(ctx.reading)&&ctx.reading.length&&!valueInSameClauseAsSubject(ctx.reading,{subjectKey,roleName:roleRaw,valueText:val}))return false
+        return true
+      }
+      const directFrameOps=calls.filter(c=>((c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm')&&allowLookup&&groundedLookup(c))||(c.type==='tool.frame-set'&&safeDirectSet(c)&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
       if(directFrameOps.length){
         const siblingFacts=extraCalls.filter(c=>c.type==='tool.frame-set'&&!directFrameOps.includes(c))
         const frameDirectCalls=[...directFrameOps,...siblingFacts]

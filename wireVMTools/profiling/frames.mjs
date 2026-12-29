@@ -12,7 +12,9 @@ import reportBook from './report-book.mjs'
 import {isNumericNameValue} from './facts.mjs'
 import {lookupInferredKnowledge,surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
 import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
-import {WH_WORDS,CLOSED_CLASS_WORDS,FIRST_PERSON,SECOND_PERSON,THIRD_PERSON_ANAPHORS,ALL_POSSESSIVES,COORD_CONJUNCTIONS,SUBORDINATORS} from '../common/knowledge-base/grammar.mjs'
+import {WH_WORDS,CLOSED_CLASS_WORDS,FIRST_PERSON,FIRST_PERSON_PRONOUNS,SECOND_PERSON,THIRD_PERSON_ANAPHORS,ALL_POSSESSIVES,COORD_CONJUNCTIONS,SUBORDINATORS,REL_MARKERS,REL_ADVERB_MARKERS,COPULA_VERBS} from '../common/knowledge-base/grammar.mjs'
+
+const normTok=v=>String(v??'').replaceAll('’',"'").trim().toLowerCase()
 
 function extractClauseSegments(sentences){
   const clauses=[]
@@ -35,9 +37,9 @@ function extractClauseSegments(sentences){
           const subjChunk=rootVerbs[0]?sChunks.find(c=>c.kind==='nominal'&&c.verb===rootVerbs[0].id&&c.role==='subject'):null
           clauses.push({
             sent:sid,
-            tokens:idxs.map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean),
-            subjTokens:subjChunk?(subjChunk.parts??[]).map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean):[],
-            subjHead:subjChunk?String(order[subjChunk.parts?.at(-1)]?.value??'').trim().toLowerCase():''
+            tokens:idxs.map(i=>normTok(order[i]?.value)).filter(Boolean),
+            subjTokens:subjChunk?(subjChunk.parts??[]).map(i=>normTok(order[i]?.value)).filter(Boolean):[],
+            subjHead:subjChunk?normTok(order[subjChunk.parts?.at(-1)]?.value):''
           })
           continue
         }
@@ -60,20 +62,37 @@ function extractClauseSegments(sentences){
             while(nextStart>verbStarts[vi]+1&&sChunks.some(c=>c.verb===nextRv.id&&(c.parts??[]).includes(nextStart-1)))nextStart--
             // Trim trailing coordinating conjunction / subordinator before nextStart
             while(nextStart>startIdx){
-              const prevTok=String(order[nextStart-1]?.value??'').trim().toLowerCase()
+              const prevTok=normTok(order[nextStart-1]?.value)
               if(COORD_CONJUNCTIONS.has(prevTok)||SUBORDINATORS.has(prevTok))nextStart--
               else break
             }
           }
           const spanIdxs=idxs.filter(i=>i>=startIdx&&i<nextStart)
-          const ownSubjTokens=subjChunk?(subjChunk.parts??[]).map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean):[]
-          const ownSubjHead=subjChunk?String(order[subjChunk.parts?.at(-1)]?.value??'').trim().toLowerCase():''
+          const spanToks=spanIdxs.map(i=>normTok(order[i]?.value)).filter(Boolean)
+          const ownSubjTokens=subjChunk?(subjChunk.parts??[]).map(i=>normTok(order[i]?.value)).filter(Boolean):[]
+          const ownSubjHead=subjChunk?normTok(order[subjChunk.parts?.at(-1)]?.value):''
+          if(vi>0&&clauses.length&&clauses.at(-1).sent===sid){
+            const prevCl=clauses.at(-1)
+            const gapHasBoundary=idxs.some(i=>i>verbStarts[vi-1]&&i<startIdx&&(COORD_CONJUNCTIONS.has(normTok(order[i]?.value))||SUBORDINATORS.has(normTok(order[i]?.value))))
+            const isRelSubj=Boolean(ownSubjHead&&REL_MARKERS.has(ownSubjHead))
+            const isParticipialTail=!ownSubjTokens.length&&!gapHasBoundary&&!COORD_CONJUNCTIONS.has(spanToks[0])&&!SUBORDINATORS.has(spanToks[0])
+            const prevVerbWords=(rootVerbs[vi-1].parts??[]).map(i=>normTok(order[i]?.value))
+            const isCopularWhere=prevVerbWords.some(w=>COPULA_VERBS.has(w))&&REL_ADVERB_MARKERS.has(spanToks[0])
+            if(isRelSubj||isParticipialTail||isCopularWhere){
+              prevCl.tokens.push(...spanToks)
+              if(isCopularWhere&&ownSubjHead){
+                prevCl.subjTokens=ownSubjTokens
+                prevCl.subjHead=ownSubjHead
+              }
+              continue
+            }
+          }
           const effSubjTokens=ownSubjTokens.length?ownSubjTokens:prevSubjTokens
           const effSubjHead=ownSubjHead||prevSubjHead
           if(ownSubjTokens.length){prevSubjTokens=ownSubjTokens;prevSubjHead=ownSubjHead}
           clauses.push({
             sent:sid,
-            tokens:spanIdxs.map(i=>String(order[i]?.value??'').trim().toLowerCase()).filter(Boolean),
+            tokens:spanToks,
             subjTokens:effSubjTokens,
             subjHead:effSubjHead
           })
@@ -87,27 +106,27 @@ function extractClauseSegments(sentences){
     if(synClauses.length>1){
       for(const cl of synClauses){
         const sw=get(cl,'subject')?byId.get(get(cl,'subject')):null
-        const sHead=sw?String(get(sw,'head')??'').trim().toLowerCase():''
-        const sDeps=sw?all(sw,'dependent').map(d=>String(d??'').trim().toLowerCase()):[]
+        const sHead=sw?normTok(get(sw,'head')):''
+        const sDeps=sw?all(sw,'dependent').map(normTok):[]
         const relatedIds=new Set([cl.id])
         for(const [,t,v] of (cl.slots??[]))if(t==='ref')relatedIds.add(v)
         for(const w of rows)if(w?.type==='syntax.relation'&&get(w,'from')===cl.id){relatedIds.add(w.id);if(get(w,'to'))relatedIds.add(get(w,'to'))}
-        const toks=order.filter(p=>(p?.wires??[]).some(id=>relatedIds.has(id))).map(p=>String(p?.value??'').trim().toLowerCase()).filter(Boolean)
-        clauses.push({sent:0,tokens:toks.length?toks:order.map(p=>String(p?.value??'').trim().toLowerCase()),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
+        const toks=order.filter(p=>(p?.wires??[]).some(id=>relatedIds.has(id))).map(p=>normTok(p?.value)).filter(Boolean)
+        clauses.push({sent:0,tokens:toks.length?toks:order.map(p=>normTok(p?.value)),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
       }
     }else{
       const cl=synClauses[0]
       const sw=cl&&get(cl,'subject')?byId.get(get(cl,'subject')):null
-      const sHead=sw?String(get(sw,'head')??'').trim().toLowerCase():''
-      const sDeps=sw?all(sw,'dependent').map(d=>String(d??'').trim().toLowerCase()):[]
-      clauses.push({sent:0,tokens:order.map(p=>String(p?.value??'').trim().toLowerCase()).filter(Boolean),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
+      const sHead=sw?normTok(get(sw,'head')):''
+      const sDeps=sw?all(sw,'dependent').map(normTok):[]
+      clauses.push({sent:0,tokens:order.map(p=>normTok(p?.value)).filter(Boolean),subjTokens:[...sDeps,...(sHead?[sHead]:[])],subjHead:sHead})
     }
   }
   return clauses
 }
 
 function clauseContainsPhrase(tokens,phrase){
-  const parts=String(phrase??'').trim().toLowerCase().split(' ').filter(Boolean)
+  const parts=normTok(phrase).split(' ').filter(Boolean)
   if(!parts.length)return false
   for(let i=0;i<=tokens.length-parts.length;i++){
     let ok=true
@@ -119,17 +138,18 @@ function clauseContainsPhrase(tokens,phrase){
   return false
 }
 
-export function valueInSameClauseAsSubject(sentences,{subjectKey='user',roleName='',valueText='',fieldTerms=null}={}){
-  const valLow=String(valueText??'').trim().toLowerCase()
+export function valueInSameClauseAsSubject(sentences,{subjectKey='user',roleName='',valueText='',fieldTerms=null}={},extraTerms=null){
+  const valLow=normTok(valueText)
   if(!valLow||!Array.isArray(sentences)||!sentences.length)return true
   const clauses=extractClauseSegments(sentences)
   if(!clauses.length)return true
   const matching=clauses.filter(cl=>clauseContainsPhrase(cl.tokens,valLow))
   if(!matching.length)return true
-  const rParts=String(roleName??'').trim().toLowerCase().split(' ').filter(Boolean)
+  const rParts=normTok(roleName).split(' ').filter(Boolean)
   const roleHead=rParts.length>1&&ALL_POSSESSIVES.has(rParts[0])?rParts.slice(1).join(' '):rParts.join(' ')
   const roleAppearsAnywhere=roleHead?clauses.some(cl=>clauseContainsPhrase(cl.tokens,roleHead)):false
-  const isAttrHead=h=>Boolean(h&&(fieldTerms?.has?.(h)||h==='name'||h==='age'||h==='work'||h==='job'||h==='city'||h==='hobby'||h==='goal'||h==='feeling'))
+  const effTerms=extraTerms??fieldTerms
+  const isAttrHead=h=>Boolean(h&&(effTerms?.has?.(h)||h==='name'||h==='age'||h==='work'||h==='job'||h==='city'||h==='hobby'||h==='goal'||h==='feeling'))
   for(const cl of matching){
     if(roleHead){
       if(clauseContainsPhrase(cl.tokens,roleHead))return true
@@ -143,9 +163,11 @@ export function valueInSameClauseAsSubject(sentences,{subjectKey='user',roleName
       continue
     }
     // subjectKey === 'user': reject if the clause has an explicit 3rd-person subject head (e.g. "my dad", "my cat", "Tom")
-    // unless that subject head is a 1st-person pronoun or a declared user-attribute head ("my name", "my job", "my city").
+    // unless that subject head is a 1st-person pronoun, the clause carries a 1st-person non-possessive pronoun ("call me Maya"),
+    // or the subject head is a declared user-attribute head ("my name", "my job", "my hometown").
     if(!cl.subjHead)return true
     if(FIRST_PERSON.has(cl.subjHead))return true
+    if(cl.tokens.some(t=>FIRST_PERSON_PRONOUNS.has(t)))return true
     if(clauses.length===1&&cl.subjHead===valLow&&cl.subjTokens.some(t=>FIRST_PERSON.has(t)))return true
     if(isAttrHead(cl.subjHead)&&(!cl.subjTokens.length||cl.subjTokens.some(t=>FIRST_PERSON.has(t))||!cl.subjTokens.some(t=>SECOND_PERSON.has(t))))return true
   }

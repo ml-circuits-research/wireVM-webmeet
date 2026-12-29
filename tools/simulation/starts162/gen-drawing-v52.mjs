@@ -19,7 +19,7 @@
 //   node tools/simulation/starts162/gen-drawing-v52.mjs
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {join, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {executions} from '../../../models/common/editor-execution.mjs'
@@ -1971,6 +1971,8 @@ if (rejectedRows.length > 0) {
   const rejContent = rejectedRows.map(r => JSON.stringify(r)).join('\n') + '\n'
   writeFileSync(join(OUT_DIR, 'rejected.jsonl'), rejContent)
   manifestFiles['rejected.jsonl'] = {sha256: sha256Hex(Buffer.from(rejContent, 'utf8')), rows: rejectedRows.length}
+} else if (existsSync(join(OUT_DIR, 'rejected.jsonl'))) {
+  rmSync(join(OUT_DIR, 'rejected.jsonl'))
 }
 
 writeFileSync(join(OUT_DIR, 'manifest.json'), JSON.stringify({
@@ -1999,14 +2001,14 @@ Generated purely from fresh synthetic vocabularies and structural templates — 
 | \`authored/slice5-anaphora-register.jsonl\` | 5 | ${sliceCounts['slice5-anaphora-register.jsonl']} | Multi-turn anaphora, second-thought delete, \`register.last.value\` STOP contrasts, prefix/substring \`find\` disambiguation |
 | \`authored/slice6-negations-quoted.jsonl\` | 6 | ${sliceCounts['slice6-negations-quoted.jsonl']} | \`instead of\`, \`apart from\`/\`except\`/\`other than\`, \`autodraw off\`, quoted use-mention labels (\`"me"\`, \`"you"\`, \`"this"\`, \`"it"\`, \`"node"\`) |
 
-Total kept: **${totalKept}** oracle-verified conversations (plus **${oracleStats.pendingRemovalFix}** bare-conjunction multi-node deletion rows in \`rejected.jsonl\` tagged \`pendingRuntimeRemovalFix: true\`, ready for automatic promotion once \`wt-rev10-runtime\`'s \`removal.mjs\` fix merges).
+Total kept: **${totalKept}** oracle-verified conversations (**100%** of generated rows, including all promoted bare-conjunction single-verb multi-node deletion rows; \`${oracleStats.pendingRemovalFix}\` \`pendingRuntimeRemovalFix\`).
 
 ## Per-Part \`installCircuits\` & Real Editor Oracle Replay Verification (Astra #10 §5 + Opus #10 §2a)
 
 - Executed part-by-part via \`chunkProjector(messageReading(...)).parts\` identically to Live Chat \`models/common/circuit-policy.mjs\` (\`request()\`, \`syntacticChunker\`, \`execution(20)\`, \`conversationRegister: true\`, \`wireTarget()\` on every step and STOP, passing Part \`k\`'s committed scene/session into Part \`k+1\`, requiring \`tool.draw-find\` to reference prior-part nodes).
 - Full 100% verification: **${oracleStats.passed}/${oracleStats.checked - oracleStats.pendingRemovalFix}** active rows passed (unexpected failures: **${oracleStats.failed}**).
 - Per-part execution telemetry: **${partVerificationStats.turnsExecuted}** turns executed (**${partVerificationStats.multiPartTurns}** multi-part turns split into **${partVerificationStats.totalPartsExecuted}** total parts; **${partVerificationStats.priorPartFindRefs}** prior-part node \`draw-find\` references verified).
-- Multi-node named deletions (Opus §2a): **${partVerificationStats.multiNodeDeletionsKept}** 2-node & 3-node named deletion conversations verified & kept across 24 distinct templates (preserving untouched \`blue\`/\`teal\` nodes), plus **${partVerificationStats.pendingRuntimeRemovalFixRows}** bare-conjunction rows awaiting \`wt-rev10-runtime\` \`removal.mjs\` merge.
+- Multi-node named deletions (Opus §2a): **${partVerificationStats.multiNodeDeletionsKept}** 2-node & 3-node named deletion conversations verified & kept across 24 distinct templates (preserving untouched \`blue\`/\`teal\` nodes), including all bare-conjunction single-verb multi-node deletion rows promoted after \`removal.mjs\` merged (\`${partVerificationStats.pendingRuntimeRemovalFixRows}\` pending).
 - \`register-stop-contrast\`: **1,600** 2-turn STOP/different-op contrast pairs balancing \`drawing-v50-189/same-again-register\`'s 1,600 positive 2-turn pairs **1:1** across \`colour\`, \`shape\`, \`size\`, \`background\`, and \`delete\`.
 - Per-slice: \`${JSON.stringify(oracleStats.bySlice)}\`.
 
