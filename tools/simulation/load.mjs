@@ -46,6 +46,18 @@ export async function loadCandidate(mode,path,available,trace,{reusePrefix,profi
   const active=await policy(runtime,info.simulation.arm,available)
   const run=use(version,active.host,active.lib.config,info.simulation.shown)
   if(useChunker)active.host.syntacticChunker=true
+  if(!active.host.roleAdditions){
+    try{
+      const pack=JSON.parse(new TextDecoder('utf-8').decode(await asset('role-observations.json')))
+      const adds={}
+      for(const [w,pairs] of (pack?.additions??[])){
+        const kinds=(pairs??[]).map(p=>String(p?.[0]??'').toLowerCase())
+        if(kinds.includes('person'))adds[String(w).toLowerCase()]='person'
+        else if(kinds.includes('animal'))adds[String(w).toLowerCase()]='animal'
+      }
+      active.host.roleAdditions=adds
+    }catch{}
+  }
   if(info.simulation.placeholders&&info.simulation.placeholders!==run.wordsHash)throw Error('Wrong structure words')
   active.execution=version
   if(menuOnly)return {runtime:active}

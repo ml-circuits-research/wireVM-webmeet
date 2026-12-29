@@ -137,8 +137,19 @@ function prepareCall(session,call,inputWires,subjectOverride){
   return {skip:false,mapped:call}
 }
 
-function findRoleWire(tx,roleRef,valueRef,reading,book,fieldRef,isUserSubject,isUserSet){
+function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,isUserSubject,isUserSet){
   const roleTypes=book?.['talk-role-types']??null
+  const extraRoles=book?.['talk-person-roles']??null
+  const roleKindOf=headLow=>{
+    if(!headLow)return null
+    if(!roleTypes&&!extraRoles&&!roleAdditions)return 'person'
+    const k=extraRoles&&Object.hasOwn(extraRoles,headLow)?extraRoles[headLow]:
+      (roleTypes&&Object.hasOwn(roleTypes,headLow)?roleTypes[headLow]:
+        (roleAdditions&&Object.hasOwn(roleAdditions,headLow)?roleAdditions[headLow]:null))
+    if(k==='person')return 'person'
+    if(k==='animal'&&(fieldRef==='field.name'||fieldRef==='field.age'||fieldRef==='field.colour'))return 'animal'
+    return null
+  }
   const values=tx.inputWires.filter(w=>w.type==='vm.value')
   const byText=txt=>{
     const f=lower(txt)
@@ -168,31 +179,33 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,fieldRef,isUserSubject,is
   }
   const valRef=valueRef?values.find(x=>x.id===valueRef):null
   const valLow=valRef?lower(get(valRef,'text')):''
-  // Step A: explicit roleRef hint from policy (validated against roleTypes, value, and possessive context; falls through on invalid hint).
+  // Step A: explicit roleRef hint from policy (validated against person/pet role kind, value, and possessive context; falls through on invalid hint).
   if(roleRef){
     const w=values.find(x=>x.id===roleRef)
     const rawText=w?get(w,'text'):''
     const head=stripPoss(rawText)
     const headLow=lower(head||rawText)
-    const valid=Boolean(headLow&&(!valLow||headLow!==valLow)&&(!roleTypes||Object.hasOwn(roleTypes,headLow))&&(!Array.isArray(reading)||hasPossessiveBefore(headLow)))
+    const rKind=roleKindOf(headLow)
+    const valid=Boolean(headLow&&rKind&&(!valLow||headLow!==valLow)&&(!Array.isArray(reading)||hasPossessiveBefore(headLow)))
     if(valid){
       const headWire=head!==rawText?byText(head):null
-      return {roleWireId:(headWire??w)?.id??roleRef,roleName:headLow,blocked:false}
+      return {roleWireId:(headWire??w)?.id??roleRef,roleName:headLow,roleKind:rKind,blocked:false}
     }
   }
   // Step B: reading-grounded possessive <role> resolution for user-subject frame operations.
-  if(isUserSubject&&Array.isArray(reading)&&roleTypes){
+  if(isUserSubject&&Array.isArray(reading)&&(roleTypes||extraRoles||roleAdditions)){
     for(const rows of reading){
       if(!Array.isArray(rows))continue
       for(const nw of rows){
         if(nw.type!=='syntax.nominal')continue
         const head=lower(get(nw,'head'))
-        if(!head||(valLow&&head===valLow)||!Object.hasOwn(roleTypes,head))continue
+        const rKind=roleKindOf(head)
+        if(!head||!rKind||(valLow&&head===valLow))continue
         const deps=all(nw,'dependent').map(lower)
         if(deps.some(d=>firstPersonPos.includes(d))||hasPossessiveBefore(head)){
           const hw=byText(head)
-          if(hw)return {roleWireId:hw.id,roleName:head,blocked:false}
-          if(isUserSet)return {roleWireId:null,roleName:head,blocked:true}
+          if(hw)return {roleWireId:hw.id,roleName:head,roleKind:rKind,blocked:false}
+          if(isUserSet)return {roleWireId:null,roleName:head,roleKind:rKind,blocked:true}
         }
       }
     }
@@ -229,9 +242,10 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,fieldRef,isUserSubject,is
   return null
 }
 
-async function linkThirdPartySubject(tx,parentId,roleWireId){
+async function linkThirdPartySubject(tx,parentId,roleWireId,roleKind='person'){
   const parent=parentId&&parentId.startsWith('party.')?parentId:'party.user'
-  await tx.step({type:'tool.frame-link',args:{parent,relation:'relation.role',role:roleWireId,kind:'kind.person'}})
+  const kind=roleKind==='animal'?'kind.animal':'kind.person'
+  await tx.step({type:'tool.frame-link',args:{parent,relation:'relation.role',role:roleWireId,kind}})
   const linked=tx.observations.findLast(w=>w.type==='dialog.subject')
   return linked?.id??null
 }
@@ -485,14 +499,15 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
     return {session:current,calls,receipts,observations,changed,sketchResponse,toolResponse,knowledgeFocus}
   }
-  const talkBook=runtime?.lib?.book??null
+  const talkBook=runtime?.host?.book??runtime?.lib?.config?.book??runtime?.lib?.book??null
+  const roleAdditions=runtime?.host?.roleAdditions??null
   for(const raw of proposed){
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
       ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
     const tx=request(execRuntime,runState,reading)
     const isFrameOp=raw.type==='tool.frame-set'||raw.type==='tool.frame-lookup'||raw.type==='tool.frame-confirm'
     const isUserSubject=isFrameOp&&(!raw.args?.subject||raw.args?.subject==='party.user')
-    const roleInfo=isFrameOp?findRoleWire(tx,raw.args?.role,raw.args?.value,reading,talkBook,raw.args?.field,isUserSubject,raw.type==='tool.frame-set'&&isUserSubject):null
+    const roleInfo=isFrameOp?findRoleWire(tx,raw.args?.role,raw.args?.value,reading,talkBook,roleAdditions,raw.args?.field,isUserSubject,raw.type==='tool.frame-set'&&isUserSubject):null
     if(roleInfo?.blocked){
       receipts.push({issue:'Fact belongs to a third party ('+roleInfo.roleName+'), not the visitor',origin})
       continue
@@ -500,7 +515,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     let linkedSubjectId=null
     if(roleInfo?.roleWireId){
       try{
-        linkedSubjectId=await linkThirdPartySubject(tx,raw.args?.subject,roleInfo.roleWireId)
+        linkedSubjectId=await linkThirdPartySubject(tx,raw.args?.subject,roleInfo.roleWireId,roleInfo.roleKind)
       }catch(e){
         receipts.push({issue:e.message,origin})
         continue
@@ -794,7 +809,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         })
         current=ran.session
         if(decision.world)current={...current,world:decision.world}
-        if(decision.talk)current={...current,talk:decision.talk}
+        if(decision.talk&&decision.action!=='prepare')current={...current,talk:decision.talk}
         if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
         if(ran.changed)changed=true
         const pCalls=[...reasonProposed,...ran.calls]
@@ -889,7 +904,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     })
     current=ran.session
     if(decision.world)current={...current,world:decision.world}
-    if(decision.talk)current={...current,talk:decision.talk}
+    if(decision.talk&&decision.action!=='prepare')current={...current,talk:decision.talk}
     if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
     if(ran.changed)changed=true
     const modCalls=[...reasonProposed,...ran.calls]

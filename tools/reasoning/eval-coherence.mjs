@@ -18,7 +18,7 @@ import {policyConfig} from '../../models/profiling/interview/policy-config.mjs'
 import {initial, start} from '../../wireVMTools/diagram/scene.mjs'
 import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
-import {openSmallTalk, openReasoning, resolveTalkMenu} from '../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk, openReasoning, resolveTalkMenu, defaultReasonSure} from '../../models/textVSA/smalltalk.mjs'
 import {loadCandidate} from '../simulation/load.mjs'
 
 const args = process.argv.slice(2)
@@ -32,7 +32,7 @@ const reasoningPath = resolve(opt('--reasoning', join(ROOT, 'models/textVSA/weig
 const casesPath = resolve(opt('--cases', join(WS, 'nlu-demo/benchmarks/webmeet/cases/dialogue/coherence.jsonl')))
 const outPath = resolve(opt('--out', join(ROOT, 'runs/v45/coherence-preds.jsonl')))
 const mode = opt('--mode', 'delegated') // 'delegated' | 'full-page'
-const reasonSure = Number(opt('--reason-sure', '0'))
+const reasonSure = Number(opt('--reason-sure', String(defaultReasonSure)))
 const labelsPath = join(WS, 'sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json')
 const axesPath = join(WS, 'sop-llm-dataset/worlds/profiling/discovery/axes.json')
 const chunkerPath = join(ROOT, 'models/textVSA/weights/chunker-i8.sc.gz')
@@ -70,7 +70,7 @@ async function main() {
     })
     installCircuits(cand.model)
     const stMod = await openSmallTalk({
-      runtime: cand.runtime, menu: stMenu,
+      runtime: cand.runtime, menu: stMenu, hideReasonState: true,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
       labels, axes, chunker
     })
@@ -92,7 +92,7 @@ async function main() {
     const active = await policy(runtime, 'frozen', [...policyConfig.bank])
     encoder(run, active.lib.config)
     const stMod = await openSmallTalk({
-      runtime: active, menu: stMenu,
+      runtime: active, menu: stMenu, hideReasonState: true,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
       labels, axes, chunker
     })

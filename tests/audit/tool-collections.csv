@@ -1268,7 +1268,6 @@ models/textVSA/smalltalk.mjs,protocol,"[""origin=smallTalk"",""verdictId"",""ver
 models/textVSA/smalltalk.mjs,protocol,"[""origin=smallTalk"",""ok""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
 models/textVSA/smalltalk.mjs,protocol,"[""origin=smallTalk"",""format""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
 models/textVSA/smalltalk.mjs,protocol,"[""action=reply"",""replace"",""calls"",""inputWires"",""useToolReply"",""reply="",""margins"",""talk""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
-models/textVSA/smalltalk.mjs,protocol,"[""action=prepare"",""replace"",""calls"",""inputWires"",""reply="",""world"",""margins"",""talk""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
 models/textVSA/smalltalk.mjs,protocol,"[""action=reply"",""replace"",""calls"",""inputWires"",""reply"",""world"",""margins"",""talk"",""verdict""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
 models/textVSA/smalltalk.mjs,protocol,"[""action=reply"",""replace"",""calls"",""inputWires"",""useToolReply"",""reply="",""margins"",""talk""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
 models/textVSA/smalltalk.mjs,protocol,"[""action=reply"",""calls"",""inputWires"",""useToolReply"",""reply="",""replace"",""talk""]","Typed reasoning contract, symbolic solver or dialogue host fields (Track 3 smallTalk reasoning engine)."
@@ -1329,7 +1328,6 @@ wireVMTools/common/dialog.mjs,protocol,"[""action=reply"",""reply"",""replace""]
 wireVMTools/common/dialog.mjs,protocol,"[""my"",""our"",""your"",""his"",""her"",""their""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/common/dialog.mjs,protocol,"[""my"",""our"",""his"",""her"",""their""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/common/dialog.mjs,protocol,"[""type=tool.frame-link"",""args""]",Milestone 3A typed comparative/third-party/provenance contract.
-wireVMTools/common/dialog.mjs,protocol,"[""parent"",""relation=relation.role"",""role"",""kind=kind.person""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/diagram/parameters/index.mjs,protocol,"[""rule=delete"",""decision=ask"",""confidence=strong"",""overrode"",""hint"",""reason=sentence is a question that does not request a change"",""segment"",""consumed"",""used"",""skipped""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""height"",""length"",""age"",""size"",""weight"",""speed"",""time"",""altitude"",""temperature"",""cost"",""wealth"",""strength"",""width"",""depth"",""loudness""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""tall"",""taller"",""tallest""]",Milestone 3A typed comparative/third-party/provenance contract.
@@ -1373,7 +1371,6 @@ models/textVSA/smalltalk.mjs,protocol,"[""origin=smallTalk"",""added"",""rejecte
 models/textVSA/smalltalk.mjs,protocol,"[""version=smalltalk-v8"",""ops"",""slots"",""classes"",""public"",""optional"",""positions"",""dim"",""bins"",""limit""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""verdict"",""polarity"",""confidence"",""op=check"",""rel"",""subject"",""object"",""prop"",""steps"",""sources""]",Milestone 3A typed comparative/third-party/provenance contract.
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""verdict=unknown"",""polarity"",""confidence"",""op=check"",""rel"",""subject"",""object"",""prop"",""checked"",""steps"",""sources""]",Milestone 3A typed comparative/third-party/provenance contract.
-models/textVSA/smalltalk.mjs,protocol,"[""action=prepare"",""replace"",""calls"",""inputWires"",""reply="",""world"",""margins"",""talk""]",Milestone 3A typed comparative/third-party/provenance contract.
 models/textVSA/smalltalk.mjs,protocol,"[""action=reply"",""replace"",""calls"",""inputWires"",""reply"",""world"",""margins"",""talk"",""verdict""]",Milestone 3A typed comparative/third-party/provenance contract.
 models/textVSA/smalltalk.mjs,protocol,"[""tool.frame-set"",""tool.frame-lookup"",""tool.frame-confirm"",""tool.profile-infer"",""tool.draw-sketch"",""tool.dialog-say"",""tool.reason-assert"",""tool.reason-scope"",""tool.reason-kb"",""tool.reason-query"",""tool.reason-render"",""tool.reason-calc"",""tool.knowledge-find"",""tool.knowledge-get""]",Milestone 3A typed comparative/third-party/provenance contract.
 models/textVSA/smalltalk.mjs,protocol,"[""agent"",""anchor""]",Milestone 3A typed comparative/third-party/provenance contract.
@@ -1382,3 +1379,7 @@ wireVMTools/common/dialog.mjs,protocol,"[""roleWireId"",""roleName=third-person"
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""used_for"",""at_loc"",""made_of"",""capable_of"",""has_part""]",Milestone 3A post-review open WH-query & 3rd-person guard.
 wireVMTools/misc/reasoning/solver.mjs,protocol,"[""verdict=yes"",""openQuery"",""values"",""polarity"",""confidence"",""op=check"",""rel"",""subject"",""object"",""steps"",""sources""]",Milestone 3A post-review open WH-query & 3rd-person guard.
 models/textVSA/smalltalk.mjs,protocol,"[""my"",""our"",""his"",""her"",""their""]",Milestone 3D possessive role check matching dialog.mjs.
+wireVMTools/common/dialog.mjs,protocol,"[""parent"",""relation=relation.role"",""role"",""kind""]",Review #3 person/animal kind support in linkThirdPartySubject.
+models/textVSA/smalltalk.mjs,protocol,"[""what"",""where"",""which"",""who"",""how"",""why""]",Review #3 WH-question detection for openQuery.
+models/textVSA/smalltalk.mjs,protocol,"[""action=prepare"",""replace"",""calls"",""inputWires"",""reply="",""world"",""margins""]",Review #3 omit talk on premise-only prepare.
+models/textVSA/smalltalk.mjs,protocol,"[""action=prepare"",""replace"",""calls"",""inputWires"",""reply="",""world"",""margins""]",Review #3 omit talk on premise-only prepare.

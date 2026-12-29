@@ -21,7 +21,7 @@ import {initial, start} from '../../wireVMTools/diagram/scene.mjs'
 import {emptyWorld, view as worldView} from '../../wireVMTools/profiling/facts.mjs'
 import {dialogReply} from '../../wireVMTools/common/dialog.mjs'
 import {loadCommonsense, setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
-import {openSmallTalk, openReasoning, resolveTalkMenu, defaultThresholds} from '../../models/textVSA/smalltalk.mjs'
+import {openSmallTalk, openReasoning, resolveTalkMenu, defaultThresholds, defaultReasonSure} from '../../models/textVSA/smalltalk.mjs'
 import {get} from '../../wireVMTools/common/wires.mjs'
 
 const args = process.argv.slice(2)
@@ -38,7 +38,7 @@ const wasmPath = resolve(opt('--wasm', join(ROOT, 'models/common/assets/kernels.
 const csPath = resolve(opt('--commonsense', join(ROOT, 'models/textVSA/weights/commonsense.json.gz')))
 const demosPath = resolve(opt('--demos', join(WORKSPACE, 'nlu-demo/docs/demos.json')))
 const outJson = opt('--out', null)
-const reasonSure = Number(opt('--reason-sure', '0'))
+const reasonSure = Number(opt('--reason-sure', String(defaultReasonSure)))
 const fullPage = args.includes('--full-page')
 const only = opt('--only', 'all').split(',')
 const want = name => only.includes('all') || only.includes(name)
@@ -122,6 +122,7 @@ async function openAll() {
     runtime: active,
     item: {name: 'smallTalk', mode: 'textVSA', variant: 'twice'},
     menu: stMenu,
+    hideReasonState: true,
     load: async name => {
       if (name === 'kernels.wasm') return wasmBuf
       if (name === 'smallTalk.zip') return stBuf
@@ -152,7 +153,7 @@ async function openAll() {
     })
     installCircuits(cand.model)
     const fpSt = await openSmallTalk({
-      runtime: cand.runtime, menu: stMenu,
+      runtime: cand.runtime, menu: stMenu, hideReasonState: true,
       load: async n => n === 'kernels.wasm' ? wasmBuf : n.endsWith('smallTalk.zip') ? stBuf : sharedBuf,
       labels, axes, chunker
     })

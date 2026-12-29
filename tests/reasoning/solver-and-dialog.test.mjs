@@ -823,4 +823,61 @@ test('18. Milestone 3A: Opus 2A-2E, 4.4, Astra 4B either_or, more_than/less_than
   const whLoc=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.at_loc',subject:'armoire',object:''},{cs})
   assert.equal(whLoc.verdict,'yes')
   assert.ok(renderReasoning(whLoc,'rout.explain').text.toLowerCase().includes('find'))
+  // Non-WH query with unknown object must NOT turn into an open list query ("Can a dog climb trees?")
+  const nonWh=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.capable_of',subject:'dog',object:'climb trees'},{cs,isWhQuestion:false})
+  assert.notEqual(nonWh.openQuery,true)
+})
+
+test('19. Review #3 loadCandidate end-to-end page path: roles, boss/sister, story sketch, dolphin, dog',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const {resolve}=await import('node:path')
+  const {loadCandidate}=await import('../../tools/simulation/load.mjs')
+  const {installCircuits}=await import('../../models/common/circuit-policy.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+  const {unpack}=await import('../../models/common/archive.mjs')
+  const {openSmallTalk,openReasoning,resolveTalkMenu}=await import('../../models/textVSA/smalltalk.mjs')
+  const {setDefaultCommonsense}=await import('../../wireVMTools/misc/reasoning/commonsense.mjs')
+  const {initial,start}=await import('../../wireVMTools/diagram/scene.mjs')
+  setDefaultCommonsense(cs)
+  const root=resolve(import.meta.dirname,'../..')
+  const labels=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
+  const axes=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json'),'utf8'))
+  const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+  const wasmBuf=Uint8Array.from(wasm).buffer
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+  const toBuf=p=>Uint8Array.from(readFileSync(resolve(root,p))).buffer
+  const sharedBuf=toBuf('models/textVSA/weights/starts162.zip')
+  const stBuf=toBuf('models/textVSA/weights/smalltalk.zip')
+  const rBuf=toBuf('models/textVSA/weights/reasoning.zip')
+  const stMenu=await resolveTalkMenu(labels,axes,(await unpack(stBuf.slice(0))).get('manifest.json')?.dataset)
+  const rMenu=await resolveTalkMenu(labels,axes,(await unpack(rBuf.slice(0))).get('manifest.json')?.dataset)
+  const cand=await loadCandidate('textVSA',resolve(root,'models/textVSA/weights/starts162.zip'),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
+  try{
+    installCircuits(cand.model)
+    const stMod=await openSmallTalk({runtime:cand.runtime,menu:stMenu,hideReasonState:true,load:async n=>n==='kernels.wasm'?wasmBuf:n.endsWith('smallTalk.zip')?stBuf:sharedBuf,labels,axes,chunker})
+    const rMod=await openReasoning({runtime:cand.runtime,menu:rMenu,load:async n=>n==='kernels.wasm'?wasmBuf:n.endsWith('reasoning.zip')||n.endsWith('smallTalk.zip')?rBuf:sharedBuf,labels,axes,chunker})
+    cand.runtime.host={...cand.runtime.host,smallTalk:true}
+    cand.runtime.dialog=[rMod,stMod]
+    const mkRd=msg=>{const r=messageReading(msg,chunker.read(msg));for(const row of r)row.fromChunker=true;return r}
+    const runTurns=async turns=>{
+      let s=start(initial([]),'')
+      const out=[]
+      for(const t of turns){const res=await cand.model.run(cand.runtime,s,mkRd(t),t);s=res.session;out.push({reply:res.response,scene:s.scene})}
+      return out
+    }
+    const job=await runTurns(["I'm a taxi driver.",'What is my job?'])
+    assert.ok(job[1].reply.toLowerCase().includes('taxi driver'),job[1].reply)
+    const sister=await runTurns(['My sister lives in Oslo.','Where do I live?','Where does my sister live?'])
+    assert.ok(!sister[1].reply.toLowerCase().includes('oslo'),sister[1].reply)
+    assert.ok(sister[2].reply.toLowerCase().includes('oslo'),sister[2].reply)
+    const boss=await runTurns(['My boss lives in Oslo.','Where do I live?','Where does my boss live?'])
+    assert.ok(!boss[1].reply.toLowerCase().includes('oslo'),boss[1].reply)
+    assert.ok(boss[2].reply.toLowerCase().includes('oslo'),boss[2].reply)
+    const story=await runTurns(['Julia wrote a letter to Marek. Marek burned the letter.'])
+    assert.ok((story[0].scene?.objects?.length??0)>=2,'expected story sketch objects')
+    const facts=await runTurns(['Is a dolphin a fish?','Can a dog climb trees?'])
+    assert.ok(facts[0].reply.toLowerCase().startsWith('no')&&facts[0].reply.toLowerCase().includes('mammal'),facts[0].reply)
+    assert.ok(!facts[1].reply.toLowerCase().includes('bark'),facts[1].reply)
+  }finally{await cand.runtime.lib.close()}
 })

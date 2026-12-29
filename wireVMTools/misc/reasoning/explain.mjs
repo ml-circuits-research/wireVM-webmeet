@@ -12,6 +12,7 @@ const article=word=>{
 
 const stripTag=step=>String(step??'')
   .replace(/\s*\[[^\]]+\]\s*/g,' ')
+  .replaceAll(' is disjoint from ',' cannot be ')
   .replace(/\ba ([aeiou])/gi,'an $1')
   .replace(/\s+/g,' ')
   .trim()
@@ -71,7 +72,7 @@ function verdictSentence(res){
       const cyc=Array.isArray(res.cycle)&&res.cycle.length?res.cycle.join(' before '):reason
       return `That contradicts what you said earlier: ${cyc}.`
     }
-    if(res.location&&!o)return `${cap(s)} is at ${res.location}.`
+    if(res.location&&(!o||(res.isWhQuestion&&res.verdict==='yes')))return `${cap(s)} is at ${res.location}.`
     if(res.verdict==='yes'&&res.location)return `Yes — ${s} is at ${res.location}.`
     if(res.verdict==='no'&&res.location)return `No — ${s} is at ${res.location}, not ${o}.`
     if(res.verdict==='yes')return reason?`Yes — ${reason}.`:`Yes — ${s} is ${res.rel} ${o}.`

@@ -531,7 +531,7 @@ function chooseWinner(candidates){
   return {status:'decided',winner:top,overridden,conflicts:[]}
 }
 
-function solveDeductive(subject,rel,object,facts,cs){
+function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
   const s=canonicalTerm(subject,cs?.terms)
   const o=canonicalTerm(object,cs?.terms)
   const ancestors=getAncestors(s,facts,cs,6)
@@ -545,8 +545,8 @@ function solveDeductive(subject,rel,object,facts,cs){
 
   // 0) Open WH-query (e.g. "What is a ladder used for?", "Where is an armoire found?"):
   // collect top positive edges for (subject/ancestors, rel). Treat missing object, self-echoed object (s === o),
-  // or non-concept WH span (not in cs/session) when rel has direct positive hits as an open query.
-  const openObj=!o||sameTerm(s,o,cs)||(!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
+  // or non-concept WH span ONLY when the sentence is an explicit WH-question.
+  const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
   if(openObj&&['used_for','at_loc','made_of','capable_of','has_part'].includes(rel)){
     const hasExplicitDirectObj=Boolean(o)&&!sameTerm(s,o,cs)
     if(!hasExplicitDirectObj||facts.kbFacts.some(f=>f.rel===rel&&f.polarity>0&&sameTerm(f.subject,s,cs))){
@@ -1217,7 +1217,7 @@ function solveComparative(subject,rel,object,prop,facts,cs){
     checked:['session'],steps:[],sources:[]}
 }
 
-export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowledgeFacts=[]}={}){
+export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowledgeFacts=[],isWhQuestion=false}={}){
   const op=stripPrefixes(args.op??'rop.check')
   const rel=stripPrefixes(args.rel??'rel.is_a')
   const subject=args.subject??''
@@ -1227,16 +1227,16 @@ export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowled
 
   let result
   if(rel==='more_than'||rel==='less_than')result=solveComparative(subject,rel,object,prop,facts,cs)
-  else if(op==='temporal')result=solveTemporal(subject,rel,object,facts,cs)
+  else if(op==='temporal')result={...solveTemporal(subject,rel,object,facts,cs),isWhQuestion:Boolean(isWhQuestion)}
   else if(op==='deontic')result=solveDeontic(subject,rel,object,facts,cs)
   else if(op==='alethic')result=solveAlethic(subject,rel,object,facts,cs)
   else if(op==='belief')result=solveBelief(subject,rel,object,reasonState,facts,cs)
   else if(op==='prob')result=solveProb(subject,rel,object,facts,cs)
   else if(op==='why'){
-    const r=solveDeductive(subject,rel,object,facts,cs)
+    const r=solveDeductive(subject,rel,object,facts,cs,isWhQuestion)
     result={...r,op:'why'}
   }else{
-    result=solveDeductive(subject,rel,object,facts,cs)
+    result=solveDeductive(subject,rel,object,facts,cs,isWhQuestion)
   }
   return result
 }
