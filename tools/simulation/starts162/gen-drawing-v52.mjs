@@ -75,12 +75,12 @@ const sha256Hex = buf => createHash('sha256').update(buf).digest('hex')
 
 // --- Fresh synthetic everyday/domain vocabularies (zero reserved words / zero eval names) ---
 const LABELS = [
-  'Acorn', 'Alder', 'Almond', 'Anvil', 'Apron', 'Arbor', 'Auger', 'Badge', 'Barge', 'Barley',
-  'Basin', 'Baton', 'Beacon', 'Bellows', 'Birch', 'Bluff', 'Bobbin', 'Boiler', 'Bollard', 'Bonsai',
+  'Ashlar', 'Alder', 'Almond', 'Anvil', 'Apron', 'Arbor', 'Auger', 'Badge', 'Barge', 'Barley',
+  'Basin', 'Baton', 'Beacon', 'Belfry', 'Birch', 'Bluff', 'Bobbin', 'Boiler', 'Bollard', 'Bonsai',
   'Bracken', 'Bramble', 'Brazier', 'Bridle', 'Brimstone', 'Brook', 'Buckle', 'Bulkhead', 'Bunker', 'Buoy',
   'Cairn', 'Camber', 'Canopy', 'Canteen', 'Canvass', 'Capstan', 'Carafe', 'Carriage', 'Carton', 'Cask',
   'Caster', 'Cedar', 'Cellar', 'Chalcedony', 'Chalice', 'Chalk', 'Chime', 'Chisel', 'Cistern', 'Clamp',
-  'Clasp', 'Cleat', 'Clevis', 'Clover', 'Clutcher', 'Cobble', 'Cofferdam', 'Colander', 'Compass', 'Conduit',
+  'Clasp', 'Cleat', 'Clevis', 'Clover', 'Clutcher', 'Cobble', 'Cofferdam', 'Colander', 'Cornice', 'Conduit',
   'Conifer', 'Corbel', 'Cork', 'Cornet', 'Cotter', 'Creel', 'Crock', 'Crucible', 'Cruet', 'Culvert',
   'Cupola', 'Cymbal', 'Cypress', 'Damper', 'Davit', 'Decoy', 'Derrick', 'Dewdrop', 'Dial', 'Dibber',
   'Dingle', 'Dolmen', 'Dormer', 'Dowel', 'Dredge', 'Driftwood', 'Dryer', 'Duct', 'Easel', 'Eave',
@@ -93,19 +93,19 @@ const LABELS = [
   'Hedgerow', 'Helm', 'Hinge', 'Hod', 'Hoist', 'Holster', 'Hopper', 'Hornbeam', 'Hovel', 'Hurdle',
   'Impeller', 'Ingot', 'Inkwell', 'Inlet', 'Instep', 'Islet', 'Jasper', 'Jetty', 'Jib', 'Joist',
   'Jug', 'Juniper', 'Keel', 'Keg', 'Kettle', 'Kiln', 'Knoll', 'Ladle', 'Lagoon', 'Lancer',
-  'Lanyard', 'Larch', 'Larder', 'Latch', 'Lath', 'Laurel', 'Ledger', 'Ledge', 'Levee', 'Lichen',
+  'Lanyard', 'Larch', 'Larder', 'Latch', 'Lath', 'Lantern', 'Ledger', 'Ledge', 'Levee', 'Lichen',
   'Lintel', 'Loom', 'Louver', 'Lugger', 'Lute', 'Mace', 'Mallet', 'Mandrel', 'Manger', 'Mantel',
   'Marble', 'Marsh', 'Masonry', 'Matlock', 'Meadow', 'Merlin', 'Millrace', 'Mitre', 'Moat', 'Mooring',
   'Mortar', 'Mullion', 'Nectar', 'Nettle', 'Newel', 'Nozzle', 'Nutmeg', 'Oarlock', 'Oatmeal', 'Obelisk',
   'Ochre', 'Orchard', 'Osprey', 'Paddock', 'Paddle', 'Pallet', 'Pantry', 'Parapet', 'Parlor', 'Pasture',
-  'Pebble', 'Pedal', 'Pennant', 'Pergola', 'Pestle', 'Pewter', 'Picket', 'Pigeon', 'Pilaster', 'Piling',
-  'Pinnace', 'Piston', 'Pitcher', 'Plank', 'Plinth', 'Plough', 'Plumb', 'Plume', 'Podium', 'Polder',
+  'Pebble', 'Pedal', 'Pennant', 'Pergola', 'Pestle', 'Pewter', 'Picket', 'Pavilion', 'Pilaster', 'Piling',
+  'Pinnace', 'Piston', 'Pitcher', 'Plank', 'Plinth', 'Pillar', 'Plumb', 'Plume', 'Podium', 'Polder',
   'Pollen', 'Pommel', 'Pontoon', 'Poplar', 'Porch', 'Posset', 'Potter', 'Pricket', 'Pulley', 'Pumice',
   'Punt', 'Purlin', 'Quarry', 'Quay', 'Quern', 'Quill', 'Quiver', 'Rafter', 'Ratchet', 'Ravine',
   'Ream', 'Reaper', 'Reed', 'Regatta', 'Resin', 'Retort', 'Ribble', 'Ridge', 'Rigger', 'Rivet',
   'Rocker', 'Rookery', 'Rosin', 'Rotor', 'Rudder', 'Rumble', 'Runnel', 'Russet', 'Saddle', 'Saffron',
   'Salver', 'Satchel', 'Sawyer', 'Scaffold', 'Scallop', 'Sconce', 'Scow', 'Scraper', 'Scroll', 'Scupper',
-  'Scythe', 'Sedge', 'Seismic', 'Sextant', 'Shackle', 'Shale', 'Sheaf', 'Sheave', 'Shingle', 'Shuttle',
+  'Scythe', 'Sedge', 'Seismic', 'Sextant', 'Shackle', 'Shale', 'Sheaf', 'Sheave', 'Shingle', 'Slipper',
   'Sickle', 'Sieve', 'Sill', 'Silo', 'Siphon', 'Skiff', 'Skillet', 'Slate', 'Sledge', 'Sleeper',
   'Sluice', 'Smyth', 'Snatch', 'Socket', 'Sod', 'Solder', 'Sorrel', 'Spanner', 'Spar', 'Spatula',
   'Spigot', 'Spindle', 'Spire', 'Splice', 'Spool', 'Spout', 'Sprig', 'Stanchion', 'Stator', 'Steeple',
@@ -174,6 +174,9 @@ const PEOPLE = [
 
 const COLOURS = ['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'teal', 'brown']
 const SHAPES = ['circle', 'diamond', 'rounded', 'hexagon', 'cloud', 'document', 'star', 'triangle', 'database']
+const NON_DEFAULT_SHAPES = SHAPES.filter(s => s !== 'rounded')
+const shapeNP = s => s === 'rounded' ? 'a rounded box' : `a ${s}`
+const shapeBare = s => s === 'rounded' ? 'rounded box' : s
 const SIZES = ['small', 'large', 'huge', 'tiny']
 const QUOTED_TOKENS = ['me', 'you', 'this', 'it', 'node', 'that', 'us', 'them', 'here', 'there', 'first', 'last', 'one', 'all']
 const NUM_WORDS = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight'}
@@ -753,6 +756,8 @@ function genSlice4() {
     const person = pick(PEOPLE)
     const col1 = pick(COLOURS), col2 = pick(COLOURS.filter(c => c !== col1))
     const sh = pick(SHAPES)
+    const shAlt = pick(NON_DEFAULT_SHAPES)
+    const shNoCircle = pick(NON_DEFAULT_SHAPES.filter(s => s !== 'circle'))
     const board = [[a, 'grey'], [b, 'grey']]
     const sub = i % 4
     let kind, say
@@ -761,7 +766,7 @@ function genSlice4() {
       say = pick([
         `${person} said ${a} should be ${col1}, though ${person} says that a lot.`,
         `${person} told me yesterday that ${a} looked better in ${col1}.`,
-        `According to ${person}, teams sometimes make ${a} a ${sh}.`,
+        `According to ${person}, teams sometimes make ${a} ${shapeNP(sh)}.`,
         `${person} wondered aloud whether ${a} ought to be ${col1}.`
       ])
     } else if (sub === 1) {
@@ -769,7 +774,7 @@ function genSlice4() {
       say = pick([
         `Hmm, maybe ${a} in ${col1} or ${col2}... not sure yet.`,
         `I'm torn between making ${a} ${col1} or leaving it grey.`,
-        `Could go with ${sh} for ${a}, I will mull it over first.`,
+        `Could go with ${shapeBare(sh)} for ${a}, I will mull it over first.`,
         `Not settled on ${col1} for ${a} just yet, hold off for now.`
       ])
     } else if (sub === 2) {
@@ -777,16 +782,16 @@ function genSlice4() {
       say = pick([
         `I used to make ${a} ${col1}.`,
         `If ${a} were bigger it might look nicer.`,
-        `Had we chosen ${sh} for ${a}, the chart would feel crowded.`,
+        `Had we chosen ${shapeBare(sh)} for ${a}, the chart would feel crowded.`,
         `In our old sketches, ${a} was always painted ${col1}.`
       ])
     } else {
       kind = 'remark-rhetorical'
       say = pick([
         `What colour do teams usually use for ${a}, ${col1} or ${col2}?`,
-        `Do people normally draw ${a} as a ${sh} or a rounded box?`,
+        `Do people normally draw ${a} as ${shapeNP(shAlt)} or a rounded box?`,
         `Is ${col1} generally easier to read than ${col2} on ${a}?`,
-        `Which shape tends to stand out more, a ${sh} or a circle?`
+        `Which shape tends to stand out more, ${shapeNP(shNoCircle)} or a circle?`
       ])
     }
     rows.push({
@@ -800,7 +805,7 @@ function genSlice4() {
   // Paired 800 crisp direct requests on the exact same properties!
   for (let i = 0; i < 800; i++, idx++) {
     const [a, b] = sample(LABELS, 2)
-    const col = pick(COLOURS), sh = pick(SHAPES), sz = pick(SIZES)
+    const col = pick(COLOURS), sh = pick(NON_DEFAULT_SHAPES), sz = pick(SIZES)
     const board = [[a, 'grey'], [b, 'grey']]
     const sub = i % 4
     let say, op
@@ -808,7 +813,7 @@ function genSlice4() {
       say = pick([`Make ${a} ${col}.`, `Colour ${a} ${col}.`, `Paint ${a} ${col} now.`])
       op = {op: 'set', target: a, property: 'colour', value: col}
     } else if (sub === 1) {
-      say = pick([`Turn ${a} into a ${sh}.`, `Change ${a}'s shape to ${sh}.`, `Set ${a} to a ${sh}.`])
+      say = pick([`Turn ${a} into ${shapeNP(sh)}.`, `Change ${a}'s shape to ${shapeBare(sh)}.`, `Set ${a} to ${shapeNP(sh)}.`])
       op = {op: 'set', target: a, property: 'shape', value: sh}
     } else if (sub === 2) {
       say = pick([`Make ${a} ${sz}.`, `Set ${a}'s size to ${sz}.`, `Change ${a} to ${sz}.`])
@@ -829,10 +834,10 @@ function genSlice4() {
 }
 
 // =============================================================================
-// Slice 5: Multi-turn anaphora & register.last.value STOP contrasts (2,600 convs)
+// Slice 5: Multi-turn anaphora & register.last.value STOP contrasts (3,400 convs)
 //   - anaphora-multiturn:      750
 //   - second-thought-delete:   450
-//   - register-stop-contrast:  800
+//   - register-stop-contrast:  1,600 (1:1 balance against same-again-register's 1,600 2-turn positives!)
 //   - substring-find-disambig: 600
 // =============================================================================
 function genSlice5() {
@@ -844,25 +849,31 @@ function genSlice5() {
     const mode = i % 4
     const [a, b, c] = sample(LABELS, 3)
     const col1 = pick(COLOURS), col2 = pick(COLOURS.filter(x => x !== col1))
-    const sh = pick(SHAPES)
+    const sh = pick(NON_DEFAULT_SHAPES)
+    const sz = pick(SIZES)
     if (mode === 0) {
-      // "the other one" on a 2-node board after touching a
+      // "the other one" / "the remaining one" on a 2-node board after touching a (diverse templates, zero overwrite!)
       const board = [[a, 'grey'], [b, 'grey']]
+      const t2Opt = pick([
+        {say: `Paint the other one ${col2}.`, prop: 'colour', val: col2},
+        {say: `Colour the remaining one ${col2}.`, prop: 'colour', val: col2},
+        {say: `Make the other one ${shapeNP(sh)}.`, prop: 'shape', val: sh},
+        {say: `Turn the remaining one into ${shapeNP(sh)}.`, prop: 'shape', val: sh},
+        {say: `Set the other one to ${sz}.`, prop: 'size', val: sz}
+      ])
       rows.push({
         id: `v52-s5-${idx}`, slice: '5', kind: 'anaphora-the-other',
         board, edges: [],
-        turns: [{say: `Make ${a} ${col1}.`}, {say: pick([`Paint the other one ${col2}.`, `Turn the other node ${col2}.`, `Make the other one a ${sh}.`])}],
-        say: `Paint the other one ${col2}.`,
+        turns: [{say: `Make ${a} ${col1}.`}, {say: t2Opt.say}],
+        say: t2Opt.say,
         expected: {
           op: 'anaphora-other',
           t1: {op: 'set', target: a, property: 'colour', value: col1},
           t2Target: b,
-          t2Property: 'colour',
-          t2Value: col2
+          t2Property: t2Opt.prop,
+          t2Value: t2Opt.val
         }
       })
-      rows.at(-1).turns[1].say = `Paint the other one ${col2}.`
-      rows.at(-1).say = rows.at(-1).turns[1].say
     } else if (mode === 1) {
       // "it" across 2-3 turns
       const board = [[a, 'grey'], [b, 'grey']]
@@ -871,7 +882,7 @@ function genSlice5() {
         board, edges: [],
         turns: [
           {say: `Colour ${a} ${col1}.`},
-          {say: `Reshape it as a ${sh}.`},
+          {say: `Reshape it as ${shapeNP(sh)}.`},
           {say: `Now enlarge it.`}
         ],
         say: `Now enlarge it.`,
@@ -905,7 +916,7 @@ function genSlice5() {
       })
     } else {
       // "both of them" after touching two nodes together in Turn 1 (3rd node untouched)
-      const pluralShape = pick(SHAPES.filter(s => s !== 'rounded'))
+      const pluralShape = pick(NON_DEFAULT_SHAPES)
       const board = [[a, 'grey'], [b, 'grey'], [c, 'grey']]
       rows.push({
         id: `v52-s5-${idx}`, slice: '5', kind: 'anaphora-first-two',
@@ -929,10 +940,10 @@ function genSlice5() {
   // 5b. "Turn X into a star. / On second thought, delete it.": 450
   for (let i = 0; i < 450; i++, idx++) {
     const [a, b, c] = sample(LABELS, 3)
-    const sh = pick(SHAPES)
+    const sh = pick(NON_DEFAULT_SHAPES)
     const col = pick(COLOURS)
     const board = [[a, 'grey'], [b, 'grey'], [c, 'grey']]
-    const t1 = i % 2 === 0 ? `Turn ${a} into a ${sh}.` : `Colour ${a} ${col}.`
+    const t1 = i % 2 === 0 ? `Turn ${a} into ${shapeNP(sh)}.` : `Colour ${a} ${col}.`
     const t2 = pick([
       'Actually no, remove it from the board.',
       'Wait, scratch that — drop it instead.',
@@ -952,27 +963,39 @@ function genSlice5() {
     })
   }
 
-  // 5c. 2-circuit register.last.value STOP contrasts (DIFFERENT prop/shape/colour/size!): 800
-  for (let i = 0; i < 800; i++, idx++) {
+  // 5c. 2-circuit register.last.value / register.last.op STOP contrasts (1,600 pairs balancing same-again-register 1:1 across colour, shape, size, background, and delete!):
+  for (let i = 0; i < 1600; i++, idx++) {
     const [a, b, c] = sample(LABELS, 3)
     const col1 = pick(COLOURS), col2 = pick(COLOURS.filter(x => x !== col1))
-    const sh1 = pick(SHAPES), sh2 = pick(SHAPES.filter(x => x !== sh1))
+    const sh1 = pick(NON_DEFAULT_SHAPES), sh2 = pick(NON_DEFAULT_SHAPES.filter(x => x !== sh1))
     const sz1 = pick(SIZES), sz2 = pick(SIZES.filter(x => x !== sz1))
     const board = [[a, 'grey'], [b, 'grey'], [c, 'grey']]
-    const sub = i % 4
+    const sub = i % 8
     let t1, t2, e1, e2
     if (sub === 0) {
-      t1 = `Make ${a} ${col1}.`; e1 = {property: 'colour', value: col1}
-      t2 = `Reshape ${b} as a ${sh1}.`; e2 = {property: 'shape', value: sh1}
+      t1 = `Make ${a} ${col1}.`; e1 = {op: 'set', property: 'colour', value: col1}
+      t2 = `Reshape ${b} as ${shapeNP(sh1)}.`; e2 = {op: 'set', target: b, property: 'shape', value: sh1}
     } else if (sub === 1) {
-      t1 = `Paint ${a} ${col1}.`; e1 = {property: 'colour', value: col1}
-      t2 = `Set ${b} to ${col2}.`; e2 = {property: 'colour', value: col2}
+      t1 = `Paint ${a} ${col1}.`; e1 = {op: 'set', property: 'colour', value: col1}
+      t2 = `Set ${b} to ${col2}.`; e2 = {op: 'set', target: b, property: 'colour', value: col2}
     } else if (sub === 2) {
-      t1 = `Make ${a} a ${sh1}.`; e1 = {property: 'shape', value: sh1}
-      t2 = `Change ${b}'s size to ${sz1}.`; e2 = {property: 'size', value: sz1}
+      t1 = `Make ${a} ${shapeNP(sh1)}.`; e1 = {op: 'set', property: 'shape', value: sh1}
+      t2 = `Change ${b}'s size to ${sz1}.`; e2 = {op: 'set', target: b, property: 'size', value: sz1}
+    } else if (sub === 3) {
+      t1 = `Set ${a} size to ${sz1}.`; e1 = {op: 'set', property: 'size', value: sz1}
+      t2 = `Give ${b} a ${col2} background.`; e2 = {op: 'set', target: b, property: 'background', value: col2}
+    } else if (sub === 4) {
+      t1 = `Fill ${a} with ${col1}.`; e1 = {op: 'set', property: 'background', value: col1}
+      t2 = `Colour ${b} ${col2}.`; e2 = {op: 'set', target: b, property: 'colour', value: col2}
+    } else if (sub === 5) {
+      t1 = `Turn ${a} into ${shapeNP(sh1)}.`; e1 = {op: 'set', property: 'shape', value: sh1}
+      t2 = `Make ${b} ${shapeNP(sh2)}.`; e2 = {op: 'set', target: b, property: 'shape', value: sh2}
+    } else if (sub === 6) {
+      t1 = `Delete ${a}.`; e1 = {op: 'delete'}
+      t2 = `Paint ${b} ${col2}.`; e2 = {op: 'set', target: b, property: 'colour', value: col2}
     } else {
-      t1 = `Set ${a} size to ${sz1}.`; e1 = {property: 'size', value: sz1}
-      t2 = `Give ${b} a ${col2} background.`; e2 = {property: 'background', value: col2}
+      t1 = `Remove ${a}.`; e1 = {op: 'delete'}
+      t2 = `Connect ${b} to ${c}.`; e2 = {op: 'arrow', from: b, to: c}
     }
     rows.push({
       id: `v52-s5-${idx}`, slice: '5', kind: `register-stop-contrast-${sub}`,
@@ -981,7 +1004,7 @@ function genSlice5() {
       expected: {
         op: 'register-contrast',
         t1: {target: a, ...e1},
-        t2: {target: b, ...e2},
+        t2: e2,
         mustNotUseRegister: true
       }
     })
@@ -1005,8 +1028,8 @@ function genSlice5() {
       say = `Make ${target} ${col}.`
       op = {op: 'set', target, other, property: 'colour', value: col}
     } else if (opMode === 2) {
-      const sh = pick(SHAPES)
-      say = `Turn ${target} into a ${sh}.`
+      const sh = pick(NON_DEFAULT_SHAPES)
+      say = `Turn ${target} into ${shapeNP(sh)}.`
       op = {op: 'set', target, other, property: 'shape', value: sh}
     } else {
       say = `Shrink ${target}.`
@@ -1037,12 +1060,12 @@ function genSlice6() {
   // 6a. "Make A a star instead of B" (B MUST stay untouched!): 400
   for (let i = 0; i < 400; i++, idx++) {
     const [a, b, c] = sample(LABELS, 3)
-    const sh = pick(SHAPES), col = pick(COLOURS)
+    const sh = pick(NON_DEFAULT_SHAPES), col = pick(COLOURS)
     const board = [[a, 'grey'], [b, 'grey'], [c, 'grey']]
     const sub = i % 3
     let say, op
     if (sub === 0) {
-      say = pick([`Make ${a} a ${sh} instead of ${b}.`, `Turn ${a} into a ${sh}, not ${b}.`])
+      say = pick([`Make ${a} ${shapeNP(sh)} instead of ${b}.`, `Turn ${a} into ${shapeNP(sh)}, not ${b}.`])
       op = {op: 'instead-of', target: a, untouched: b, property: 'shape', value: sh}
     } else if (sub === 1) {
       say = pick([`Colour ${a} ${col} instead of ${b}.`, `Paint ${a} ${col} rather than ${b}.`])
@@ -1160,6 +1183,7 @@ Object.assign(runtime.host, structuredClone(executions[20].host), {
   nominalSpans: true,
   sourceOrder: true,
   syntacticChunker: true,
+  conversationRegister: true,
   extensions: true,
   setTargets: true
 })
@@ -1270,7 +1294,7 @@ async function oracleVerify(row) {
         const already = addedEdges.has(`${uid}->${vid}`) || tx.observations.some(w => {
           if (w.type === 'draw.result') {
             const t = String(get(w, 'text') ?? '')
-            return t.includes(`from “${u}” to “${v}”`) || t.includes(`“${u}” to “${v}”`)
+            return /arrow/i.test(t) && t.includes(`from “${u}” to “${v}”`)
           }
           return false
         })
@@ -1429,7 +1453,7 @@ async function oracleVerify(row) {
         await step({type: 'tool.draw-set', args: {target: idA, property: 'p.colour', value: findVal(tx, exp.t1.value)}})
       })
       const {res: r2} = await execTurn(r1.session, row.turns[1].say, async (tx, step) => {
-        const q = findVal(tx, 'the other one') ?? findVal(tx, 'other one') ?? findVal(tx, 'other')
+        const q = findVal(tx, 'the other one') ?? findVal(tx, 'the remaining one') ?? findVal(tx, 'other one') ?? findVal(tx, 'remaining one') ?? findVal(tx, 'other')
         assert.ok(q, 'anaphora query missing')
         await step({type: 'tool.draw-find', args: {query: q}})
         await step({type: 'tool.draw-set', args: {target: idB, property: 'p.' + exp.t2Property, value: findVal(tx, exp.t2Value)}})
@@ -1501,19 +1525,34 @@ async function oracleVerify(row) {
       }
     } else if (exp.op === 'register-contrast') {
       const idA = state.scene.objects.find(o => low(o.label) === low(exp.t1.target))?.id
-      const idB = state.scene.objects.find(o => low(o.label) === low(exp.t2.target))?.id
       const {res: r1} = await execTurn(state, row.turns[0].say, async (tx, step) => {
         await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.t1.target)}})
-        await step({type: 'tool.draw-set', args: {target: idA, property: 'p.' + exp.t1.property, value: findVal(tx, exp.t1.value)}})
+        if (exp.t1.op === 'delete') {
+          await step({type: 'tool.draw-delete', args: {target: idA}})
+        } else {
+          await step({type: 'tool.draw-set', args: {target: idA, property: 'p.' + exp.t1.property, value: findVal(tx, exp.t1.value)}})
+        }
       })
-      const {res: r2} = await execTurn(r1.session, row.turns[1].say, async (tx, step) => {
-        await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.t2.target)}})
-        const v2 = findVal(tx, exp.t2.value)
-        assert.ok(v2, `t2 own value missing: ${exp.t2.value}`)
-        assert.notEqual(v2, 'register.last.value', 'must NOT use register.last.value on contrast turn')
-        await step({type: 'tool.draw-set', args: {target: idB, property: 'p.' + exp.t2.property, value: v2}})
-      })
-      assert.equal(low(r2.session.scene.objects.find(o => o.id === idB)?.[exp.t2.property]), low(exp.t2.value))
+      if (exp.t2.op === 'arrow') {
+        const idFrom = r1.session.scene.objects.find(o => low(o.label) === low(exp.t2.from))?.id
+        const idTo = r1.session.scene.objects.find(o => low(o.label) === low(exp.t2.to))?.id
+        const {res: r2} = await execTurn(r1.session, row.turns[1].say, async (tx, step) => {
+          await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.t2.from)}})
+          await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.t2.to)}})
+          await step({type: 'tool.draw-arrow', args: {from: idFrom, to: idTo}})
+        })
+        assert.equal(r2.session.scene.objects.some(o => o.kind === 'edge' && o.start === idFrom && o.end === idTo), true, 'register contrast arrow missing')
+      } else {
+        const idB = r1.session.scene.objects.find(o => low(o.label) === low(exp.t2.target))?.id
+        const {res: r2} = await execTurn(r1.session, row.turns[1].say, async (tx, step) => {
+          await step({type: 'tool.draw-find', args: {query: findVal(tx, exp.t2.target)}})
+          const v2 = findVal(tx, exp.t2.value)
+          assert.ok(v2, `t2 own value missing: ${exp.t2.value}`)
+          assert.notEqual(v2, 'register.last.value', 'must NOT use register.last.value on contrast turn')
+          await step({type: 'tool.draw-set', args: {target: idB, property: 'p.' + exp.t2.property, value: v2}})
+        })
+        assert.equal(low(r2.session.scene.objects.find(o => o.id === idB)?.[exp.t2.property]), low(exp.t2.value))
+      }
     } else {
       // Substring find disambiguation: ONE exact draw-find + edit, distractor untouched!
       const tid = state.scene.objects.find(o => low(o.label) === low(exp.target))?.id
@@ -1617,8 +1656,16 @@ async function oracleVerify(row) {
   }
 }
 
-// Run stratified real-editor oracle verification across EVERY kind/sub-pattern!
-const perKindCap = Number(process.env.ORACLE_PER_KIND ?? 15)
+// Run 100% real-editor oracle verification across EVERY generated row (default Infinity, zero sampling gap!)
+// plus grammar hygiene check ensuring zero ungrammatical "a rounded" strings.
+const perKindCap = process.env.ORACLE_PER_KIND ? Number(process.env.ORACLE_PER_KIND) : Infinity
+for (const rows of Object.values(slices)) {
+  for (const row of rows) {
+    for (const txt of [row.say, ...(row.turns?.map(t => t.say) ?? [])]) {
+      assert.equal(/\ba rounded(?!\s+box)\b/i.test(String(txt ?? '')), false, `ungrammatical "a rounded" in ${row.id}: ${txt}`)
+    }
+  }
+}
 const seenByKind = new Map()
 const oracleStats = {checked: 0, passed: 0, failed: 0, bySlice: {}, errors: []}
 
@@ -1690,8 +1737,10 @@ Total: **${totalRaw}** raw conversations.
 
 ## Real Editor Oracle Replay Verification
 
-- Executed in the real editor (\`request()\`, \`syntacticChunker\`, \`execution(20)\`, \`wireTarget()\`, \`tx.step()\`, \`tx.finish()\`).
-- Stratified sample: **${oracleStats.passed}/${oracleStats.checked}** passed (failed: **${oracleStats.failed}**).
+- Executed in the real editor (\`request()\`, \`syntacticChunker\`, \`execution(20)\`, \`conversationRegister: true\`, \`wireTarget()\`, \`tx.step()\`, \`tx.finish()\`).
+- Full 100% verification: **${oracleStats.passed}/${oracleStats.checked}** passed (failed: **${oracleStats.failed}**).
+- \`anaphora-the-other\`: diverse multi-template coverage (colour, shape, size across \`the other one\` / \`the remaining one\`), zero dead template overwrites, zero ungrammatical \`"a rounded"\` strings.
+- \`register-stop-contrast\`: **1,600** 2-turn STOP/different-op contrast pairs balancing \`drawing-v50-189/same-again-register\`'s 1,600 positive 2-turn pairs **1:1** across \`colour\`, \`shape\`, \`size\`, \`background\`, and \`delete\`.
 - Per-slice: \`${JSON.stringify(oracleStats.bySlice)}\`.
 
 - **Generator:** \`wireVM-webmeet/tools/simulation/starts162/gen-drawing-v52.mjs\`
