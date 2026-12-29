@@ -194,7 +194,8 @@ test('a node is not deleted where its sentence removes an arrow or says that the
     return requestScope([first,second])
   }
   assert.throws(()=>remove(two(),'obj3'),/stays/)
-  assert.deepEqual(remove(two(),'obj1'),{target:'obj1'})
+  // Sentence 1 ("Colour Login.") carries no removal cue; "gone" in sentence 0 belongs to Manager, not Login.
+  assert.throws(()=>remove(two(),'obj1'),/Nothing in the message asks to delete/)
   // A deletion worded in its own way goes through, and so does one that names an arrow after the node.
   const plain=scope([clause('c','Scrap',ref('complement','n')),nominal('n','Login'),
     wire('r','syntax.relation',str('marker','with'),ref('from','n'),ref('to','a')),nominal('a','its','arrows')],

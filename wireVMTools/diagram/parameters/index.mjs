@@ -12,7 +12,7 @@ import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
 import {field,folded,objectMentions,occurrences,requestScope,targetScope} from './scope.mjs'
-import {asksRemoval,hasRepeatCue} from './removal.mjs'
+import {explainRemoval,hasRepeatCue} from './removal.mjs'
 import {asksFor} from './request.mjs'
 import {shortId} from './references.mjs'
 import {formAmong} from '../../common/words/index.mjs'
@@ -219,14 +219,39 @@ function resolved(c,scene,op,a,context,ofRow){
       throw Object.assign(Error('Did you want me to delete “'+(item.label||'that')+'”? That reads as a question, so I left the drawing unchanged. Say “delete '+(item.label||'it')+'” to remove it.'),
         {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
           reason:'sentence is a question that does not request a change',segment:null,consumed:[],used:[],skipped:[]}})
-    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context,scene)){
-      if(c.conversationRegister&&context.lastEdit?.op==='delete'&&hasRepeatCue(whole.parts)&&objectMentions(whole.parts,scene).length===0)
-        throw Object.assign(Error('Which node should I delete?'),
-          {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
-            reason:'repeat cue after delete without a named node in the message',segment:null,consumed:[],used:[],skipped:[]}})
-      throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
-        {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
-          reason:'no word of removing, no denial and no "keep only" in the message',segment:null,consumed:[],used:[],skipped:[]}})
+    if(item?.kind==='node'&&context.parts.length){
+      const removal=explainRemoval(context,scene,item)
+      if(!removal.allowed){
+        if(c.conversationRegister&&context.lastEdit?.op==='delete'&&hasRepeatCue(whole.parts)&&objectMentions(whole.parts,scene).length===0)
+          throw Object.assign(Error('Which node should I delete?'),
+            {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
+              cue:removal.cue,link:removal.link,
+              reason:'repeat cue after delete without a named node in the message',segment:null,consumed:[],used:[],skipped:[]}})
+        throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
+          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            cue:removal.cue,link:removal.link,
+            reason:removal.reason,segment:null,consumed:[],used:[],skipped:[]}})
+      }
+      // Refuse deletion when the target came from an unresolved ambiguous lookup (multiple matches / low-confidence
+      // ambiguous fallback without uniquely identifying the node in the deletion clause).
+      const targetMentions=objectMentions(whole.parts,scene).filter(m=>m.id===a.target)
+      const lookups=(context.notes??[]).filter(n=>n.rule==='lookup')
+      const targetAmbiguous=lookups.findLast(n=>n.resolved?.status==='ambiguous'&&
+        ((n.resolved?.objects??[]).includes(a.target)||(n.hint?.objects??[]).includes(a.target)))
+      const latestLookup=lookups.at(-1)
+      const latestAmbiguous=latestLookup?.resolved?.status==='ambiguous'&&!targetMentions.length&&
+        !lookups.some(n=>n.resolved?.status==='found'&&(n.resolved?.objects??[]).length===1&&n.resolved.objects[0]===a.target&&!n.guessed)
+      if(targetAmbiguous||latestAmbiguous){
+        const why=targetAmbiguous?targetAmbiguous.reason:latestLookup.reason
+        throw Object.assign(Error('I left “'+item.label+'” on the drawing because more than one node matched that reference. Say “delete '+item.label+'” to be specific.'),
+          {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            cue:removal.cue,link:removal.link,
+            reason:'target came from an unresolved ambiguous lookup'+(why?' ('+why+')':''),segment:null,consumed:[],used:[],skipped:[]}})
+      }
+      if(result)context.notes.push({...result,cue:removal.cue,link:removal.link,reason:removal.reason})
+      else context.notes.push({rule:'delete',decision:'both',confidence:'strong',overrode:false,hint:{...a},
+        resolved:{target:a.target},cue:removal.cue,link:removal.link,reason:removal.reason,segment:null,consumed:[],used:[],skipped:[]})
+      return a
     }
     if(result)context.notes.push(result)
     return a
