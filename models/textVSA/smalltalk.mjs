@@ -575,7 +575,15 @@ function computeTalkTurnInvariant(session,reading,extra={}){
 
 function encodeTalkInput(config,session,input,drawn,extra={}){
   const turnInvariant=computeTalkTurnInvariant(session,input.reading,extra)
-  const stateWires=talkStateWires(session,drawn,config.labels,{reading:input.reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy),turnInvariant})
+  const rawStateWires=talkStateWires(session,drawn,config.labels,{reading:input.reading,scene:extra.scene??null,mentionsBoardNode:extra.mentionsBoardNode??false,legacy:Boolean(config.legacy),turnInvariant})
+  // Guard against state-wire references absent from older menus (e.g. kb.other / kb.currency set by a v10 policy
+  // in session.knowledgeFocus when a v9/v8/v6 menu encodes the next turn).
+  const publicIds=new Set((config.public??[]).map(w=>w.id))
+  const stateIds=new Set(rawStateWires.map(w=>w.id))
+  const stateWires=rawStateWires.map(w=>{
+    if(!w.slots?.some(([,kind,val])=>kind==='ref'&&!publicIds.has(val)&&!stateIds.has(val)))return w
+    return wire(w.id,w.type,...w.slots.filter(([,kind,val])=>kind!=='ref'||publicIds.has(val)||stateIds.has(val)))
+  })
   const registerWires=stateWires.filter(w=>w.type==='vm.value')
   const effIndex=turnInvariant?0:(session?.turnIndex??session?.index??0)
   const inputWires=input.reading?.length
