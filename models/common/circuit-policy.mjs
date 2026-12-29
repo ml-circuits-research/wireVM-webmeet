@@ -59,6 +59,8 @@ export function assembleCircuits(before,steps,links){
   const asked=committed.findLast(r=>r.interviewQuestion)?.interviewQuestion
   // A refusal in a tool's own words is said once in a reply, in whichever parts of the message it fell.
   const refusals=new Set(steps.flatMap(r=>(r.receipts??[]).filter(t=>t.resolution?.decision==='refuse').map(t=>t.issue)))
+  // Opus Q2: clear lastEdit after undo, refusal, or any turn that drew nothing.
+  if((!changed||refusals.size>0||!ok)&&'lastEdit' in session){session={...session};delete session.lastEdit}
   const heard=new Set()
   const once=part=>String(part??'').split('\n').filter(line=>!refusals.has(line)||!heard.has(line)&&heard.add(line)).join('\n')
   // A part where the decoder could not complete a decision says nothing beside parts that did something.

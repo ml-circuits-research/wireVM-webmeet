@@ -59,9 +59,12 @@ export function words({files,math,manifest,shared}){
   }
   const position=seed('rposition'),before=[seed('rpause'),seed('vbefore')],after=[seed('rpause'),seed('vafter')]
   const noLiveSource=Boolean(manifest.said?.noLiveSource)
+  // For explicitly quoted inside-vocabulary labels (e.g. "me"), substitute a neutral proper-name token vector
+  // so textVSA reads it in the same distribution as NAMES=0.5 training without conflating mention with pronoun use.
+  const mentionTokens=['alder','birch','cedar','maple','oak','pine','willow','elm','ash','rowan','larch','aspen','hazel','beech','poplar','spruce','holly','juniper','cypress','sycamore','walnut','cherry','plum','peach','apple','pear','lemon','mango','olive','cobalt','amber','garnet','jasper','quartz','opal','jade','ruby','ivory','coral','indigo','violet','crimson','scarlet','silver','copper','bronze','pewter','granite','marble','slate','linen','cotton','velvet','flint','basalt','chalk','plaster','timber','canvas','mortar','gravel','pebble','harbor'].filter(t=>vocab.has(t))
   // For the wires of a message, counted from the first that is not known to every message: which are taken out, and what is added to the others.
   return rep=>{
-    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,markers=[],words:said,pauses}=rep.message
+    const first=rep.handles.length-rep.features.length,at=new Map(rep.handles.map((h,i)=>[h,i-first])),gone=new Set(),held=new Map(),{wires,markers=[],words:said,pauses,quotedWords}=rep.message
     for(const {id,type,slots} of wires){
       const cell=at.get(id)
       if(!(cell>=0))continue
@@ -73,7 +76,8 @@ export function words({files,math,manifest,shared}){
           if(pauses[from])places.push(before)
           if(pauses[to+1]??true)places.push(after)
         }
-        held.set(cell,{places,meaning:meaning(text)})
+        const semanticText=quotedWords?.has(text)&&mentionTokens.length?mentionTokens[seed(text.toLowerCase())%mentionTokens.length]:text
+        held.set(cell,{places,meaning:meaning(semanticText)})
       }
     }
     if(noLiveSource)for(const {id,type} of markers){

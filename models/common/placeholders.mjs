@@ -28,22 +28,34 @@ const piece=(text,at)=>at>0&&/['’]/.test(text[at-1])&&(at===1||/\s/.test(text[
 // names stand, and a word that is often part of one ("search index", "claims desk") must stay a name there. The first
 // pass of v35, 26 December, showed the same 2,111 words everywhere: whole drawings rose from 66 to 73 of 100 where no
 // name held a shown word, and fell from 66 to 60 where one held a word shown for the first time.
-export function placeholders(words,inside=words){
+export function placeholders(words,inside=words,quotedLiterals=null){
   const holds=type=>type==='syntax.nominal'||type==='draw.node'||type==='draw.view'
   const number=new Map()
+  const quotedNumber=new Map()
   let last=0
   function scan(rows){
     for(const {type,slots} of rows){
       let run=null
-      if(!holds(type))continue
+      const isQuotedVal=Boolean(quotedLiterals?.size&&type==='vm.value'&&slots.some(([k,kind,v])=>kind==='str'&&k==='text'&&quotedLiterals.has(String(v))))
+      if(!holds(type)&&!isQuotedVal)continue
       for(const [key,kind,value] of slots){
         if(!worded(type,key,kind)){run=null;continue}
         const text=String(value)
+        const asQuoted=isQuotedVal&&key==='text'&&quotedLiterals.has(text)
         let end=0
         for(const m of text.matchAll(word)){
           const k=m[0].toLowerCase()
-          if(text.slice(end,m.index).trim()||inside.has(k))run=null
+          if(text.slice(end,m.index).trim()||(!asQuoted&&inside.has(k)))run=null
           end=m.index+m[0].length
+          if(asQuoted){
+            if(quotedNumber.has(k))run=quotedNumber.get(k)
+            else if(number.has(k))run=number.get(k)
+            else{
+              if(run===null)run=Math.min(++last,most)
+              quotedNumber.set(k,run)
+            }
+            continue
+          }
           if(inside.has(k))continue
           if(number.has(k))run=number.get(k)
           else{
@@ -55,8 +67,17 @@ export function placeholders(words,inside=words){
     }
   }
   // A word of a clause, a relation or a coordination is never a name, and elsewhere a word is replaced by a number
-  // only when it was met as the content of a name.
+  // only when it was met as the content of a name. Explicitly quoted inside-vocabulary vm.value spans (e.g. "me")
+  // are mentioned as labels and receive a placeholder P_n on the vm.value wire without altering unquoted pronouns.
   const write=(text,type='',key='')=>{
+    if(quotedNumber.size&&type==='vm.value'&&key==='text'&&quotedLiterals.has(text)){
+      return text.replace(word,w=>{
+        const k=w.toLowerCase()
+        if(quotedNumber.has(k))return 'P'+quotedNumber.get(k)
+        if(number.has(k))return 'P'+number.get(k)
+        return w
+      })
+    }
     const other=(w,at)=>!words.has(w.toLowerCase())&&!grammar(key)&&!piece(text,at)?'U':w
     return type.startsWith('syntax.')&&type!=='syntax.nominal'?text.replace(word,other):
       text.replace(word,(w,at)=>number.has(w.toLowerCase())?'P'+number.get(w.toLowerCase()):type==='syntax.nominal'?w:other(w,at))
@@ -74,8 +95,8 @@ export function placeholders(words,inside=words){
 
 // encode(state,inputs) is the structural encoder. The current request is numbered first, so a taught wording
 // has the same numbers whatever the history and the board hold.
-export function numbered(words,encode,state,inputs,current=inputs,inside=words){
-  const names=placeholders(words,inside)
+export function numbered(words,encode,state,inputs,current=inputs,inside=words,quotedLiterals=null){
+  const names=placeholders(words,inside,quotedLiterals)
   names.scan(current)
   names.scan(inputs)
   names.scan(state)

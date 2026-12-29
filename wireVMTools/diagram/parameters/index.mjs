@@ -11,8 +11,8 @@ import {seriesParameters} from './series.mjs'
 import book from './book.mjs'
 import lookup from '../lookup-book.mjs'
 import {outOfReach,nameOutOfReach,pointsBack,leftAlone} from './negation.mjs'
-import {field,folded,occurrences,requestScope,targetScope} from './scope.mjs'
-import {asksRemoval} from './removal.mjs'
+import {field,folded,objectMentions,occurrences,requestScope,targetScope} from './scope.mjs'
+import {asksRemoval,hasRepeatCue} from './removal.mjs'
 import {asksFor} from './request.mjs'
 import {shortId} from './references.mjs'
 import {formAmong} from '../../common/words/index.mjs'
@@ -217,10 +217,15 @@ function resolved(c,scene,op,a,context,ofRow){
       throw Object.assign(Error('Did you want me to delete “'+(item.label||'that')+'”? That reads as a question, so I left the drawing unchanged. Say “delete '+(item.label||'it')+'” to remove it.'),
         {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
           reason:'sentence is a question that does not request a change',segment:null,consumed:[],used:[],skipped:[]}})
-    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context,scene))
+    if(item?.kind==='node'&&context.parts.length&&!asksRemoval(context,scene)){
+      if(c.conversationRegister&&context.lastEdit?.op==='delete'&&hasRepeatCue(whole.parts)&&objectMentions(whole.parts,scene).length===0)
+        throw Object.assign(Error('Which node should I delete?'),
+          {resolution:{rule:'delete',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
+            reason:'repeat cue after delete without a named node in the message',segment:null,consumed:[],used:[],skipped:[]}})
       throw Object.assign(Error('Nothing in the message asks to delete “'+item.label+'”, so it stays. Say “delete '+item.label+'” to remove it.'),
         {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
           reason:'no word of removing, no denial and no "keep only" in the message',segment:null,consumed:[],used:[],skipped:[]}})
+    }
     if(result)context.notes.push(result)
     return a
   }

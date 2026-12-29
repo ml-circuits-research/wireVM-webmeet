@@ -62,6 +62,7 @@ export function control(s,op){
   const [scene,focus]=direction(s,op)
   const next={...s,current:undefined,...stacks(s,op,true),scene,focus,pending:null,last:op+'.'}
   delete next.lastSet
+  delete next.lastEdit
   if(s.story)next.story=pruneSketch(s.story,scene)
   return next
 }
@@ -92,10 +93,10 @@ export function begin(c,parse,s,sentences,provided=[]){
   const parent=openState(c,s)
   let graph=parent
   s={...s,...readState(c,graph)}
-  const state=context(c,s),inputs=[...perception(c,sentences,s.index),...provided]
+  const state=context(c,s),inputs=[...perception(c,sentences,s.index,s.lastEdit),...provided]
   // The words of the message in order, and the nodes it names itself.
   const said=sentences.flatMap(rows=>(rows.sourceOrder??[]).flatMap(p=>String(p.value).split(' ')))
-  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups,...(c.conversationRegister&&s.lastSet?{lastSet:s.lastSet}:{})}
+  const register={mentions:s.mentions??[],named:mentioned(s.scene.objects.filter(o=>o.kind==='node'),said),groups:s.namedGroups,...(c.conversationRegister&&s.lastSet?{lastSet:s.lastSet}:{}),...(c.conversationRegister&&s.lastEdit?{lastEdit:s.lastEdit}:{})}
   for(const w of provided)check(['vm.value','draw.selection'].includes(w.type)&&get(w,'source')==='user',
     'Controls can only supply current literal values and selections')
   const mem=new Map(),calls=[],events=[]
@@ -111,9 +112,11 @@ export function begin(c,parse,s,sentences,provided=[]){
   // The nodes that earlier parts of this message spoke of, those deleted since among them.
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
   if(scope&&c.conversationRegister&&s.lastSet)scope.lastSet=s.lastSet
+  if(scope&&c.conversationRegister&&s.lastEdit)scope.lastEdit=s.lastEdit
   const parameterLog=scope?.notes
   let {scene,focus,pending,names}=s
   let lastSet=c.conversationRegister?s.lastSet:undefined
+  let lastEdit=undefined
   // Kept by the virtual machine beside the register of the conversation, outside the drawing: whether drawing from
   // the discussion is off, which node is the speaker and which subject a sketch drew last. An undo leaves it.
   let story=s.story??{}
@@ -201,14 +204,24 @@ export function begin(c,parse,s,sentences,provided=[]){
               if(changed){found={property:changed,value:String(o[changed]).toLowerCase()};break}
             }
             lastSet=found
+            lastEdit=found?{op:'set',property:found.property,value:found.value}:null
             if(scope){if(found)scope.lastSet=found;else delete scope.lastSet}
+          }else if((op==='delete'||op==='remove')&&previous.scene.objects.some(q=>q.kind==='node'&&!scene.objects.some(o=>o.id===q.id))){
+            lastSet=undefined
+            lastEdit={op:'delete'}
+            if(scope)delete scope.lastSet
+          }else if(op==='scale'){
+            lastSet=undefined
+            lastEdit={op:'scale',...(a.direction?{value:String(a.direction).toLowerCase()}:{})}
+            if(scope)delete scope.lastSet
           }else{
             lastSet=undefined
+            lastEdit=null
             if(scope)delete scope.lastSet
           }
         }
       }
-      if(c.conversationRegister&&(op==='undo'||op==='redo'||op==='clear'||op==='reset')){lastSet=undefined;if(scope)delete scope.lastSet}
+      if(c.conversationRegister&&(op==='undo'||op==='redo'||op==='clear'||op==='reset')){lastSet=undefined;lastEdit=null;if(scope){delete scope.lastSet;delete scope.lastEdit}}
       if(op==='undo'||op==='redo'||op==='reset'||op==='clear')story=pruneSketch(story,scene)
       graph=changeState(c,graph,'document',{scene,focus,pending})
       ;({scene,focus,pending}=readState(c,graph))
@@ -284,6 +297,8 @@ export function begin(c,parse,s,sentences,provided=[]){
     const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,mentions,index:s.index+2}
     if(lastSet)session.lastSet=lastSet
     else delete session.lastSet
+    if(changed&&lastEdit)session.lastEdit=lastEdit
+    else delete session.lastEdit
     // For the later parts of the same message (installCircuits): what this part spoke of, as one group.
     if(s.namedGroups){
       const nodes=new Set([...s.scene.objects,...scene.objects].filter(o=>o.kind==='node').map(o=>o.id))

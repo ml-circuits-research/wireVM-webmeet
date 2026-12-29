@@ -18,6 +18,8 @@ import csv
 import gzip
 import json
 import re
+import sqlite3
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -97,6 +99,11 @@ BAD_ISA = {
     ("hawk", "board"), ("hawk", "militarist"), ("bear", "investor"),
     ("substance", "capital"), ("capital", "character"),
     ("paris", "plant genus"),
+}
+
+BAD_AT_LOC = {
+    ("bridge", "mouth"),
+    ("bridge", "circuit"),
 }
 
 BAD_ANTONYMS = {
@@ -336,12 +343,12 @@ CORE_AXIOMS = [
 ]
 
 
-def clean_term(raw: str) -> str | None:
+def clean_term(raw: str, max_spaces: int = 1) -> str | None:
     t = raw.strip().lower().replace("_", " ")
     t = re.sub(r"\s+", " ", t)
-    if not t or t in STOP_TERMS or len(t) > 28:
+    if not t or t in STOP_TERMS or len(t) > 32:
         return None
-    if t.count(" ") > 1:
+    if t.count(" ") > max_spaces:
         return None
     if not CLEAN_RE.match(t):
         return None
@@ -352,6 +359,8 @@ def is_clean_pair(s: str | None, r: str, o: str | None) -> bool:
     if not s or not o or s == o:
         return False
     if r == "is_a" and o in {"entity", "physical entity", "abstraction", "object", "thing"}:
+        return False
+    if r == "is_a" and o.startswith(("in ", "at ", "on ", "of ", "for ", "from ", "to ", "with ")):
         return False
     return True
 
@@ -388,6 +397,28 @@ def add_triple(
 def load_core(store, src_counts):
     for s, r, o, pol, wt, is_def in CORE_AXIOMS:
         add_triple(store, src_counts, s, r, o, pol, wt, "commonsense-core", is_def, override=True)
+
+
+def load_geo_types(path: Path, store, src_counts):
+    """Attach is_a city / country for gazetteer entries in models/common/assets/knowledge/types.json."""
+    if not path.exists():
+        return 0
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    added = 0
+    for row in rows:
+        if not isinstance(row, list) or len(row) < 2:
+            continue
+        name = clean_term(row[0])
+        kind = row[1]
+        if not name or name in STOP_TERMS:
+            continue
+        if kind == "k.geo.city":
+            if add_triple(store, src_counts, name, "is_a", "city", 1, 1.0, "commonsense-core", 0, override=True):
+                added += 1
+        elif kind == "k.geo.country":
+            if add_triple(store, src_counts, name, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True):
+                added += 1
+    return added
 
 
 def load_pubchem(path: Path, store, src_counts):
@@ -844,6 +875,148 @@ def purge_nonhuman_to_human_isa(
     return removed
 
 
+def load_currencies(db_path: Path) -> list[dict]:
+    """Extract CLDR 48 k.units.currency records verbatim from basics-0.sqlite.gz."""
+    if not db_path.exists():
+        return []
+    slot_re = re.compile(r'([a-z_]+)=("([^"]*)"|[^\s]+)')
+    raw = gzip.open(db_path).read()
+    with tempfile.NamedTemporaryFile() as tmp:
+        tmp.write(raw)
+        tmp.flush()
+        con = sqlite3.connect(tmp.name)
+        rows = con.execute(
+            "SELECT id, sop FROM fact WHERE sop LIKE '% k.units.currency %' ORDER BY id"
+        ).fetchall()
+    out = []
+    for rec_id, sop in rows:
+        body = sop.split(" ", 2)[2] if sop.count(" ") >= 2 else ""
+        slots: dict[str, list[str]] = {}
+        for m in slot_re.finditer(body):
+            k = m.group(1)
+            v = m.group(3) if m.group(3) is not None else m.group(2)
+            slots.setdefault(k, []).append(v)
+        code = (slots.get("code") or [""])[0].strip()
+        name = (slots.get("name") or [""])[0].strip()
+        unit = (slots.get("unit") or [""])[0].strip()
+        countries = [c.strip() for c in slots.get("country", []) if c.strip()]
+        source = (slots.get("core.source") or ["cldr 48"])[0].strip()
+        if code and name and countries:
+            out.append({
+                "id": rec_id,
+                "code": code,
+                "name": name,
+                "unit": unit,
+                "countries": countries,
+                "source": source,
+            })
+    return out
+
+
+def load_places_kb(db_path: Path, store, src_counts) -> tuple[dict[str, str], dict[str, str], set[str], dict[str, int]]:
+    """Load sourced Natural Earth 5.1.2 / GeoNames city->country and capital_of facts from places-2.sqlite.gz."""
+    if not db_path.exists():
+        return {}, {}, set(), {"cities": 0, "countries": 0, "capitals": 0, "purgedNonGeo": 0}
+    slot_re = re.compile(r'([a-z_]+)=("([^"]*)"|[^\s]+)')
+    raw = gzip.open(db_path).read()
+    with tempfile.NamedTemporaryFile() as tmp:
+        tmp.write(raw)
+        tmp.flush()
+        con = sqlite3.connect(tmp.name)
+        rows = con.execute(
+            "SELECT id, sop FROM fact WHERE sop LIKE '% k.geo.city %' OR sop LIKE '% k.geo.country %' ORDER BY id"
+        ).fetchall()
+    capitals: dict[str, str] = {}
+    countries_capital: dict[str, str] = {}
+    geo_terms: set[str] = set()
+    cities_n = 0
+    countries_n = 0
+    for _rec_id, sop in rows:
+        parts = sop.split(" ", 2)
+        if len(parts) < 3:
+            continue
+        kind, body = parts[1], parts[2]
+        slots: dict[str, str] = {}
+        for m in slot_re.finditer(body):
+            slots[m.group(1)] = m.group(3) if m.group(3) is not None else m.group(2)
+        if kind == "k.geo.country":
+            c_raw = slots.get("name", "").strip()
+            c_key = clean_term(c_raw, max_spaces=2)
+            if c_key and c_key not in STOP_TERMS:
+                if add_triple(store, src_counts, c_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True):
+                    countries_n += 1
+                geo_terms.add(c_key)
+        elif kind == "k.geo.city":
+            city_raw = slots.get("name", "").strip()
+            country_raw = slots.get("country", "").strip()
+            cap_of = slots.get("capital_of", "").strip()
+            city_key = clean_term(city_raw, max_spaces=2)
+            country_key = clean_term(country_raw, max_spaces=2)
+            if not city_key or city_key in STOP_TERMS:
+                continue
+            add_triple(store, src_counts, city_key, "is_a", "city", 1, 1.0, "commonsense-core", 0, override=True)
+            geo_terms.add(city_key)
+            if country_key and country_key not in STOP_TERMS and country_key != city_key:
+                add_triple(store, src_counts, city_key, "at_loc", country_key, 1, 1.0, "commonsense-core", 0, override=True)
+                add_triple(store, src_counts, country_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
+                geo_terms.add(country_key)
+                cities_n += 1
+            if cap_of:
+                cap_country_key = clean_term(cap_of, max_spaces=2)
+                if cap_country_key and city_key not in capitals:
+                    capitals[city_key] = cap_of
+                    countries_capital[cap_country_key] = city_raw
+                    add_triple(store, src_counts, city_key, "at_loc", cap_country_key, 1, 1.0, "commonsense-core", 0, override=True)
+                    add_triple(store, src_counts, cap_country_key, "is_a", "country", 1, 1.0, "commonsense-core", 0, override=True)
+
+    # Purge non-geographic WordNet/ConceptNet is_a senses on pure place names (e.g. rome -> leadership,
+    # paris -> plant genus), while preserving homonyms that are everyday English common nouns.
+    isa_ri = REL_IDX["is_a"]
+    common_roots = {
+        "animal", "mammal", "bird", "fish", "reptile", "insect", "plant", "tree", "flower",
+        "food", "fruit", "vegetable", "meat", "drink", "tool", "hand tool", "implement",
+        "material", "substance", "fabric", "metal", "element", "furniture", "clothing",
+        "garment", "room", "color", "colour",
+    }
+    parents: dict[str, set[str]] = defaultdict(set)
+    for s, ri, o, pol, _wt, _si, _def in store.values():
+        if ri == isa_ri and pol == 1:
+            parents[s].add(o)
+
+    def is_common_noun(term: str) -> bool:
+        if term in HUMAN_SINKS or term in common_roots:
+            return True
+        seen = {term}
+        stack = list(parents.get(term, ()))
+        for _ in range(120):
+            if not stack:
+                break
+            cur = stack.pop()
+            if cur in common_roots or cur in HUMAN_SINKS:
+                return True
+            if cur not in seen:
+                seen.add(cur)
+                stack.extend(parents.get(cur, ()))
+        return False
+
+    allowed_geo_parents = {"city", "country", "capital", "municipality", "island", "port", "state", "region", "territory", "nation", "continent"}
+    purged_non_geo = 0
+    for key in list(store.keys()):
+        s, ri, o, pol, _wt, si, _def = store[key]
+        if ri != isa_ri or pol != 1 or si == SRC_IDX["commonsense-core"]:
+            continue
+        if s in geo_terms and o not in allowed_geo_parents and not is_common_noun(s):
+            del store[key]
+            src_counts[SOURCES[si]] -= 1
+            purged_non_geo += 1
+    return capitals, countries_capital, geo_terms, {
+        "cities": cities_n,
+        "countries": countries_n,
+        "capitals": len(capitals),
+        "purgedNonGeo": purged_non_geo,
+    }
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=ROOT / "models/textVSA/weights/commonsense.json.gz")
@@ -863,8 +1036,23 @@ def main():
         store, src_counts, max_triples=args.cn_max,
     )
     backfill_stats = backfill_everyday_parents(store, src_counts, wn_parent, cn_isa)
+    geo_added = load_geo_types(ROOT / "models/common/assets/knowledge/types.json", store, src_counts)
+    capitals, countries_capital, _geo_terms, places_stats = load_places_kb(
+        WORKSPACE / "nlu-demo/docs/model-comparison/build/knowledge/places-2.sqlite.gz",
+        store,
+        src_counts,
+    )
     purged_human = purge_nonhuman_to_human_isa(store, src_counts)
+    at_loc_ri = REL_IDX["at_loc"]
+    purged_at_loc = 0
+    for key in list(store.keys()):
+        s, ri, o, _pol, _wt, si, _def = store[key]
+        if ri == at_loc_ri and (s, o) in BAD_AT_LOC:
+            del store[key]
+            src_counts[SOURCES[si]] -= 1
+            purged_at_loc += 1
 
+    currencies = load_currencies(WORKSPACE / "nlu-demo/docs/model-comparison/build/knowledge/basics-0.sqlite.gz")
     triples = sorted(store.values(), key=lambda t: (t[5], t[1], t[0], t[2]))
     payload = {
         "version": 1,
@@ -872,6 +1060,9 @@ def main():
         "sources": SOURCES,
         "disjoint": DISJOINT_PAIRS,
         "triples": triples,
+        "currencies": currencies,
+        "capitals": capitals,
+        "countriesCapital": countries_capital,
     }
     raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -883,6 +1074,7 @@ def main():
     print(json.dumps({
         "out": str(args.out),
         "totalTriples": len(triples),
+        "currenciesCount": len(currencies),
         "rawBytes": len(raw),
         "gzBytes": gz_bytes,
         "gzKB": round(gz_bytes / 1024.0, 1),
@@ -891,7 +1083,10 @@ def main():
         "conceptnetCandidatesWge2": cn_seen,
         "conceptnetPerRel": dict(sorted(cn_per_rel.items())),
         "backfill": backfill_stats,
+        "geoTypesAdded": geo_added,
+        "placesKb": places_stats,
         "purgedNonhumanToHuman": purged_human,
+        "purgedBadAtLoc": purged_at_loc,
     }, indent=2))
 
 

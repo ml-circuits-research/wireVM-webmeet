@@ -17,6 +17,19 @@ import book from './book.mjs'
 import {objectMentions,requestScope} from './scope.mjs'
 import {classesOf,formAmong} from '../../common/words/index.mjs'
 
+export const repeatSingleCues=['same','too','also','ditto','likewise','repeat']
+export const repeatPairCues=['as well','do that','same deal','same thing','same treatment','same for','same again']
+
+export function hasRepeatCue(parts){
+  const words=(parts??[]).filter(p=>!p.literal&&!p.symbol)
+  for(let i=0;i<words.length;i++){
+    const p=words[i],q=words[i+1]
+    if(q&&q.sentence===p.sentence&&q.index===p.index+1&&repeatPairCues.includes(p.key+' '+q.key))return true
+    if(repeatSingleCues.includes(p.key))return true
+  }
+  return false
+}
+
 export function asksRemoval(context,scene){
   const whole=context.completeReading?requestScope(context.completeReading):context
   const parts=whole.parts.filter(p=>!p.literal&&!p.symbol)
@@ -26,6 +39,7 @@ export function asksRemoval(context,scene){
   const holds=(list,from=parts)=>from.some(p=>p.key.split(' ').some(word=>formAmong(word,list)))
   const stated=parts.filter(p=>!denied(p))
   const named=new Set(scene?objectMentions(whole.parts,scene).map(m=>m.span[0]):[])
+  if(context.lastEdit?.op==='delete'&&named.size>0&&hasRepeatCue(parts))return true
   const leads=p=>{
     const near=whole.parts.filter(q=>q.segment===p.segment),at=near.indexOf(p),before=near[at-1]
     // "goes off Kiln": the verb leads where its particle leads.

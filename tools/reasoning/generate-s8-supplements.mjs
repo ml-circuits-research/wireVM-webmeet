@@ -301,13 +301,14 @@ function buildTypeG(cs, count = 4500) {
       ]
       wantVerdict = 'yes'
     } else if (sub === 'either_elim_yes') {
-      say = pick([
-        `${person} traveled to either ${c1} or ${c2}, and not to ${c1}. Did ${person} travel to ${c2}?`,
-        `${person} went to either ${c1} or ${c2}, not ${c1}. Did ${person} go to ${c2}?`,
-        `${person} chose either ${c1} or ${c2}, and ruled out ${c1}. Did ${person} visit ${c2}?`
-      ])
+      const verbChoice = pick(['traveled to', 'went to', 'visited'])
+      say = verbChoice === 'visited'
+        ? `${person} visited either ${c1} or ${c2}, and not ${c1}. Did ${person} visit ${c2}?`
+        : verbChoice === 'went to'
+        ? `${person} went to either ${c1} or ${c2}, and did not go to ${c1}. Did ${person} go to ${c2}?`
+        : `${person} traveled to either ${c1} or ${c2}, and not to ${c1}. Did ${person} travel to ${c2}?`
       reason = [
-        {type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: c1, object: c2}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: c1, object: c2, prop: person}},
         {type: 'tool.reason-assert', args: {rel: 'rel.at_loc', polarity: 'mod.neg', weight: 'wt.all', subject: person, object: c1}},
         {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.at_loc', subject: person, object: c2}},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.3'}}
@@ -316,10 +317,11 @@ function buildTypeG(cs, count = 4500) {
     } else {
       say = pick([
         `${person} traveled to either ${c1} or ${c2}. Did ${person} definitely travel to ${c1}?`,
-        `${person} went to either ${c1} or ${c2}. Can we be sure ${person} went to ${c1}?`
+        `${person} went to either ${c1} or ${c2}. Can we be sure ${person} went to ${c1}?`,
+        `${person} visited either ${c1} or ${c2}. Did ${person} definitely visit ${c1}?`
       ])
       reason = [
-        {type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: c1, object: c2}},
+        {type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: c1, object: c2, prop: person}},
         {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.at_loc', subject: person, object: c1}},
         {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
       ]
@@ -451,7 +453,7 @@ function buildTypeAAndIdentity(count = 5000) {
 function buildTypeBCAndAbout(count = 5000) {
   const rows = []
   const offSchemaAttrs = [
-    'currency', 'mayor', 'president', 'prime minister', 'GDP', 'time zone', 'postal code', 'area code', 'airport code', 'national dish'
+    'mayor', 'president', 'prime minister', 'GDP', 'time zone', 'postal code', 'area code', 'airport code', 'national dish', 'anthem', 'official language', 'head of state', 'climate'
   ]
   for (let i = 0; i < count; i++) {
     const mode = i % 10
@@ -476,7 +478,7 @@ function buildTypeBCAndAbout(count = 5000) {
         })]
       })
     } else if (mode < 5) {
-      // Off-schema KB abstention (currency/mayor/president/GDP -> NO knowledge-get!)
+      // Off-schema KB abstention (mayor/president/GDP/anthem -> knowledge-find + kb.other!)
       const c = pick(COUNTRIES)
       const attr = pick(offSchemaAttrs)
       const say = pick([
@@ -490,7 +492,13 @@ function buildTypeBCAndAbout(count = 5000) {
         family: 'C_unanswerable',
         sub: 'off_schema_kb',
         expectUnknown: true,
-        turns: [mkTurn(say, {act: 'no-answer', topic: 'place', tone: 'neutral', move: 'none', kind: 'none'})]
+        turns: [mkTurn(say, {
+          act: 'no-answer', topic: 'place', tone: 'neutral', move: 'none', kind: 'none',
+          calls: [
+            {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: c}},
+            {type: 'tool.knowledge-get', args: {field: 'kb.other', direction: 'direction.value'}}
+          ]
+        })]
       })
     } else if (mode < 7) {
       // Type C interrogative unanswerables (personal/future/random private info -> no-answer, NOT Noted!)
@@ -514,7 +522,8 @@ function buildTypeBCAndAbout(count = 5000) {
     } else if (mode < 9) {
       // knowledge163 "about <place/animal>" multi-get patterns
       if (i % 2 === 0) {
-        const place = i % 4 === 0 ? pick(CITIES) : pick(COUNTRIES)
+        const isCity = i % 4 === 0
+        const place = isCity ? pick(CITIES) : pick(COUNTRIES)
         const say = pick([
           `Could you describe ${place} for me?`,
           `Is there anything interesting to share about ${place}?`,
@@ -530,11 +539,16 @@ function buildTypeBCAndAbout(count = 5000) {
           sub: 'about_place',
           turns: [mkTurn(say, {
             topic: 'place',
-            calls: [
-              {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: place}},
-              {type: 'tool.knowledge-get', args: {field: 'kb.population', direction: 'direction.value'}},
-              {type: 'tool.knowledge-get', args: {field: 'kb.capital', direction: 'direction.out'}}
-            ]
+            calls: isCity
+              ? [
+                  {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: place}},
+                  {type: 'tool.knowledge-get', args: {field: 'kb.country', direction: 'direction.out'}}
+                ]
+              : [
+                  {type: 'tool.knowledge-find', args: {source: 'knowledge.places', query: place}},
+                  {type: 'tool.knowledge-get', args: {field: 'kb.population', direction: 'direction.value'}},
+                  {type: 'tool.knowledge-get', args: {field: 'kb.capital', direction: 'direction.out'}}
+                ]
           })]
         })
       } else {
@@ -552,7 +566,7 @@ function buildTypeBCAndAbout(count = 5000) {
           turns: [mkTurn(say, {
             topic: 'science',
             calls: [
-              {type: 'tool.knowledge-find', args: {source: 'knowledge.taxonomy', query: an}},
+              {type: 'tool.knowledge-find', args: {source: 'knowledge.general', query: an}},
               {type: 'tool.knowledge-get', args: {field: 'kb.legs', direction: 'direction.value'}},
               {type: 'tool.knowledge-get', args: {field: 'kb.eats', direction: 'direction.out'}},
               {type: 'tool.knowledge-get', args: {field: 'kb.habitat', direction: 'direction.value'}}
@@ -660,10 +674,38 @@ async function main() {
     if (r.turns.some(t => forbidden.has(norm(t.say)))) { leaks++; continue }
     clean.push(r)
   }
+  // Validate every knowledge-find + knowledge-get (source, field, direction) tuple (Astra #3).
+  const KB_VALID = {
+    'kb.legs': {src: 'knowledge.general', dirs: ['direction.value']},
+    'kb.eats': {src: 'knowledge.general', dirs: ['direction.out', 'direction.in']},
+    'kb.habitat': {src: 'knowledge.general', dirs: ['direction.value', 'direction.in']},
+    'kb.sound': {src: 'knowledge.general', dirs: ['direction.value']},
+    'kb.baby': {src: 'knowledge.general', dirs: ['direction.value']},
+    'kb.population': {src: 'knowledge.places', dirs: ['direction.value']},
+    'kb.capital': {src: 'knowledge.places', dirs: ['direction.out', 'direction.in']},
+    'kb.country': {src: 'knowledge.places', dirs: ['direction.out']},
+    'kb.next': {src: 'knowledge.basics', dirs: ['direction.out']},
+    'kb.currency': {src: 'knowledge.places', dirs: ['direction.out', 'direction.in']},
+    'kb.other': {src: null, dirs: ['direction.value']},
+  }
+  let badKb = 0
+  for (const r of clean) {
+    for (const t of r.turns) {
+      let curSrc = null
+      for (const c of (t.calls ?? [])) {
+        if (c.type === 'tool.knowledge-find') curSrc = c.args?.source
+        if (c.type === 'tool.knowledge-get') {
+          const spec = KB_VALID[c.args?.field]
+          if (!spec || !spec.dirs.includes(c.args?.direction) || (spec.src && curSrc !== spec.src)) badKb++
+        }
+      }
+    }
+  }
+  if (badKb > 0) throw new Error(`Invalid knowledge tuples in s8 supplements: ${badKb}`)
   writeFileSync(OUT, clean.map(r => JSON.stringify(r)).join('\n') + '\n')
   const byFam = {}
   for (const r of clean) byFam[r.family] = (byFam[r.family] ?? 0) + 1
-  console.log(`WROTE ${clean.length} oracle-verified convs to ${OUT} (leaks_dropped=${leaks})`)
+  console.log(`WROTE ${clean.length} oracle-verified convs to ${OUT} (leaks_dropped=${leaks}, bad_kb=${badKb})`)
   console.log('By family:', byFam)
 }
 

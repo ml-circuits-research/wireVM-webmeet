@@ -14,11 +14,9 @@ export const WEIGHT_VALUES=Object.freeze({
 })
 
 const TIER_RANK=Object.freeze({session:3,knowledge:2,commonsense:1})
+// Only basic disjoint hue terms mutually exclude each other (gold/silver/cream/navy etc. do not exclude yellow/blue/etc.).
 const COLOUR_GROUP=new Set([
-  'red','blue','green','yellow','orange','purple','violet','pink','brown','black','white',
-  'grey','gray','silver','gold','beige','tan','maroon','navy','teal','turquoise','crimson',
-  'scarlet','indigo','amber','ivory','cream','cobalt','azure','cyan','burgundy','emerald',
-  'olive','lime','jade','lavender','magenta','lilac','khaki','charcoal'
+  'red','blue','green','yellow','orange','purple','pink','brown','black','white','grey','gray'
 ])
 const MUTUAL_EXCLUSION_GROUPS=Object.freeze([
   new Set(['solid','liquid','gas']),
@@ -368,7 +366,10 @@ function edgeText(f){
   if(f.deontic==='may')return `${s} may ${o} ${tag}`
   if(f.deontic==='must_not')return `${s} must not ${o} ${tag}`
   if(rel==='is_a'){
-    if(!neg&&f.weightLabel==='some')return `some ${f.rawSubject||s} are ${o} ${tag}`
+    if(!neg&&f.weightLabel==='some'){
+      const ro=(f.rawObject&&String(f.rawObject).trim())?String(f.rawObject).trim().toLowerCase():o
+      return `some ${String(f.rawSubject||s).trim().toLowerCase()} are ${ro} ${tag}`
+    }
     return neg?`${s} is not a ${o} ${tag}`:`${s} is a ${o} ${tag}`
   }
   if(rel==='capable_of')return neg?`${s} cannot ${o} ${tag}`:`${s} can ${o} ${tag}`
@@ -600,7 +601,7 @@ function chooseWinner(candidates){
   return {status:'decided',winner:top,overridden,conflicts:[]}
 }
 
-function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
+function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existentialQuery=false){
   const s=canonicalTerm(subject,cs?.terms)
   const o=canonicalTerm(object,cs?.terms)
   const ancestors=getAncestors(s,facts,cs,6)
@@ -612,14 +613,26 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
     facts.kbFacts.some(f=>sameTerm(f.subject,s,cs)||sameTerm(f.object,s,cs))||
     cs.hasTerm(s)
 
+  // 00) When rel==='at_loc' and the session tracks movement (moves_to) for s, resolve current location
+  // from the latest chronological fluent (same ordering as solveTemporal).
+  if(rel==='at_loc'&&facts.sessionFacts.some(f=>f.rel==='moves_to'&&f.polarity>0&&sameTerm(f.subject,s,cs))){
+    return solveTemporal(s,rel,o,facts,cs)
+  }
+
   // 0) Open WH-query (e.g. "What is a ladder used for?", "Where is an armoire found?"):
   // collect top positive edges for (subject/ancestors, rel). Treat missing object, self-echoed object (s === o),
-  // or non-concept WH span ONLY when the sentence is an explicit WH-question.
-  const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
+  // or a non-value WH span (only in an explicit WH-question) as an open query.
+  const hasRelObject=term=>Boolean(term)&&(
+    facts.sessionFacts.some(f=>f.rel===rel&&sameTerm(f.object,term,cs))||
+    facts.kbFacts.some(f=>f.rel===rel&&sameTerm(f.object,term,cs))||
+    cs.bySubject.get(s)?.some(e=>e.rel===rel&&sameTerm(e.object,term,cs))||
+    ancestors.some(a=>(cs.bySubject.get(a.term)??[]).some(e=>e.rel===rel&&sameTerm(e.object,term,cs)))
+  )
+  const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!hasRelObject(o))
   const allowOpenRel=rel==='is_a'?(Boolean(isWhQuestion)&&(!o||sameTerm(s,o,cs))):['used_for','at_loc','made_of','capable_of','has_part','has_prop'].includes(rel)
   if(openObj&&allowOpenRel){
-    const hasExplicitDirectObj=Boolean(o)&&!sameTerm(s,o,cs)
-    if(!hasExplicitDirectObj||facts.kbFacts.some(f=>f.rel===rel&&f.polarity>0&&sameTerm(f.subject,s,cs))){
+    const sessionNamedOnly=facts.sessionFacts.some(f=>sameTerm(f.subject,s,cs))&&!cs.hasTerm(s)
+    const isGeoPlace=ancestors.some(a=>a.term==='city'||a.term==='country')
     // Collect direct session negatives for (s, rel) so negated or contested facts are not reported as certain positives.
     const negSession=new Map()
     for(const e of getAllEdgesFor(s,rel,facts,cs)){
@@ -634,6 +647,9 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
       if(anc.dist>2)continue
       for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
         if(e.polarity<=0)continue
+        // For a visitor-named instance ("Rialto is a bridge. Where is Rialto?") or a known city/country,
+        // do not inherit generic commonsense locations of its kind (e.g. city -> county/germany, body -> coffin).
+        if(rel==='at_loc'&&anc.dist>0&&e.origin==='commonsense'&&(sessionNamedOnly||isGeoPlace))continue
         const val=String(e.object??'').trim()
         if(!val)continue
         const k=val.toLowerCase()
@@ -671,12 +687,14 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
         topEdges.push(h.edge)
         if(uniqueVals.length>=3)break
       }
+      const geoCountry=isGeoPlace&&rel==='is_a'?getAllEdgesFor(s,'at_loc',facts,cs).find(e=>e.polarity>0)?.object??null:null
+      const capitalOf=isGeoPlace?cs?.capitalCountryOf?.(s)??null:null
       return {
         verdict:'yes',openQuery:true,values:uniqueVals,polarity:1,confidence:1.0,
         op:'check',rel,subject:s,object:uniqueVals[0],
+        ...(isGeoPlace?{isGeoPlace:true,...(geoCountry?{geoCountry}:{}),...(capitalOf?{capitalOf}:{})}:{}),
         steps:topEdges.map(edgeText),sources:[...new Set(topEdges.map(e=>e.origin))]
       }
-    }
     }
   }
 
@@ -719,6 +737,10 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
     if(posMatch){
       const steps=posMatch.path.map(edgeText)
       if(posMatch.universal===false){
+        if(existentialQuery){
+          return {verdict:'yes',polarity:1,confidence:1.0,op:'check',rel,subject:s,object:o,
+            steps,sources:[...new Set(posMatch.path.map(e=>e.origin))]}
+        }
         return {verdict:'unknown',partial:true,polarity:0,confidence:0.35,op:'check',rel,subject:s,object:o,
           steps,sources:[...new Set(posMatch.path.map(e=>e.origin))]}
       }
@@ -787,7 +809,9 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
   const candidates=[]
   const partialCandidates=[]
   const directKnown=(rel==='made_of'||rel==='at_loc')&&o
-    ?[...new Set(getAllEdgesFor(s,rel,facts,cs).filter(e=>e.origin==='session'&&e.polarity>0).map(e=>e.object).filter(Boolean))]
+    ?[...new Set(getAllEdgesFor(s,rel,facts,cs)
+      .filter(e=>e.origin==='session'&&e.polarity>0&&sameTerm(e.subject,s,cs)&&e.object&&!sameTerm(e.object,s,cs)&&String(e.object).trim().toLowerCase()!==s)
+      .map(e=>e.object))]
     :[]
   const hasDirectPosSession=Boolean(o)&&getAllEdgesFor(s,rel,facts,cs).some(e=>
     e.origin==='session'&&e.polarity>0&&(
@@ -938,6 +962,19 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
 
   if(partialCandidates.length){
     const pw=partialCandidates.sort((a,b)=>b.tier-a.tier||a.dist-b.dist)[0]
+    if(existentialQuery&&pw.polarity>0){
+      return {
+        verdict:'yes',
+        polarity:1,
+        confidence:1.0,
+        op:'check',
+        rel,
+        subject:s,
+        object:o,
+        steps:pw.path.map(edgeText),
+        sources:[...new Set(pw.path.map(e=>e.origin))]
+      }
+    }
     return {
       verdict:'unknown',
       partial:true,
@@ -1373,7 +1410,7 @@ function solveComparative(subject,rel,object,prop,facts,cs){
     checked:['session'],steps:[],sources:[]}
 }
 
-export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowledgeFacts=[],isWhQuestion=false}={}){
+export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowledgeFacts=[],isWhQuestion=false,existentialQuery=false}={}){
   const op=stripPrefixes(args.op??'rop.check')
   const rel=stripPrefixes(args.rel??'rel.is_a')
   const subject=args.subject??''
@@ -1389,10 +1426,10 @@ export function solveReasonQuery(reasonState,args,{cs=emptyCommonsense(),knowled
   else if(op==='belief')result=solveBelief(subject,rel,object,reasonState,facts,cs)
   else if(op==='prob')result=solveProb(subject,rel,object,facts,cs)
   else if(op==='why'){
-    const r=solveDeductive(subject,rel,object,facts,cs,isWhQuestion)
+    const r=solveDeductive(subject,rel,object,facts,cs,isWhQuestion,existentialQuery)
     result={...r,op:'why'}
   }else{
-    result=solveDeductive(subject,rel,object,facts,cs,isWhQuestion)
+    result=solveDeductive(subject,rel,object,facts,cs,isWhQuestion,existentialQuery)
   }
   return result
 }

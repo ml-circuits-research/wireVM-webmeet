@@ -8,6 +8,7 @@ import {get,all,wire,ref,str} from './wires.mjs'
 import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
+import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -381,7 +382,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     const runState=current.index===baseIndex?current:{...current,index:baseIndex,
       ...(current.current?{current:current.current.replace('clock',[clock({...current,index:baseIndex})])}:{})}
     const tx=request(execRuntime,runState,reading)
-    let lastBatch=null,lastSource=null,lastGet=null,getCount=0,citations=[]
+    let lastBatch=null,lastSource=null,lastGet=null,getCount=0,citations=[],customKbReply='',lastFindQuery=''
     const getCalls=[]
     const remaining=[]
     for(const raw of proposed){
@@ -390,11 +391,13 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         let mapped=raw
         if(raw.type==='tool.knowledge-find'){
           lastSource=raw.args?.source??null
+          const qw=tx.inputWires.find(w=>w.id===raw.args?.query&&w.type==='vm.value')
+          lastFindQuery=qw?String(get(qw,'text')??''):''
           await tx.step(mapped)
           lastBatch=tx.observations.findLast(w=>w.type==='knowledge.batch')
-          if(lastBatch){
+          if(lastBatch&&Number(get(lastBatch,'total')??0)>0&&get(lastBatch,'matched')){
             knowledgeFocus={
-              term:get(lastBatch,'matched')||get(lastBatch,'term')||'',
+              term:get(lastBatch,'matched')||'',
               source:lastSource??get(lastBatch,'source'),
               field:null,
               direction:null,
@@ -403,7 +406,62 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           }
         }else if(raw.type==='tool.knowledge-get'){
           const batchId=lastBatch?.id??raw.args?.batch
-          mapped={type:'tool.knowledge-get',args:{batch:batchId,field:raw.args?.field,direction:raw.args?.direction}}
+          const field=raw.args?.field
+          const dir=raw.args?.direction
+          if(field==='kb.other'){
+            const matched=lastBatch?(get(lastBatch,'matched')||''):''
+            const total=lastBatch?Number(get(lastBatch,'total')??0):0
+            const qTerm=(lastBatch?get(lastBatch,'term'):'')||lastFindQuery||'that'
+            const display=matched?capFirst(matched):qTerm
+            customKbReply=total>0
+              ?`I know ${display}, but I don’t have that on record about it.`
+              :`I don’t know — I have nothing on record about “${qTerm}”.`
+            mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+            lastGet=mapped
+            getCalls.push(mapped)
+            getCount++
+            if(lastBatch&&matched){
+              knowledgeFocus={
+                term:matched,
+                source:lastSource??get(lastBatch,'source'),
+                field,
+                direction:dir,
+                turn:baseIndex
+              }
+            }
+            calls.push({...mapped,origin})
+            receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+            continue
+          }
+          if(field==='kb.currency'){
+            const csIdx=await loadDefaultCommonsense().catch(()=>emptyCommonsense())
+            const matched=lastBatch?(get(lastBatch,'matched')||''):''
+            const term=matched||(lastBatch?get(lastBatch,'term'):'')||lastFindQuery
+            const hit=csIdx.lookupCurrency(term,dir)??(lastFindQuery&&lastFindQuery!==term?csIdx.lookupCurrency(lastFindQuery,dir):null)
+            mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
+            lastGet=mapped
+            getCalls.push(mapped)
+            getCount++
+            if(hit){
+              customKbReply=hit.body
+              citations=[...new Set([...citations,...hit.citations])]
+              knowledgeFocus={
+                term:hit.matched||term,
+                source:lastSource??'knowledge.basics',
+                field,
+                direction:dir,
+                turn:baseIndex
+              }
+              calls.push({...mapped,origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+            }else{
+              customKbReply=`I don’t know — I have no currency on record for “${term||'that'}”.`
+              calls.push({...mapped,origin})
+              receipts.push({position:calls.length,type:mapped.type,status:'done',origin})
+            }
+            continue
+          }
+          mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
           await tx.step(mapped)
           lastGet=mapped
           getCalls.push(mapped)
@@ -412,8 +470,8 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
             knowledgeFocus={
               term:get(lastBatch,'matched')||get(lastBatch,'term')||'',
               source:lastSource??get(lastBatch,'source'),
-              field:raw.args?.field,
-              direction:raw.args?.direction,
+              field,
+              direction:dir,
               turn:baseIndex
             }
           }
@@ -423,13 +481,19 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         observations.push(...tx.observations)
         if(knowledgeFocus)current={...current,knowledgeFocus}
         if(lastBatch){
-          const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
-          toolResponse=`I don’t know — I have nothing on record about that for “${term}”.`
+          const total=Number(get(lastBatch,'total')??0)
+          const matched=get(lastBatch,'matched')||''
+          const qDisplay=lastFindQuery||matched||get(lastBatch,'term')||'that'
+          toolResponse=total===0
+            ?`I don’t know — I have nothing on record about “${qDisplay}”.`
+            :`I know ${capFirst(matched||qDisplay)}, but I don’t have that detail on record.`
         }
         return {session:current,calls,receipts:[{issue:e.message,origin}],observations,changed,sketchResponse,toolResponse,knowledgeFocus,citations}
       }
     }
-    const res=tx.finish()
+    const res=customKbReply&&!getCalls.some(c=>c.args.field!=='kb.other'&&c.args.field!=='kb.currency')
+      ?{session:current,receipts:[],observations:tx.observations,response:''}
+      :tx.finish()
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
     const allObs=tx.observations?.length?tx.observations:(res.observations??[])
     if(allObs.length)observations.push(...allObs)
@@ -443,7 +507,9 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       current=keepTurnHistory(current,next)
       if(knowledgeFocus)current={...current,knowledgeFocus}
       const batchFacts=lastBatch?allObs.filter(w=>w.type==='knowledge.fact'&&get(w,'batch')===lastBatch.id):[]
-      if(res.response){
+      if(customKbReply){
+        toolResponse=customKbReply
+      }else if(res.response){
         const formatted=formatKnowledgeSentence(res.response,{lastBatch,lastGet:getCount===1?lastGet:null,getCalls,batchFacts})
         toolResponse=formatted.body||res.response
         citations=formatted.citations
@@ -1011,12 +1077,21 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
 }
 
 export function ackFallbackModule(acknowledge){
+  const bareGrunts=new Set(['Aye.','Mm.','Mhm.','Mm-hm.','Uh-huh.','Ah.','Hmm.','Righto!','Okey-doke!','Alrighty.','Mm-kay.','Yup.','Yeah.','Yep.'])
   return {
     name:'ack-fallback',
     reply(ctx){
-      if(typeof acknowledge!=='function'||!ctx.nothing||ctx.protectedReply||ctx.hasReply)return {action:'pass'}
+      const onlyAck=ctx.policyCalls?.length?ctx.policyCalls.every(c=>c.type==='tool.dialog-reply'):!ctx.hasReply
+      if(typeof acknowledge!=='function'||!ctx.nothing||ctx.protectedReply||!onlyAck)return {action:'pass'}
+      if(readingHasQuestion(ctx.reading,ctx.chunks)){
+        return {action:'reply',reply:'I’m not sure — I don’t have enough information to answer that.',replace:true}
+      }
+      if((ctx.chunks??[]).some(list=>(list??[]).some(c=>c?.kind==='verb'&&c.form==='imperative'))){
+        return {action:'reply',reply:'Tell me the exact nodes or arrows to draw — for example, “add nodes A and B and connect them”.',replace:true}
+      }
       const ack=acknowledge(ctx.replyState?{reply:ctx.replyState}:{},ctx.reading)
-      const wording=typeof ack?.wording==='string'?ack.wording.trim():''
+      const raw=typeof ack?.wording==='string'?ack.wording.trim():''
+      const wording=bareGrunts.has(raw)?'Noted.':raw
       return wording?{action:'reply',reply:wording,replace:true}:{action:'pass'}
     }
   }

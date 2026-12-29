@@ -47,6 +47,15 @@ function resolvedName(c,scene,a,context,isGroup=false){
   const inside=p=>(q=>!!q&&q.sentence===p.sentence&&!p.boundary&&(!q.symbol||q.key===','))(all[p.index-1])
   const literal=all.some(p=>p.literal&&p.literal!=='compound'&&(' '+p.key+' ').includes(' '+folded(hint)+' '))
   const spans=literal?[]:occurrences(all,hint)
+  // A piece extracted from a multi-word quoted label (e.g. "Alien" from "Alien Race") must not create a second node
+  // once that quoted label is already on the drawing or consumed, when no standalone unquoted occurrence exists.
+  if(!a.target&&literal&&!occurrences(all.filter(p=>!p.literal||p.literal==='compound'),hint).length){
+    const containing=all.filter(p=>p.literal&&p.literal!=='compound'&&(' '+p.key+' ').includes(' '+folded(hint)+' '))
+    if(containing.length&&containing.every(p=>scope.used.has(p.index)||taken.has(folded(p.value)))){
+      throw Object.assign(Error('“'+containing[0].value+'” is already on the drawing.'),
+        {resolution:{...note('name',a,scope,'refuse',undefined,containing,'part of a quoted label already drawn'),overrode:false}})
+    }
+  }
   // A new node needs a name. Words that the sentence uses for something else are none: a lower-case verb with its
   // subject or a small word of the grammar ("supplies", "there"), and the plural of what the drawing itself calls a node, a colour,
   // a shape or a size ("boxes", "diamonds"). The call is refused with a statement and the rest of the request
@@ -59,8 +68,8 @@ function resolvedName(c,scene,a,context,isGroup=false){
     const small=p=>outer.has(p.key)||book.negative.includes(p.key)||kinds(p)||
       !!a.target&&(Object.hasOwn(book.steps,p.key)||book.measure.includes(p.key))
     // The reader takes a lower-case name in a list for an imperative verb: "cart, then checkout". A verb with a
-    // subject or an auxiliary is a real one: "We hired", "is delivered".
-    const stated=p=>p.chunk.under.some(c=>c.role==='subject'||c.kind==='auxiliary')
+    // subject, an auxiliary, or a complement it governs is a real clause verb: "We hired", "is delivered", "amd Alien Race".
+    const stated=p=>p.chunk.under.some(c=>c.role==='subject'||c.kind==='auxiliary'||(c.role==='complement'&&c!==p.chunk))
     // The discourse role is left out: the reader gives it to a word it cannot place, a name at a line end too.
     const grammar=p=>['auxiliary','marker','conjunction'].includes(p.kind)||p.kind==='verb'&&stated(p)
     const none=p=>!p.literal&&(p.value===p.key?grammar(p)||small(p):!inside(p)&&small(p))

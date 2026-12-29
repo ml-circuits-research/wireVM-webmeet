@@ -305,7 +305,7 @@ try{
       else if(turn.kind!=null&&!validKinds.has(turn.kind))dropReason='invalidLabel'
       else if(!hasReason&&!hasFrameCalls&&!hasKbCalls&&turn.move==='ask'&&!validFields.has(turn.field))dropReason='missingAskField'
       else if(drawn!=='nothing'&&(turn.sketch||turn.sketches?.length))dropReason='sketchWhenDrawn'
-      if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
+      if(dropReason){dropped[dropReason]++;break}
 
       const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{scene:turn.scene??null,mentionsBoardNode:Boolean(turn.mentionsBoardNode)})
       const calls=[]
@@ -326,11 +326,11 @@ try{
             calls.push({type:'tool.knowledge-get',args:{batch:lastBatchId,field:a.field,direction:a.direction}})
           }
         }
-        if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
+        if(dropReason){dropped[dropReason]++;break}
       }
       if(hasReason){
         const r=resolveReasonCalls(rawReason,encoded.wires,session.world?.reason)
-        if(r.error){dropped[r.error]=(dropped[r.error]??0)+1;session=advanceSession(session,turn);continue}
+        if(r.error){dropped[r.error]=(dropped[r.error]??0)+1;break}
         calls.push(...r.calls)
         nextReasonState=r.nextReason
       }
@@ -361,7 +361,7 @@ try{
             calls.push({type:fc.type,args:{subject:subj,field:'field.'+fn,value:lit.id,...(roleWireId?{role:roleWireId}:{})}})
           }
         }
-        if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
+        if(dropReason){dropped[dropReason]++;break}
       }
       for(const pair of (turn.facts??[])){
         const [field,value,role]=Array.isArray(pair)?pair:[pair?.field,pair?.value,pair?.role]
@@ -399,7 +399,7 @@ try{
           calls.push({type:'tool.draw-sketch',args:{subject:lit.id}})
         }
       }
-      if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
+      if(dropReason){dropped[dropReason]++;break}
 
       if((!hasReason&&!hasFrameCalls&&!hasKbCalls)||hasSayLabel){
         const sayArgs={act:'act.'+turn.act,topic:'topic.'+turn.topic,tone:'tone.'+turn.tone,move:'move.'+turn.move}
@@ -408,7 +408,7 @@ try{
           sayArgs.kind='kind.'+turn.kind
           if(turn.kind!=='none'){
             const lit=findLiteralWire(encoded.wires,turn.about)
-            if(!lit){dropped.unreachableAbout++;session=advanceSession(session,turn);continue}
+            if(!lit){dropped.unreachableAbout++;break}
             sayArgs.about=lit.id
           }
         }

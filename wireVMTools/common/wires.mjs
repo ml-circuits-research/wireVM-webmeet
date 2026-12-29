@@ -77,7 +77,7 @@ function linkedValues(syntax,nominal,sources){
   for(const id of links.keys())extend(id,phrase(wires.get(id)),[id])
 }
 
-export function perception(config,sentences,index){
+export function perception(config,sentences,index,lastEdit=null){
   const syntax=sentences.flatMap((a,i)=>turn(a,i,'user').slice(1))
   const user=wire('user','channel.turn',atom('speaker','user'),atom('listener','assistant'),atom('index',index),
     ...syntax.map(w=>ref('member',w.id)))
@@ -134,6 +134,13 @@ export function perception(config,sentences,index){
       result.push(wire(source,'vm.evidence',ref('turn','user'),...ids.map(k=>ref('source',k))))
     }
     result.push(wire('literal.'+key,'vm.value',str('text',value),ref('source',source)))
+  }
+  if(config.conversationRegister&&config.syntacticChunker&&lastEdit?.op){
+    const opText=['repeat',lastEdit.op,...(lastEdit.property?[lastEdit.property]:[])].join(' ')
+    result.push(wire('register.last.op','vm.value',str('text',opText),ref('source','user')))
+    if(lastEdit.value!==undefined&&lastEdit.value!==''){
+      result.push(wire('register.last.value','vm.value',str('text',String(lastEdit.value)),ref('source','user')))
+    }
   }
   for(const k of Object.keys(config.book.issue))result.push(wire('issue.'+k,'draw.issue',ref('source','user'),str('field',k)))
   return result

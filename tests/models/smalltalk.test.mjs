@@ -142,12 +142,12 @@ test('draw-sketch is gated out of the menu unless drawn is nothing, and talkTarg
   const rChanged=decode(new Float32Array(width),keys,encChanged.enc)
   assert.notEqual(config.ops[rChanged.op],'tool.draw-sketch')
 
-  // Verify talkTarget puts -1 for field when move != move.ask, -1 for about when kind == none,
-  // -1 for kind & about when unlabelled, and real indices when supplied.
+  // Verify talkTarget v10 puts arg.none for omitted field/about and kind.none for unlabelled kind,
+  // and real indices when supplied.
   const tComment=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment',kind:'kind.none'}})
-  assert.equal(tComment[6],-1)
+  assert.equal(encNothing.enc.handles[tComment[6]],'arg.none')
   assert.equal(encNothing.enc.handles[tComment[7]],'kind.none')
-  assert.equal(tComment[8],-1)
+  assert.equal(encNothing.enc.handles[tComment[8]],'arg.none')
   const litBristol=encNothing.wires.find(w=>w.type==='vm.value'&&get(w,'text')==='Bristol')
   assert.ok(litBristol)
   const tAskAbout=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.ask',field:'field.work',kind:'kind.place',about:litBristol.id}})
@@ -155,8 +155,8 @@ test('draw-sketch is gated out of the menu unless drawn is nothing, and talkTarg
   assert.equal(encNothing.enc.handles[tAskAbout[7]],'kind.place')
   assert.equal(encNothing.enc.handles[tAskAbout[8]],litBristol.id)
   const tUnlabelled=talkTarget(config,encNothing.enc,{type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment'}})
-  assert.equal(tUnlabelled[7],-1)
-  assert.equal(tUnlabelled[8],-1)
+  assert.equal(encNothing.enc.handles[tUnlabelled[7]],'kind.none')
+  assert.equal(encNothing.enc.handles[tUnlabelled[8]],'arg.none')
   // Also verify validate resolves about literal text when inputWires are passed
   const validated=config.dialogSay.validate({act:'act.interest',topic:'topic.place',tone:'tone.neutral',move:'move.comment',kind:'kind.place',about:litBristol.id},encNothing.wires)
   assert.equal(validated.about,'Bristol')

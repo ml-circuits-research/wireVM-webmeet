@@ -3,11 +3,29 @@
 
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):''
 
+const titlePlace=(name,withThe=false)=>{
+  const raw=String(name??'').trim()
+  if(!raw)return ''
+  const titled=raw.split(/\s+/u).map(w=>['of','and'].includes(w.toLowerCase())?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ')
+  if(!withThe)return titled
+  const low=titled.toLowerCase()
+  if(/^(?:united\s+(?:kingdom|states|arab emirates)|netherlands|philippines|czech republic|central african republic|dominican republic|democratic republic)/u.test(low))return 'the '+titled
+  return titled
+}
+
 const article=word=>{
   const w=String(word??'').trim()
   if(!w)return ''
   if(/^(?:a|an|the)\s+/i.test(w))return w
   return (/^[aeiou]/i.test(w)?'an ':'a ')+w
+}
+
+const articleThe=word=>{
+  const w=String(word??'').trim()
+  if(!w)return ''
+  const low=w.toLowerCase()
+  if(low==='it'||low==='you'||low.startsWith('the ')||low.startsWith('a ')||low.startsWith('an ')||low.startsWith('my ')||low.startsWith('your ')||low.startsWith('his ')||low.startsWith('her ')||low.startsWith('its ')||low.startsWith('our ')||low.startsWith('their ')||low.startsWith('this ')||low.startsWith('that '))return w
+  return 'the '+w
 }
 
 const stripTag=step=>String(step??'')
@@ -76,8 +94,9 @@ function verdictSentence(res){
     if(res.verdict==='yes'&&res.location)return `Yes — ${s} is at ${res.location}.`
     if(res.verdict==='no'&&res.location)return `No — ${s} is at ${res.location}, not ${o}.`
     if(res.verdict==='unknown'&&Array.isArray(res.knownValues)&&res.knownValues.length){
-      if(res.knownRel==='at_loc')return `I don’t know — you told me ${s} is in ${res.knownValues.join(' and ')}.`
-      if(res.knownRel==='made_of')return `I don’t know — you told me ${s} is made of ${res.knownValues.join(' and ')}.`
+      const subj=articleThe(s)
+      if(res.knownRel==='at_loc')return `I don’t know — you told me ${subj} is in ${res.knownValues.join(' and ')}.`
+      if(res.knownRel==='made_of')return `I don’t know — you told me ${subj} is made of ${res.knownValues.join(' and ')}.`
     }
     if(res.verdict==='yes')return reason?`Yes — ${reason}.`:`Yes — ${s} is ${res.rel} ${o}.`
     if(res.verdict==='no')return reason?`No — ${reason}.`:`No — ${s} is not ${res.rel} ${o}.`
@@ -111,8 +130,9 @@ function verdictSentence(res){
   }
   if(res.verdict==='unknown'){
     if(Array.isArray(res.knownValues)&&res.knownValues.length){
-      if(res.knownRel==='made_of')return `I don’t know — you told me ${s} is made of ${res.knownValues.join(' and ')}.`
-      if(res.knownRel==='at_loc')return `I don’t know — you told me ${s} is in ${res.knownValues.join(' and ')}.`
+      const subj=articleThe(s)
+      if(res.knownRel==='made_of')return `I don’t know — you told me ${subj} is made of ${res.knownValues.join(' and ')}.`
+      if(res.knownRel==='at_loc')return `I don’t know — you told me ${subj} is in ${res.knownValues.join(' and ')}.`
     }
     if(res.partial&&reason)return `Not necessarily — ${reason}.`
     return 'I don’t know.'
@@ -120,6 +140,17 @@ function verdictSentence(res){
   if(res.verdict==='yes'){
     const lead=res.counterfactual?'Yes, in your scenario':res.probable?'Yes, probably':'Yes'
     if(res.openQuery&&Array.isArray(res.values)&&res.values.length){
+      if(res.isGeoPlace){
+        if(res.rel==='at_loc'){
+          if(res.capitalOf)return `${titlePlace(s,false)} is the capital of ${titlePlace(res.capitalOf,true)}.`
+          return `${titlePlace(s,false)} is in ${res.values.map(v=>titlePlace(v,true)).join(', ')}.`
+        }
+        if(res.rel==='is_a'){
+          if(res.capitalOf)return `${titlePlace(s,false)} is the capital of ${titlePlace(res.capitalOf,true)}.`
+          if(res.geoCountry)return `${titlePlace(s,false)} is ${article(res.values[0])} in ${titlePlace(res.geoCountry,true)}.`
+          return `${titlePlace(s,false)} is ${res.values.map(article).join(', ')}.`
+        }
+      }
       if(res.rel==='is_a')return `${cap(s)} is ${res.values.map(article).join(', ')}.`
       if(res.rel==='used_for')return `${cap(article(s))} is used for ${res.values.join(', ')}.`
       if(res.rel==='at_loc'){

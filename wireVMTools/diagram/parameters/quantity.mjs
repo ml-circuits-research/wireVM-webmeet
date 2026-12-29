@@ -43,6 +43,8 @@ export function quantityOf(c,context,hint){
     }
     // A shape alone, "add a circle", keeps the words that the visitor gave it; "add a node" has none to keep.
     if(!stated.length&&(several||!node))continue
+    // "Draw a node \"me\"": a singular node noun followed by an explicitly quoted label in the same sentence is NOT an unnamed node ("L1").
+    if(!stated.length&&node&&context.parts.slice(context.parts.indexOf(head)+1).some(q=>q.sentence===head.sentence&&q.literal&&q.literal!=='compound'))continue
     // What the nodes are stands right before the word for them. A word further off, "just 3 nodes", "maybe two red
     // boxes", "bright pink ones", says nothing of their names.
     const look=kind?{shape:kind.value}:{},own=[];let beside=true

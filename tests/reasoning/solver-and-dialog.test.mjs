@@ -1049,7 +1049,7 @@ test('22. Review #5: turnIndex parity & session material/location contrast with 
   assert.equal(solveReasonQuery(rsMat,{op:'rop.check',rel:'rel.made_of',subject:'lantern',object:'brass'},{cs}).verdict,'yes')
   const qMatDiff=solveReasonQuery(rsMat,{op:'rop.check',rel:'rel.made_of',subject:'lantern',object:'wood'},{cs})
   assert.equal(qMatDiff.verdict,'unknown')
-  assert.match(renderReasoning(qMatDiff,'rout.explain').text,/I don’t know — you told me lantern is made of brass\.$/i)
+  assert.match(renderReasoning(qMatDiff,'rout.explain').text,/I don’t know — you told me (?:the )?lantern is made of brass\.$/i)
   const qLocUnk=solveReasonQuery(rsMat,{op:'rop.temporal',rel:'rel.at_loc',subject:'lantern',object:''},{cs,isWhQuestion:true})
   assert.equal(qLocUnk.verdict,'unknown','temporal at_loc query must not fabricate material brass when location is unknown')
   assert.equal(renderReasoning(qLocUnk,'rout.explain').text,'I don’t know.')
@@ -1086,10 +1086,10 @@ test('23. Opus Review #5 B1-B4 & Astra #G/#4/#5/#7 regression suite',async()=>{
   let rsCrate=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'crate',object:'cellar'},{cs,turn:0}).reason
   const qHouse=solveReasonQuery(rsCrate,{op:'rop.check',rel:'rel.at_loc',subject:'crate',object:'house'},{cs})
   assert.equal(qHouse.verdict,'unknown')
-  assert.match(renderReasoning(qHouse,'rout.explain').text,/I don’t know — you told me crate is in cellar/i)
+  assert.match(renderReasoning(qHouse,'rout.explain').text,/I don’t know — you told me (?:the )?crate is in cellar/i)
   const qHouseTemp=solveReasonQuery(rsCrate,{op:'rop.temporal',rel:'rel.at_loc',subject:'crate',object:'house'},{cs})
   assert.equal(qHouseTemp.verdict,'unknown')
-  assert.match(renderReasoning(qHouseTemp,'rout.explain').text,/I don’t know — you told me crate is in cellar/i)
+  assert.match(renderReasoning(qHouseTemp,'rout.explain').text,/I don’t know — you told me (?:the )?crate is in cellar/i)
   const qKitchen=solveReasonQuery(rsCrate,{op:'rop.check',rel:'rel.at_loc',subject:'crate',object:'kitchen'},{cs})
   assert.equal(qKitchen.verdict,'no')
   let rsKeys=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'keys',object:'drawer'},{cs,turn:0}).reason
@@ -1107,7 +1107,7 @@ test('23. Opus Review #5 B1-B4 & Astra #G/#4/#5/#7 regression suite',async()=>{
   let rsBike=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'bike',object:'steel'},{cs,turn:0}).reason
   const qRubber=solveReasonQuery(rsBike,{op:'rop.check',rel:'rel.made_of',subject:'bike',object:'rubber'},{cs})
   assert.equal(qRubber.verdict,'unknown')
-  assert.match(renderReasoning(qRubber,'rout.explain').text,/I don’t know — you told me bike is made of steel/i)
+  assert.match(renderReasoning(qRubber,'rout.explain').text,/I don’t know — you told me (?:the )?bike is made of steel/i)
 
   // B4: Subkinds of material & colour shade
   let rsRing=applyReasonAssert(emptyReasonState(),{rel:'rel.made_of',polarity:'mod.pos',weight:'wt.all',subject:'ring',object:'gold'},{cs,turn:0}).reason
@@ -1178,4 +1178,222 @@ test('23. Opus Review #5 B1-B4 & Astra #G/#4/#5/#7 regression suite',async()=>{
   ],{cs,turn:0})
   assert.equal(badCalc.calcFailed,true)
   assert.equal(badCalc.reply,'')
+})
+
+test('24. Review #6: smalltalk-v10 arg.none, COLOUR_GROUP, berlin/rome, Rialto, moves_to, interrogative assert, currencies',async()=>{
+  const {talkMenu,legacyV9TalkMenu,resolveTalkMenu,talkTarget,normalizeTalkCall,executeReasonPlan}=await import('../../models/textVSA/smalltalk.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+  const labels=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
+  const axes=JSON.parse(readFileSync(resolve(root,'../sop-llm-dataset/worlds/profiling/discovery/axes.json'),'utf8'))
+
+  // v10 arg.none round-trip & v9 backward compatibility
+  const v10=await talkMenu(labels,axes)
+  const v9=await legacyV9TalkMenu(labels,axes)
+  assert.equal(v10.hasArgNone,true)
+  assert.equal(v9.hasArgNone,false)
+  assert.notEqual(v10.dataset,v9.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,v9.dataset)).dataset,v9.dataset)
+  assert.equal((await resolveTalkMenu(labels,axes,v10.dataset)).dataset,v10.dataset)
+  const noneEnc={handles:['party.user','arg.none','rel.at_loc','rop.check','lit.bench',''],types:[
+    v10.classes.indexOf('dialog.subject'),v10.classes.indexOf('talk.none'),
+    v10.classes.indexOf('reason.rel'),v10.classes.indexOf('reason.op'),v10.classes.indexOf('vm.value'),0
+  ],features:[[]]}
+  const tOpen=talkTarget(v10,noneEnc,{type:'tool.reason-query',args:{op:'rop.check',rel:'rel.at_loc',subject:'lit.bench'}})
+  assert.equal(tOpen[2+v10.slots[tOpen[1]].indexOf('object')],1)
+  assert.equal(tOpen[2+v10.slots[tOpen[1]].indexOf('prop')],1)
+  const stripped=normalizeTalkCall({type:'tool.reason-query',args:{op:'rop.check',rel:'rel.at_loc',subject:'lit.bench',object:'arg.none',prop:'arg.none'}})
+  assert.deepEqual(stripped.args,{op:'rop.check',rel:'rel.at_loc',subject:'lit.bench'})
+
+  // Trimmed COLOUR_GROUP: gold does not exclude yellow
+  const csLocal=await loadCommonsense(readFileSync(resolve(root,'models/textVSA/weights/commonsense.json.gz')))
+  let rsGold=applyReasonAssert(emptyReasonState(),{rel:'rel.has_prop',polarity:'mod.pos',weight:'wt.all',subject:'coin',object:'gold'},{cs:csLocal,turn:0}).reason
+  assert.equal(solveReasonQuery(rsGold,{op:'rop.check',rel:'rel.has_prop',subject:'coin',object:'yellow'},{cs:csLocal}).verdict,'unknown')
+
+  // Berlin & Rome both reach city via types.json geo backfill -> mutually exclusive locations
+  let rsCity=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'Nora',object:'Berlin'},{cs:csLocal,turn:0}).reason
+  assert.equal(solveReasonQuery(rsCity,{op:'rop.check',rel:'rel.at_loc',subject:'Nora',object:'Rome'},{cs:csLocal}).verdict,'no')
+
+  // Rialto is a bridge -> generic CS bridge location must NOT leak for visitor-named instance
+  let rsRialto=applyReasonAssert(emptyReasonState(),{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Rialto',object:'bridge'},{cs:csLocal,turn:0}).reason
+  assert.equal(solveReasonQuery(rsRialto,{op:'rop.check',rel:'rel.at_loc',subject:'Rialto',object:''},{cs:csLocal,isWhQuestion:true}).verdict,'unknown')
+
+  // rop.check at_loc resolves latest moves_to fluent
+  let rsBike=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'bike',object:'shed'},{cs:csLocal,turn:0}).reason
+  rsBike=applyReasonAssert(rsBike,{rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'bike',object:'garage'},{cs:csLocal,turn:0}).reason
+  rsBike=applyReasonAssert(rsBike,{rel:'rel.moves_to',polarity:'mod.pos',weight:'wt.all',subject:'bike',object:'yard'},{cs:csLocal,turn:0}).reason
+  const qBike=solveReasonQuery(rsBike,{op:'rop.check',rel:'rel.at_loc',subject:'bike',object:''},{cs:csLocal,isWhQuestion:true})
+  assert.equal(qBike.verdict,'yes')
+  assert.equal(qBike.location,'yard')
+
+  // directKnown reminder must not echo self ("nurse is in nurse")
+  let rsSelf=applyReasonAssert(emptyReasonState(),{rel:'rel.at_loc',polarity:'mod.pos',weight:'wt.all',subject:'nurse',object:'nurse'},{cs:csLocal,turn:0}).reason
+  const qSelf=solveReasonQuery(rsSelf,{op:'rop.check',rel:'rel.at_loc',subject:'nurse',object:'Leeds'},{cs:csLocal})
+  assert.equal(qSelf.knownValues,undefined)
+
+  // executeReasonPlan rejects tool.reason-assert on a purely interrogative single sentence
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm:readFileSync(resolve(root,'models/common/assets/kernels.wasm'))})
+  const qRd=messageReading('Are some teachers artists?',chunker.read('Are some teachers artists?'))
+  for(const row of qRd)row.fromChunker=true
+  const badAssert=executeReasonPlan(emptyWorld(),[{type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.some',subject:'l.t',object:'l.a'}}],[
+    wire('l.t','vm.value',str('text','teachers'),ref('source','user')),
+    wire('l.a','vm.value',str('text','artists'),ref('source','user'))
+  ],{cs:csLocal,turn:0,reading:qRd})
+  assert.equal(badAssert.calls[0]?.added,false)
+  assert.equal(badAssert.calls[0]?.rejected,'not-stated-in-declarative-sentence')
+  assert.equal(badAssert.reason.premises.length,0)
+
+  // CLDR 48 currency lookup embedded in commonsense.json.gz (both directions)
+  const jpy=csLocal.lookupCurrency('Japan','direction.out')
+  assert.ok(jpy&&/Japanese yen \(JPY\)/.test(jpy.body))
+  const eur=csLocal.lookupCurrency('euro','direction.in')
+  assert.ok(eur&&/EUR/.test(eur.body)&&eur.citations[0].includes('k.units.currency.EUR'))
+
+  // Darii existential syllogism: "Some teachers are singers. All singers are artists."
+  const dariiWires=[
+    wire('l.t','vm.value',str('text','teachers'),ref('source','user')),
+    wire('l.s','vm.value',str('text','singers'),ref('source','user')),
+    wire('l.a','vm.value',str('text','artists'),ref('source','user'))
+  ]
+  const runDarii=(text,p2Weight='wt.all')=>{
+    const rd=messageReading(text,chunker.read(text))
+    for(const row of rd)row.fromChunker=true
+    return executeReasonPlan(emptyWorld(),[
+      {type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.some',subject:'l.t',object:'l.s'}},
+      {type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:p2Weight,subject:'l.s',object:'l.a'}},
+      {type:'tool.reason-query',args:{op:'rop.check',rel:'rel.is_a',subject:'l.t',object:'l.a'}},
+      {type:'tool.reason-render',args:{format:'rout.explain',verdict:'verdict.3'}}
+    ],dariiWires,{cs:csLocal,turn:0,reading:rd})
+  }
+  const dYes=runDarii('Some teachers are singers. All singers are artists. Are some teachers artists?')
+  assert.equal(dYes.lastVerdict.verdict,'yes')
+  assert.match(dYes.reply,/^Yes — some teachers are singers/i)
+  const dAll=runDarii('Some teachers are singers. All singers are artists. Are all teachers artists?')
+  assert.equal(dAll.lastVerdict.verdict,'unknown')
+  assert.match(dAll.reply,/^Not necessarily —/i)
+  const dSomeSome=runDarii('Some teachers are singers. Some singers are artists. Are some teachers artists?','wt.some')
+  assert.equal(dSomeSome.lastVerdict.verdict,'unknown')
+  assert.match(dSomeSome.reply,/^I don’t know\./i)
+
+  // Merged-nominal Darii ("some bakers athletes" as one syntax.nominal wire)
+  const bMsg='Some bakers are dancers. All dancers are athletes. Are some bakers athletes?'
+  const bRd=messageReading(bMsg,chunker.read(bMsg))
+  for(const row of bRd)row.fromChunker=true
+  const bYes=executeReasonPlan(emptyWorld(),[
+    {type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.some',subject:'l.b',object:'l.d'}},
+    {type:'tool.reason-assert',args:{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'l.d',object:'l.a'}},
+    {type:'tool.reason-query',args:{op:'rop.check',rel:'rel.is_a',subject:'l.b',object:'l.a'}},
+    {type:'tool.reason-render',args:{format:'rout.explain',verdict:'verdict.3'}}
+  ],[
+    wire('l.b','vm.value',str('text','bakers'),ref('source','user')),
+    wire('l.d','vm.value',str('text','dancers'),ref('source','user')),
+    wire('l.a','vm.value',str('text','athletes'),ref('source','user'))
+  ],{cs:csLocal,turn:0,reading:bRd})
+  assert.equal(bYes.lastVerdict.verdict,'yes')
+  assert.match(bYes.reply,/^Yes — some bakers are dancers/i)
+
+  // normalizeTalkCall guards arg.none on move.ask / kind without crashing dialogSay.validate
+  const normAsk=normalizeTalkCall({type:'tool.dialog-say',args:{act:'act.plain',topic:'topic.day',tone:'tone.neutral',move:'move.ask',field:'arg.none',kind:'arg.none'}})
+  assert.equal(normAsk.args.move,'move.none')
+  assert.equal(normAsk.args.kind,'kind.none')
+  assert.doesNotThrow(()=>v10.dialogSay.validate(normAsk.args,[]))
+})
+
+test('21. 6.9.188 live transcript regressions: sourced geo, degenerate self-check, grounding, quoted inside labels',async()=>{
+  const {loadCommonsense,setDefaultCommonsense}=await import('../../wireVMTools/misc/reasoning/commonsense.mjs')
+  const {applyReasonKb,solveReasonQuery,renderReasoning}=await import('../../wireVMTools/misc/reasoning/index.mjs')
+  const {executeReasonPlan,smallTalkModule,talkMenu}=await import('../../models/textVSA/smalltalk.mjs')
+  const {loadChunker}=await import('../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs')
+  const {messageReading}=await import('../../models/common/chunker-reading.mjs')
+  const {wire,str,ref}=await import('../../wireVMTools/common/wires.mjs')
+  const {placeholders}=await import('../../models/common/placeholders.mjs')
+  const {initial,start}=await import('../../wireVMTools/diagram/scene.mjs')
+  const {request}=await import('../../wireVMTools/common/inference.mjs')
+  const {openModel}=await import('../../models/common/release.mjs')
+  const {withAcknowledgement}=await import('../../wireVMTools/misc/acknowledgement.mjs')
+  const {execution,encoder}=await import('../../tools/simulation/execution.mjs')
+  const {policy}=await import('../../tools/simulation/arms.mjs')
+  const {policyConfig}=await import('../../models/profiling/interview/policy-config.mjs')
+
+  const csLocal=await loadCommonsense(readFileSync(resolve(root,'models/textVSA/weights/commonsense.json.gz')))
+  setDefaultCommonsense(csLocal)
+  const wasm=readFileSync(resolve(root,'models/common/assets/kernels.wasm'))
+  const chunker=await loadChunker(readFileSync(resolve(root,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm})
+
+  // Sourced geography via places-2.sqlite.gz (no ancestor coffin/funeral/germany leak)
+  const romeKb=applyReasonKb(emptyReasonState(),{domain:'kbdom.places',subject:'Rome',rel:'rel.is_a'},{cs:csLocal}).reason
+  const romeRes=solveReasonQuery(romeKb,{op:'rop.check',rel:'rel.is_a',subject:'Rome'},{cs:csLocal,isWhQuestion:true})
+  assert.equal(renderReasoning(romeRes,'rout.answer').text,'Rome is the capital of Italy.')
+
+  const lonKb=applyReasonKb(emptyReasonState(),{domain:'kbdom.places',subject:'London',rel:'rel.at_loc'},{cs:csLocal}).reason
+  const lonRes=solveReasonQuery(lonKb,{op:'rop.check',rel:'rel.at_loc',subject:'London'},{cs:csLocal,isWhQuestion:true})
+  assert.equal(renderReasoning(lonRes,'rout.answer').text,'London is the capital of the United Kingdom.')
+
+  // Degenerate Yes/No rop.check ("Are you a human?" -> check(is_a, human, human)) is rejected
+  const humanRd=messageReading('Are you a human?',chunker.read('Are you a human?'))
+  const deg=executeReasonPlan(emptyWorld(),[
+    {type:'tool.reason-kb',args:{domain:'kbdom.taxonomy',subject:'l.h',rel:'rel.is_a'}},
+    {type:'tool.reason-query',args:{op:'rop.check',rel:'rel.is_a',subject:'l.h',object:'l.h'}},
+    {type:'tool.reason-render',args:{format:'rout.explain',verdict:'verdict.2'}}
+  ],[wire('l.h','vm.value',str('text','human'),ref('source','user'))],{cs:csLocal,turn:0,reading:humanRd})
+  assert.equal(deg.lastVerdict,null)
+  assert.equal(deg.calls.some(c=>c.rejected==='degenerate-self-check'),true)
+
+  // Ungrounded party.user frame-lookup rejected when "me" is only inside quotes or absent
+  const v10=await talkMenu(labels,axes)
+  const modUser=smallTalkModule({
+    config:v10,
+    predictReading:(_s,rd)=>({
+      calls:[{type:'tool.frame-lookup',args:{subject:'party.user',field:'field.work'},origin:'smallTalk'}],
+      wires:[],margins:{op:0.5}
+    })
+  })
+  const qMeRd=messageReading('Where is node "me"? Draw it',chunker.read('Where is node "me"? Draw it'))
+  assert.equal((await modUser.reply({reading:qMeRd,chunks:qMeRd.map(r=>r.chunks??[]),world:emptyWorld(),talk:{},index:0,nothing:true,changed:false,protectedReply:false})).action,'pass')
+  const cesarRd=messageReading('Who was Cesar?',chunker.read('Who was Cesar?'))
+  assert.equal((await modUser.reply({reading:cesarRd,chunks:cesarRd.map(r=>r.chunks??[]),world:emptyWorld(),talk:{},index:0,nothing:true,changed:false,protectedReply:false})).action,'pass')
+
+  // Bare copula "I am an alien." is rejected for field.work
+  const modWork=smallTalkModule({
+    config:v10,
+    predictReading:()=>({
+      calls:[
+        {type:'tool.frame-set',args:{subject:'party.user',field:'field.work',value:'l.alien'},origin:'smallTalk',margins:{field:0.4,value:0.8}},
+        {type:'tool.dialog-say',args:{act:'act.interest',topic:'topic.day',tone:'tone.neutral',move:'move.comment',kind:'kind.none'},origin:'smallTalk'}
+      ],
+      wires:[wire('l.alien','vm.value',str('text','alien'),ref('source','user'))],
+      margins:{op:0.4,act:0.3,topic:0.3,about:0.3}
+    }),
+    compose:async()=>({text:'Noted.'})
+  })
+  const alienRd=messageReading('I am an alien.',chunker.read('I am an alien.'))
+  const alienRes=await modWork.reply({reading:alienRd,chunks:alienRd.map(r=>r.chunks??[]),world:emptyWorld(),talk:{},index:0,nothing:true,changed:false,protectedReply:false})
+  assert.equal((alienRes.calls??[]).some(c=>c.type==='tool.frame-set'&&c.args.field==='field.work'),false)
+
+  // Use-Mention placeholders: quoted inside-vocabulary vm.value gets P1 without altering unquoted pronouns
+  const ph=placeholders(new Set(['me','draw','node','a']),new Set(['me','draw','node','a']),new Set(['me']))
+  const qRows=[wire('literal.me','vm.value',str('text','me'),ref('source','user'))]
+  ph.scan(qRows)
+  assert.equal(ph.write('me','vm.value','text'),'P1')
+  assert.equal(ph.write('me','syntax.nominal','head'),'me')
+
+  // Diagram tool parameter resolution for "Draw a node \"me\"" and duplicate quoted piece refusal
+  const {runtime}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
+  try{
+    const {unpack}=await import('../../models/common/archive.mjs')
+    const stBytes=readFileSync(resolve(root,'models/textVSA/weights/starts162.zip'))
+    const shown=(await unpack(Uint8Array.from(stBytes).buffer)).get('manifest.json').simulation.shown
+    const run=execution(20,shown)
+    Object.assign(runtime.host,{sourceOrder:true,nominalSpans:true,composeKnowledge:true,syntacticChunker:true,literalParts:true},run.host,{extensions:true,setTargets:run.setTargets})
+    const active=await policy(runtime,'frozen',[...policyConfig.bank])
+    encoder(run,active.lib.config)
+    const rMe=messageReading('Draw a node "me"',chunker.read('Draw a node "me"'))
+    const tx=request(active,start(initial([])),rMe)
+    const nodeLit=tx.inputWires.find(w=>w.type==='vm.value'&&w.slots.find(sl=>sl[0]==='text')?.[2]==='node')
+    await tx.step({type:'tool.draw-node',args:{name:nodeLit.id}})
+    const added=tx.finish()
+    assert.deepEqual(added.session.scene.objects.filter(o=>o.kind==='node').map(o=>o.label),['me'])
+  }finally{
+    await runtime.lib.close()
+  }
 })

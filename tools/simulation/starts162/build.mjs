@@ -948,6 +948,9 @@ async function act(state,input,ops,row,mode){
     ...(ops.some(o=>o[0]==='undo'||o[0]==='redo')?{back:state.back.slice(-1),forward:state.forward.slice(-1)}:{}),
     // A reset needs the drawing of the start of the conversation.
     ...(ops.some(o=>o[0]==='reset')?{initial:state.initial}:{}),
+    // Conversation edit register (same-again follow-ups).
+    ...(state.lastSet?{lastSet:state.lastSet}:{}),
+    ...(state.lastEdit?{lastEdit:state.lastEdit}:{}),
     // The memory of the session, where the conversation carries over what the visitor told of themselves.
     ...(state.world?{memory:{world:state.world,names:state.names,...(state.associations?{associations:state.associations}:{}),index:state.index}}:{}),expectedStart,expectedInput,calls,
     reply:done.presentation.text,replySyntax:done.replySyntax,after:after.scene,afterDigest:digest(after.scene),
@@ -1001,7 +1004,7 @@ async function conversation(frame,labels,key,others){
   const openingAxis=policyConfig.bank[parseInt(digest(frame.id+'/'+key).slice(0,8),16)%policyConfig.bank.length].id
   const at=(s,t)=>{
     if(!run.extensions)return [s,{}]
-    let from={...start(s.scene),...(resets?{initial:firstScene}:{}),...(remembers&&s.world?{world:s.world,names:s.names,...(s.associations?{associations:s.associations}:{}),index:s.index}:{}),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),back:s.back??[],forward:s.forward??[],last:s.last??''}
+    let from={...start(s.scene),...(resets?{initial:firstScene}:{}),...(remembers&&s.world?{world:s.world,names:s.names,...(s.associations?{associations:s.associations}:{}),index:s.index}:{}),focus:s.focus??'',...(s.mentions?{mentions:s.mentions}:{}),...(s.namedGroups?{namedGroups:s.namedGroups}:{}),...(s.story?{story:s.story}:{}),...(s.lastSet?{lastSet:s.lastSet}:{}),...(s.lastEdit?{lastEdit:s.lastEdit}:{}),back:s.back??[],forward:s.forward??[],last:s.last??''}
     const context={}
     bank.splice(0,bank.length,...policyConfig.bank)
     if(interviewed){

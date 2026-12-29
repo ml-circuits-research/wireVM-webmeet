@@ -99,6 +99,25 @@ export function buildCommonsenseIndex(data){
   const byRel=new Map()
   const terms=new Set()
   const disjoint=new Map()
+  const currenciesByCountry=new Map(),currenciesByName=new Map()
+  const capitals=new Map()
+  for(const [k,v] of Object.entries(data.capitals??{}))capitals.set(normalizeTerm(k),String(v))
+  const countriesCapital=new Map()
+  for(const [k,v] of Object.entries(data.countriesCapital??{}))countriesCapital.set(normalizeTerm(k),String(v))
+  for(const e of (Array.isArray(data.currencies)?data.currencies:[])){
+    const rec={id:e.id,code:e.code,name:e.name,unit:e.unit,countries:e.countries??[],source:e.source||'cldr 48'}
+    for(const c of rec.countries){
+      const k=String(c).trim().toLowerCase()
+      if(!currenciesByCountry.has(k))currenciesByCountry.set(k,[])
+      currenciesByCountry.get(k).push(rec)
+    }
+    for(const alias of [rec.code,rec.name,rec.unit,rec.unit+'s',rec.name+'s']){
+      const k=String(alias??'').trim().toLowerCase()
+      if(!k)continue
+      if(!currenciesByName.has(k))currenciesByName.set(k,[])
+      if(!currenciesByName.get(k).some(x=>x.id===rec.id))currenciesByName.get(k).push(rec)
+    }
+  }
   const addDisjoint=(a,b)=>{
     if(!disjoint.has(a))disjoint.set(a,new Set())
     disjoint.get(a).add(b)
@@ -173,6 +192,48 @@ export function buildCommonsenseIndex(data){
     },
     hasTerm(term){
       return termForms(term).some(f=>terms.has(f))
+    },
+    capitalCountryOf(term){
+      for(const f of termForms(term)){
+        if(capitals.has(f))return capitals.get(f)
+      }
+      return null
+    },
+    capitalCityOf(country){
+      for(const f of termForms(country)){
+        if(countriesCapital.has(f))return countriesCapital.get(f)
+      }
+      return null
+    },
+    lookupCurrency(term,direction){
+      const q=String(term??'').trim().toLowerCase()
+      if(!q)return null
+      const fmt=items=>{
+        const u=[...new Set(items.filter(Boolean))]
+        if(!u.length)return ''
+        if(u.length===1)return u[0]
+        if(u.length===2)return u[0]+' and '+u[1]
+        return u.slice(0,-1).join(', ')+' and '+u.at(-1)
+      }
+      if(String(direction??'direction.out')==='direction.in'){
+        const hits=currenciesByName.get(q)
+        if(!hits?.length)return null
+        const rec=hits[0],shown=rec.countries.slice(0,8)
+        const more=rec.countries.length>shown.length?` (and ${rec.countries.length-shown.length} more)`:''
+        return {
+          body:`${rec.name.charAt(0).toUpperCase()+rec.name.slice(1)} (${rec.code}) is used in ${fmt(shown)}${more}.`,
+          citations:[`${rec.id} (${rec.source})`],
+          matched:rec.name
+        }
+      }
+      const hits=currenciesByCountry.get(q)
+      if(!hits?.length)return null
+      const label=hits[0].countries.find(c=>c.toLowerCase()===q)||term
+      return {
+        body:`${label} uses the ${fmt(hits.map(h=>`${h.name} (${h.code})`))}.`,
+        citations:hits.map(h=>`${h.id} (${h.source})`),
+        matched:label
+      }
     }
   }
 }

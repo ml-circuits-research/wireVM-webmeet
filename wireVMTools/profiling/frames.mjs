@@ -98,7 +98,21 @@ export function modelInputs(lib,s,text,transaction){
 }
 const fold=text=>text.trim().toLowerCase()
 export function open(c,lib,parse,s,sentences){
-  return bindEditor(c,lib,s,begin(c,parse,s,sentences))
+  const tx=bindEditor(c,lib,s,begin(c,parse,s,sentences))
+  const inside=lib?.config?.nominalWords
+  if(inside?.size&&Array.isArray(sentences)){
+    const quoted=new Set()
+    for(const rows of sentences){
+      for(const o of (rows?.sourceOrder??[])){
+        if(o?.literal!=='quote')continue
+        const val=String(o.value??'')
+        const toks=val.toLowerCase().split(' ').filter(Boolean)
+        if(toks.length&&toks.every(t=>inside.has(t)))quoted.add(val)
+      }
+    }
+    if(quoted.size)tx.quotedInside=quoted
+  }
+  return tx
 }
 // Plan validation binds a VM started with explicit typed controls. Live
 // requests always use open() with the current soplang-nlu reading.
@@ -302,10 +316,10 @@ export function bindEditor(c,lib,s,vm){
     // proof IDs for each answer, even with interleaved and reversed reads.
     const lines=published.map(w=>w.type==='knowledge.answer'||w.type==='draw.result'?get(w,'text'):empty.get(w.id)).filter(Boolean)
     if(edited&&result.response&&!published.some(w=>w.type==='draw.result'))lines.unshift(result.response)
-    const lastBatch=published.findLast(w=>w.type==='knowledge.batch'&&(get(w,'matched')||get(w,'term')))
+    const lastBatch=published.findLast(w=>w.type==='knowledge.batch'&&Number(get(w,'total')??0)>0&&get(w,'matched'))
     const lastGet=calls.findLast(w=>w.type==='tool.knowledge-get')
     const knowledgeFocus=lastBatch
-      ?{term:get(lastBatch,'matched')||get(lastBatch,'term'),source:get(lastBatch,'source'),field:lastGet?get(lastGet,'field'):'',direction:lastGet?get(lastGet,'direction'):'',turn:s.index}
+      ?{term:get(lastBatch,'matched'),source:get(lastBatch,'source'),field:lastGet?get(lastGet,'field'):'',direction:lastGet?get(lastGet,'direction'):'',turn:s.index}
       :result.session?.knowledgeFocus
     const session=knowledgeFocus?{...result.session,knowledgeFocus}:result.session
     return {...result,session,knowledgeReads:{unfinished,empty},response:lines.join('\n')}

@@ -32,6 +32,12 @@ export function completeLabel(c,scene,a,context){
     if(new Set(candidates.map(p=>p.value)).size>1)return keep('ambiguous quoted label')
     return accept([candidates[0]],'quoted label containing the hint')
   }
+  // When adding a node and the hint is a generic node noun (e.g. "node" in "Draw a node \"me\""),
+  // resolve to the unique free quoted label immediately following the node noun in the same sentence.
+  if(!a.target&&book.nodeNoun.includes(key)){
+    const after=parts.filter((p,i)=>free(p)&&quoted(p)&&i>0&&parts[i-1].sentence===p.sentence&&(book.nodeNoun.includes(parts[i-1].key)||opener(parts[i-1])))
+    if(new Set(after.map(p=>p.value)).size===1)return accept([after[0]],'quoted label after node noun')
+  }
   const seeds=occurrences(parts,hint).filter(s=>s.every(free))
   // The old name can only lead to the value on the right of its own marker.
   // The caller must already have selected a naming operation on this node.

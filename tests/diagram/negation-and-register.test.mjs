@@ -298,7 +298,86 @@ test('propertyParameters inherits lastSet on explicit same-again cues under conv
     const {control}=await import('../../wireVMTools/common/vm.mjs')
     const afterUndo=control(sUndo,'undo')
     assert.equal(afterUndo.lastSet,undefined)
+    assert.equal(afterUndo.lastEdit,undefined)
     assert.equal(afterUndo.scene.objects.find(o=>o.label==='Sauce').colour,'grey')
+  }finally{
+    await r2.lib.close()
+  }
+})
+
+test('lastEdit register emits vm.value wires only under syntacticChunker, clears on remark/undo/refusal, and supports repeat-delete',async()=>{
+  const {withAcknowledgement}=await import('../../wireVMTools/misc/acknowledgement.mjs')
+  const {policy}=await import('../../tools/simulation/arms.mjs')
+  const {request}=await import('../../wireVMTools/common/inference.mjs')
+  const {perception}=await import('../../wireVMTools/common/wires.mjs')
+  const {start}=await import('../../wireVMTools/diagram/scene.mjs')
+  const {executions}=await import('../../models/common/editor-execution.mjs')
+  const {control}=await import('../../wireVMTools/common/vm.mjs')
+  const {runtime:r2}=await openModel('wireVSS',{weights:false,tools:withAcknowledgement,observer:'typed'})
+  Object.assign(r2.host,executions[20].host,{extensions:true})
+  const active=await policy(r2,'frozen')
+  try{
+    const read=(...words)=>{
+      const rows=words.map((value,i)=>wire('a'+i,'syntax.nominal',str('head',value)))
+      rows.sourceOrder=words.map((value,i)=>({first:i,last:i,value,wires:['a'+i],boundary:false}))
+      return [rows]
+    }
+    const say=async(state,words,calls)=>{
+      let next=0
+      const r=await request(active,state,read(...words)).predict({begin:()=>()=>calls[next++]??null})
+      assert(!r.error,r.error)
+      return r.session
+    }
+    // wireVSS (syntacticChunker=false) never emits register.last.* wires
+    const noChunkWires=perception({...r2.host,conversationRegister:true,syntacticChunker:false},read('Yard'),0,{op:'set',property:'colour',value:'red'})
+    assert.equal(noChunkWires.some(w=>w.id.startsWith('register.last.')),false)
+    // textVSA (syntacticChunker=true) emits register.last.op and register.last.value
+    const chunkWires=perception({...r2.host,conversationRegister:true,syntacticChunker:true},read('Yard'),0,{op:'set',property:'colour',value:'red'})
+    assert.equal(chunkWires.find(w=>w.id==='register.last.op')?.slots.find(s=>s[0]==='text')?.[2],'repeat set colour')
+    assert.equal(chunkWires.find(w=>w.id==='register.last.value')?.slots.find(s=>s[0]==='text')?.[2],'red')
+
+    // Turn 1: "Make Pump red." -> sets lastEdit = {op:'set', property:'colour', value:'red'}
+    let s=start(initial([['Pump','grey'],['Tank','grey'],['Valve','grey']]))
+    s=await say(s,['Make','Pump','red'],[
+      {type:'tool.draw-find',args:{query:'literal.Pump'}},
+      {type:'tool.draw-set',args:{target:'obj1',property:'p.colour',value:'literal.red'}},
+      {type:'tool.halt',args:{answer:'d2'}},
+    ])
+    assert.deepEqual(s.lastEdit,{op:'set',property:'colour',value:'red'})
+    // Remark clears lastEdit (while leaving lastSet untouched)
+    const sRem=await say(s,['nice'],[{type:'tool.dialog-reply',args:{choice:'speech.ack',source:'user'}},{type:'tool.halt',args:{answer:'d1'}}])
+    assert.equal(sRem.lastEdit,undefined)
+    assert.deepEqual(sRem.lastSet,{property:'colour',value:'red'})
+
+    // Delete Pump -> lastEdit = {op:'delete'}; then "Tank too." deletes Tank; "Same again" without named node asks!
+    s=await say(s,['Delete','Pump'],[
+      {type:'tool.draw-find',args:{query:'literal.Pump'}},
+      {type:'tool.draw-delete',args:{target:'obj1'}},
+      {type:'tool.halt',args:{answer:'d2'}},
+    ])
+    assert.deepEqual(s.lastEdit,{op:'delete'})
+    const delWires=perception({...r2.host,conversationRegister:true,syntacticChunker:true},read('Tank','too'),2,s.lastEdit)
+    assert.equal(delWires.find(w=>w.id==='register.last.op')?.slots.find(s=>s[0]==='text')?.[2],'repeat delete')
+    assert.equal(delWires.some(w=>w.id==='register.last.value'),false)
+
+    s=await say(s,['Tank','too'],[
+      {type:'tool.draw-find',args:{query:'literal.Tank'}},
+      {type:'tool.draw-delete',args:{target:'obj2'}},
+      {type:'tool.halt',args:{answer:'d2'}},
+    ])
+    assert.equal(s.scene.objects.some(o=>o.label==='Tank'),false)
+    assert.deepEqual(s.lastEdit,{op:'delete'})
+
+    // "Same again" without a node name asks "Which node should I delete?"
+    const rAsk=reading([w('m0','modifier',['text','same']),w('m1','modifier',['text','again'])])
+    assert.throws(
+      ()=>parameters({...r2.host,conversationRegister:true},s.scene,'delete',{target:'obj3'},{...requestScope(rAsk),lastEdit:s.lastEdit}),
+      /Which node should I delete\?/
+    )
+
+    // Undo clears lastEdit
+    const afterUndo=control(s,'undo')
+    assert.equal(afterUndo.lastEdit,undefined)
   }finally{
     await r2.lib.close()
   }

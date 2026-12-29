@@ -159,6 +159,8 @@
     "/\\s+/gu"
   ],
   "misc/reasoning/explain.mjs": [
+    "/\\s+/u",
+    "/^(?:united\\s+(?:kingdom|states|arab emirates)|netherlands|philippines|czech republic|central african republic|dominican republic|democratic republic)/u",
     "/^(?:a|an|the)\\s+/i",
     "/^[aeiou]/i",
     "/\\s*\\[[^\\]]+\\]\\s*/g",
