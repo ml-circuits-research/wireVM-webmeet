@@ -808,12 +808,28 @@ test('18. Milestone 3A: Opus 2A-2E, 4.4, Astra 4B either_or, more_than/less_than
   const qInv=solveReasonQuery(crs,{op:'rop.check',rel:'rel.more_than',subject:'Leo',object:'Nora',prop:'shorter'},{cs})
   assert.equal(qInv.verdict,'yes')
 
-  // Astra 4B: either_or must not eliminate across different subjects
+  // Astra 4B / Review #3: either_or must not eliminate across different subjects (with or without prop owner)
   let ers=emptyReasonState()
-  ers=applyReasonAssert(ers,{rel:'rel.either_or',polarity:'mod.pos',weight:'wt.all',subject:'tea',object:'coffee'},{cs,turn:0}).reason
-  ers=applyReasonAssert(ers,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'Bob',object:'tea'},{cs,turn:0}).reason
-  const qAlice=solveReasonQuery(ers,{op:'rop.check',rel:'rel.has_prop',subject:'Alice',object:'coffee'},{cs})
-  assert.equal(qAlice.verdict,'unknown','negation on Bob must not eliminate for Alice')
+  ers=applyReasonAssert(ers,{rel:'rel.either_or',polarity:'mod.pos',weight:'wt.all',subject:'tea',object:'coffee',prop:'Viktor'},{cs,turn:0}).reason
+  ers=applyReasonAssert(ers,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'Olga',object:'tea'},{cs,turn:0}).reason
+  const qOlga=solveReasonQuery(ers,{op:'rop.check',rel:'rel.has_prop',subject:'Olga',object:'coffee'},{cs})
+  assert.equal(qOlga.verdict,'unknown','negation on Olga must not eliminate from Viktor either_or')
+  ers=applyReasonAssert(ers,{rel:'rel.has_prop',polarity:'mod.neg',weight:'wt.all',subject:'Viktor',object:'tea'},{cs,turn:1}).reason
+  const qViktor=solveReasonQuery(ers,{op:'rop.check',rel:'rel.has_prop',subject:'Viktor',object:'coffee'},{cs})
+  assert.equal(qViktor.verdict,'yes','negation on Viktor should eliminate Viktor either_or')
+
+  // Quantifier wt.some on rel.is_a must NOT yield yes
+  let qrs=emptyReasonState()
+  qrs=applyReasonAssert(qrs,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.some',subject:'teacher',object:'singer'},{cs,turn:0}).reason
+  qrs=applyReasonAssert(qrs,{rel:'rel.is_a',polarity:'mod.pos',weight:'wt.all',subject:'Olga',object:'teacher'},{cs,turn:1}).reason
+  const qSome=solveReasonQuery(qrs,{op:'rop.check',rel:'rel.is_a',subject:'Olga',object:'singer'},{cs})
+  assert.equal(qSome.verdict,'unknown','some teachers are singers must not conclude Olga is a singer')
+
+  // Backfilled everyday is_a parents (Opus §3.4)
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'hammer',object:'tool'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'chair',object:'furniture'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'carrot',object:'vegetable'},{cs}).verdict,'yes')
+  assert.equal(solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.is_a',subject:'rose',object:'flower'},{cs}).verdict,'yes')
 
   // Open WH-query for used_for and at_loc
   const whUsed=solveReasonQuery(emptyReasonState(),{op:'rop.check',rel:'rel.used_for',subject:'ladder',object:''},{cs})
@@ -879,5 +895,79 @@ test('19. Review #3 loadCandidate end-to-end page path: roles, boss/sister, stor
     const facts=await runTurns(['Is a dolphin a fish?','Can a dog climb trees?'])
     assert.ok(facts[0].reply.toLowerCase().startsWith('no')&&facts[0].reply.toLowerCase().includes('mammal'),facts[0].reply)
     assert.ok(!facts[1].reply.toLowerCase().includes('bark'),facts[1].reply)
+    const remark=await runTurns(["I'm Tomasz.",'I was nervous for her, honestly.'])
+    assert.ok(!remark[1].reply.toLowerCase().includes('tomasz'),`declarative remark must not trigger frame-lookup: ${remark[1].reply}`)
   }finally{await cand.runtime.lib.close()}
+})
+
+test('20. dialogReply suppresses tool.draw-sketch on multi-part questions and reasoning-prepared premises',async()=>{
+  const {dialogReply}=await import('../../wireVMTools/common/dialog.mjs')
+  const {initial,start}=await import('../../wireVMTools/diagram/scene.mjs')
+  const cfg=await talkMenu(labels,axes)
+  const seen=[]
+  const mkReading=(text,ask=false)=>{
+    const rows=[wire('n0','syntax.nominal',str('head',text.split(' ')[0]))]
+    rows.sourceOrder=text.split(' ').map((v,i)=>({value:v,wires:['n0'],boundary:i===text.split(' ').length-1,ask:ask&&v.endsWith('?')}))
+    return rows
+  }
+  const rDecl=mkReading('Box A weighs five.',false)
+  const rQ=mkReading('Which weighs more?',true)
+  const rMod={
+    name:'reasoning',
+    reply:async ctx=>{
+      seen.push({mod:'reasoning',part:ctx.partIndex,messageQuestion:ctx.messageQuestion,reasonPrepared:ctx.reasonPrepared})
+      if(ctx.partIndex===0)return {action:'prepare',replace:false,calls:[{type:'tool.reason-assert',args:{rel:'rel.has_prop',subject:'A',object:'five'}}],reply:''}
+      return {action:'pass'}
+    }
+  }
+  const stMod=smallTalkModule({
+    config:cfg,
+    commonsense:cs,
+    predictReading:()=>{
+      seen.push({mod:'smallTalk'})
+      return {
+        calls:[{type:'tool.draw-sketch',args:{subject:'lit.a'}}],
+        wires:[wire('lit.a','vm.value',str('text','Alpha'),ref('source','user'))],
+        margins:{act:0.5,topic:0.5,about:0.5,op:0.5}
+      }
+    }
+  })
+  const baseState=start(initial([]))
+  const mockRuntime={host:{sketching:true},dialog:[rMod,stMod]}
+  const baseResult={
+    session:{...baseState,index:2},
+    calls:[],receipts:[],observations:[],changed:false,response:'Noted.',
+    circuits:[
+      {calls:[],receipts:[],observations:[],changed:false,response:'Noted.'},
+      {calls:[],receipts:[],observations:[],changed:false,response:'Noted.'}
+    ],
+    partReadings:[[rDecl],[rQ]]
+  }
+  const res=await dialogReply(mockRuntime,baseState,[rDecl,rQ],baseResult,{calls:[],receipts:[],observations:[],events:[]},'Noted.')
+  assert.equal(res.changed,false,'multi-part turn ending in question must not draw')
+  assert.ok(!res.calls.some(c=>c.type==='tool.draw-sketch'),'tool.draw-sketch must be suppressed when messageQuestion or reasonPrepared')
+  assert.ok(seen.some(s=>s.mod==='reasoning'&&s.part===0&&s.messageQuestion===true))
+
+  // Pure declarative narrative (no question): reasoning may prepare tentatively for follow-up questions,
+  // while smallTalk must still be allowed to sketch the story.
+  const stStoryMock=smallTalkModule({
+    config:cfg,
+    commonsense:cs,
+    predictReading:()=>({
+      calls:[{type:'tool.draw-sketch',args:{subject:'lit.a'},margins:{subject:0.5}}],
+      wires:[wire('lit.a','vm.value',str('text','Alpha'),ref('source','user'))],
+      margins:{act:0.5,topic:0.5,about:0.5,op:0.5}
+    })
+  })
+  // Declarative story turn with no question still keeps allowSketch=true even if reasoning prepared tentatively
+  const dStory=await stStoryMock.reply({
+    reading:[rDecl],chunks:[[]],world:emptyWorld(),talk:{},index:0,
+    nothing:true,changed:false,protectedReply:false,messageQuestion:false,reasonPrepared:true
+  })
+  assert.ok(dStory.calls?.some(c=>c.type==='tool.draw-sketch'),'declarative story turn must still emit tool.draw-sketch')
+  const dBlocked=await stStoryMock.reply({
+    reading:[rDecl],chunks:[[]],world:emptyWorld(),talk:{},index:0,
+    nothing:true,changed:false,protectedReply:false,messageQuestion:true,reasonPrepared:true
+  })
+  assert.ok(!dBlocked.calls?.some(c=>c.type==='tool.draw-sketch'),'question turn must suppress tool.draw-sketch')
 })

@@ -329,6 +329,18 @@ export function talkStateWires(session,drawn,rawLabels,{mentionsBoardNode=false,
   if(lastReasonSubj&&lower(lastReasonSubj)!==lower(kf?.term??'')){
     wires.push(wire('register.reason.subject','vm.value',str('text',lastReasonSubj),ref('source','talk.context'),str('register','talk.register')))
   }
+  if(!legacy&&Array.isArray(rs.premises)&&rs.premises.length){
+    const seenPrev=new Set([lower(kf?.term??''),lower(lastReasonSubj)].filter(Boolean))
+    let pCount=0
+    for(let i=rs.premises.length-1;i>=0&&pCount<2;i--){
+      const ps=String(rs.premises[i]?.rawSubject??rs.premises[i]?.subject??'').trim()
+      const pLow=lower(ps)
+      if(!pLow||seenPrev.has(pLow))continue
+      seenPrev.add(pLow)
+      wires.push(wire('register.reason.prev'+pCount,'vm.value',str('text',ps),ref('source','talk.context'),str('register','talk.register')))
+      pCount++
+    }
+  }
   return wires
 }
 
@@ -625,7 +637,7 @@ function dedupModuleCalls(calls,wires,ctx,{allowSketch=false,allowFacts=true,all
         held.push({type:call.type,ahead:{subject:call.margins.subject}})
         continue
       }
-      if(!out.some(c=>c.type==='tool.draw-sketch'))out.push(call)
+      if(!out.some(c=>c.type==='tool.draw-sketch'&&c.args?.subject===call.args?.subject))out.push(call)
       continue
     }
     if(call.type==='tool.frame-set'){
@@ -749,6 +761,40 @@ export function isStatedInDeclarativeSentence(reading,subjText,objText,subjId){
   return false
 }
 
+function hasExistentialSubjectQuantifier(reading,rawSubj){
+  if(!Array.isArray(reading)||!reading.length||!rawSubj)return false
+  const parts=String(rawSubj).trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const headLow=parts.at(-1)??''
+  const headStem=lightStem(headLow)
+  if(!headLow)return false
+  for(const rows of reading){
+    if(!Array.isArray(rows))continue
+    for(const nw of rows){
+      if(nw.type!=='syntax.nominal')continue
+      const nh=lower(get(nw,'head'))
+      if(!nh||(nh!==headLow&&lightStem(nh)!==headStem))continue
+      const deps=all(nw,'dependent').map(lower)
+      if(deps.includes('some'))return true
+    }
+  }
+  return false
+}
+
+function hasLookupSyntax(ctx){
+  if(hasQuestion(ctx))return true
+  for(const list of (ctx.chunks??[])){
+    for(const c of (list??[])){
+      if(c?.kind==='verb'&&(c.form==='interrogative'||c.form==='imperative'))return true
+    }
+  }
+  for(const rows of (ctx.reading??[])){
+    for(const c of (rows?.chunks??[])){
+      if(c?.kind==='verb'&&(c.form==='interrogative'||c.form==='imperative'))return true
+    }
+  }
+  return false
+}
+
 // Execute a sequence of tool.reason-* calls against world.reason + commonsense.
 // Never reads raw text; resolves vm.value handles only from inputWires (and session.knowledgeFocus for anaphora).
 export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonsense(),turn=0,mentionsBoardNode='no',sceneEmpty=false,knowledgeFacts=[],knowledgeFocus=null,reading=null}={}){
@@ -789,10 +835,11 @@ export function executeReasonPlan(world,reasonCalls,inputWires,{cs=emptyCommonse
       }
       const isPronounSubj=reportBook.knowledgeRef.includes(lower(rawSubj))
       const subj=resolveRef(rawSubj,reason)
+      const checkedWeight=call.args.weight==='wt.all'&&hasExistentialSubjectQuantifier(reading,rawSubj)?'wt.some':call.args.weight
       const res=applyReasonAssert(reason,{
         rel:call.args.rel,
         polarity:call.args.polarity,
-        weight:call.args.weight,
+        weight:checkedWeight,
         subject:subj,
         object:obj,
         ...(call.args.prop?{prop:textOf(call.args.prop)}:{})
@@ -917,7 +964,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const session={world:worldForPredict,talk:ctx.talk,index:ctx.index,turnIndex:ctx.turnIndex??ctx.index,knowledgeFocus:ctx.knowledgeFocus??null}
     const drawn=ctx.nothing?'nothing':'changed'
     const {calls,wires,margins}=predictReading(session,ctx.reading,drawn,{scene:ctx.scene,mentionsBoardNode:boardHit})
-    const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx))
+    const allowSketch=Boolean(ctx.nothing&&!ctx.protectedReply&&!hasQuestion(ctx)&&!ctx.messageQuestion)
     const allowFacts=!ctx.changed&&canExtractFacts(ctx)
     const {calls:extraCalls}=dedupModuleCalls(calls,wires,ctx,{allowSketch,allowFacts,allowProfile,thresholds,profileSure})
     // Handle delegated knowledge, reasoning, & identity/confirm ops ONLY when textVSA delegated this part (nothing && !protectedReply).
@@ -1013,7 +1060,8 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
           verdict:ran.lastVerdict
         }
       }
-      const directFrameOps=calls.filter(c=>c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm'||(c.type==='tool.frame-set'&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
+      const allowLookup=hasLookupSyntax(ctx)
+      const directFrameOps=calls.filter(c=>((c.type==='tool.frame-lookup'||c.type==='tool.frame-confirm')&&allowLookup)||(c.type==='tool.frame-set'&&(c.args.subject==='party.assistant'||isPossessiveRoleCall(c,wires,ctx.reading,fieldNames))))
       if(directFrameOps.length){
         const siblingFacts=extraCalls.filter(c=>c.type==='tool.frame-set'&&!directFrameOps.includes(c))
         const frameDirectCalls=[...directFrameOps,...siblingFacts]
@@ -1030,13 +1078,17 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
         }
       }
     }
-    const returnExtraFacts=doubt=>{
-      const factCalls=extraCalls.filter(c=>c.type==='tool.frame-set')
-      if(!factCalls.length)return {action:'pass',...(doubt?{doubt}:{})}
-      const nextTalk={...(ctx.talk??{}),sinceDraw:(Number(ctx.talk?.sinceDraw??0)|0)+1}
+    const canRescueSketch=c=>c.type==='tool.draw-sketch'&&
+      Number.isFinite(c.margins?.subject)&&c.margins.subject>=thresholds.sureAbout&&
+      Number.isFinite(margins?.op)&&margins.op>=thresholds.sure
+    const returnExtraCalls=doubt=>{
+      const keptCalls=extraCalls.filter(c=>c.type==='tool.frame-set'||canRescueSketch(c))
+      if(!keptCalls.length)return {action:'pass',...(doubt?{doubt}:{})}
+      const hasSk=keptCalls.some(c=>c.type==='tool.draw-sketch')
+      const nextTalk={...(ctx.talk??{}),sinceDraw:hasSk?0:(Number(ctx.talk?.sinceDraw??0)|0)+1}
       return {
         action:'reply',
-        calls:factCalls,
+        calls:keptCalls,
         inputWires:wires,
         useToolReply:true,
         reply:'',
@@ -1050,7 +1102,7 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     const thresholded=applyThresholds(rawSay,margins,thresholds)
     if(!thresholded.sure){
       const doubt=sayCall?{call:sayCall,...(thresholded.doubt??{})}:null
-      if(ctx.nothing&&!ctx.protectedReply&&extraCalls.some(c=>c.type==='tool.frame-set'))return returnExtraFacts(doubt)
+      if(ctx.nothing&&!ctx.protectedReply&&extraCalls.some(c=>c.type==='tool.frame-set'||canRescueSketch(c)))return returnExtraCalls(doubt)
       return {action:'pass',...(doubt?{doubt}:{})}
     }
     if(ctx.changed){
@@ -1062,13 +1114,14 @@ export function smallTalkModule({config,predictReading,compose=composeReply,comm
     }
     const {reply:wording,composed}=await runCompose(ctx,thresholded.say,drawn,extraCalls,wires)
     if(!wording){
-      if(ctx.nothing&&!ctx.protectedReply&&extraCalls.some(c=>c.type==='tool.frame-set'))return returnExtraFacts(thresholded.doubt)
+      if(ctx.nothing&&!ctx.protectedReply&&extraCalls.some(c=>c.type==='tool.frame-set'||canRescueSketch(c)))return returnExtraCalls(thresholded.doubt)
       return {action:'pass'}
     }
     if(requireAbout&&ctx.nothing&&!directTalkActs.has(thresholded.say.act)&&!config.labels.sensitive.has(thresholded.say.topic)&&!composed?.parts?.template&&!extraCalls.length){
       return {action:'pass',doubt:{generic:thresholded.say.act,...(thresholded.doubt??{})}}
     }
-    const talk=nextTalkState(ctx.talk,thresholded.say,drawn,composed,ctx.index)
+    const baseTalk=nextTalkState(ctx.talk,thresholded.say,drawn,composed,ctx.index)
+    const talk=extraCalls.some(c=>c.type==='tool.draw-sketch')?{...baseTalk,sinceDraw:0}:baseTalk
     return {
       action:'reply',
       calls:extraCalls,

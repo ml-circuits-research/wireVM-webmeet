@@ -12178,7 +12178,7 @@ export default {
       "A crowded day leaves very thin margins.",
       "Funny how fast a week changes its tune.",
       "No two days ever keep the same pace.",
-      "A whole week can turn on one stray hour.",
+      "One busy hour can throw off a week.",
       "Days rarely match the plan.",
       "Small footprint, tidy corners, always open for business.",
       "Light work for a piece of software.",

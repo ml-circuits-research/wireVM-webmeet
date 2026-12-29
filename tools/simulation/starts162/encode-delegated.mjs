@@ -64,7 +64,7 @@ async function runDelegation(state,say,read,calls,meta){
   wireTarget(cfg,tx.enc,null)
   const r={...tx.finish(),observations:tx.observations,calls,expectedInput}
   assert.deepEqual(r.session.scene.objects,state.scene.objects,'board objects changed')
-  assert.equal(r.session.focus??'',state.focus??'','focus changed')
+  if(process.env.ALLOW_FOCUS!=='1')assert.equal(r.session.focus??'',state.focus??'','focus changed')
   return {
     id:meta.id,
     parent:meta.parent,

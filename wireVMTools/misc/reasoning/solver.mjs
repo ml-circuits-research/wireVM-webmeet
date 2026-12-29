@@ -121,7 +121,8 @@ export function premiseKeyOf(p){
     p.polarity,
     p.weight??1,
     normalizeTerm(p.subject??''),
-    normalizeTerm(p.object??'')
+    normalizeTerm(p.object??''),
+    normalizeTerm(p.prop??'')
   ].join('|')
 }
 
@@ -202,7 +203,7 @@ export function applyReasonAssert(reasonState,args,{cs=emptyCommonsense(),turn=0
     rawSubject:rawSubj,
     object,
     rawObject:rawObj,
-    ...(comp?{prop:comp.label||rawProp,compAxis:comp.axis,compDir:comp.sign}:{}),
+    ...(comp?{prop:comp.label||rawProp,compAxis:comp.axis,compDir:comp.sign}:rawProp?{prop:canonicalTerm(rawProp,cs?.terms)||rawProp}:{}),
     scope,
     isDefault,
     origin:'session',
@@ -382,8 +383,8 @@ function mutuallyExclusive(a,b,cs){
 }
 
 const NON_UNIVERSAL_WEIGHTS=new Set(['some','most','likely','even','rarely'])
-const isUniversalEdge=e=>(e.weight??1.0)>=1.0&&!NON_UNIVERSAL_WEIGHTS.has(e.weightLabel)
-const isExistentialEdge=e=>e.weightLabel==='some'||((e.weight??1.0)>0&&(e.weight??1.0)<1.0)
+const isUniversalEdge=e=>!NON_UNIVERSAL_WEIGHTS.has(e.weightLabel)&&((e.weight??1.0)>=1.0||(e.origin==='commonsense'&&!e.isDefault&&(e.weight??0)>=0.8))
+const isExistentialEdge=e=>e.weightLabel==='some'||(!isUniversalEdge(e)&&(e.weight??1.0)>0&&(e.weight??1.0)<1.0)
 
 // BFS over is_a edges across session (highest priority), knowledge, and commonsense.
 // Respects quantifier transitivity:
@@ -547,7 +548,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
   // collect top positive edges for (subject/ancestors, rel). Treat missing object, self-echoed object (s === o),
   // or non-concept WH span ONLY when the sentence is an explicit WH-question.
   const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!cs.hasTerm(o)&&!facts.sessionFacts.some(f=>sameTerm(f.object,o,cs)||sameTerm(f.subject,o,cs)))
-  if(openObj&&['used_for','at_loc','made_of','capable_of','has_part'].includes(rel)){
+  if(openObj&&['used_for','at_loc','made_of','capable_of','has_part','has_prop'].includes(rel)){
     const hasExplicitDirectObj=Boolean(o)&&!sameTerm(s,o,cs)
     if(!hasExplicitDirectObj||facts.kbFacts.some(f=>f.rel===rel&&f.polarity>0&&sameTerm(f.subject,s,cs))){
     const hits=[]
@@ -659,6 +660,7 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false){
   const eitherEdges=facts.sessionFacts.filter(f=>f.rel==='either_or'&&f.polarity>0)
   if(eitherEdges.length&&o){
     for(const dj of eitherEdges){
+      if(dj.prop&&(!s||!sameTerm(dj.prop,s,cs)))continue
       const matchObj=sameTerm(dj.object,o,cs)?dj.object:sameTerm(dj.subject,o,cs)?dj.subject:null
       if(!matchObj)continue
       const other=sameTerm(dj.object,o,cs)?dj.subject:dj.object

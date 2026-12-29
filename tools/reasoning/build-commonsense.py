@@ -281,9 +281,24 @@ def load_pubchem(path: Path, store, src_counts):
 
 
 def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
-    # Track first noun synset per label so we get the dominant sense (e.g. pig -> swine, not ingot).
-    first_noun_synset: dict[str, str] = {}
-    hyper_edges: dict[str, list[str]] = defaultdict(list)
+    # Track noun hypernyms per label, prioritizing concrete physical WordNet synset ranges
+    # (02 animal, 03 artifact, 07 food, 12-13 plant) over 01 act/event or 04 attribute/color
+    # because wordnet31.sop.gz is ordered by synset offset rather than sense frequency.
+    def synset_priority(syn: str, sense: str) -> tuple[int, int, str]:
+        pfx = syn[:2]
+        is_sense1 = 0 if sense == "001" else 1
+        # Concrete physical entities first: artifacts (03-04? 03), animals (02), food (07), plants (11-13)
+        if pfx in ("02", "03", "07", "11", "12", "13"):
+            dom_rank = 0
+        elif pfx in ("05", "06", "09", "10", "14"):
+            dom_rank = 1
+        elif pfx in ("04", "08"):
+            dom_rank = 2
+        else:
+            dom_rank = 3
+        return (dom_rank, is_sense1, syn)
+
+    syn_hyper: dict[str, list[tuple[tuple[int, int, str], str]]] = defaultdict(list)
     extra_edges: list[tuple[str, str, str]] = []
     seen_hyper: set[tuple[str, str]] = set()
     kept_extra: set[tuple[str, str, str]] = set()
@@ -295,7 +310,7 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
             m = WN_LINE_RE.match(line)
             if not m:
                 continue
-            pos, synset, _sense, _tag, label_raw, rel, value_raw = m.groups()
+            pos, synset, sense, _tag, label_raw, rel, value_raw = m.groups()
             if rel not in ("hypernym", "instance_of", "part_of", "has_part", "antonym"):
                 continue
             if pos not in ("1", "2"):  # nouns & verbs
@@ -308,13 +323,9 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
             if rel in ("hypernym", "instance_of"):
                 if pos != "1":
                     continue
-                if s not in first_noun_synset:
-                    first_noun_synset[s] = synset
-                elif first_noun_synset[s] != synset:
-                    continue
-                if (s, o) not in seen_hyper and len(hyper_edges[s]) < 2:
+                if (s, o) not in seen_hyper:
                     seen_hyper.add((s, o))
-                    hyper_edges[s].append(o)
+                    syn_hyper[s].append((synset_priority(synset, sense), o))
             elif rel == "part_of":
                 tup = (o, "has_part", s)
                 if tup not in kept_extra and len(extra_edges) < 5000:
@@ -331,6 +342,17 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
                     if tup not in kept_extra and len(extra_edges) < 8000:
                         kept_extra.add(tup)
                         extra_edges.append(tup)
+
+    hyper_edges: dict[str, list[str]] = {}
+    for s, items in syn_hyper.items():
+        items.sort(key=lambda x: (x[0], " " in x[1], len(x[1]), x[1]))
+        ordered: list[str] = []
+        for _prio, o in items:
+            if o not in ordered:
+                ordered.append(o)
+                if len(ordered) >= 2:
+                    break
+        hyper_edges[s] = ordered
 
     # Filter hypernym graph to be acyclic and prefer single-word & depth 2-8 nodes.
     # Build single-parent map avoiding cycles.
@@ -402,6 +424,8 @@ def load_wordnet(path: Path, store, src_counts, max_triples: int = 20000):
             if add_triple(store, src_counts, s, rel, o, 1, 1.0, "wordnet-3.1", 0):
                 added += 1
 
+    return parent
+
 
 def load_sop_commons(knowledge_dir: Path, store, src_counts):
     for d in sorted(knowledge_dir.glob("commons-*-v1")):
@@ -428,6 +452,7 @@ def load_sop_commons(knowledge_dir: Path, store, src_counts):
 
 def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min_weight: float = 2.0):
     candidates: list[tuple[float, str, str, str, int, int]] = []
+    cn_isa: dict[str, list[tuple[float, str]]] = defaultdict(list)
     # Single-pass streaming over ConceptNet 5.7 English assertions
     with gzip.open(path, "rt", encoding="utf-8", errors="ignore") as f:
         for line in f:
@@ -452,7 +477,7 @@ def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min
                 wt = float(meta.get("weight", 0.0))
             except Exception:
                 continue
-            if wt < min_weight:
+            if wt < (1.0 if cn_rel == "IsA" else min_weight):
                 continue
             s_tok = start[6:].split("/", 1)[0]
             o_tok = end[6:].split("/", 1)[0]
@@ -463,10 +488,16 @@ def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min
                 s, o, rel = o, s, "has_part"
             if not is_clean_pair(s, rel, o):
                 continue
+            if rel == "is_a" and pol == 1 and s != o:
+                cn_isa[s].append((wt, o))
+            if wt < min_weight:
+                continue
             candidates.append((wt, s, rel, o, pol, is_def))
 
     # Highest weight first, prefer single-word pairs, keep balanced relations.
     candidates.sort(key=lambda x: (-x[0], " " in x[1] or " " in x[3], x[2], x[1], x[3]))
+    for s in cn_isa:
+        cn_isa[s].sort(key=lambda x: (-x[0], " " in x[1], x[1]))
     per_rel = Counter()
     rel_cap = {
         "is_a": 5500,
@@ -490,7 +521,119 @@ def load_conceptnet(path: Path, store, src_counts, max_triples: int = 24000, min
         if add_triple(store, src_counts, s, rel, o, pol, conf, "conceptnet-5.7", is_def):
             per_rel[rel] += 1
             added += 1
-    return per_rel, len(candidates)
+    return per_rel, len(candidates), cn_isa
+
+
+def backfill_everyday_parents(
+    store: dict[tuple[str, int, str], list],
+    src_counts: Counter,
+    wn_parent: dict[str, str],
+    cn_isa: dict[str, list[tuple[float, str]]],
+) -> dict[str, int]:
+    """Ensure concepts appearing in used_for/at_loc/made_of/has_part/capable_of have everyday is_a parents."""
+    isa_ri = REL_IDX["is_a"]
+    target_ris = {REL_IDX[r] for r in ("used_for", "at_loc", "made_of", "has_part", "capable_of")}
+    parents_by_child: dict[str, set[str]] = defaultdict(set)
+    need_terms: set[str] = set()
+    for s, ri, o, pol, _wt, _si, _def in store.values():
+        if ri == isa_ri and pol == 1:
+            parents_by_child[s].add(o)
+            need_terms.add(s)
+        if ri in target_ris and pol == 1:
+            need_terms.add(s)
+            need_terms.add(o)
+
+    def reaches(start: str, target: str) -> bool:
+        seen = set()
+        stack = [start]
+        while stack:
+            cur = stack.pop()
+            if cur == target:
+                return True
+            if cur in seen or len(seen) > 40:
+                continue
+            seen.add(cur)
+            stack.extend(parents_by_child.get(cur, ()))
+        return False
+
+    def try_add_isa(child: str, par: str, wt: float, source: str) -> bool:
+        if not child or not par or child == par or par in parents_by_child.get(child, ()):
+            return False
+        if reaches(par, child):
+            return False
+        if add_triple(store, src_counts, child, "is_a", par, 1, wt, source, 0):
+            parents_by_child[child].add(par)
+            return True
+        return False
+
+    # Dynamic supertype degree from the graph itself (no hardcoded noun list).
+    child_count: Counter = Counter()
+    for _c, pars in parents_by_child.items():
+        for p in pars:
+            child_count[p] += 1
+
+    added_cn_missing = 0
+    added_wn_missing = 0
+    added_cn_everyday = 0
+    for term in sorted(need_terms):
+        has_parent = bool(parents_by_child.get(term))
+        cn_list = sorted(
+            cn_isa.get(term, []),
+            key=lambda x: (-x[0], -(child_count[x[1]] if child_count[x[1]] <= 350 else 0), x[1]),
+        )
+        added_here = 0
+        if not has_parent:
+            # Prefer ConceptNet IsA to a well-populated non-generic category or high-weight parent first.
+            for wt, par in cn_list:
+                cc = child_count[par]
+                if cc > 500:
+                    continue
+                if (wt >= 2.5 or (wt >= 2.0 and cc >= 8) or (wt >= 1.0 and cc >= 40)) and " " not in par:
+                    conf = min(1.0, 0.85 + 0.03 * min(wt - 1.0, 5.0))
+                    if try_add_isa(term, par, conf, "conceptnet-5.7"):
+                        added_cn_missing += 1
+                        added_here += 1
+                        has_parent = True
+                        if added_here >= 2:
+                            break
+            # Also walk concrete-priority WordNet acyclic single-parent chain up to 4 hops.
+            cur = term
+            for _ in range(4):
+                p = wn_parent.get(cur)
+                if not p:
+                    break
+                if try_add_isa(cur, p, 1.0, "wordnet-3.1"):
+                    added_wn_missing += 1
+                cur = p
+        else:
+            # Ensure concrete-priority WordNet chain is connected up to 4 hops even when term had a partial edge.
+            cur = term
+            for _ in range(4):
+                p = wn_parent.get(cur)
+                if not p:
+                    break
+                if cur == term or not parents_by_child.get(cur):
+                    if try_add_isa(cur, p, 1.0, "wordnet-3.1"):
+                        added_wn_missing += 1
+                cur = p
+            # Also attach up to 2 single-word ConceptNet everyday parents into well-populated non-generic categories.
+            for wt, par in cn_list:
+                cc = child_count[par]
+                if cc > 500:
+                    continue
+                if (wt >= 3.5 or (wt >= 2.0 and cc >= 20) or (wt >= 1.0 and cc >= 40)) and " " not in par:
+                    conf = min(1.0, 0.85 + 0.03 * min(wt - 1.0, 5.0))
+                    if try_add_isa(term, par, conf, "conceptnet-5.7"):
+                        added_cn_everyday += 1
+                        added_here += 1
+                        if added_here >= 2:
+                            break
+    return {
+        "termsChecked": len(need_terms),
+        "addedCnMissing": added_cn_missing,
+        "addedWnMissing": added_wn_missing,
+        "addedCnEveryday": added_cn_everyday,
+    }
 
 
 def main():
@@ -505,12 +648,13 @@ def main():
 
     load_core(store, src_counts)
     load_pubchem(WORKSPACE / "external-data/pubchem-elements-2026-12-10/elements.csv", store, src_counts)
-    load_wordnet(WORKSPACE / "external-data/wordnet-3.1/wordnet31.sop.gz", store, src_counts, max_triples=args.wn_max)
+    wn_parent = load_wordnet(WORKSPACE / "external-data/wordnet-3.1/wordnet31.sop.gz", store, src_counts, max_triples=args.wn_max)
     load_sop_commons(WORKSPACE / "sop-llm-dataset/datasets/knowledge", store, src_counts)
-    cn_per_rel, cn_seen = load_conceptnet(
+    cn_per_rel, cn_seen, cn_isa = load_conceptnet(
         WORKSPACE / "external-data/conceptnet-5.7/conceptnet-assertions-5.7.0.csv.gz",
         store, src_counts, max_triples=args.cn_max,
     )
+    backfill_stats = backfill_everyday_parents(store, src_counts, wn_parent, cn_isa)
 
     triples = sorted(store.values(), key=lambda t: (t[5], t[1], t[0], t[2]))
     payload = {
@@ -537,6 +681,7 @@ def main():
         "byRel": dict(sorted(rel_counts.items())),
         "conceptnetCandidatesWge2": cn_seen,
         "conceptnetPerRel": dict(sorted(cn_per_rel.items())),
+        "backfill": backfill_stats,
     }, indent=2))
 
 

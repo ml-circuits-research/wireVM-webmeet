@@ -39,7 +39,7 @@ const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s
 function collectEvalNgrams() {
   const exact = new Set()
   const grams = new Set()
-  const tok = s => String(s).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(/\s+/).filter(Boolean)
+  const tok = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean)
   const addText = s => {
     const t = tok(s)
     if (t.length >= 3) exact.add(t.join(' '))
@@ -93,6 +93,9 @@ const atLocFacts = shuffle(csJson.triples.filter(t => t[1] === 4 && t[3] === 1 &
 
 const USED_FOR_YES_TPL = [
   (x, y) => `What is ${art(x)} ${x} used for?`,
+  (x, y) => `What is ${art(x)} ${x} for?`,
+  (x, y) => `What do people use ${art(x)} ${x} for?`,
+  (x, y) => `Why would I need ${art(x)} ${x}?`,
   (x, y) => `Is ${art(x)} ${x} used for ${y}?`,
   (x, y) => `Can people use ${art(x)} ${x} for ${y}?`,
   (x, y) => `Do you normally use ${art(x)} ${x} for ${y}?`,
@@ -131,7 +134,7 @@ for (const [pool, rel, tpls, capN] of [
     const key = `${rel}|${subj}|${obj}`
     if (seenPairs.has(key)) continue
     const tplIdx = made % tpls.length
-    const isOpen = (rel === 'rel.used_for' && tplIdx === 0) || (rel === 'rel.at_loc' && (tplIdx === 0 || tplIdx === 5))
+    const isOpen = (rel === 'rel.used_for' && tplIdx <= 3) || (rel === 'rel.at_loc' && (tplIdx === 0 || tplIdx === 5))
     const say = tpls[tplIdx](subj, obj)
     if (leaksEval(say)) continue
     // Verify with real solver (both open WH and closed yes/no queries!)
@@ -152,23 +155,93 @@ for (const [pool, rel, tpls, capN] of [
   }
 }
 
+// ---------- 1b. Everyday taxonomic is_a questions from backfilled commonsense.json.gz (Opus §3.4) ----------
+const isaFacts = shuffle(csJson.triples.filter(t => t[1] === 0 && t[3] === 1 && isCleanTerm(t[0]) && isCleanTerm(t[2]) && !t[2].includes(' ') && t[0] !== t[2]))
+const isaByParent = new Map()
+for (const [s, , o] of isaFacts) {
+  if (!isaByParent.has(o)) isaByParent.set(o, [])
+  isaByParent.get(o).push(s)
+}
+const commonParents = [...isaByParent.entries()].filter(([, kids]) => kids.length >= 12).map(([p]) => p)
+const ISA_POS_TPL = [
+  (x, y) => `Is ${art(x)} ${x} ${art(y)} ${y}?`,
+  (x, y) => `Would you say ${art(x)} ${x} is ${art(y)} ${y}?`,
+  (x, y) => `Does ${art(x)} ${x} count as ${art(y)} ${y}?`,
+  (x, y) => `Tell me if ${art(x)} ${x} is a kind of ${y}.`,
+  (x, y) => `Is it true that ${art(x)} ${x} is ${art(y)} ${y}?`
+]
+let isaMade = 0
+const isaSeen = new Set()
+for (const [subj, , obj] of isaFacts) {
+  if (isaMade >= 240) break
+  if (isaByParent.get(obj)?.length < 8) continue
+  const key = `${subj}|${obj}`
+  if (isaSeen.has(key)) continue
+  const say = ISA_POS_TPL[isaMade % ISA_POS_TPL.length](subj, obj)
+  if (leaksEval(say)) continue
+  const res = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.is_a', subject: subj, object: obj}, {cs})
+  if (res.verdict !== 'yes') continue
+  isaSeen.add(key)
+  reasonRows.push({
+    id: `rv9-isa-${++rIdx}`,
+    family: 'commonsense_isa',
+    verdict: 'yes',
+    turns: [{
+      say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
+      calls: [
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: subj, rel: 'rel.is_a'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: subj, object: obj}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
+      ]
+    }]
+  })
+  isaMade++
+}
+// Disjoint negative is_a pairs (verified 'no' by solver)
+const NEG_ISA_PAIRS = [
+  ['salmon', 'mammal'], ['eagle', 'mammal'], ['whale', 'fish'], ['shark', 'mammal'], ['penguin', 'fish'],
+  ['crocodile', 'mammal'], ['lizard', 'bird'], ['turtle', 'fish'], ['sparrow', 'reptile'], ['trout', 'bird'],
+  ['robin', 'reptile'], ['dolphin', 'reptile'], ['bat', 'bird'], ['pig', 'bird'], ['dog', 'reptile'],
+  ['cat', 'fish'], ['oak', 'animal'], ['pine', 'animal'], ['daisy', 'animal'], ['fern', 'animal']
+]
+for (let i = 0; i < 80; i++) {
+  const [subj, obj] = NEG_ISA_PAIRS[i % NEG_ISA_PAIRS.length]
+  const say = ISA_POS_TPL[i % ISA_POS_TPL.length](subj, obj)
+  if (leaksEval(say)) continue
+  const res = solveReasonQuery(emptyReasonState(), {op: 'rop.check', rel: 'rel.is_a', subject: subj, object: obj}, {cs})
+  if (res.verdict !== 'no') continue
+  reasonRows.push({
+    id: `rv9-isaneg-${++rIdx}`,
+    family: 'commonsense_isa_neg',
+    verdict: 'no',
+    turns: [{
+      say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
+      calls: [
+        {type: 'tool.reason-kb', args: {domain: 'kbdom.taxonomy', subject: subj, rel: 'rel.is_a'}},
+        {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: subj, object: obj}},
+        {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.2'}}
+      ]
+    }]
+  })
+}
+
 // ---------- 2. Transitive comparative chains (more_than / less_than with prop) ----------
 const COMP_SPECS = [
-  {pos: 'taller', neg: 'shorter', items: ['Nora', 'Felix', 'Leo', 'Maya', 'Owen', 'Clara', 'Hugo', 'Iris', 'Bram', 'Tessa', 'Ruth', 'Jules', 'Mina', 'Theo']},
-  {pos: 'older', neg: 'younger', items: ['Elena', 'Victor', 'Soren', 'Talia', 'Gideon', 'Priya', 'Caleb', 'Dina', 'Arthur', 'Lina', 'Pietro', 'Hana']},
-  {pos: 'bigger', neg: 'smaller', items: ['crate', 'box', 'trunk', 'parcel', 'basket', 'hamper', 'satchel', 'folder', 'bin', 'carton', 'chest', 'pouch']},
-  {pos: 'larger', neg: 'smaller', items: ['hall', 'loft', 'study', 'pantry', 'studio', 'garage', 'cellar', 'porch', 'den', 'annex']},
-  {pos: 'heavier', neg: 'lighter', items: ['anvil', 'stone', 'beam', 'plank', 'kettle', 'mug', 'bottle', 'jar', 'plate', 'brick', 'spool']},
-  {pos: 'quicker', neg: 'slower', items: ['red van', 'blue van', 'tram', 'ferry', 'barge', 'cart', 'glider', 'bike', 'moped', 'shuttle']},
-  {pos: 'faster', neg: 'slower', items: ['coupe', 'sedan', 'rover', 'skiff', 'yacht', 'canoe', 'train', 'bus', 'coach', 'sprint']},
-  {pos: 'warmer', neg: 'colder', items: ['attic', 'kitchen', 'lobby', 'foyer', 'vault', 'tunnel', 'balcony', 'terrace', 'shed', 'cabin']},
-  {pos: 'hotter', neg: 'cooler', items: ['broth', 'tea', 'cocoa', 'cider', 'coffee', 'soup', 'gravy', 'milk', 'syrup']},
-  {pos: 'cheaper', neg: 'expensive', items: ['pencil', 'pen', 'brush', 'tape', 'glue', 'chalk', 'string', 'clip', 'pin', 'pad']},
-  {pos: 'wider', neg: 'narrower', items: ['lane', 'path', 'alley', 'bridge', 'ramp', 'deck', 'aisle', 'trail', 'road', 'arch']},
-  {pos: 'stronger', neg: 'weaker', items: ['cable', 'rope', 'chain', 'strap', 'cord', 'wire', 'belt', 'band', 'thread', 'twine']},
-  {pos: 'deeper', neg: 'shallower', items: ['canal', 'pond', 'well', 'trench', 'basin', 'pool', 'creek', 'lake', 'harbour', 'cove']},
-  {pos: 'louder', neg: 'quieter', items: ['horn', 'bell', 'drum', 'gong', 'chime', 'flute', 'whistle', 'siren', 'alarm', 'buzzer']},
-  {pos: 'earlier', neg: 'later', items: ['shift', 'ferry', 'flight', 'session', 'lesson', 'call', 'meetup', 'bus', 'check', 'audit']}
+  {base: 'tall', pos: 'taller', neg: 'shorter', items: ['Nora', 'Felix', 'Leo', 'Maya', 'Owen', 'Clara', 'Hugo', 'Iris', 'Bram', 'Tessa', 'Ruth', 'Jules', 'Mina', 'Theo']},
+  {base: 'old', pos: 'older', neg: 'younger', items: ['Elena', 'Victor', 'Soren', 'Talia', 'Gideon', 'Priya', 'Caleb', 'Dina', 'Arthur', 'Lina', 'Pietro', 'Hana']},
+  {base: 'big', pos: 'bigger', neg: 'smaller', items: ['crate', 'box', 'trunk', 'parcel', 'basket', 'hamper', 'satchel', 'folder', 'bin', 'carton', 'chest', 'pouch']},
+  {base: 'large', pos: 'larger', neg: 'smaller', items: ['hall', 'loft', 'study', 'pantry', 'studio', 'garage', 'cellar', 'porch', 'den', 'annex']},
+  {base: 'heavy', pos: 'heavier', neg: 'lighter', items: ['anvil', 'stone', 'beam', 'plank', 'kettle', 'mug', 'bottle', 'jar', 'plate', 'brick', 'spool']},
+  {base: 'quick', pos: 'quicker', neg: 'slower', items: ['red van', 'blue van', 'tram', 'ferry', 'barge', 'cart', 'glider', 'bike', 'moped', 'shuttle']},
+  {base: 'fast', pos: 'faster', neg: 'slower', items: ['coupe', 'sedan', 'rover', 'skiff', 'yacht', 'canoe', 'train', 'bus', 'coach', 'sprint']},
+  {base: 'warm', pos: 'warmer', neg: 'colder', items: ['attic', 'kitchen', 'lobby', 'foyer', 'vault', 'tunnel', 'balcony', 'terrace', 'shed', 'cabin']},
+  {base: 'hot', pos: 'hotter', neg: 'cooler', items: ['broth', 'tea', 'cocoa', 'cider', 'coffee', 'soup', 'gravy', 'milk', 'syrup']},
+  {base: 'cheap', pos: 'cheaper', neg: 'expensive', items: ['pencil', 'pen', 'brush', 'tape', 'glue', 'chalk', 'string', 'clip', 'pin', 'pad']},
+  {base: 'wide', pos: 'wider', neg: 'narrower', items: ['lane', 'path', 'alley', 'bridge', 'ramp', 'deck', 'aisle', 'trail', 'road', 'arch']},
+  {base: 'strong', pos: 'stronger', neg: 'weaker', items: ['cable', 'rope', 'chain', 'strap', 'cord', 'wire', 'belt', 'band', 'thread', 'twine']},
+  {base: 'deep', pos: 'deeper', neg: 'shallower', items: ['canal', 'pond', 'well', 'trench', 'basin', 'pool', 'creek', 'lake', 'harbour', 'cove']},
+  {base: 'loud', pos: 'louder', neg: 'quieter', items: ['horn', 'bell', 'drum', 'gong', 'chime', 'flute', 'whistle', 'siren', 'alarm', 'buzzer']},
+  {base: 'early', pos: 'earlier', neg: 'later', items: ['shift', 'ferry', 'flight', 'session', 'lesson', 'call', 'meetup', 'bus', 'check', 'audit']}
 ]
 
 const COMP_PREMISE_TPL = [
@@ -198,14 +271,14 @@ const COMP_Q_LESS_TPL = [
 for (let i = 0; i < 600; i++) {
   const spec = pick(COMP_SPECS)
   const k = pick([2, 3, 4])
-  const chosen = shuffle(spec.items).slice(0, k + (i % 5 === 0 ? 1 : 0))
+  const chosen = shuffle(spec.items).slice(0, k + (i % 5 === 4 ? 1 : 0))
   const chain = chosen.slice(0, k)
   const turns = []
   let rs = emptyReasonState()
   for (let j = 0; j < chain.length - 1; j++) {
     const a = chain[j], b = chain[j + 1]
     const useLess = (j + i) % 7 === 0 && spec.neg !== 'expensive'
-    const pWord = useLess ? spec.neg : spec.pos
+    const pWord = useLess ? spec.base : spec.pos
     const rel = useLess ? 'rel.less_than' : 'rel.more_than'
     const say = useLess ? pick(COMP_LESS_TPL)(a, b, pWord) : pick(COMP_PREMISE_TPL)(a, b, pWord)
     const call = {type: 'tool.reason-assert', args: {rel, polarity: 'mod.pos', weight: 'wt.all', subject: a, object: b, prop: pWord}}
@@ -217,8 +290,11 @@ for (let i = 0; i < 600; i++) {
   if (mode === 0) { qa = chain[0]; qb = chain[k - 1]; qRel = 'rel.more_than'; qProp = spec.pos; expVerdict = 'yes' }
   else if (mode === 1) { qa = chain[k - 1]; qb = chain[0]; qRel = 'rel.more_than'; qProp = spec.pos; expVerdict = 'no' }
   else if (mode === 2) { qa = chain[k - 1]; qb = chain[0]; qRel = 'rel.more_than'; qProp = spec.neg; expVerdict = 'yes' }
-  else if (mode === 3) { qa = chain[k - 1]; qb = chain[0]; qRel = 'rel.less_than'; qProp = spec.pos; expVerdict = 'yes' }
+  else if (mode === 3) { qa = chain[k - 1]; qb = chain[0]; qRel = 'rel.less_than'; qProp = spec.base; expVerdict = 'yes' }
   else { qa = chain[0]; qb = chosen[k]; qRel = 'rel.more_than'; qProp = spec.pos; expVerdict = 'unknown' }
+  if (!qa || !qb || qa === qb || String(qa).includes('undefined') || String(qb).includes('undefined')) {
+    throw Error(`Invalid comparative pair qa=${qa} qb=${qb} mode=${mode}`)
+  }
   const qRes = solveReasonQuery(rs, {op: 'rop.check', rel: qRel, subject: qa, object: qb, prop: qProp}, {cs})
   if (qRes.verdict !== expVerdict) continue
   const qSay = qRel === 'rel.less_than' ? pick(COMP_Q_LESS_TPL)(qa, qb, qProp) : pick(COMP_Q_TPL)(qa, qb, qProp)
@@ -321,33 +397,223 @@ for (let i = 0; i < 420; i++) {
   })
 }
 
-// ---------- 4. Matching-verb either_or + if...then + third-party frame-lookup/confirm ----------
-const ROLES = ['aunt', 'uncle', 'boss', 'sister', 'brother', 'cousin', 'friend', 'colleague', 'partner', 'mother', 'father', 'wife', 'husband', 'neighbour', 'dog', 'cat']
+// ---------- 4. Matching-verb either_or + if...then + quantifiers + Category E + non-motion + third-party ----------
+const HUMAN_ROLES = ['aunt', 'uncle', 'boss', 'sister', 'brother', 'cousin', 'friend', 'colleague', 'partner', 'mother', 'father', 'wife', 'husband', 'neighbour', 'coach', 'landlord']
+const PET_ROLES = ['dog', 'cat']
+const ROLES = [...HUMAN_ROLES, ...PET_ROLES]
 const NAMES = ['Beatrix', 'Viktor', 'Nadia', 'Marco', 'Tessa', 'Owen', 'Freya', 'Rami', 'Sonia', 'Tariq', 'Bram', 'Klara', 'Pietro', 'Ingrid', 'Lukas', 'Dina', 'Emil', 'Hana', 'Jonas', 'Mina']
 const CITIES = ['Oslo', 'Lisbon', 'Prague', 'Bern', 'Tallinn', 'Porto', 'Ghent', 'Turin', 'Graz', 'Cork', 'Lyon', 'Basel', 'Split', 'Bruges', 'Leeds', 'Riga']
 const JOBS = ['carpenter', 'chemist', 'pilot', 'florist', 'nurse', 'baker', 'lawyer', 'tailor', 'editor', 'coach', 'vet', 'welder']
 const HOBBIES = ['rowing', 'pottery', 'cycling', 'baking', 'sailing', 'sketching', 'chess', 'gardening', 'hiking', 'knitting']
 const LIKES = ['jazz', 'espresso', 'history', 'mountains', 'tea', 'cinema', 'pasta', 'woodwork', 'poetry', 'running']
 
-// Add 200 either_or (matching verbs) + 200 if...then rows
-for (let i = 0; i < 200; i++) {
+// Add 100 single-person + 140 two-person scoped either_or conversations (Astra §5)
+for (let i = 0; i < 240; i++) {
   const person = pick(NAMES)
+  const person2 = pick(NAMES.filter(n => n !== person))
   const [optA, optB] = pick([['tea', 'coffee'], ['bus', 'train'], ['jazz', 'rock'], ['blue', 'green'], ['soup', 'salad'], ['cash', 'card'], ['walk', 'cycle'], ['stay', 'leave']])
   const elimA = i % 2 === 0
   const ask = elimA ? optB : optA
   const neg = elimA ? optA : optB
+  const twoPerson = i >= 100
   const say1 = `For ${person}, it is either ${optA} or ${optB}.`
-  const say2 = `${person} did not choose ${neg}.`
-  const say3 = `Did ${person} choose ${ask}?`
+  const actor = twoPerson ? person2 : person
+  const say2 = `${actor} did not choose ${neg}.`
+  const say3 = `Did ${actor} choose ${ask}?`
   if (leaksEval(say1) || leaksEval(say2) || leaksEval(say3)) continue
+  let rs = emptyReasonState()
+  rs = applyReasonAssert(rs, {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: optA, object: optB, prop: person}, {cs, turn: 0}).reason
+  rs = applyReasonAssert(rs, {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: actor, object: neg}, {cs, turn: 1}).reason
+  const exp = twoPerson ? 'unknown' : 'yes'
+  const qRes = solveReasonQuery(rs, {op: 'rop.check', rel: 'rel.has_prop', subject: actor, object: ask}, {cs})
+  if (qRes.verdict !== exp) throw Error(`either_or mismatch twoPerson=${twoPerson} got=${qRes.verdict} exp=${exp}`)
   reasonRows.push({
     id: `rv9-eo-${++rIdx}`,
-    family: 'either_or_scoped',
+    family: twoPerson ? 'either_or_two_person' : 'either_or_scoped',
+    verdict: exp,
     turns: [
-      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: optA, object: optB}}]},
-      {say: say2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: person, object: neg}}]},
-      {say: say3, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: person, object: ask}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]}
+      {say: say1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.either_or', polarity: 'mod.pos', weight: 'wt.all', subject: optA, object: optB, prop: person}}]},
+      {say: say2, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: 'mod.neg', weight: 'wt.all', subject: actor, object: neg}}]},
+      {say: say3, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: actor, object: ask}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]}
     ]
+  })
+}
+
+// ---------- 4b. wt.some vs wt.all vs mod.neg on rel.is_a and rel.has_prop (Astra §0 & Opus §3.1) ----------
+const QUANT_ISA_PAIRS = [
+  ['teacher', 'teachers', 'singer', 'singers'],
+  ['baker', 'bakers', 'cyclist', 'cyclists'],
+  ['nurse', 'nurses', 'painter', 'painters'],
+  ['driver', 'drivers', 'swimmer', 'swimmers'],
+  ['student', 'students', 'pianist', 'pianists'],
+  ['writer', 'writers', 'runner', 'runners'],
+  ['gardener', 'gardeners', 'musician', 'musicians'],
+  ['tailor', 'tailors', 'hiker', 'hikers'],
+  ['pilot', 'pilots', 'cook', 'cooks'],
+  ['carpenter', 'carpenters', 'skier', 'skiers'],
+  ['chemist', 'chemists', 'poet', 'poets'],
+  ['doctor', 'doctors', 'artist', 'artists']
+]
+const QUANT_PROP_PAIRS = [
+  ['crate', 'crates', 'heavy'],
+  ['shed', 'sheds', 'painted'],
+  ['shirt', 'shirts', 'soft'],
+  ['lamp', 'lamps', 'brass'],
+  ['bench', 'benches', 'wet'],
+  ['bowl', 'bowls', 'cracked'],
+  ['coat', 'coats', 'warm'],
+  ['brick', 'bricks', 'hollow']
+]
+const QUANT_MODES = [
+  {quant: 'Some', weight: 'wt.some', polarity: 'mod.pos', exp: 'unknown'},
+  {quant: 'All', weight: 'wt.all', polarity: 'mod.pos', exp: 'yes'},
+  {quant: 'No', weight: 'wt.all', polarity: 'mod.neg', exp: 'no'}
+]
+for (let i = 0; i < 360; i++) {
+  const person = pick(NAMES)
+  const [aSg, aPl, bSg, bPl] = QUANT_ISA_PAIRS[i % QUANT_ISA_PAIRS.length]
+  const qm = QUANT_MODES[i % 3]
+  const reverseOrder = Math.floor(i / 3) % 2 === 1
+  const singleTurn = i % 6 === 5
+  const sRule = `${qm.quant} ${aPl} are ${bPl}.`
+  const sInst = `${person} is ${art(aSg)} ${aSg}.`
+  const sQ = `Is ${person} ${art(bSg)} ${bSg}?`
+  if (leaksEval(sRule) || leaksEval(sInst) || leaksEval(sQ)) continue
+  const ruleCall = {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: qm.polarity, weight: qm.weight, subject: aPl, object: bPl}}
+  const instCall = {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: person, object: aSg}}
+  const qCalls = [
+    {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: person, object: bSg}},
+    {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}
+  ]
+  let rs = emptyReasonState()
+  const ordered = reverseOrder ? [instCall, ruleCall] : [ruleCall, instCall]
+  for (const c of ordered) rs = applyReasonAssert(rs, c.args, {cs, turn: 0}).reason
+  const res = solveReasonQuery(rs, {op: 'rop.check', rel: 'rel.is_a', subject: person, object: bSg}, {cs})
+  if (res.verdict !== qm.exp) throw Error(`quant is_a mismatch ${qm.quant} rev=${reverseOrder} got=${res.verdict} exp=${qm.exp}`)
+  const turns = singleTurn
+    ? [{say: `${reverseOrder ? sInst + ' ' + sRule : sRule + ' ' + sInst} ${sQ}`, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [...ordered, {type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.is_a', subject: person, object: bSg}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.3'}}]}]
+    : [
+      {say: reverseOrder ? sInst : sRule, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [ordered[0]]},
+      {say: reverseOrder ? sRule : sInst, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [ordered[1]]},
+      {say: sQ, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: qCalls}
+    ]
+  reasonRows.push({id: `rv9-qisa-${++rIdx}`, family: `quant_isa_${qm.quant.toLowerCase()}`, verdict: qm.exp, turns})
+}
+for (let i = 0; i < 120; i++) {
+  const [aSg, aPl, adj] = QUANT_PROP_PAIRS[i % QUANT_PROP_PAIRS.length]
+  const qm = QUANT_MODES[i % 3]
+  const label = `parcel ${i % 9 + 1}`
+  const sRule = `${qm.quant} ${aPl} are ${adj}.`
+  const sInst = `${cap(label)} is ${art(aSg)} ${aSg}.`
+  const sQ = `Is ${label} ${adj}?`
+  if (leaksEval(sRule) || leaksEval(sInst) || leaksEval(sQ)) continue
+  const ruleCall = {type: 'tool.reason-assert', args: {rel: 'rel.has_prop', polarity: qm.polarity, weight: qm.weight, subject: aPl, object: adj}}
+  const instCall = {type: 'tool.reason-assert', args: {rel: 'rel.is_a', polarity: 'mod.pos', weight: 'wt.all', subject: label, object: aSg}}
+  let rs = emptyReasonState()
+  rs = applyReasonAssert(rs, ruleCall.args, {cs, turn: 0}).reason
+  rs = applyReasonAssert(rs, instCall.args, {cs, turn: 1}).reason
+  const res = solveReasonQuery(rs, {op: 'rop.check', rel: 'rel.has_prop', subject: label, object: adj}, {cs})
+  if (res.verdict !== qm.exp) throw Error(`quant prop mismatch ${qm.quant} got=${res.verdict} exp=${qm.exp}`)
+  reasonRows.push({
+    id: `rv9-qprop-${++rIdx}`, family: `quant_prop_${qm.quant.toLowerCase()}`, verdict: qm.exp,
+    turns: [
+      {say: sRule, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [ruleCall]},
+      {say: sInst, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [instCall]},
+      {say: sQ, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel: 'rel.has_prop', subject: label, object: adj}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]}
+    ]
+  })
+}
+
+// ---------- 4c. Category E multi-turn conversational property memory (Astra §3) ----------
+const OBJ_PROPS = [
+  {subj: 'cabin', part: 'slate roof', wrongPart: 'tin roof', mat: 'cedar', wrongMat: 'brick', prop: 'drafty', wrongProp: 'warm', loc: 'hillside', wrongLoc: 'valley'},
+  {subj: 'lantern', part: 'brass handle', wrongPart: 'plastic handle', mat: 'copper', wrongMat: 'glass', prop: 'dim', wrongProp: 'bright', loc: 'porch', wrongLoc: 'cellar'},
+  {subj: 'bench', part: 'iron legs', wrongPart: 'oak legs', mat: 'pine', wrongMat: 'steel', prop: 'damp', wrongProp: 'dry', loc: 'garden', wrongLoc: 'attic'},
+  {subj: 'satchel', part: 'side pocket', wrongPart: 'front zip', mat: 'canvas', wrongMat: 'leather', prop: 'worn', wrongProp: 'new', loc: 'closet', wrongLoc: 'trunk'},
+  {subj: 'table', part: 'round top', wrongPart: 'drop leaf', mat: 'walnut', wrongMat: 'maple', prop: 'wobbly', wrongProp: 'steady', loc: 'kitchen', wrongLoc: 'garage'},
+  {subj: 'kiosk', part: 'glass door', wrongPart: 'wood shutter', mat: 'steel', wrongMat: 'stone', prop: 'locked', wrongProp: 'open', loc: 'square', wrongLoc: 'station'},
+  {subj: 'chest', part: 'copper latch', wrongPart: 'iron lock', mat: 'oak', wrongMat: 'birch', prop: 'heavy', wrongProp: 'light', loc: 'loft', wrongLoc: 'pantry'},
+  {subj: 'bridge', part: 'stone arch', wrongPart: 'steel span', mat: 'granite', wrongMat: 'timber', prop: 'narrow', wrongProp: 'wide', loc: 'creek', wrongLoc: 'canal'}
+]
+for (let i = 0; i < 480; i++) {
+  const sp = OBJ_PROPS[i % OBJ_PROPS.length]
+  const slot = i % 4
+  let rel, val, wrongVal, s1, qOpen, qYes, qNo, qUpd, updVal
+  if (slot === 0) {
+    rel = 'rel.has_part'; val = sp.part; wrongVal = sp.wrongPart; updVal = sp.wrongPart
+    s1 = `The ${sp.subj} has a ${val}.`
+    qOpen = `What part does the ${sp.subj} have?`
+    qYes = `Does the ${sp.subj} have a ${val}?`
+    qNo = `Does the ${sp.subj} have a ${wrongVal}?`
+    qUpd = `Actually, the ${sp.subj} has a ${updVal}.`
+  } else if (slot === 1) {
+    rel = 'rel.made_of'; val = sp.mat; wrongVal = sp.wrongMat; updVal = sp.wrongMat
+    s1 = `Our ${sp.subj} is made of ${val}.`
+    qOpen = `What is the ${sp.subj} made of?`
+    qYes = `Is the ${sp.subj} made of ${val}?`
+    qNo = `Is the ${sp.subj} made of ${wrongVal}?`
+    qUpd = `Correction, the ${sp.subj} is made of ${updVal}.`
+  } else if (slot === 2) {
+    rel = 'rel.has_prop'; val = sp.prop; wrongVal = sp.wrongProp; updVal = sp.wrongProp
+    s1 = `The ${sp.subj} is ${val}.`
+    qOpen = `How is the ${sp.subj}?`
+    qYes = `Is the ${sp.subj} ${val}?`
+    qNo = `Is the ${sp.subj} ${wrongVal}?`
+    qUpd = `Now the ${sp.subj} is ${updVal}.`
+  } else {
+    rel = 'rel.at_loc'; val = sp.loc; wrongVal = sp.wrongLoc; updVal = sp.wrongLoc
+    s1 = `The ${sp.subj} is in the ${val}.`
+    qOpen = `Where is the ${sp.subj}?`
+    qYes = `Is the ${sp.subj} in the ${val}?`
+    qNo = `Is the ${sp.subj} in the ${wrongVal}?`
+    qUpd = `We moved the ${sp.subj} to the ${updVal}.`
+  }
+  const cAssert = {type: 'tool.reason-assert', args: {rel, polarity: 'mod.pos', weight: 'wt.all', subject: sp.subj, object: val}}
+  let rs = applyReasonAssert(emptyReasonState(), cAssert.args, {cs, turn: 0}).reason
+  const mode = Math.floor(i / 4) % 4
+  const turns = [{say: s1, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [cAssert]}]
+  // Optional distractor turn on half the examples so register.reason.prev* gets trained too!
+  if (i % 2 === 1) {
+    const other = OBJ_PROPS[(i + 3) % OBJ_PROPS.length]
+    const dAssert = {type: 'tool.reason-assert', args: {rel: 'rel.made_of', polarity: 'mod.pos', weight: 'wt.all', subject: other.subj, object: other.mat}}
+    rs = applyReasonAssert(rs, dAssert.args, {cs, turn: 1}).reason
+    turns.push({say: `The ${other.subj} is made of ${other.mat}.`, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [dAssert]})
+  }
+  if (mode === 0) {
+    const qr = solveReasonQuery(rs, {op: 'rop.check', rel, subject: sp.subj, object: ''}, {cs, isWhQuestion: true})
+    if (qr.verdict !== 'yes') continue
+    turns.push({say: qOpen, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel, subject: sp.subj}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]})
+  } else if (mode === 1) {
+    const qr = solveReasonQuery(rs, {op: 'rop.check', rel, subject: sp.subj, object: val}, {cs})
+    if (qr.verdict !== 'yes') continue
+    turns.push({say: qYes, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel, subject: sp.subj, object: val}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]})
+  } else if (mode === 2) {
+    turns.push({say: qNo, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel, subject: sp.subj, object: wrongVal}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]})
+  } else {
+    const cUpd = {type: 'tool.reason-assert', args: {rel, polarity: 'mod.pos', weight: 'wt.all', subject: sp.subj, object: updVal}}
+    turns.push({say: qUpd, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [cUpd]})
+    turns.push({say: qOpen, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.reason-query', args: {op: 'rop.check', rel, subject: sp.subj}}, {type: 'tool.reason-render', args: {format: 'rout.explain', verdict: 'verdict.1'}}]})
+  }
+  if (turns.some(t => leaksEval(t.say))) continue
+  reasonRows.push({id: `rv9-cate-${++rIdx}`, family: 'category_e_property_memory', turns})
+}
+
+// ---------- 4d. Non-motion everyday story negatives for reasoning (Opus §2B: avoid spurious moves_to) ----------
+const NON_MOTION_VERBS = ['fixed', 'painted', 'tuned', 'washed', 'repaired', 'cleaned', 'folded', 'sorted', 'checked', 'measured', 'helped', 'called', 'greeted', 'watched', 'praised', 'sketched']
+const NON_MOTION_OBJS = ['tap', 'fence', 'guitar', 'jacket', 'clock', 'desk', 'sheet', 'notes', 'pump', 'board', 'frame', 'stove', 'gate', 'lamp', 'radio', 'shelf']
+for (let i = 0; i < 180; i++) {
+  const actor = pick(NAMES)
+  const verb = NON_MOTION_VERBS[i % NON_MOTION_VERBS.length]
+  const obj = NON_MOTION_OBJS[(i * 3) % NON_MOTION_OBJS.length]
+  const say = i % 3 === 0
+    ? `${actor} ${verb} the ${obj}.`
+    : i % 3 === 1
+      ? `Yesterday ${actor} ${verb} the ${obj} in the afternoon.`
+      : `After lunch ${actor} ${verb} the ${obj} carefully.`
+  if (leaksEval(say)) continue
+  reasonRows.push({
+    id: `rv9-nomot-${++rIdx}`, family: 'non_motion_story_negative',
+    turns: [{say, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, act: 'plain', topic: 'other', tone: 'neutral', move: 'none', field: null, kind: 'none', about: null}]
   })
 }
 
@@ -406,12 +672,12 @@ const setUserTpl = {
 
 for (let i = 0; i < 240; i++) {
   const fld = pick(['name', 'city', 'work', 'hobby', 'likes'])
-  const role = pick(ROLES)
+  const role = fld === 'name' ? pick(ROLES) : pick(HUMAN_ROLES)
   const uVal = pick(valPool[fld])
   const rVal = pick(valPool[fld].filter(v => v !== uVal))
-  const otherRole = pick(ROLES.filter(x => x !== role))
+  const otherRole = pick((fld === 'name' ? ROLES : HUMAN_ROLES).filter(x => x !== role))
   const t1 = {say: setUserTpl[fld](uVal), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [[fld, uVal]], traits: [], sketch: null, act: 'plain', topic: 'other', tone: 'neutral', move: 'none', field: null, kind: 'none', about: null}
-  const t2 = {say: pick(ROLE_SET_TPL[fld])(role, rVal), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [[fld, rVal, role]], traits: [], sketch: null, calls: [{type: 'tool.frame-set', args: {subject: 'party.user', field: 'field.' + fld, value: rVal, role}}]}
+  const t2 = {say: pick(ROLE_SET_TPL[fld])(role, rVal), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-set', args: {subject: 'party.user', field: 'field.' + fld, value: rVal, role}}]}
   const askKind = i % 3
   const t3 = askKind === 0
     ? {say: pick(ROLE_ASK_TPL[fld])(role), drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null, calls: [{type: 'tool.frame-lookup', args: {subject: 'party.user', field: 'field.' + fld, role}}]}
@@ -426,10 +692,10 @@ for (let i = 0; i < 240; i++) {
 const stRows = []
 let sIdx = 0
 
-// 5A. 800 multi-turn third-party + visitor facts conversations
+// 5A. 800 multi-turn third-party + visitor facts conversations (human roles only for non-name; no duplicate frame-set!)
 for (let i = 0; i < 800; i++) {
   const fld = pick(['name', 'city', 'work', 'hobby', 'likes'])
-  const role = pick(ROLES)
+  const role = fld === 'name' ? pick(ROLES) : pick(HUMAN_ROLES)
   const uVal = pick(valPool[fld])
   const rVal = pick(valPool[fld].filter(v => v !== uVal))
   const t1 = {
@@ -439,7 +705,7 @@ for (let i = 0; i < 800; i++) {
   }
   const t2 = {
     say: pick(ROLE_SET_TPL[fld])(role, rVal),
-    drawn: 'nothing', known: blankKnown(), talk: 0, facts: [[fld, rVal, role]], traits: [], sketch: null,
+    drawn: 'nothing', known: blankKnown(), talk: 0, facts: [], traits: [], sketch: null,
     calls: [{type: 'tool.frame-set', args: {subject: 'party.user', field: 'field.' + fld, value: rVal, role}}]
   }
   const turns = [t1, t2]
@@ -550,6 +816,47 @@ for (let i = 0; i < fillerCount; i++) {
   }
   if (leaksEval(turn.say)) continue
   stRows.push({id: `stv9-conv-${++sIdx}`, family: 'diverse_conv', turns: [turn]})
+}
+
+const SKETCH_STORIES_VERBS = [
+  ['lives near', 'harbour'], ['met', 'station'], ['carried', 'box'], ['visited', 'lighthouse'],
+  ['watched', 'ferry'], ['repaired', 'roof'], ['lit', 'lantern'], ['crossed', 'bridge'],
+  ['opened', 'gate'], ['painted', 'fence'], ['fed', 'goose'], ['rowed', 'boat'],
+  ['found', 'key'], ['brought', 'rope'], ['built', 'shelf'], ['locked', 'shed']
+]
+// 5C. 600 multi-turn story-sketch conversations (with known visitor facts + talk>0 across Turns 0..3!)
+for (let i = 0; i < 600; i++) {
+  const speaker = pick(NAMES)
+  const other1 = pick(NAMES.filter(n => n !== speaker))
+  const other2 = pick(NAMES.filter(n => n !== speaker && n !== other1))
+  const role1 = pick(HUMAN_ROLES)
+  const [v1, o1] = pick(SKETCH_STORIES_VERBS)
+  const [v2, o2] = pick(SKETCH_STORIES_VERBS.filter(p => p[1] !== o1))
+  const [v3, o3] = pick(SKETCH_STORIES_VERBS.filter(p => p[1] !== o1 && p[1] !== o2))
+  const city = pick(CITIES)
+  const t0 = i % 2 === 0
+    ? {say: `I'm ${speaker}.`, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [['name', speaker]], traits: [], sketch: null, act: 'interest', topic: 'day', tone: 'neutral', move: 'comment', field: null, kind: 'none', about: null}
+    : {say: `My name is ${speaker} and I live in ${city}.`, drawn: 'nothing', known: blankKnown(), talk: 0, facts: [['name', speaker], ['city', city]], traits: [], sketch: null, act: 'interest', topic: 'place', tone: 'neutral', move: 'comment', field: null, kind: 'none', about: null}
+  const storyTopic = () => pick(['family', 'friends', 'place', 'work', 'outdoors', 'day'])
+  const storyMove = () => pick(['more', 'offer', 'comment'])
+  const t1 = {
+    say: `My ${role1} ${other1} ${v1} the ${o1}. ${other1} ${v2} the ${o2}.`,
+    drawn: 'nothing', known: null, talk: 1, facts: [], traits: [], sketches: [other1],
+    act: 'interest', topic: storyTopic(), tone: 'neutral', move: storyMove(), field: null, kind: 'none', about: null
+  }
+  const t2 = {
+    say: `${other2} ${v3} the ${o3}. ${other2} called ${other1}.`,
+    drawn: 'nothing', known: null, talk: 2, facts: [], traits: [], sketches: [other2],
+    act: 'interest', topic: storyTopic(), tone: 'neutral', move: storyMove(), field: null, kind: 'none', about: null
+  }
+  const t3 = {
+    say: `I ${v2} the ${o1} with ${other1}.`,
+    drawn: 'nothing', known: null, talk: 0, facts: [], traits: [], sketches: ['I'],
+    act: 'interest', topic: storyTopic(), tone: 'neutral', move: storyMove(), field: null, kind: 'none', about: null
+  }
+  const turns = i % 3 === 0 ? [t0, t1, t2, t3] : [t0, t1, t2]
+  if (turns.some(t => leaksEval(t.say))) continue
+  stRows.push({id: `stv9-mstory-${++sIdx}`, family: 'multiturn_story_sketch', turns})
 }
 
 const statsOf = rows => {

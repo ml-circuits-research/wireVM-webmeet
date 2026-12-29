@@ -7,7 +7,7 @@ from pathlib import Path
 
 WORKSPACE = Path('/home/salboaie/work/sopworlds')
 V42 = WORKSPACE / 'wireVM-webmeet/runs/v42'
-OUT = WORKSPACE / 'wireVM-webmeet-reason/runs/v45'
+OUT = WORKSPACE / 'wireVM-webmeet/runs/v49/extracted'
 CASES = WORKSPACE / 'nlu-demo/benchmarks/webmeet/cases'
 C2_TRAIN = WORKSPACE / 'wireVM-webmeet/runs/v43/talk/c2-train.jsonl'
 REASON_S2 = OUT / 'reason-s2-train.jsonl'
@@ -115,6 +115,12 @@ def main():
     # 2) Stream up to 11,000 tool.draw-sketch + 4,000 tool.frame-set visitor-fact rows across v42/{full,old,old-back,repaired}
     sketch_rows, fact_rows, seen_sk, seen_fs, sf_leaked = [], [], set(), set(), 0
     TARGET_SKETCH, TARGET_FACT = 11000, 4000
+    NAMES_POOL = ['Tomas', 'Elena', 'Marco', 'Nadia', 'Bram', 'Klara', 'Owen', 'Freya', 'Rami', 'Sonia', 'Tariq', 'Pietro', 'Ingrid', 'Lukas', 'Dina', 'Emil', 'Hana', 'Jonas', 'Mina', 'Ruth']
+    CITIES_POOL = ['Oslo', 'Lisbon', 'Prague', 'Bern', 'Tallinn', 'Porto', 'Ghent', 'Turin', 'Graz', 'Cork']
+    JOBS_POOL = ['baker', 'pilot', 'nurse', 'editor', 'carpenter', 'florist', 'chemist', 'teacher']
+    TOPICS_POOL = ['day', 'other', 'work', 'place', 'family', 'animals', 'hobbies']
+    ACTS_POOL = ['interest', 'plain', 'agreement', 'surprise']
+    rng_sf = random.Random(731)
     for sub in ('full', 'old', 'old-back', 'repaired'):
         for path in sorted(glob.glob(str(V42 / sub / 'rows-*.jsonl'))):
             if len(sketch_rows) >= TARGET_SKETCH and len(fact_rows) >= TARGET_FACT: break
@@ -133,19 +139,38 @@ def main():
                     if any(c.get('type','').startswith('tool.draw-') and c.get('type') != 'tool.draw-sketch' for c in calls):
                         continue
                     if has_sk:
-                        sk_cands = [unhandle(c['args']['subject']) for c in calls if c.get('type') == 'tool.draw-sketch' and c.get('args',{}).get('subject')]
-                        # Pick first distinct sketch subject that appears in the message (normalized)
-                        sk = next((x for x in sk_cands if x and norm(x) in ns and (ns, norm(x)) not in seen_sk), None)
-                        if sk:
-                            seen_sk.add((ns, norm(sk)))
-                            sketch_rows.append({
-                                'id': f'v42-sk-{len(sketch_rows)}',
-                                'turns': [{
-                                    'say': say, 'drawn': 'nothing', 'known': dict(KNOWN_EMPTY),
-                                    'talk': 0, 'facts': [], 'traits': [], 'sketch': sk,
-                                    'act': 'interest', 'topic': 'day', 'tone': 'neutral', 'move': 'offer', 'field': None, 'kind': 'none', 'about': None
-                                }]
-                            })
+                        sk_list = []
+                        for c in calls:
+                            if c.get('type') != 'tool.draw-sketch': continue
+                            subj = unhandle(c.get('args', {}).get('subject', ''))
+                            if subj and norm(subj) in ns and norm(subj) not in [norm(z) for z in sk_list]:
+                                sk_list.append(subj)
+                        if sk_list and (ns, tuple(norm(z) for z in sk_list)) not in seen_sk:
+                            seen_sk.add((ns, tuple(norm(z) for z in sk_list)))
+                            idx_sk = len(sketch_rows)
+                            known = dict(KNOWN_EMPTY)
+                            talk_n = 0
+                            if idx_sk % 20 < 13:  # 65% with realistic known visitor facts & talk > 0
+                                known['name'] = rng_sf.choice(NAMES_POOL)
+                                if idx_sk % 3 == 0: known['city'] = rng_sf.choice(CITIES_POOL)
+                                if idx_sk % 4 == 0: known['work'] = rng_sf.choice(JOBS_POOL)
+                                talk_n = rng_sf.randint(1, 5)
+                            turn_obj = {
+                                'say': say, 'drawn': 'nothing', 'known': known,
+                                'talk': talk_n, 'facts': [], 'traits': [], 'sketches': sk_list,
+                                'act': 'plain', 'topic': 'other', 'tone': 'neutral', 'move': 'none', 'field': None, 'kind': 'none', 'about': None
+                            }
+                            if idx_sk < 3000:
+                                nm = rng_sf.choice(NAMES_POOL)
+                                intro = {
+                                    'say': f"I'm {nm}.", 'drawn': 'nothing', 'known': dict(KNOWN_EMPTY),
+                                    'talk': 0, 'facts': [['name', nm]], 'traits': [], 'sketch': None,
+                                    'act': rng_sf.choice(ACTS_POOL), 'topic': rng_sf.choice(TOPICS_POOL),
+                                    'tone': 'neutral', 'move': 'comment', 'field': None, 'kind': 'none', 'about': None
+                                }
+                                sketch_rows.append({'id': f'v42-sk-{idx_sk}', 'turns': [intro, {**turn_obj, 'known': None, 'talk': rng_sf.randint(1, 3)}]})
+                            else:
+                                sketch_rows.append({'id': f'v42-sk-{idx_sk}', 'turns': [turn_obj]})
                             continue
                     if has_fs:
                         facts = []
@@ -160,31 +185,35 @@ def main():
                         fkey = (ns, tuple(sorted((f, norm(v)) for f, v in facts)))
                         if facts and fkey not in seen_fs:
                             seen_fs.add(fkey)
+                            first_fn = facts[0][0]
+                            fs_topic = {'city': 'place', 'work': 'work', 'hobby': 'hobbies', 'name': 'other'}.get(first_fn, 'other')
+                            fs_act = 'plain' if first_fn == 'name' else 'interest'
                             fact_rows.append({
                                 'id': f'v42-fs-{len(fact_rows)}',
                                 'turns': [{
                                     'say': say, 'drawn': 'nothing', 'known': dict(KNOWN_EMPTY),
                                     'talk': 0, 'facts': facts, 'traits': [], 'sketch': None,
-                                    'act': 'interest', 'topic': 'day', 'tone': 'neutral', 'move': 'comment', 'field': None, 'kind': 'none', 'about': None
+                                    'act': fs_act, 'topic': fs_topic, 'tone': 'neutral', 'move': 'comment', 'field': None, 'kind': 'none', 'about': None
                                 }]
                             })
     print(f'Extracted verified v42 sketch={len(sketch_rows)}, frame-set={len(fact_rows)} (leaks skipped={sf_leaked})', flush=True)
     sf_rows = sketch_rows + fact_rows
     (OUT / 'v42-sketch-and-facts.jsonl').write_text('\n'.join(json.dumps(r) for r in sf_rows) + '\n')
 
-    # 3) Write combined JSONLs for packing!
-    s2 = [json.loads(l) for l in REASON_S2.open() if l.strip()]
+    # 3) Write combined JSONLs only if prior S2/C2 inputs exist.
     rng = random.Random(731)
-    reason_s3 = s2 + kb_rows
-    rng.shuffle(reason_s3)
-    (OUT / 'reason-s3-train.jsonl').write_text('\n'.join(json.dumps(r) for r in reason_s3) + '\n')
-    print(f'Wrote reason-s3-train.jsonl: {len(reason_s3)} convs ({len(s2)} s2 + {len(kb_rows)} v42 kb)', flush=True)
-
-    c2 = [json.loads(l) for l in C2_TRAIN.open() if l.strip()]
-    st_s3 = c2 + sf_rows
-    rng.shuffle(st_s3)
-    (OUT / 'smalltalk-s3-train.jsonl').write_text('\n'.join(json.dumps(r) for r in st_s3) + '\n')
-    print(f'Wrote smalltalk-s3-train.jsonl: {len(st_s3)} convs ({len(c2)} c2 + {len(sf_rows)} v42 sketch+facts)', flush=True)
+    if REASON_S2.exists():
+        s2 = [json.loads(l) for l in REASON_S2.open() if l.strip()]
+        reason_s3 = s2 + kb_rows
+        rng.shuffle(reason_s3)
+        (OUT / 'reason-s3-train.jsonl').write_text('\n'.join(json.dumps(r) for r in reason_s3) + '\n')
+        print(f'Wrote reason-s3-train.jsonl: {len(reason_s3)} convs ({len(s2)} s2 + {len(kb_rows)} v42 kb)', flush=True)
+    if C2_TRAIN.exists():
+        c2 = [json.loads(l) for l in C2_TRAIN.open() if l.strip()]
+        st_s3 = c2 + sf_rows
+        rng.shuffle(st_s3)
+        (OUT / 'smalltalk-s3-train.jsonl').write_text('\n'.join(json.dumps(r) for r in st_s3) + '\n')
+        print(f'Wrote smalltalk-s3-train.jsonl: {len(st_s3)} convs ({len(c2)} c2 + {len(sf_rows)} v42 sketch+facts)', flush=True)
 
 if __name__ == '__main__':
     main()

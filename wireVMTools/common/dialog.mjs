@@ -71,6 +71,16 @@ function readChunks(reading){
   return Array.isArray(reading)?reading.map(rows=>Array.isArray(rows)?groupsOf(rows):[]):[]
 }
 
+function readingHasQuestion(reading,chunks){
+  for(const rows of (reading??[])){
+    if((rows?.sourceOrder??[]).some(p=>p?.ask||p?.value==='?'))return true
+  }
+  for(const list of (chunks??[])){
+    if((list??[]).some(c=>c?.kind==='verb'&&c.form==='interrogative'))return true
+  }
+  return false
+}
+
 function buildContext(state,reading,chunks,extra){
   return {
     reading,
@@ -587,10 +597,14 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         }
         current=keepTurnHistory(current,next)
       }
-      if(res.response)toolResponse=res.response
-      if(res.changed){
-        changed=true
-        if(mapped.type==='tool.draw-sketch'&&res.response)sketchResponse=res.response
+      if(mapped.type==='tool.draw-sketch'){
+        if(res.changed){
+          changed=true
+          if(res.response)sketchResponse=res.response
+        }
+      }else{
+        if(res.response)toolResponse=res.response
+        if(res.changed)changed=true
       }
     }
   }
@@ -601,6 +615,7 @@ export async function dialogStart(runtime,state,reading){
   const modules=activeModules(runtime)
   if(!modules.length)return {active:false,closed:false,session:state,calls:[],receipts:[],observations:[],events:[]}
   const chunks=readChunks(reading)
+  const messageQuestion=readingHasQuestion(reading,chunks)
   let current=state
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
@@ -670,6 +685,7 @@ export async function dialogStartPart(runtime,state,reading,meta={}){
   const modules=activeModules(runtime)
   if(!modules.length)return {active:false,closed:false,session:state,calls:[],receipts:[],observations:[],events:[]}
   const chunks=readChunks(reading)
+  const messageQuestion=readingHasQuestion(reading,chunks)
   let current=state
   const calls=[],receipts=[],observations=[],events=[]
   for(const mod of modules){
@@ -733,6 +749,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const modules=activeModules(runtime)
   if(!modules.length||result?.cancelled)return result
   const chunks=readChunks(reading)
+  const messageQuestion=readingHasQuestion(reading,chunks)
   const policyCalls=result.calls??[]
   const startCalls=started?.calls??[]
   const startReceipts=started?.receipts??[]
@@ -767,6 +784,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   // run dialogue modules in order, advancing world (journal + world.reason), talk, knowledgeFocus, and scene.
   if(unhandledParts.length>0&&hasCircuits&&result.circuits.length>1){
     for(const part of unhandledParts){
+      let partReasonPrepared=false
       for(const mod of modules){
         if(typeof mod.reply!=='function')continue
         const pCtx=buildContext(current,part.reading,part.chunks,{
@@ -778,6 +796,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
           receipts:[...startReceipts,...(result.receipts??[]),...extraReceipts],
           unhandledParts:[part],
           delegatedPart:true,
+          messageQuestion,
+          reasonPrepared:partReasonPrepared,
           partIndex:part.circuitIndex,
           partCount:result.circuits.length,
           hasReply:Boolean(response.trim()),
@@ -803,7 +823,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         const proposed=decision.calls??[]
         const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
         const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
-        const allowSketch=runtime?.host?.sketching!==false
+        if(decision.action==='prepare'&&reasonProposed.length>0)partReasonPrepared=true
+        const allowSketch=runtime?.host?.sketching!==false&&!messageQuestion
         const ran=await runCalls(runtime,current,part.reading,ordinaryProposed,mod.name,{
           allowSketch,stage:'reply',turnIndex,initialHistoryLen
         })
@@ -811,7 +832,10 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         if(decision.world)current={...current,world:decision.world}
         if(decision.talk&&decision.action!=='prepare')current={...current,talk:decision.talk}
         if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
-        if(ran.changed)changed=true
+        if(ran.changed){
+          changed=true
+          if(current.talk)current={...current,talk:{...current.talk,sinceDraw:0}}
+        }
         const pCalls=[...reasonProposed,...ran.calls]
         extraCalls.push(...pCalls)
         extraReceipts.push(...ran.receipts)
@@ -864,6 +888,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     }
   }
 
+  let turnReasonPrepared=false
   for(const mod of modules){
     if(typeof mod.reply!=='function')continue
     const ctx=buildContext(current,reading,chunks,{
@@ -874,6 +899,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       policyCalls:[...policyCalls],
       receipts:[...startReceipts,...(result.receipts??[]),...extraReceipts],
       unhandledParts:[...unhandledParts],
+      messageQuestion,
+      reasonPrepared:turnReasonPrepared,
       hasReply:Boolean(response.trim()),
       replyState:current?.story?.reply??null,
       ...status
@@ -898,7 +925,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     const proposed=decision.calls??[]
     const reasonProposed=proposed.filter(isReasonCall).map(c=>({...c,origin:mod.name}))
     const ordinaryProposed=proposed.filter(c=>!isReasonCall(c))
-    const allowSketch=status.nothing&&runtime?.host?.sketching!==false
+    if(decision.action==='prepare'&&reasonProposed.length>0)turnReasonPrepared=true
+    const allowSketch=status.nothing&&runtime?.host?.sketching!==false&&!messageQuestion
     const ran=await runCalls(runtime,current,reading,ordinaryProposed,mod.name,{
       allowSketch,stage:'reply',turnIndex,initialHistoryLen
     })
@@ -906,7 +934,10 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     if(decision.world)current={...current,world:decision.world}
     if(decision.talk&&decision.action!=='prepare')current={...current,talk:decision.talk}
     if(ran.knowledgeFocus)current={...current,knowledgeFocus:ran.knowledgeFocus}
-    if(ran.changed)changed=true
+    if(ran.changed){
+      changed=true
+      if(current.talk)current={...current,talk:{...current.talk,sinceDraw:0}}
+    }
     const modCalls=[...reasonProposed,...ran.calls]
     extraCalls.push(...modCalls)
     extraReceipts.push(...ran.receipts)
@@ -926,8 +957,16 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         spoke=true
       }
     }else if(ran.sketchResponse){
-      response=joinLines([response,ran.sketchResponse])
-      spoke=true
+      const canReplace=Boolean(decision.replace)&&status.nothing&&!status.protectedReply&&!replaced
+      if(canReplace){
+        response=ran.sketchResponse
+        replaced=true
+        didReplace=true
+        spoke=true
+      }else if(!status.error){
+        response=joinLines([response,ran.sketchResponse])
+        spoke=true
+      }
     }
     const entry={
       module:mod.name,

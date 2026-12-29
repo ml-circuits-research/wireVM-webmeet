@@ -176,20 +176,30 @@ function advanceSession(session,turn){
     entities.push([key,'user',r])
     return key
   }
+  const seenAdvFacts=new Set()
   for(const pair of (turn.facts??[])){
     const [field,value,role]=Array.isArray(pair)?pair:[pair?.field,pair?.value,pair?.role]
     if(validFields.has(field)&&typeof value==='string'&&value.trim()){
-      const sk=role?ensureEntity(role):'user'
+      const roleLow=String(role??'').trim().toLowerCase()
+      const sk=roleLow?ensureEntity(roleLow):'user'
+      const fk=`${sk}|${roleLow}|${field}|${value.trim().toLowerCase()}`
+      if(seenAdvFacts.has(fk))continue
+      seenAdvFacts.add(fk)
       journal.push({subject:sk,category:'person',field,value:value.trim(),turn:session.index,speaker:'user',positive:true})
     }
   }
   for(const fc of (Array.isArray(turn.calls)?turn.calls:[])){
     if(fc?.type==='tool.frame-set'&&fc.args?.subject&&fc.args?.field&&fc.args?.value){
       const baseSk=String(fc.args.subject).startsWith('party.')?String(fc.args.subject).slice(6):String(fc.args.subject)
-      const sk=fc.args.role?ensureEntity(fc.args.role):baseSk
+      const roleLow=String(fc.args.role??'').trim().toLowerCase()
+      const sk=roleLow?ensureEntity(roleLow):baseSk
       const fn=String(fc.args.field).startsWith('field.')?String(fc.args.field).slice(6):String(fc.args.field)
-      if(validFields.has(fn)&&String(fc.args.value).trim()){
-        journal.push({subject:sk,category:'person',field:fn,value:String(fc.args.value).trim(),turn:session.index,speaker:'user',positive:true})
+      const valStr=String(fc.args.value).trim()
+      if(validFields.has(fn)&&valStr){
+        const fk=`${sk}|${roleLow}|${fn}|${valStr.toLowerCase()}`
+        if(seenAdvFacts.has(fk))continue
+        seenAdvFacts.add(fk)
+        journal.push({subject:sk,category:'person',field:fn,value:valStr,turn:session.index,speaker:'user',positive:true})
       }
     }
   }
@@ -265,7 +275,7 @@ try{
       else if((hasReason||hasFrameCalls||hasKbCalls)&&hasSayLabel&&(!validActs.has(turn.act)||!validTopics.has(turn.topic)||!validTones.has(turn.tone)||!validMoves.has(turn.move)))dropReason='invalidLabel'
       else if(turn.kind!=null&&!validKinds.has(turn.kind))dropReason='invalidLabel'
       else if(!hasReason&&!hasFrameCalls&&!hasKbCalls&&turn.move==='ask'&&!validFields.has(turn.field))dropReason='missingAskField'
-      else if(drawn!=='nothing'&&turn.sketch)dropReason='sketchWhenDrawn'
+      else if(drawn!=='nothing'&&(turn.sketch||turn.sketches?.length))dropReason='sketchWhenDrawn'
       if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
 
       const encoded=encodeTalkTurn(config,session,say,drawn,chunker,{scene:turn.scene??null,mentionsBoardNode:Boolean(turn.mentionsBoardNode)})
@@ -295,6 +305,7 @@ try{
         calls.push(...r.calls)
         nextReasonState=r.nextReason
       }
+      const seenFrameSetKeys=new Set()
       if(hasFrameCalls){
         for(const fc of rawFrameCalls){
           const a=fc.args??{}
@@ -302,6 +313,7 @@ try{
           const fn=stripPref(a.field,'field.')
           if(!subj||!validFields.has(fn)){dropReason='invalidLabel';break}
           let roleWireId=null
+          const roleLow=String(a.role??'').trim().toLowerCase()
           if(a.role!=null&&a.role!==''){
             const rw=findLiteralWire(encoded.wires,a.role)
             if(!rw){dropReason='missingText';break}
@@ -312,6 +324,11 @@ try{
           }else{
             const lit=findLiteralWire(encoded.wires,a.value)
             if(!lit){dropReason='missingText';break}
+            if(fc.type==='tool.frame-set'){
+              const fk=`${subj}|${roleLow}|${fn}|${String(a.value).trim().toLowerCase()}`
+              if(seenFrameSetKeys.has(fk))continue
+              seenFrameSetKeys.add(fk)
+            }
             calls.push({type:fc.type,args:{subject:subj,field:'field.'+fn,value:lit.id,...(roleWireId?{role:roleWireId}:{})}})
           }
         }
@@ -323,11 +340,15 @@ try{
         const lit=findLiteralWire(encoded.wires,value)
         if(!lit){dropReason='missingText';break}
         let roleWireId=null
+        const roleLow=String(role??'').trim().toLowerCase()
         if(role!=null&&role!==''){
           const rw=findLiteralWire(encoded.wires,role)
           if(!rw){dropReason='missingText';break}
           roleWireId=rw.id
         }
+        const fk=`party.user|${roleLow}|${field}|${String(value).trim().toLowerCase()}`
+        if(seenFrameSetKeys.has(fk))continue
+        seenFrameSetKeys.add(fk)
         calls.push({type:'tool.frame-set',args:{subject:'party.user',field:'field.'+field,value:lit.id,...(roleWireId?{role:roleWireId}:{})}})
       }
       if(!dropReason){
@@ -337,10 +358,17 @@ try{
           calls.push({type:'tool.profile-infer',args:{axis:'axis.'+axis,score:'score.'+Number(score)}})
         }
       }
-      if(!dropReason&&turn.sketch){
-        const lit=findLiteralWire(encoded.wires,turn.sketch)
-        if(!lit)dropReason='missingText'
-        else calls.push({type:'tool.draw-sketch',args:{subject:lit.id}})
+      const sketchList=Array.isArray(turn.sketches)?turn.sketches:(turn.sketch?[turn.sketch]:[])
+      if(!dropReason&&sketchList.length){
+        const seenSk=new Set()
+        for(const sk of sketchList){
+          if(!sk||!String(sk).trim())continue
+          const lit=findLiteralWire(encoded.wires,sk)
+          if(!lit){if(sketchList.length===1)dropReason='missingText';continue}
+          if(seenSk.has(lit.id))continue
+          seenSk.add(lit.id)
+          calls.push({type:'tool.draw-sketch',args:{subject:lit.id}})
+        }
       }
       if(dropReason){dropped[dropReason]++;session=advanceSession(session,turn);continue}
 
