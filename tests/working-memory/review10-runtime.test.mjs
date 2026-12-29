@@ -246,4 +246,11 @@ test('Astra #10 §9: assistant question keeps openExchange unanswered until a su
   assert.ok(wmWork.facts.some(f=>f.subject==='Irina'&&f.relation==='workplace_loc'&&f.value==='Brno'))
   assert.ok(wmWork.facts.some(f=>f.subject==='Irina'&&f.relation==='residence'&&f.value==='Vienna'))
   assert.ok(wmWork.facts.some(f=>f.subject==='Irina'&&f.relation==='born_in'&&f.value==='Graz'))
+
+  // 3. Multi-part model.run result is structuredClone-safe for browser Web Worker postMessage
+  const msgIslands='Add Small Island and Great Island. Connect Small Island to Great Island.'
+  const rIslands=await cand.model.run(cand.runtime,start(initial([]),''),mkRd(msgIslands),msgIslands)
+  const cloned=structuredClone(rIslands)
+  assert.deepEqual(cloned.session.scene.objects.filter(o=>o.kind==='node').map(o=>o.label).sort(),['Great Island','Small Island'])
+  assert.equal(cloned.session.scene.objects.filter(o=>o.kind==='edge').length,1)
 })

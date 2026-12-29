@@ -243,6 +243,30 @@ function withExchangeHistory(runtime,state,reading,result){
   return {...result,session:nextSession}
 }
 
+function cloneSafeWm(wm){
+  if(!wm||typeof wm!=='object')return wm
+  const out={}
+  for(const [k,v] of Object.entries(wm)){
+    if(typeof v!=='function')out[k]=v
+  }
+  return Object.freeze(out)
+}
+
+function cloneSafeResult(result){
+  if(!result||!Array.isArray(result.circuits))return result
+  let touched=false
+  const circuits=result.circuits.map(c=>{
+    if(!c||(c.workingMemory===undefined&&c.inferred===undefined))return c
+    touched=true
+    return {
+      ...c,
+      ...(c.workingMemory!==undefined?{workingMemory:cloneSafeWm(c.workingMemory)}:{}),
+      ...(c.inferred!==undefined?{inferred:cloneSafeWm(c.inferred)}:{})
+    }
+  })
+  return touched?{...result,circuits}:result
+}
+
 export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
@@ -250,12 +274,12 @@ export function installCircuits(model,project=syntaxCircuits){
   model.run=async(runtime,state,reading,text)=>{
     if(!activeModules(runtime).length){
       const out=withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text)))
-      return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out))
+      return cloneSafeResult(withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out)))
     }
     const {parts}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1){
       const out=await withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text)))))
-      return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out))
+      return cloneSafeResult(withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out)))
     }
     const wmWhole=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,state,reading):null
     const rtWhole=wmWhole?{...runtime,workingMemory:wmWhole,grounded:wmWhole}:runtime
@@ -266,7 +290,7 @@ export function installCircuits(model,project=syntaxCircuits){
       ...out,
       ...(whole?.presentation&&out.dialogSpoke?{presentation:{...basePresentation(whole),text:out.response}}:{})
     }
-    return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,finalOut))
+    return cloneSafeResult(withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,finalOut)))
   }
   function basePresentation(whole){return whole.presentation}
   async function parted(runtime,state,reading,text,{useDialogParts=false}={}){
