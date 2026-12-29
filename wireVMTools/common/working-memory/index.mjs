@@ -7,12 +7,13 @@ import {retrieveFromSession} from './session-retrieval.mjs'
 import {openKnowledgeBase} from '../knowledge-base/index.mjs'
 import {retrieveFacts} from './fact-retrieval.mjs'
 import {deriveConclusions} from './deduction.mjs'
+import {freezeWorkingMemory} from './schema.mjs'
 
 export {summarizeWorkingMemory,summaryWires,freezeWorkingMemory,freezeInferred} from './schema.mjs'
 export {retrieveFromSession,extractLocalContext} from './session-retrieval.mjs'
 export {retrieveFacts} from './fact-retrieval.mjs'
 export {deriveConclusions} from './deduction.mjs'
-export {groundedReply,lookupInferredKnowledge,lookupInferredFrame,formatFactSentence,sourcePhrase} from './replies.mjs'
+export {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer,formatFactSentence,sourcePhrase} from './replies.mjs'
 
 const MAX_ROUNDS=3
 const CACHE=new WeakMap() // WeakMap<reading, WeakMap<state, workingMemory>>
@@ -45,6 +46,7 @@ function collectReadingTokens(state,reading){
   }
   for(const prior of (Array.isArray(state?.talk?.historyReadings)?state.talk.historyReadings:[]))addFrom(prior)
   addFrom(reading)
+  if(Array.isArray(reading?.completeReading))addFrom(reading.completeReading)
   for(const ent of (Array.isArray(state?.world?.entities)?state.world.entities:[])){
     if(Array.isArray(ent)&&ent[2])terms.push(String(ent[2]))
   }
@@ -55,16 +57,15 @@ function collectReadingTokens(state,reading){
 }
 
 function footprint(wm){
-  return [
-    wm.referents.length,
-    wm.facts.length,
-    wm.sets.length,
-    wm.conclusions.length,
-    wm.nothings.length,
-    wm.doubts.length,
-    wm.graph.entities.length,
-    wm.graph.edges.length
-  ].join(':')
+  const refs=(wm.referents??[]).map(r=>`${r.normSpan}|${r.label}|${r.entityId}|${r.kind}`).sort()
+  const facts=(wm.facts??[]).map(f=>`${f.subject}|${f.relation}|${f.value}|${f.polarity}|${f.quantifier}|${f.origin}`).sort()
+  const sets=(wm.sets??[]).map(s=>`${s.normSpan}|${s.op}|${s.kind}|${(s.items??[]).join(',')}|${(s.boardIds??[]).join(',')}|${s.polarity??''}`).sort()
+  const concs=(wm.conclusions??[]).map(c=>`${c.verdict}|${c.subject}|${c.rel}|${c.object}|${c.answer}|${c.explanation}`).sort()
+  const nothings=(wm.nothings??[]).map(n=>`${n.normSpan}|${n.reason}|${n.knownKind}|${n.detail}`).sort()
+  const doubts=(wm.doubts??[]).map(d=>`${d.spanLabel}|${d.kind}|${(d.candidates??[]).join(',')}`).sort()
+  const ents=(wm.graph?.entities??[]).map(e=>`${e.id}|${e.label}|${e.role}`).sort()
+  const edges=(wm.graph?.edges??[]).map(e=>`${e.from}|${e.label}|${e.to}|${e.origin}`).sort()
+  return JSON.stringify([refs,facts,sets,concs,nothings,doubts,ents,edges])
 }
 
 export function getCachedWorkingMemory(state,reading){
@@ -74,7 +75,7 @@ export function getCachedWorkingMemory(state,reading){
 export const getCachedGroundedContext=getCachedWorkingMemory
 
 // Alternate Retrieval <-> Deduction until fixed point or MAX_ROUNDS.
-// Record unresolved question if the round limit interrupts convergence.
+// Record unresolved question before freezing when the round limit interrupts convergence.
 export async function buildWorkingMemory(runtime,state,reading){
   if(runtime?.host?.groundedContext!==true)return null
   const hit=getEntry(reading,state)
@@ -109,7 +110,19 @@ export async function buildWorkingMemory(runtime,state,reading){
         graph:{entities:[...wm.graph.entities],edges:[...wm.graph.edges]}
       }
     }else{
+      const nextUnresolved=[...unresolved,{reason:'round-limit',limit:MAX_ROUNDS}]
       unresolved.push({reason:'round-limit',limit:MAX_ROUNDS})
+      wm=freezeWorkingMemory({
+        referents:wm.referents,
+        facts:wm.facts,
+        sets:wm.sets,
+        conclusions:wm.conclusions,
+        nothings:wm.nothings,
+        doubts:wm.doubts,
+        graph:wm.graph,
+        rounds:round,
+        unresolved:nextUnresolved
+      })
     }
   }
 

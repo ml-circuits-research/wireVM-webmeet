@@ -62,12 +62,17 @@ export function untouchedNodes(before,after,calls,reading,receipts=[]){
     for(const p of span){
       // What the node hangs from, one after the other. A word of a clause itself, its verb or an address before it, is no
       // argument of that clause. What hangs from no verb stands in a typed note.
-      for(let at=unit(p);at;at=at.verb){
+      const seenAt=new Set()
+      for(let at=unit(p);at&&!seenAt.has(at);seenAt.add(at),at=at.verb){
         if(!at.verb&&at.kind==='nominal'&&(at.role||at.marker))return true
         if(at.verb?.kind!=='verb')continue
         // A clause without a finite verb says what the clause it hangs on says.
         let top=at.verb
-        while(top.form==='nonfinite'&&top.verb?.kind==='verb')top=top.verb
+        const seenTop=new Set([top])
+        while(top.form==='nonfinite'&&top.verb?.kind==='verb'&&!seenTop.has(top.verb)){
+          top=top.verb
+          seenTop.add(top)
+        }
         // A question is put to the editor when its subject is a speaker: "Can you ...", "Could we ...".
         const subject=top.under.find(c=>c.role==='subject')
         if(top.form==='interrogative'?book.speaker.includes(subject?.key):top.form!=='declarative')return true

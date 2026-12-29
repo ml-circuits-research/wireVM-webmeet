@@ -2,6 +2,8 @@
 // The learned policy chooses tool.reason-calc, the operation, and numeric/time vm.value operands.
 // This tool performs exact arithmetic, comparison, or clock-time difference with zero raw-text routing.
 
+import {matchWorkingMemoryAnswer} from '../../common/working-memory/replies.mjs'
+
 export const CALC_OPS = Object.freeze(['add', 'sub', 'mul', 'div', 'compare', 'time_diff', 'time_add'])
 
 const fmtNum = n => {
@@ -104,10 +106,25 @@ function fmtDuration(mins) {
   return `${sign}${m} ${m === 1 ? 'minute' : 'minutes'}`
 }
 
-export function computeReasonCalc(opRaw, aRaw, bRaw) {
+export function computeReasonCalc(opRaw, aRaw, bRaw, options = {}) {
   const op = String(opRaw ?? '').trim().toLowerCase().replace(/^calcop\./, '')
   if (!CALC_OPS.includes(op)) {
     return {ok: false, error: `Invalid calc op: ${String(opRaw)}`}
+  }
+  if (op === 'compare' && options?.workingMemory) {
+    const wmHit = matchWorkingMemoryAnswer(options.workingMemory, {
+      toolType: 'tool.reason-calc',
+      operandTexts: [String(aRaw ?? ''), String(bRaw ?? '')]
+    })
+    if (wmHit?.body) {
+      return {
+        ok: true, op, a: aRaw, b: bRaw,
+        value: wmHit.item?.answer ?? wmHit.body,
+        text: wmHit.body,
+        sources: wmHit.citations ?? [],
+        fromWorkingMemory: true
+      }
+    }
   }
   if (op === 'time_diff') {
     const oa = parseTemporalOperand(aRaw), ob = parseTemporalOperand(bRaw)

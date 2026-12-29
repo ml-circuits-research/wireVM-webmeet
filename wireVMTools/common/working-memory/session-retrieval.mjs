@@ -5,6 +5,7 @@
 // Browser-bundleable: zero node: imports, zero regex literals, zero open-class noun/verb lists.
 import {normKey,stripLeading,parseNumberStr,isCapitalized,humanizeDuration} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
+import {deletedObjectsFromHistory} from '../state.mjs'
 import {
   NUMBER_WORDS,
   LEADING_ART,
@@ -222,6 +223,7 @@ export function retrieveFromSession(state,reading,kb=null){
   const durations=[]
   const quantities=[]
   const renames=[]
+  const deletions=[]
   let rSeq=0,fSeq=0
 
   // Opus §4.4: unify party.user with story.speaker label ("Me"), never adding a separate "user" node.
@@ -290,10 +292,42 @@ export function retrieveFromSession(state,reading,kb=null){
     edges.push({from,to,label,origin,source})
   }
 
-  // Pull previous rename records from history (cognitive architecture §3).
+  // Pull previous rename and deletion records from history (cognitive architecture §3).
   if(Array.isArray(state?.history)){
     for(const ex of state.history){
-      if(Array.isArray(ex?.renames))renames.push(...ex.renames)
+      if(Array.isArray(ex?.renames)){
+        for(const r of ex.renames){
+          if(!r?.from||!r?.to)continue
+          renames.push({...r,turn:ex?.turn??null,seq:ex?.seq??null,exchangeId:ex?.id??''})
+          addFact({
+            subject:String(r.to),
+            subjectId:r.id||('renamed:'+normKey(r.to)),
+            relation:'previous_label',
+            value:String(r.from),
+            polarity:'pos',
+            quantifier:'all',
+            turn:ex?.turn??(state?.index??0),
+            origin:'history',
+            confidence:'strong',
+            source:'history.rename'
+          })
+        }
+      }
+    }
+    for(const d of deletedObjectsFromHistory(state.history)){
+      deletions.push(d)
+      addFact({
+        subject:String(d.label),
+        subjectId:d.id||('deleted:'+normKey(d.label)),
+        relation:'deleted',
+        value:String(d.label),
+        polarity:'pos',
+        quantifier:'all',
+        turn:d.turn??(state?.index??0),
+        origin:'history',
+        confidence:'strong',
+        source:'history.delete'
+      })
     }
   }
 
@@ -460,7 +494,10 @@ export function retrieveFromSession(state,reading,kb=null){
 
   // 1D. Conversational facts & coreference from reading clauses (prior turns + current reading).
   const priorReadings=collectPriorReadings(state)
-  const allSentGroups=[...priorReadings.flatMap(r=>splitSentences(r)),...splitSentences(reading)]
+  const completeExtra=Array.isArray(reading?.completeReading)&&reading.completeReading.length>1
+    ?splitSentences(reading.completeReading).filter(s=>!splitSentences(reading).some(cur=>cur.fullOrder===s.fullOrder))
+    :[]
+  const allSentGroups=[...priorReadings.flatMap(r=>splitSentences(r)),...completeExtra,...splitSentences(reading)]
   const mentionedPlaces=[]
   const mentionedPeople=[]
 
@@ -698,7 +735,11 @@ export function retrieveFromSession(state,reading,kb=null){
       if(subjLabel&&compChunks.length&&!COPULA_VERBS.has(vLow)&&!STAY_LEMMAS.has(vLow)&&!WORK_LEMMAS.has(vLow)&&!LIVE_LEMMAS.has(vLow)&&!BORN_LEMMAS.has(vLow)&&!isGrewUp){
         const allowUnknownUnit=(sentVerbCounts.get(vLow)??0)>=2||Boolean(sentLastUnit)
         for(const cc of compChunks){
-          const q=parseNumberUnit(chunkWords(cc,fullOrder),kb,{allowUnknownUnit})
+          const ccIdx=chunks.indexOf(cc)
+          const adjUnit=ccIdx>=0&&chunks[ccIdx+1]?.kind==='nominal'&&!chunks[ccIdx+1].role&&!chunks[ccIdx+1].marker&&chunks[ccIdx+1].verb===v.id
+            ?chunkWords(chunks[ccIdx+1],fullOrder)
+            :[]
+          const q=parseNumberUnit([...chunkWords(cc,fullOrder),...adjUnit],kb,{allowUnknownUnit})
           if(!q)continue
           const unit=q.unit||sentLastUnit||quantities.at(-1)?.unit||''
           const cleanSubj=stripLeadingWords(subjLabel)
@@ -950,6 +991,7 @@ export function retrieveFromSession(state,reading,kb=null){
     durations,
     quantities,
     renames,
+    deletions,
     mentionedPlaces,
     mentionedPeople,
     lastPerson,

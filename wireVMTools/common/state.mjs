@@ -246,6 +246,11 @@ export function sessionStateView(s){
   const activeFacts=conversationView(world).facts
   const history=Array.isArray(s?.history)?s.history:[]
   const lastUnanswered=history.findLast(ex=>ex?.question&&!ex?.answered)??null
+  const maxHistSeq=history.reduce((m,ex)=>{
+    if(Number.isInteger(ex?.seq))return Math.max(m,ex.seq)
+    const match=typeof ex?.id==='string'&&ex.id.startsWith('ex.')?Number(ex.id.slice(3)):NaN
+    return Number.isInteger(match)?Math.max(m,match):m
+  },0)
   return Object.freeze({
     index:s?.index??0,
     scene:s?.scene??null,
@@ -258,21 +263,37 @@ export function sessionStateView(s){
     clarification:world.clarification??null,
     knowledgeFocus:s?.knowledgeFocus??null,
     story:s?.story??{},
+    exchangeSeq:Number.isInteger(s?.exchangeSeq)?Math.max(s.exchangeSeq,maxHistSeq):Math.max(maxHistSeq,history.length),
     openExchange:lastUnanswered
   })
 }
 
-export function recordExchange(history,exchange){
+export function recordExchange(history,exchange,prevSeq=null){
   const prev=Array.isArray(history)?history:[]
-  const id=exchange?.id??('ex.'+(prev.length+1))
+  const maxHistSeq=prev.reduce((m,ex)=>{
+    if(Number.isInteger(ex?.seq))return Math.max(m,ex.seq)
+    const match=typeof ex?.id==='string'&&ex.id.startsWith('ex.')?Number(ex.id.slice(3)):NaN
+    return Number.isInteger(match)?Math.max(m,match):m
+  },0)
+  const baseSeq=Number.isInteger(prevSeq)?Math.max(prevSeq,maxHistSeq):Math.max(maxHistSeq,prev.length)
+  const seq=Number.isInteger(exchange?.seq)?exchange.seq:(baseSeq+1)
+  const id=exchange?.id??('ex.'+seq)
+  const outcomes=Object.freeze(Array.isArray(exchange?.outcomes)?exchange.outcomes.map(o=>Object.freeze({...o})):[])
+  const deleted=Object.freeze(
+    Array.isArray(exchange?.deleted)
+      ?exchange.deleted.map(d=>Object.freeze({...d}))
+      :outcomes.filter(o=>o?.op==='delete'&&o?.label).map(o=>Object.freeze({id:o.id??'',kind:o.kind??'node',label:String(o.label)}))
+  )
   const entry=Object.freeze({
     id,
-    turn:exchange?.turn??prev.length+1,
+    seq,
+    turn:exchange?.turn??seq,
     reading:exchange?.reading??null,
     question:exchange?.question??null,
     offered:Object.freeze(Array.isArray(exchange?.offered)?exchange.offered.map(o=>Object.freeze({...o})):[]),
     answered:Boolean(exchange?.answered),
-    outcomes:Object.freeze(Array.isArray(exchange?.outcomes)?exchange.outcomes.map(o=>Object.freeze({...o})):[]),
+    outcomes,
+    deleted,
     renames:Object.freeze(Array.isArray(exchange?.renames)?exchange.renames.map(r=>Object.freeze({...r})):[]),
     reply:typeof exchange?.reply==='string'?exchange.reply:'',
     origin:exchange?.origin??''
@@ -291,4 +312,22 @@ export function previousLabelOf(history,objectId){
     }
   }
   return null
+}
+
+export function deletedObjectsFromHistory(history){
+  if(!Array.isArray(history))return []
+  const out=[]
+  for(const ex of history){
+    const turn=ex?.turn??null
+    const exchangeId=ex?.id??''
+    const seq=ex?.seq??null
+    const list=Array.isArray(ex?.deleted)&&ex.deleted.length
+      ?ex.deleted
+      :(Array.isArray(ex?.outcomes)?ex.outcomes.filter(o=>o?.op==='delete'&&o?.label):[])
+    for(const item of list){
+      if(!item?.label)continue
+      out.push({id:item.id??'',kind:item.kind??'node',label:String(item.label),turn,exchangeId,seq})
+    }
+  }
+  return out
 }

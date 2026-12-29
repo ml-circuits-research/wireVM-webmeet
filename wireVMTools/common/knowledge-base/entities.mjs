@@ -373,6 +373,21 @@ export async function loadGeneralIndex(provider){
   return {animals,livesIn,partsByName,foods,wearables,things,roles,givenNames}
 }
 
+function stripSourceSuffix(k){
+  for(const suf of ['_code_source','_name_source','_label_source','_source']){
+    if(k.length>suf.length&&k.endsWith(suf))return k.slice(0,-suf.length)
+  }
+  return k
+}
+
+function isMachineryRelationType(type){
+  const t=normKey(type)
+  for(const p of ['k.attributes.','k.kinds.','k.words.','k.actions.','k.scenes.','k.faces.','k.objects.part']){
+    if(t.startsWith(p))return true
+  }
+  return false
+}
+
 export async function loadTaxonomyIndex(provider){
   const rows=await safeQueryDomain(provider,'taxonomy','SELECT id, sop FROM fact',[],0)
   if(!rows.length)return null
@@ -380,6 +395,14 @@ export async function loadTaxonomyIndex(provider){
   const relationScales=new Map()
   const relationsByKey=new Map()
   const relationsByType=new Map()
+  const entityRelationsByKey=new Map()
+  const attributeFound=new Map()
+  const attributes=new Map()
+  const seedSet=new Set()
+  const addSeed=w=>{
+    const nw=normKey(w)
+    if(nw&&!nw.includes(' ')&&!nw.includes('_')&&nw.length>=3)seedSet.add(nw)
+  }
   for(const row of rows){
     const rec=parseSopRecord(row.sop)
     if(!rec)continue
@@ -388,6 +411,32 @@ export async function loadTaxonomyIndex(provider){
       const isA=rec.one('is_a')
       if(!name||!isA)continue
       addToIndex(parents,name,{isA,dimension:rec.one('dimension')||'kind',source:'taxonomy-0'})
+    }else if(rec.type==='k.attributes.found'){
+      const attribute=rec.one('attribute')||''
+      const key=rec.one('key')||''
+      const type=rec.one('type')||''
+      if(!attribute||!key)continue
+      addToIndex(attributeFound,attribute,{
+        attribute,
+        key,
+        type,
+        world:rec.one('world')||'',
+        covers:rec.one('covers')||'',
+        source:'taxonomy-0'
+      })
+      addSeed(attribute)
+      addSeed(key)
+    }else if(rec.type==='k.attributes.attribute'){
+      const name=rec.one('name')||''
+      if(!name)continue
+      attributes.set(normKey(name),{
+        name,
+        holds:rec.one('holds')||'',
+        aspect:rec.one('aspect')||'',
+        about:rec.one('about')||'',
+        source:'taxonomy-0'
+      })
+      addSeed(name)
     }else if(rec.type==='k.kinds.relation'){
       const type=rec.one('type')||''
       const key=rec.one('key')||''
@@ -404,9 +453,28 @@ export async function loadTaxonomyIndex(provider){
       if(key)addToIndex(relationsByKey,key,info)
       if(type)addToIndex(relationsByType,type,info)
       if(key&&scale)relationScales.set(normKey(key),{type,key,scale,source:'taxonomy-0'})
+      if(key&&!isMachineryRelationType(type)){
+        const nk=normKey(key)
+        const baseKey=stripSourceSuffix(nk)
+        if(baseKey===nk){
+          addToIndex(entityRelationsByKey,nk,info)
+          addSeed(nk)
+        }else{
+          addToIndex(entityRelationsByKey,baseKey,{...info,key:baseKey})
+          addSeed(baseKey)
+        }
+        if(normKey(type)==='k.units.currency'&&nk==='country'){
+          addToIndex(entityRelationsByKey,'currency',{...info,key:'currency',subject:'country'})
+          addSeed('currency')
+        }
+      }
     }
   }
-  return {parents,relationScales,relationsByKey,relationsByType}
+  return {
+    parents,relationScales,relationsByKey,relationsByType,
+    entityRelationsByKey,attributeFound,attributes,
+    relationSeedTerms:[...seedSet]
+  }
 }
 
 export async function loadBasicsIndex(provider){
@@ -424,11 +492,17 @@ export async function loadBasicsIndex(provider){
   const units=new Map()
   const unitList=[]
   const durations=new Map()
+  const colours=new Set()
 
   for(const row of rows){
     const rec=parseSopRecord(row.sop)
     if(!rec)continue
-    if(rec.type==='k.values.comparative'){
+    if(rec.type==='k.colours.colour'){
+      const name=normKey(rec.one('name')??'')
+      if(name)colours.add(name)
+      const family=normKey(rec.one('family')??'')
+      if(family)colours.add(family)
+    }else if(rec.type==='k.values.comparative'){
       const label=rec.one('text')
       if(!label)continue
       const k=normKey(label)
@@ -500,7 +574,7 @@ export async function loadBasicsIndex(provider){
   return {
     comparatives,comparativeSenses,stepsByName,scales,
     currenciesByIso2,currenciesByCode,currenciesByCountry,
-    measures,measureUnits,units,unitList,durations
+    measures,measureUnits,units,unitList,durations,colours
   }
 }
 

@@ -76,6 +76,13 @@ export function groupsOf(rows){
     const value=c.parts.map(i=>rows.sourceOrder[i].value).join(' ')
     Object.assign(c,{value,key:value.trim().normalize('NFKC').toLowerCase(),verb:byId.get(c.verb),under:[]})
   }
+  for(const c of groups){
+    const seen=new Set([c])
+    for(let g=c.verb;g;g=g.verb){
+      if(seen.has(g)){c.verb=undefined;break}
+      seen.add(g)
+    }
+  }
   for(const [i,c] of groups.entries()){
     c.verb?.under.push(c)
     if(c.kind!=='marker')continue

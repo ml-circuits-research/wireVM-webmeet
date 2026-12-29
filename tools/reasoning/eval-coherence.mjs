@@ -130,7 +130,7 @@ async function main() {
       cand.runtime.lib.knowledgeProvider = kbProvider
       cand.runtime.host.kbProvider = kbProvider
     }
-    cand.runtime.dialog = withAckFallback ? [rMod, stMod, ackFallbackModule()] : [rMod, stMod]
+    cand.runtime.dialog = withAckFallback ? [rMod, stMod, ackFallbackModule(cand.runtime.host?.acknowledge)] : [rMod, stMod]
     closeFn = () => { cand.runtime.lib.close(); kbProvider?.close() }
     runTurn = async (state, msg) => await cand.model.run(cand.runtime, state, mkRd(chunker, msg), msg)
   } else {

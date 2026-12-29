@@ -6,7 +6,7 @@
 import {freezeWorkingMemory,normKey,stripLeading,humanizeDuration} from './schema.mjs'
 import {groupsOf} from '../chunks.mjs'
 import {solveReasonQuery,emptyReasonState} from '../../misc/reasoning/solver.mjs'
-import {CLOSED_CLASS_WORDS,WH_WORDS,SHELL_HEADS} from '../knowledge-base/grammar.mjs'
+import {CLOSED_CLASS_WORDS,WH_WORDS,SHELL_HEADS,REPORT_VERBS} from '../knowledge-base/grammar.mjs'
 
 const SKIP_CANVAS_KEYS=new Set([
   'board','drawing','timeline','list','chart','diagram','map','graph','group','node','nodes','item','items','thing','things'
@@ -118,11 +118,85 @@ export function deriveConclusions(sessionCtx,retrieved,kb,reading,{round=1,unres
   }
 
   const partsList=getReadingsParts(reading)
+  const compPartsList=Array.isArray(reading?.completeReading)&&reading.completeReading.length>1
+    ?[...partsList,...getReadingsParts(reading.completeReading)]
+    :partsList
+
+  // 0. History conclusions: previous labels (renames) and recent deletions (Opus #9 §2a).
+  const renames=Array.isArray(sessionCtx.renames)?sessionCtx.renames:[]
+  const deletions=Array.isArray(sessionCtx.deletions)?sessionCtx.deletions:[]
+  if(renames.length||deletions.length){
+    for(const {order,chunks} of partsList){
+      const lowAll=order.map(p=>normKey(p?.value))
+      const rootImp=chunks.find(c=>c.kind==='verb'&&c.form==='imperative'&&!c.verb)
+      const rootImpWord=rootImp?normKey(chunkWords(rootImp,order)[0]??''):''
+      const isReportImp=Boolean(rootImpWord&&(REPORT_VERBS.has(rootImpWord)||kb?.wordInfo?.(rootImpWord)?.supersenses?.includes('verb.communication')))
+      const isQ=order.some(p=>p?.ask)||chunks.some(c=>c.kind==='verb'&&c.form==='interrogative')||lowAll.some(w=>WH_WORDS.has(w))||isReportImp
+      if(!isQ)continue
+      if(renames.length){
+        const asksPrior=lowAll.some(w=>w==='before'||w==='earlier'||w==='previously'||w==='formerly'||w==='former'||w==='previous'||w==='old'||w==='originally'||w==='preceded'||w==='preceding')||
+          lowAll.some((w,i)=>w==='used'&&lowAll[i+1]==='to')
+        if(asksPrior){
+          // Find the latest rename whose new label (or matching board id) appears in the question.
+          let match=null
+          for(let i=renames.length-1;i>=0;i--){
+            const r=renames[i]
+            if(!r?.from||!r?.to)continue
+            const toToks=normKey(r.to).split(' ').filter(Boolean)
+            if(toToks.length&&toToks.every(t=>lowAll.includes(t))){match=r;break}
+          }
+          if(match){
+            const expl='“'+match.to+'” was called “'+match.from+'” before.'
+            addConclusion({
+              verdict:'value',
+              subject:String(match.to),
+              rel:'previous_label',
+              answer:String(match.from),
+              explanation:expl,
+              sources:['history.rename'],
+              steps:['renamed '+match.from+' -> '+match.to],
+              premises:['renamed '+match.from+' -> '+match.to]
+            })
+          }
+        }
+      }
+      if(deletions.length){
+        const isDeleteImp=Boolean(rootImpWord&&(rootImpWord==='delete'||rootImpWord==='remove'||rootImpWord==='erase'||rootImpWord==='drop'))
+        const asksDelete=!isDeleteImp&&(
+          lowAll.some(w=>w==='delete'||w==='deleted'||w==='remove'||w==='removed'||w==='erase'||w==='erased'||w==='drop'||w==='dropped')||
+          lowAll.some((w,i)=>(w==='take'||w==='took'||w==='taken')&&lowAll.slice(i+1,i+4).includes('off'))
+        )
+        if(asksDelete){
+          // Take the most recent exchange that deleted objects.
+          const lastSeq=deletions.at(-1)?.seq
+          const lastExId=deletions.at(-1)?.exchangeId
+          const latest=deletions.filter(d=>(lastSeq!=null?d.seq===lastSeq:(lastExId?d.exchangeId===lastExId:true)))
+          const labels=[...new Set(latest.map(d=>String(d.label)).filter(Boolean))]
+          if(labels.length){
+            const formatted=labels.length===1
+              ?'“'+labels[0]+'”'
+              :labels.slice(0,-1).map(l=>'“'+l+'”').join(', ')+' and “'+labels.at(-1)+'”'
+            const expl='You deleted '+formatted+'.'
+            addConclusion({
+              verdict:'value',
+              subject:'board',
+              rel:'deleted',
+              answer:labels.join(', '),
+              explanation:expl,
+              sources:['history.delete'],
+              steps:labels.map(l=>'deleted '+l),
+              premises:labels.map(l=>'deleted '+l)
+            })
+          }
+        }
+      }
+    }
+  }
 
   // 1. Session duration comparisons (e.g. "I spent five days in Oslo and a week in Rome. Draw only the city where I stayed longer.")
   const posDurations=(sessionCtx.durations??[]).filter(d=>d.polarity!=='neg')
   if(posDurations.length>=2){
-    for(const {order,chunks} of partsList){
+    for(const {order,chunks} of compPartsList){
       const allWords=order.map(p=>p.value)
       const comp=findComparative(allWords,kb)
       if(!comp)continue
@@ -170,7 +244,7 @@ export function deriveConclusions(sessionCtx,retrieved,kb,reading,{round=1,unres
   // 2. Session quantitative comparisons (Astra #4: compatible units, ignore negated, explicit tie handling).
   const compat=compatibleGroup(sessionCtx.quantities??[])
   if(compat&&compat.length>=2){
-    for(const {order,chunks} of partsList){
+    for(const {order,chunks} of compPartsList){
       const allWords=order.map(p=>p.value)
       const comp=findComparative(allWords,kb)
       if(!comp)continue

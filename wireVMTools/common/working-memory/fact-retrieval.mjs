@@ -14,7 +14,10 @@ import {
   ARTICLES,
   DEMONSTRATIVES,
   ALL_POSSESSIVES,
-  QUANTIFIERS
+  QUANTIFIERS,
+  FIRST_PERSON_PRONOUNS,
+  LOC_PRONOUNS,
+  WH_WORDS
 } from '../knowledge-base/grammar.mjs'
 
 const NAMING_CUES=new Set(['called','named','titled','labelled','labeled'])
@@ -26,16 +29,27 @@ const SKIP_CANVAS_KEYS=new Set([
   'board','drawing','timeline','list','chart','diagram','map','graph','group','node','nodes','item','items','thing','things',
   'water','ground','land','air','desert','sea','forest','field','name','label','box','square','circle','row','column'
 ])
-const PUBLIC_COLLECTION_KINDS=new Set(['capital','city','country','river','island','mountain','lake','sea'])
-const TIMELINE_CUES=new Set(['timeline','chronology','sequence'])
-const BORN_CUES=new Set(['born','birth','birthdate','birthplace'])
-const LIVE_CUES=new Set(['live','lives','lived','living','dwell','dwells','inhabit','inhabits'])
-const EAT_CUES=new Set(['eat','eats','ate','eating'])
 const MODAL_CAN_CUES=new Set(['can','could','able'])
-const LIFESPAN_CUES=new Set(['lifespan','lifetime'])
-const MAKE_CUES=new Set(['make','makes','made','produce','produces','produced'])
+const BOARD_REF_WORDS=new Set(['board','drawing','these','those','ones','anything','everything','thing','things','nodes','items'])
 
 const isSkippedKey=k=>!k||CLOSED_CLASS_WORDS.has(k)||SKIP_CANVAS_KEYS.has(k)
+
+function isCollectionKind(raw,kb){
+  if(kb&&typeof kb.isCollectionKind==='function')return kb.isCollectionKind(raw)
+  return false
+}
+
+function relationKeyOf(raw,kb,subjectKind=''){
+  if(!raw||!kb||typeof kb.relationKeyFor!=='function')return ''
+  return kb.relationKeyFor(raw,subjectKind)
+}
+
+function isPluralToken(raw,kb){
+  const w=normKey(raw)
+  if(!w)return false
+  if(kb&&typeof kb.isPluralForm==='function')return kb.isPluralForm(w)
+  return w.length>3&&w.endsWith('s')&&!w.endsWith('ss')&&!w.endsWith('us')&&!w.endsWith('is')
+}
 
 function chunkWords(c,order){
   return (c.parts??[]).map(i=>String(order[i]?.value??'')).filter(Boolean)
@@ -121,19 +135,78 @@ function canMatchSurname(rawSpan,firstIdx,order){
   return true
 }
 
-// Check whether a nominal represents a constrained KB set (scope, rank, explicit count+constraint, or modifier).
-function hasSetConstraint({scopeName,comp,limit,words,hasRelClause,hasNear}){
-  if(scopeName)return true
-  if(comp)return true
-  if(hasRelClause)return true
-  if(hasNear)return true
-  if(limit!==null&&limit>1&&words.length>=2)return true
+// Opus Review #9 §2b: a capitalized singular or multi-word phrase without a leading article/determiner,
+// number, or scope preposition (e.g. "Upper Lake", "Lower Lake", "Great River", "New City") is a proper
+// name — NOT a knowledgeBase comparative/collection query!
+function isProperNameNominal(ws,{scopeName,limit,hasRelClause,kb}){
+  if(!ws?.length)return false
+  if(scopeName||hasRelClause||limit!==null)return false
+  const firstLow=normKey(ws[0])
+  if(DETERMINER_BEFORE_NOUN.has(firstLow)||UNIVE_QUANT_MODS.has(firstLow))return false
+  const headRaw=ws.at(-1)
+  if(isPluralToken(headRaw,kb))return false
+  // Multi-word capitalized phrase ("Upper Lake", "Lower Lake", "Great River", "New City") or single capitalized noun.
+  return ws.every(w=>{
+    const s=String(w??'').trim()
+    return s.length>0&&isCapitalized(s)
+  })
+}
+
+// Opus Review #9 §2c: a word in NEAR_DEICTIC ("around", "near", "nearby", "close") counts as a
+// deictic "near me" location constraint ONLY when standing as a preposition before a deictic
+// person/place nominal ("around me", "near us", "near here", "close to me"), NEVER as a clause-final
+// verbal particle/adverb ("Turn the arrows around.", "Flip them around.") and NEVER on diagram nouns.
+function hasNearDeicticPreposition(chunk,chunks,order){
+  const parts=chunk?.parts??[]
+  if(!parts.length)return false
+  const isDeicticObj=w=>FIRST_PERSON_PRONOUNS.has(w)||LOC_PRONOUNS.has(w)
+  // Case 1: attached PP chunk whose marker is NEAR_DEICTIC and whose object is deictic ("near me", "around here").
+  for(const other of chunks){
+    if(other.kind!=='nominal'||other.verb!==chunk.id)continue
+    const mk=normKey(other.marker)
+    const ows=chunkWords(other,order).map(normKey)
+    if(mk&&NEAR_DEICTIC.has(mk)&&ows.some(isDeicticObj))return true
+    if(mk==='to'&&ows.some(isDeicticObj)){
+      const firstIdx=other.parts?.[0]
+      if(firstIdx>=2&&normKey(order[firstIdx-2]?.value)==='close')return true
+    }
+  }
+  // Case 2: immediate token sequence after the nominal: [near|around|nearby] [me|us|here] or [close] [to] [me|us|here].
+  const endIdx=parts.at(-1)
+  const sentId=order[endIdx]?.sent??0
+  const tok=i=>(i>=0&&i<order.length&&(order[i]?.sent??0)===sentId)?normKey(order[i]?.value):''
+  const t1=tok(endIdx+1),t2=tok(endIdx+2),t3=tok(endIdx+3)
+  if(NEAR_DEICTIC.has(t1)&&t1!=='close'&&isDeicticObj(t2))return true
+  if(t1==='close'&&t2==='to'&&isDeicticObj(t3))return true
+  // Case 3: "nearby" as an explicit pre-nominal modifier inside the chunk itself (NOT clause-final particle!).
+  if(parts.length>=2&&parts.slice(0,-1).some(i=>normKey(order[i]?.value)==='nearby'))return true
   return false
 }
 
-// Resolve a modifier word against KB habitats (e.g. "sea" in "sea animal", "water" in "water bird").
+// Check whether a nominal represents a constrained KB set (Opus #9 §2b):
+// requires a plural kind noun (or definite/quantified collective kind) together with a rank, number,
+// scope, or relative clause; OR "the" + superlative + singular kind + scope ("the longest river in Africa").
+function hasSetConstraint({scopeName,comp,limit,words,hasRelClause,hasNear,kb}){
+  if(hasRelClause||hasNear)return true
+  if(!words?.length)return false
+  const firstLow=normKey(words[0])
+  const headPlural=isPluralToken(words.at(-1),kb)
+  const hasDet=DETERMINER_BEFORE_NOUN.has(firstLow)||UNIVE_QUANT_MODS.has(firstLow)
+  const isSuperlative=comp?.degree==='superlative'
+  // Capitalized proper name without article/number/scope ("Upper Lake", "Lower Lake", "Great River").
+  if(isProperNameNominal(words,{scopeName,limit,hasRelClause,kb}))return false
+  if(scopeName)return headPlural||hasDet||Boolean(comp)||limit!==null
+  if(limit!==null&&limit>1&&words.length>=2)return true
+  if(isSuperlative&&(hasDet||headPlural))return true
+  if(comp&&headPlural)return true
+  if(comp&&hasDet&&firstLow==='the')return true
+  return false
+}
+
+// Resolve a modifier word against KB habitats (e.g. "sea" in "sea animal", "water" in "water bird", "land" -> "ground").
 function isKnownHabitatValue(modKey,kb){
   if(!modKey)return false
+  if(kb&&typeof kb.isHabitatValue==='function')return kb.isHabitatValue(modKey)
   if(kb?.general?.livesIn?.has(modKey))return true
   if(kb?.general?.animals){
     for(const a of kb.general.animals.values()){
@@ -141,6 +214,30 @@ function isKnownHabitatValue(modKey,kb){
     }
   }
   return false
+}
+
+// Strip trailing resultative property adjective (e.g. colour word) governed by an outer edit verb
+// ("Turn everything that lives in the sea green." -> "sea", NOT "sea green") (Opus #9 §4b Gap 2).
+function stripResultativeProperty(rawTokens,kb,hasOuterEditVerb){
+  const toks=[...rawTokens]
+  if(toks.length<=1)return {tokens:toks,stripped:[]}
+  const stripped=[]
+  const isProp=w=>{
+    if(!w||!kb)return false
+    if(typeof kb.isColourWord==='function'&&kb.isColourWord(w))return true
+    if(hasOuterEditVerb&&typeof kb.isVisualPropertyWord==='function'&&kb.isVisualPropertyWord(w))return true
+    return false
+  }
+  while(toks.length>1){
+    const last=normKey(toks.at(-1))
+    if(isProp(last)){
+      // Only strip if the remaining phrase isn't just articles/prepositions.
+      const rest=toks.slice(0,-1).filter(t=>!DETERMINER_BEFORE_NOUN.has(normKey(t))&&!CLOSED_CLASS_WORDS.has(normKey(t)))
+      if(rest.length>0){stripped.unshift(toks.pop());continue}
+    }
+    break
+  }
+  return {tokens:toks,stripped}
 }
 
 // Evaluate a single (relation, value, polarity) predicate against a board node.
@@ -189,9 +286,10 @@ function evaluateBoardPredicate(node,rel,val,kb){
 }
 
 // Run a compositional KEEP op over live board nodes given (relation, value, polarity).
-function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,addNothing,addConclusion,isQuestion){
+function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,addNothing,addConclusion,isQuestion,isDestructive=false){
   const matched=[]
   const keptUnknown=[]
+  const positiveMatches=[]
   const usedSources=new Set()
   const isNeg=polarity==='neg'
   const desc=relation==='habitat'?(isNeg?'do not live in ':'live in ')+value
@@ -205,13 +303,40 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
       keptUnknown.push({id:n.id,label:n.label,reason:'unknown whether '+n.label+' '+desc})
     }else if(isNeg?ev.status==='no':ev.status==='yes'){
       matched.push(n)
+    }else if(isNeg&&ev.status==='yes'){
+      positiveMatches.push(n)
     }
   }
   const src=usedSources.size?[...usedSources][0]:'general-0'
   const origin=src==='commonsense'?'commonsense':'public'
+  // Astra #1 & #9 destructive-safety invariant:
+  // `contrastNotes` NEVER modifies `matched`, `items`, or `boardIds` (`keptUnknown` always stays untouched
+  // for any board edit or deletion). It ONLY informs non-destructive `isQuestion && !isDestructive`
+  // explanations when positive board matches exist and the contrasting node carries an explicit
+  // disjoint/non-ancestor `taxonomy-0` kind (never a supertype or subtype of `value`).
+  const contrastNotes=[]
+  if(isNeg&&isQuestion&&!isDestructive&&!matched.length&&positiveMatches.length&&keptUnknown.length&&kb?.taxonomy?.parents){
+    const valKey=normKey(value)
+    const valAncs=typeof kb.ancestorSet==='function'?kb.ancestorSet(valKey,5):new Set([valKey])
+    for(const u of keptUnknown){
+      const uk=normKey(u.label)
+      const uAncs=typeof kb.ancestorSet==='function'?kb.ancestorSet(uk,5):new Set([uk])
+      if(uAncs.has(valKey)||valAncs.has(uk))continue
+      const kinds=(kb.taxonomy.parents.get(uk)??[])
+        .filter(p=>(!p.dimension||p.dimension==='kind')&&normKey(p.isA)!==uk&&normKey(p.isA)!==valKey)
+        .map(p=>normKey(p.isA))
+      const distinct=kinds.find(k=>{
+        if(!k||k===valKey||valAncs.has(k))return false
+        const kAncs=typeof kb.ancestorSet==='function'?kb.ancestorSet(k,5):new Set([k])
+        return !kAncs.has(valKey)
+      })
+      if(distinct)contrastNotes.push({id:u.id,label:u.label,kind:distinct})
+    }
+  }
   if(matched.length||keptUnknown.length){
     const summaryParts=[]
     if(matched.length)summaryParts.push(matched.map(n=>n.label).join(', ')+' '+desc)
+    if(contrastNotes.length)summaryParts.push('distinct kind: '+contrastNotes.map(c=>c.label+' ('+c.kind+')').join(', '))
     if(keptUnknown.length)summaryParts.push('left untouched (unknown): '+keptUnknown.map(u=>u.label).join(', '))
     addSet({
       spanLabel,normSpan:normKey(spanLabel),
@@ -220,7 +345,7 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
       boardIds:matched.map(n=>n.id),
       keptUnknown,
       relation,value,polarity,
-      origin,confidence:'strong',source:src,
+      origin,confidence:matched.length?'strong':(contrastNotes.length?'medium':'weak'),source:src,
       summary:summaryParts.join('; ')
     })
     if(isQuestion){
@@ -231,9 +356,22 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
           rel:relation,
           object:value,
           answer:matched.map(n=>n.label).join(', '),
-          explanation:'Yes: '+matched.map(n=>n.label).join(', ')+' '+desc+'.',
+          explanation:matched.map(n=>n.label).join(', ')+' '+desc+'.',
           sources:[src],
           steps:boardNodes.map(n=>n.label+(matched.includes(n)?' matches ':' does not match ')+desc)
+        })
+      }else if(contrastNotes.length){
+        const names=contrastNotes.map(c=>c.label)
+        const details=contrastNotes.map(c=>'“'+c.label+'” is a '+c.kind)
+        addConclusion({
+          verdict:'yes',
+          subject:names.join(', '),
+          rel:relation,
+          object:value,
+          answer:names.join(', '),
+          explanation:details.join(', ')+', not a '+value+' (unlike '+positiveMatches.map(n=>'“'+n.label+'”').join(', ')+').',
+          sources:['taxonomy-0',src],
+          steps:[...details,...positiveMatches.map(n=>n.label+' is a '+value)]
         })
       }else if(!keptUnknown.length){
         addConclusion({
@@ -253,7 +391,7 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
         })
       }
     }
-    if(!matched.length&&keptUnknown.length){
+    if(!matched.length&&!contrastNotes.length&&keptUnknown.length){
       addNothing({
         spanLabel,normSpan:normKey(spanLabel),
         reason:'unknown-membership',knownKind:'board.node',
@@ -272,14 +410,17 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
 }
 
 // Parse a condition (relation, value, polarity) from a verb/adjective clause or modifier phrase.
-function parseConditionFromClause(chunks,relVerb,order,kb){
+// Strips trailing resultative visual property values (e.g. "green" in "lives in the sea green").
+function parseConditionFromClause(chunks,relVerb,order,kb,hasOuterEditVerb=false){
   const rvWords=chunkWords(relVerb,order).map(normKey)
   const negChunks=chunks.filter(x=>x.kind==='negation'&&x.verb===relVerb.id)
   const negWords=negChunks.flatMap(x=>chunkWords(x,order).map(normKey))
   const allVerbWords=[...negWords,...rvWords]
   const pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===relVerb.id)
   const comp=chunks.find(x=>x.kind==='nominal'&&x.role==='complement'&&x.verb===relVerb.id)
-  const targetRaw=pp?stripLeading(chunkWords(pp,order).join(' ')):comp?stripLeading(chunkWords(comp,order).join(' ')):''
+  const rawTargetWords=pp?chunkWords(pp,order):comp?chunkWords(comp,order):[]
+  const {tokens:cleanTargetWords}=stripResultativeProperty(rawTargetWords,kb,hasOuterEditVerb)
+  const targetRaw=stripLeading(cleanTargetWords.join(' '))
   const targetKey=normKey(targetRaw)
   const targetNeg=comp?chunkWords(comp,order).some(w=>NEG_MODIFIERS.has(normKey(w))):false
   const isNeg=Boolean(
@@ -288,11 +429,11 @@ function parseConditionFromClause(chunks,relVerb,order,kb){
   )
   const polarity=isNeg?'neg':'pos'
 
-  if(rvWords.some(w=>LIVE_CUES.has(w))&&targetKey){
-    return {relation:'habitat',value:targetKey,polarity,extraChunk:pp??comp}
+  if(rvWords.some(w=>relationKeyOf(w,kb)==='habitat')&&targetKey){
+    return {relation:'habitat',value:targetKey,polarity,extraChunk:pp??comp,cleanTargetWords}
   }
-  if(rvWords.some(w=>EAT_CUES.has(w))&&targetKey){
-    return {relation:'eats',value:targetKey,polarity,extraChunk:pp??comp}
+  if(rvWords.some(w=>relationKeyOf(w,kb)==='eats')&&targetKey){
+    return {relation:'eats',value:targetKey,polarity,extraChunk:pp??comp,cleanTargetWords}
   }
   // Capability: "cannot swim", "can fly", "is unable to fly"
   const hasUnable=allVerbWords.some(w=>NEG_ADJECTIVES.has(w))||
@@ -312,7 +453,7 @@ function parseConditionFromClause(chunks,relVerb,order,kb){
     const tWords=targetKey.split(' ').filter(w=>w&&!NEG_MODIFIERS.has(w))
     const cleaned=stripLeading(tWords.join(' '))
     if(cleaned&&!isSkippedKey(cleaned)){
-      return {relation:'is_a',value:cleaned,polarity,extraChunk:comp??pp}
+      return {relation:'is_a',value:cleaned,polarity,extraChunk:comp??pp,cleanTargetWords}
     }
   }
   return null
@@ -330,32 +471,32 @@ function scanUnableClause(order){
   return null
 }
 
-// Parse "is/are no/not [a/an] <kind>" (including separated "Is anything on my board not an instrument?").
-function scanNegKindClause(order){
+// Parse "is/are no/not [a/an] <multi-word kind>" (including "not a musical instrument", "is no tool").
+function scanNegKindClause(order,kb,hasOuterEditVerb=false){
   const low=order.map(p=>normKey(p?.value))
   if(!low.some(w=>COPULA_VERBS.has(w)))return null
   for(let i=0;i<low.length;i++){
     if(low[i]!=='no'&&low[i]!=='not')continue
     let j=i+1
     while(j<low.length&&DETERMINER_BEFORE_NOUN.has(low[j]))j++
-    const kind=low[j]??''
+    const rawPhrase=[]
+    for(let k=j;k<order.length&&rawPhrase.length<3;k++){
+      const w=normKey(order[k]?.value)
+      if(!w||CLOSED_CLASS_WORDS.has(w))break
+      rawPhrase.push(order[k].value)
+    }
+    const {tokens:cleanPhrase}=stripResultativeProperty(rawPhrase,kb,hasOuterEditVerb)
+    const kind=normKey(cleanPhrase.join(' '))
     if(kind&&!isSkippedKey(kind)){
-      return {relation:'is_a',value:kind,polarity:'neg',spanLabel:order.slice(i,j+1).map(p=>p.value).join(' ')}
+      return {relation:'is_a',value:kind,polarity:'neg',spanLabel:order.slice(i,j+cleanPhrase.length).map(p=>p.value).join(' ')}
     }
   }
   return null
 }
 
-// Resolve a country's requested property for `get` ("with its capital", "each with its capital").
-function countryProperty(country,propKey){
-  const p=normKey(propKey)
-  const sing=singularizeSimple(p)
-  if(sing==='capital'&&country.capital)return {label:country.capital,rel:'capital',kind:'city',id:'city:'+normKey(country.capital)}
-  if(sing==='continent'&&country.continent)return {label:country.continent,rel:'continent',kind:'continent',id:'continent:'+normKey(country.continent)}
-  if(sing==='currency'&&(country.currencyName||country.currencyCode)){
-    const v=country.currencyName||country.currencyCode
-    return {label:v,rel:'currency',kind:'currency',id:'currency:'+normKey(v)}
-  }
+// Resolve a country's requested property via knowledgeBase (no hardcoded property branches).
+function countryProperty(country,propKey,kb){
+  if(kb&&typeof kb.countryProperty==='function')return kb.countryProperty(country,propKey)
   return null
 }
 
@@ -414,8 +555,9 @@ export function retrieveFacts(sessionCtx,kb,reading){
     for(let i=0;i+1<msgLow.length;i++){
       if((msgLow[i]==='its'||msgLow[i]==='their')&&msgLow[i+1]){
         const cand=msgLow[i+1]
-        if(cand==='capital'||cand==='continent'||cand==='currency'){
-          withItsRel=cand
+        const relKey=relationKeyOf(cand,kb,'country')
+        if(relKey){
+          withItsRel=relKey
           break
         }
       }
@@ -429,7 +571,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
       const ck=normKey(clean)
       if(isSkippedKey(ck))continue
       const singCk=typeof kb.singularOf==='function'?kb.singularOf(ck):singularizeSimple(ck)
-      if(PUBLIC_COLLECTION_KINDS.has(singCk)||PUBLIC_COLLECTION_KINDS.has(ck))continue
+      if(isCollectionKind(singCk,kb)||isCollectionKind(ck,kb))continue
       if(sessionCtx.boardNodes.some(n=>normKey(n.label)===ck))continue
       if(sessionCtx.referents.some(r=>r.kind==='told'&&normKey(r.label)===ck))continue
 
@@ -480,8 +622,9 @@ export function retrieveFacts(sessionCtx,kb,reading){
         if(best.occupation)addFact({subject:best.name,subjectId:best.id,relation:'occupation',value:best.occupation,origin:'public',source:'biography-0'})
 
         // Opus §4.3: answer ONLY the queried relation in full sentence form!
-        const asksWhereBorn=isQuestion&&msgLow.includes('where')&&msgLow.some(w=>BORN_CUES.has(w))
-        const asksWhenBorn=isQuestion&&msgLow.includes('when')&&msgLow.some(w=>BORN_CUES.has(w))
+        const hasBirthCue=msgLow.some(w=>relationKeyOf(w,kb,'person')==='birthplace'||relationKeyOf(w,kb,'person')==='birth_year')
+        const asksWhereBorn=isQuestion&&msgLow.includes('where')&&hasBirthCue
+        const asksWhenBorn=isQuestion&&msgLow.includes('when')&&hasBirthCue
         const asksWho=isQuestion&&msgLow.includes('who')&&(msgLow.includes('was')||msgLow.includes('is'))
         if(asksWhereBorn){
           if(best.birthplace){
@@ -558,7 +701,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
       for(let i=0;i<order.length;i++){
         if(blocked.has(i))continue
         const w=normKey(order[i]?.value)
-        if(!w||isSkippedKey(w)||PUBLIC_COLLECTION_KINDS.has(w))continue
+        if(!w||isSkippedKey(w)||isCollectionKind(w,kb))continue
         const c=kb.lookupCountry(w)
         if(c&&!partCountries.some(x=>x.iso3===c.iso3&&x.name===c.name)){
           partCountries.push(c)
@@ -573,12 +716,12 @@ export function retrieveFacts(sessionCtx,kb,reading){
     }
 
     // `get` op: materialize 0-hop relation ("with its capital", "each with its capital") for ALL mentioned countries!
-    const hasRankWord=msgLow.some(w=>w==='largest'||w==='smallest'||w==='biggest')
+    const hasRankWord=msgLow.some(w=>kb.comparativeOf?.(w)?.degree==='superlative')
     if(withItsRel&&partCountries.length&&!hasRankWord){
       const allItems=[]
       const allPairs=[]
       for(const country of partCountries){
-        const prop=countryProperty(country,withItsRel)
+        const prop=countryProperty(country,withItsRel,kb)
         if(!prop)continue
         if(!graph.entities.some(e=>normKey(e.label)===normKey(country.name))){
           graph.entities.push({id:country.iso3||normKey(country.name),label:country.name,kind:'place',role:'country'})
@@ -646,7 +789,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
         }
       }
       // "How long does <animal> live?" -> lifespan is NOT in general-0; return honest unknown (NEVER habitat!).
-      if(msgLow[0]==='how'&&msgLow[1]==='long'&&msgLow.some(w=>LIVE_CUES.has(w)||LIFESPAN_CUES.has(w))){
+      if(msgLow[0]==='how'&&msgLow[1]==='long'&&msgLow.some(w=>{const r=relationKeyOf(w,kb,'animal');return r==='habitat'||r==='lifespan'})){
         const animalTok=msgLow.find(w=>kb.lookupAnimal(w)||kb.lookupAnimal(singularizeSimple(w)))
         if(animalTok){
           addConclusion({
@@ -658,7 +801,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
         }
       }
       // "What do <animal>s make/produce?" -> return honest unknown if not on record (NEVER habitat!).
-      if(msgLow[0]==='what'&&msgLow.some(w=>MAKE_CUES.has(w))){
+      if(msgLow[0]==='what'&&msgLow.some(w=>relationKeyOf(w,kb,'animal')==='produces')){
         const animalTok=msgLow.find(w=>kb.lookupAnimal(w)||kb.lookupAnimal(singularizeSimple(w)))
         if(animalTok){
           addConclusion({
@@ -705,16 +848,29 @@ export function retrieveFacts(sessionCtx,kb,reading){
       const low=ws.map(normKey)
       const headRaw=low.at(-1)??''
       const headSing=typeof kb.singularOf==='function'?kb.singularOf(headRaw):singularizeSimple(headRaw)
-      if(PUBLIC_COLLECTION_KINDS.has(headSing)){
-        const pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===c.id)
+      if(isCollectionKind(headSing,kb)){
+        const directPP=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===c.id)
           ??(chunks[i+1]?.kind==='marker'&&chunks[i+2]?.kind==='nominal'?chunks[i+2]:null)
+        // Also support clause-level scope PP when `c` is the subject of a stative verb ("Which seas belong to Bolivia?", "What seas are in Austria?").
+        const hostVerb=c.role==='subject'&&c.verb?chunks.find(v=>v.kind==='verb'&&v.id===c.verb):null
+        const verbPP=!directPP&&hostVerb?chunks.find(x=>{
+          if(x.kind!=='nominal'||x.id===c.id||x.verb!==hostVerb.id)return false
+          const mk=normKey(x.marker)
+          return mk==='in'||mk==='of'||mk==='to'
+        }):null
+        const pp=directPP??verbPP
         const scopeName=pp&&!chunkIsLiteralLabel(pp,order,blocked)?stripLeading(chunkWords(pp,order).join(' ')):''
-        const comp=findComparative(ws,kb)
+        // Support copular predicate superlatives ("Which three rivers in Africa are the longest?").
+        const predChunks=hostVerb&&chunkWords(hostVerb,order).some(w=>COPULA_VERBS.has(normKey(w)))
+          ?chunks.filter(x=>x.id!==c.id&&x.verb===hostVerb.id&&(x.kind==='nominal'||x.kind==='modifier'))
+          :[]
+        const comp=findComparative(ws,kb)??(predChunks.length?findComparative(predChunks.flatMap(x=>chunkWords(x,order)),kb):null)
         const limit=findLimit(ws,c.meta)
-        const hasNear=allWords.some(w=>NEAR_DEICTIC.has(w))
+        const hasNear=hasNearDeicticPreposition(c,chunks,order)
         const hasRelClause=chunks.some(v=>v.kind==='verb'&&v.verb===c.id)
-        // Opus §1: bare noun without scope, rank, modifier, or count+constraint is ALWAYS a literal label!
-        if(!hasSetConstraint({scopeName,comp,limit,words:ws,hasRelClause,hasNear})){
+        // Opus #1 & Opus #9 §2b: bare nouns AND capitalized proper names ("Upper Lake", "Lower Lake")
+        // without article/determiner/number/scope are ALWAYS literal labels, never KB collections!
+        if(!hasSetConstraint({scopeName,comp,limit,words:ws,hasRelClause,hasNear,kb})){
           continue
         }
         const fullSpan=pp?ws.join(' ')+' '+(pp.marker||chunkWords(chunks[i+1],order).join(' '))+' '+chunkWords(pp,order).join(' '):ws.join(' ')
@@ -722,14 +878,15 @@ export function retrieveFacts(sessionCtx,kb,reading){
         const qRes=typeof kb.queryEntities==='function'
           ?kb.queryEntities({kind:headSing,scopeName,orderByScale:comp?.scale||'',way:comp?.way||'',limit})
           :{status:'no-records',items:[],measures:[],axis:'',unit:'',scale:'',way:'up',source:''}
-        const sk=normKey(scopeName)
-        const knownScope=Boolean(sk&&(kb.places?.continents?.has(sk)||kb.places?.groups?.has(sk)||kb.lookupCountry(sk)))
-        if(qRes.status==='no-records'&&knownScope&&kb.places){
+        // Opus #9 §4b Gap 3: whenever an explicit scope place is present and yields 0 records
+        // (or the scope cannot apply to that kind, e.g. "seas of Switzerland"), ALWAYS emit `nothing`
+        // and NEVER fall back to an unfiltered global list!
+        if(qRes.status==='no-records'&&scopeName){
           addNothing({
             spanLabel:fullSpan,normSpan:normKey(fullSpan),
-            reason:'no-records',knownKind:headSing,
+            reason:qRes.reason||'no-records',knownKind:headSing,
             detail:'No '+headSing+' records found for '+scopeName+'.',
-            source:'places-2'
+            source:qRes.source||'places-2'
           })
           continue
         }
@@ -763,11 +920,12 @@ export function retrieveFacts(sessionCtx,kb,reading){
         }
         continue
       }
-      // Opus §1: common nouns with no entity table (e.g. "Hotel", "Bakery", "Station") produce `nothing`
-      // ONLY when explicitly constrained by near-deictic ("near me"), comparative ("best restaurants"), or scope!
+      // Opus §1 & Opus §9 §2c: common nouns with no entity table (e.g. "Hotel", "Bakery", "Station")
+      // produce `nothing` ONLY when explicitly constrained by a deictic preposition ("near me") or
+      // comparative ("best restaurants") — NEVER for verbal particles ("Turn the arrows around.") or diagram nouns!
       if(headRaw&&!isSkippedKey(headRaw)&&!SHELL_HEADS.has(headRaw)&&typeof kb.queryEntities==='function'){
-        const hasNear=allWords.some(w=>NEAR_DEICTIC.has(w))
-        const hasComp=Boolean(findComparative(ws,kb))
+        const hasNear=hasNearDeicticPreposition(c,chunks,order)
+        const hasComp=Boolean(findComparative(ws,kb))&&!isProperNameNominal(ws,{scopeName:'',limit:null,hasRelClause:false,kb})
         if((hasNear||hasComp)&&!kb.lookupCountry(headRaw)&&!kb.lookupCity(headRaw).length&&!kb.lookupPerson(headRaw).length&&!kb.lookupAnimal(headRaw)){
           const qRes=kb.queryEntities({kind:headRaw})
           if(qRes.status==='no-records'&&qRes.knownKind){
@@ -788,8 +946,8 @@ export function retrieveFacts(sessionCtx,kb,reading){
   for(const {order,chunks} of partsList){
     const blocked=literalLabelIndices(order)
     const lowAll=order.map(p=>normKey(p.value))
-    const hasTimeline=lowAll.some(w=>TIMELINE_CUES.has(w))
-    const hasBorn=lowAll.some(w=>w==='born'||w==='birth')
+    const hasTimeline=Boolean(kb.diagramAdvice?.({kind:'timeline'})?.diagramKind)&&lowAll.some(w=>w==='timeline'||w==='chronology'||w==='sequence')
+    const hasBorn=lowAll.some(w=>relationKeyOf(w,kb,'person')==='birthplace'||relationKeyOf(w,kb,'person')==='birth_year')
     if(!hasTimeline&&!hasBorn)continue
     const people=[]
     for(const c of chunks){
@@ -811,7 +969,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
       for(let i=0;i<people.length-1;i++){
         pairs.push({from:people[i].name,to:people[i+1].name,label:people[i].birthYear+' -> '+people[i+1].birthYear})
       }
-      const tlChunk=chunks.find(c=>c.kind==='nominal'&&chunkWords(c,order).some(w=>TIMELINE_CUES.has(normKey(w))))
+      const tlChunk=chunks.find(c=>c.kind==='nominal'&&chunkWords(c,order).some(w=>{const k=normKey(w);return k==='timeline'||k==='chronology'||k==='sequence'}))
       const spanLabel=tlChunk?order.slice(tlChunk.parts[0]).map(p=>p.value).join(' '):names.join(', ')
       addSet({
         spanLabel,normSpan:normKey(spanLabel),
@@ -834,35 +992,47 @@ export function retrieveFacts(sessionCtx,kb,reading){
   if(sessionCtx.boardNodes.length){
     for(const {order,chunks} of partsList){
       const allLow=order.map(p=>normKey(p.value))
-      const isBoardQuestion=chunks.some(c=>c.kind==='verb'&&c.form==='interrogative')||order.some(p=>p.ask)
+      const hasOuterEditVerb=chunks.some(c=>c.kind==='verb'&&c.form==='imperative')
+      const isBoardQuestion=!hasOuterEditVerb&&(
+        chunks.some(c=>c.kind==='verb'&&c.form==='interrogative')||
+        order.some(p=>p.ask)||
+        (allLow.length>0&&WH_WORDS.has(allLow[0]))
+      )
+      const mentionsBoard=allLow.some(w=>BOARD_REF_WORDS.has(w))
       let handledKeep=false
 
-      // 4A. Relative-clause / shell-nominal condition ("the ones that live in water", "the ones that cannot swim", "whatever is unable to fly")
-      for(const c of chunks){
+      // 4A. Relative-clause / shell-nominal condition ("the ones that live in water", "whatever dwells in the sea", "the ones living in the sea")
+      for(let ci=0;ci<chunks.length;ci++){
+        const c=chunks[ci]
         if(c.kind!=='nominal')continue
         const ws=chunkWords(c,order)
         const low=ws.map(normKey)
         const head=low.at(-1)??''
         if(SHELL_HEADS.has(head)||low.some(w=>UNIVE_QUANT_MODS.has(w))){
+          const adjVerb=chunks[ci+1]?.kind==='verb'&&(!chunks[ci+1].form||chunks[ci+1].form==='nonfinite')?chunks[ci+1]:null
           const relVerb=chunks.find(v=>v.kind==='verb'&&v.verb===c.id)
+            ??chunks.find(v=>v.kind==='verb'&&v.id===c.verb&&Boolean(v.verb))
+            ??adjVerb
           if(relVerb){
-            const cond=parseConditionFromClause(chunks,relVerb,order,kb)
+            // Include trailing bare colour/property modifiers attached directly to relVerb or outer verb so stripResultativeProperty sees them cleanly.
+            const cond=parseConditionFromClause(chunks,relVerb,order,kb,hasOuterEditVerb)
             if(cond){
+              const targetSpan=cond.cleanTargetWords??(cond.extraChunk?chunkWords(cond.extraChunk,order):[])
               const spanParts=[...ws,...(relVerb.marker?[relVerb.marker]:[]),...chunks.filter(x=>x.kind==='negation'&&x.verb===relVerb.id).flatMap(x=>chunkWords(x,order)),...chunkWords(relVerb,order)]
-              if(cond.extraChunk)spanParts.push(...(cond.extraChunk.marker?[cond.extraChunk.marker]:[]),...chunkWords(cond.extraChunk,order))
-              runBoardKeep(sessionCtx.boardNodes,{...cond,spanLabel:spanParts.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion)
+              if(cond.extraChunk)spanParts.push(...(cond.extraChunk.marker?[cond.extraChunk.marker]:[]),...targetSpan)
+              runBoardKeep(sessionCtx.boardNodes,{relation:cond.relation,value:cond.value,polarity:cond.polarity,spanLabel:spanParts.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
               handledKeep=true
               continue
             }
           }
-          // 4B. Modifier + kind noun phrase ("every sea animal", "water bird")
+          // 4B. Modifier + kind noun phrase ("every sea animal", "water bird", "the land animals")
           if(low.length>=2){
             const headSing=typeof kb.singularOf==='function'?kb.singularOf(head):singularizeSimple(head)
             for(const tok of low.slice(0,-1)){
               if(DETERMINER_BEFORE_NOUN.has(tok)||UNIVE_QUANT_MODS.has(tok)||CLOSED_CLASS_WORDS.has(tok))continue
               if(isKnownHabitatValue(tok,kb)){
                 const spanLabel=ws.join(' ')
-                runBoardKeep(sessionCtx.boardNodes,{relation:'habitat',value:tok,polarity:'pos',spanLabel},kb,addSet,addNothing,addConclusion,isBoardQuestion)
+                runBoardKeep(sessionCtx.boardNodes,{relation:'habitat',value:tok,polarity:'pos',spanLabel},kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
                 handledKeep=true
                 break
               }
@@ -870,7 +1040,7 @@ export function retrieveFacts(sessionCtx,kb,reading){
                 // Check if modifier matches a known animal class (e.g. "every bird", "marine mammal").
                 const hasClass=[...kb.general.animals.values()].some(a=>normKey(a.animalClass)===tok)
                 if(hasClass){
-                  runBoardKeep(sessionCtx.boardNodes,{relation:'is_a',value:tok,polarity:'pos',spanLabel:ws.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion)
+                  runBoardKeep(sessionCtx.boardNodes,{relation:'is_a',value:tok,polarity:'pos',spanLabel:ws.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
                   handledKeep=true
                   break
                 }
@@ -942,17 +1112,71 @@ export function retrieveFacts(sessionCtx,kb,reading){
       if(!handledKeep){
         const unable=scanUnableClause(order)
         if(unable){
-          runBoardKeep(sessionCtx.boardNodes,unable,kb,addSet,addNothing,addConclusion,isBoardQuestion)
+          runBoardKeep(sessionCtx.boardNodes,unable,kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
           handledKeep=true
         }
       }
 
-      // 4E. Negated kind check on the board ("Is anything on my board not an instrument?", "Which thing on the board is no tool?")
-      if(!handledKeep&&allLow.some(w=>w==='board'||w==='drawing'||w==='anything'||w==='thing'||w==='ones'||w==='nodes'||w==='everything')){
-        const negKind=scanNegKindClause(order)
+      // 4E. Negated kind check on the board ("Is anything on my board not an instrument?", "Which thing on the board is no tool?", "Which one is not a musical instrument?")
+      if(!handledKeep&&(mentionsBoard||isBoardQuestion)){
+        const negKind=scanNegKindClause(order,kb,hasOuterEditVerb)
         if(negKind){
-          runBoardKeep(sessionCtx.boardNodes,negKind,kb,addSet,addNothing,addConclusion,isBoardQuestion)
-          handledKeep=true
+          // Verify either explicit board reference OR at least one board node matches/contrasts the kind.
+          const anyBoardHit=sessionCtx.boardNodes.some(n=>{
+            const s=evaluateBoardPredicate(n,negKind.relation,negKind.value,kb).status
+            return s==='yes'||s==='no'
+          })
+          if(mentionsBoard||anyBoardHit){
+            runBoardKeep(sessionCtx.boardNodes,negKind,kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
+            handledKeep=true
+          }
+        }
+      }
+
+      // 4F. Opus #9 §4b Gap 1: Kind given by plain noun referencing the live board
+      // ("Group the mammals.", "Make the land animals yellow.", "Paint the fruit orange.", "Which of these are birds?")
+      if(!handledKeep&&(hasOuterEditVerb||isBoardQuestion||mentionsBoard)){
+        const isNegSent=allLow.some(w=>NEG_MODIFIERS.has(w))
+        if(!isNegSent){
+          for(const c of chunks){
+            if(c.kind!=='nominal')continue
+            const ws=chunkWords(c,order)
+            const {tokens:cleanWs}=stripResultativeProperty(ws,kb,hasOuterEditVerb)
+            if(!cleanWs.length)continue
+            const low=cleanWs.map(normKey)
+            const firstLow=low[0]
+            const hasDefDet=DETERMINER_BEFORE_NOUN.has(firstLow)||UNIVE_QUANT_MODS.has(firstLow)
+            const headRaw=low.at(-1)??''
+            const headSing=typeof kb.singularOf==='function'?kb.singularOf(headRaw):singularizeSimple(headRaw)
+            if(!headSing||isSkippedKey(headSing)||SHELL_HEADS.has(headRaw))continue
+            // Skip plain bare singular proper names / labels that match a node already on the board.
+            if(!hasDefDet&&!isPluralToken(headRaw,kb)&&!isBoardQuestion)continue
+            if(sessionCtx.boardNodes.some(n=>normKey(n.label)===normKey(stripLeading(cleanWs.join(' ')))))continue
+            // Subcase 4F-1: pre-nominal habitat modifier + kind noun ("the land animals", "the sea animals").
+            let matchedMod=false
+            if(low.length>=2){
+              const modWords=low.slice(0,-1).filter(t=>!DETERMINER_BEFORE_NOUN.has(t)&&!UNIVE_QUANT_MODS.has(t)&&!CLOSED_CLASS_WORDS.has(t))
+              for(const mod of modWords){
+                if(isKnownHabitatValue(mod,kb)){
+                  const hits=sessionCtx.boardNodes.some(n=>evaluateBoardPredicate(n,'habitat',mod,kb).status==='yes')
+                  if(hits){
+                    runBoardKeep(sessionCtx.boardNodes,{relation:'habitat',value:mod,polarity:'pos',spanLabel:cleanWs.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion)
+                    handledKeep=true
+                    matchedMod=true
+                    break
+                  }
+                }
+              }
+            }
+            if(matchedMod)break
+            // Subcase 4F-2: plain taxonomic / collective kind noun ("the mammals", "the fruit", "birds").
+            const anyYes=sessionCtx.boardNodes.some(n=>evaluateBoardPredicate(n,'is_a',headSing,kb).status==='yes')
+            if(anyYes){
+              runBoardKeep(sessionCtx.boardNodes,{relation:'is_a',value:headSing,polarity:'pos',spanLabel:cleanWs.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion)
+              handledKeep=true
+              break
+            }
+          }
         }
       }
     }

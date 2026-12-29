@@ -2,6 +2,25 @@
 import {wire,atom,str,ref,get} from '../common/wires.mjs'
 import {requireThat as check} from '../diagram/scene.mjs'
 import reportBook from './report-book.mjs'
+import {NUMBER_WORDS} from '../common/knowledge-base/grammar.mjs'
+
+function parsePlausibleAge(raw){
+  const s=String(raw??'').trim().toLowerCase()
+  if(!s)return null
+  let num=null
+  let allDigits=s.length<=3
+  for(let i=0;i<s.length&&allDigits;i++){const c=s.charCodeAt(i);if(c<48||c>57)allDigits=false}
+  if(allDigits)num=Number(s)
+  else if(Object.hasOwn(NUMBER_WORDS,s))num=NUMBER_WORDS[s]
+  else{
+    const parts=s.replaceAll('-',' ').split(' ').filter(Boolean)
+    if(parts.length===2&&Object.hasOwn(NUMBER_WORDS,parts[0])&&Object.hasOwn(NUMBER_WORDS,parts[1])&&NUMBER_WORDS[parts[0]]>=20&&NUMBER_WORDS[parts[1]]<10){
+      num=NUMBER_WORDS[parts[0]]+NUMBER_WORDS[parts[1]]
+    }
+  }
+  if(num===null||!Number.isInteger(num)||num<1||num>130)return null
+  return num
+}
 
 export const emptyWorld=()=>({entities:[],journal:[],topic:'',mentions:[],waiting:[],clarification:[]})
 const lower=x=>x.toLowerCase()
@@ -188,6 +207,9 @@ export function perform({book,op,args,mem,evidence,id,put,answer,index,associati
     }
     check(Object.hasOwn(book['talk-statement'],op),'Invalid fact operation')
     const value=literal('value')
+    if(op!=='deny'&&field==='age'){
+      check(parsePlausibleAge(value)!==null,'Numeric age required')
+    }
     check(op!=='correct'||old,'A correction needs an earlier statement')
     if(op==='write'&&old?.positive){
       if(lower(value)===lower(old.value)){

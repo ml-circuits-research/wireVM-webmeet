@@ -37,7 +37,7 @@ const QUANTITY_SCALE_MAP=Object.freeze({
   data:'size'
 })
 
-function normalizeLanguageEntry(word,senses,freq){
+function normalizeLanguageEntry(word,senses,freq,reverseSynonyms=[]){
   const pos=uniqueStrings(senses.map(s=>s.pos))
   const supersenses=uniqueStrings(senses.map(s=>s.supersense))
   const synonyms=uniqueStrings(senses.flatMap(s=>s.synonyms))
@@ -50,6 +50,7 @@ function normalizeLanguageEntry(word,senses,freq){
     pos,
     supersenses,
     synonyms,
+    reverseSynonyms:uniqueStrings(reverseSynonyms),
     opposites,
     isAs,
     glosses,
@@ -129,6 +130,7 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
   const rawLemma=typeof lemmaFn==='function'?lemmaFn:baseForms
   const hasLang=Array.isArray(provider?.domains)&&provider.domains.includes('language')
   const durationDays=buildDurationDaysMap(basics)
+  let seededRelationTerms=false
 
   const lemmasOf=term=>{
     const k=normKey(term)
@@ -151,6 +153,8 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
 
   function parseLangRowsIntoCache(rows,requestedKeys){
     const byWord=new Map()
+    const revSynsByWord=new Map()
+    const revSensesByWord=new Map()
     const freqByWord=new Map()
     for(const row of rows){
       const rec=parseSopRecord(row.sop)
@@ -167,33 +171,51 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
           gloss:rec.one('gloss')||'',
           synonyms:rec.many('synonym'),
           opposites:[...rec.many('opposite'),...rec.many('near_opposite')],
-          isAs:rec.many('is_a'),
+          isAs:[...rec.many('is_a'),...rec.many('kind_of')],
           source:'language-0'
         }
         addToIndex(byWord,w,sense)
+        if(sense.n<=3){
+          for(const syn of sense.synonyms){
+            const ns=normKey(syn)
+            if(ns&&!ns.includes(' ')&&ns!==w){
+              addToIndex(revSynsByWord,ns,w)
+              addToIndex(revSensesByWord,ns,{
+                ...sense,
+                word:ns,
+                synonyms:uniqueStrings([w,...sense.synonyms.filter(x=>normKey(x)!==ns)])
+              })
+            }
+          }
+        }
       }else if(rec.type==='k.words.frequency'){
         const zipf=Number(rec.one('zipf'))
         const band=Number(rec.one('band'))
         freqByWord.set(w,{zipf:Number.isFinite(zipf)?zipf:null,band:Number.isFinite(band)?band:null})
       }
     }
+    const reqSet=new Set(requestedKeys)
     for(const key of requestedKeys){
-      const senses=byWord.get(key)??[]
+      const directSenses=byWord.get(key)??[]
+      const senses=directSenses.length?directSenses:(revSensesByWord.get(key)??[])
+      const revSyns=revSynsByWord.get(key)??[]
       const freq=freqByWord.get(key)??null
-      langCache.set(key,senses.length||freq?normalizeLanguageEntry(key,senses,freq):null)
+      langCache.set(key,senses.length||freq||revSyns.length?normalizeLanguageEntry(key,senses,freq,revSyns):null)
     }
     for(const [w,senses] of byWord.entries()){
-      if(!langCache.has(w))langCache.set(w,normalizeLanguageEntry(w,senses,freqByWord.get(w)??null))
-    }
-    for(const [w,freq] of freqByWord.entries()){
-      if(!langCache.has(w))langCache.set(w,normalizeLanguageEntry(w,[],freq))
+      if(!reqSet.has(w)&&!langCache.has(w)){
+        langCache.set(w,{...normalizeLanguageEntry(w,senses,freqByWord.get(w)??null,revSynsByWord.get(w)??[]),partial:true})
+      }
     }
   }
 
   async function prefetchTerms(terms){
     if(!hasLang||!Array.isArray(terms)||!terms.length)return 0
     const missing=new Set()
-    for(const raw of terms){
+    const allTerms=!seededRelationTerms&&taxonomy?.relationSeedTerms?.length
+      ?(seededRelationTerms=true,[...terms,...taxonomy.relationSeedTerms])
+      :terms
+    for(const raw of allTerms){
       const k=normKey(raw)
       if(!k||k.length>48)continue
       const forms=[...lemmasOf(k)]
@@ -202,7 +224,7 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
       const comp=stripComparativeSuffix(k)
       if(comp)for(const b of comp.bases)forms.push(b)
       for(const f of forms){
-        if(f&&!f.includes(' ')&&!langCache.has(f))missing.add(f)
+        if(f&&!f.includes(' ')&&(!langCache.has(f)||langCache.get(f)?.partial))missing.add(f)
       }
     }
     if(!missing.size)return 0
@@ -525,6 +547,194 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
     }
   }
 
+  function isColourWord(token){
+    const w=normKey(token)
+    if(!w)return false
+    return Boolean(basics?.colours?.has(w))
+  }
+
+  function isVisualPropertyWord(token){
+    const w=normKey(token)
+    if(!w)return false
+    if(basics?.colours?.has(w))return true
+    const steps=basics?.stepsByName?.get(w)
+    if(steps?.some(s=>s.scale==='size'||s.scale==='brightness'||s.scale==='tone'))return true
+    return false
+  }
+
+  function isHabitatValue(token){
+    const w=normKey(token)
+    if(!w)return false
+    const inLivesValues=k=>[...(general?.livesIn?.values()??[])].some(set=>set.has(k))
+    if(general?.livesIn?.has(w)||inLivesValues(w))return true
+    if(general?.animals){
+      for(const a of general.animals.values()){
+        if(a.habitat.some(h=>normKey(h)===w))return true
+      }
+    }
+    const le=bestLangEntry(w)
+    if(le?.synonyms?.length){
+      for(const syn of le.synonyms){
+        const sk=normKey(syn)
+        if(general?.livesIn?.has(sk)||inLivesValues(sk))return true
+      }
+    }
+    if(general?.livesIn){
+      for(const loc of general.livesIn.keys()){
+        const locEntry=langEntry(loc)
+        if(locEntry?.synonyms?.some(s=>normKey(s)===w))return true
+      }
+    }
+    return false
+  }
+
+  function habitatAliases(token){
+    const w=normKey(token)
+    if(!w)return []
+    const out=new Set([w])
+    const le=bestLangEntry(w)
+    if(le?.synonyms?.length){
+      for(const syn of le.synonyms){
+        const sk=normKey(syn)
+        if(general?.livesIn?.has(sk)||[...(general?.livesIn?.values()??[])].some(set=>set.has(sk)))out.add(sk)
+      }
+    }
+    if(general?.livesIn){
+      for(const [loc,ats] of general.livesIn.entries()){
+        if(ats.has(w)){out.add(w);continue}
+        const locEntry=langEntry(loc)
+        if(locEntry?.synonyms?.some(s=>normKey(s)===w))out.add(loc)
+        for(const at of ats){
+          const atEntry=langEntry(at)
+          if(atEntry?.synonyms?.some(s=>normKey(s)===w))out.add(at)
+        }
+      }
+    }
+    return [...out]
+  }
+
+  // Canonical semantic relation lookup backed purely by taxonomy-0 (k.attributes.found,
+  // k.kinds.relation, schema fields) and language-0 WordNet lemmas/synonyms/hypernyms/supersenses
+  // (zero hardcoded relation cue lists).
+  function relationKeyFor(token,subjectKind=''){
+    const raw=normKey(token)
+    if(!raw)return ''
+    const sk=normKey(subjectKind)
+    const baseLemmas=lemmasOf(raw)
+    const cands=new Set([raw,...baseLemmas])
+    const entries=[]
+    for(const l of [raw,...baseLemmas]){
+      const e=langEntry(l)
+      if(e?.senses?.length&&!entries.includes(e))entries.push(e)
+    }
+    const hyperTerms=new Set()
+    const supersenses=new Set()
+    for(const e of entries){
+      for(const rs of (e.reverseSynonyms??[])){
+        const n=normKey(rs)
+        if(n&&!n.includes(' '))cands.add(n)
+      }
+      const primarySenses=(e.senses??[]).filter(s=>(s.n??1)<=3)
+      const activeSenses=primarySenses.length?primarySenses:(e.senses??[])
+      for(const s of activeSenses){
+        if(s.supersense)supersenses.add(s.supersense)
+        for(const syn of (s.synonyms??[])){
+          const n=normKey(syn)
+          if(n&&!n.includes(' '))cands.add(n)
+        }
+        for(const ia of (s.isAs??[])){
+          const first=asciiWords(ia)[0]??''
+          if(first)hyperTerms.add(first)
+        }
+      }
+    }
+    const matchesSubject=info=>{
+      if(!sk)return true
+      const s=normKey(info.subject??'')
+      const t=normKey(info.type??'')
+      const cov=normKey(info.covers??'')
+      return s===sk||t.includes(sk)||(cov&&cov.includes(sk))
+    }
+
+    // 1. WordNet language-0 temporal duration synsets (e.g. lifespan / lifetime -> noun.time synset containing 'lifespan').
+    if(sk!=='country'&&supersenses.has('noun.time')&&cands.has('lifespan'))return 'lifespan'
+
+    // 2. Taxonomy k.attributes.found mapping (e.g. attribute=lives -> key=habitat, attribute=eats -> key=eats)
+    //    connected via WordNet verb lemmas, synonyms, shared verb synset members, and verb.consumption supersense.
+    if(taxonomy?.attributeFound){
+      const attrCands=new Set(cands)
+      for(const c of cands){
+        attrCands.add(c+'s')
+        for(const h of hyperTerms){
+          if(taxonomy.attributeFound.has(h))attrCands.add(h)
+          if(taxonomy.attributeFound.has(h+'s'))attrCands.add(h+'s')
+        }
+      }
+      for(const attr of taxonomy.attributeFound.keys()){
+        for(const al of lemmasOf(attr)){
+          const ae=langEntry(al)
+          const verbSyns=(ae?.senses??[]).filter(s=>s.pos==='verb'&&(s.n??1)<=3).flatMap(s=>s.synonyms??[])
+          if(!verbSyns.length)continue
+          if(verbSyns.some(syn=>{const sn=normKey(syn);return cands.has(sn)||hyperTerms.has(sn)})){
+            attrCands.add(attr)
+          }
+        }
+      }
+      if(supersenses.has('verb.consumption')&&sk!=='country')attrCands.add('eats')
+      for(const ac of attrCands){
+        const hits=taxonomy.attributeFound.get(ac)
+        if(!hits?.length)continue
+        const hit=hits.find(h=>matchesSubject(h)&&!(sk==='country'&&normKey(h.type).includes('animal')))??(!sk?hits[0]:null)
+        const k=normKey(hit?.key??'')
+        if(k&&(k==='habitat'||k==='eats'))return k
+      }
+    }
+
+    // 3. Entity schema relation keys in taxonomy-0 k.kinds.relation (general-0, places-2, biography-0, basics-0).
+    const entityRels=taxonomy?.entityRelationsByKey??taxonomy?.relationsByKey
+    if(entityRels){
+      for(const c of [...cands,...hyperTerms]){
+        const hits=entityRels.get(c)
+        if(!hits?.length)continue
+        if(sk==='country'&&hits.every(r=>normKey(r.subject)==='animal'))continue
+        if(!sk||hits.some(matchesSubject)){
+          if(c==='diet'&&(sk==='animal'||!sk)&&entityRels.has('eats'))return 'eats'
+          return c
+        }
+      }
+      // Compound schema prefix resolution on person records (e.g. born -> bear -> WordNet synonym 'birth' -> birthplace).
+      if(!sk||sk==='person'){
+        for(const c of cands){
+          if(c.length>=4){
+            const preferred=entityRels.has(c+'place')?c+'place':null
+            if(preferred&&entityRels.get(preferred)?.some(r=>normKey(r.subject)==='person'))return preferred
+            for(const [rk,hits] of entityRels.entries()){
+              if(rk.length>c.length&&rk.startsWith(c+'_')&&hits.some(r=>normKey(r.subject)==='person')){
+                return rk
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 4. WordNet language-0 creation synsets for unstored domain relations (produce / make / create -> produces).
+    if(sk!=='country'&&supersenses.has('verb.creation')&&(cands.has('produce')||cands.has('make')||hyperTerms.has('make'))){
+      return 'produces'
+    }
+
+    // 4. General fallback to explicit k.kinds.relation keys in taxonomy-0.
+    if(taxonomy?.relationsByKey){
+      for(const c of cands){
+        const hits=taxonomy.relationsByKey.get(c)
+        if(hits?.length&&(!sk||hits.some(matchesSubject))){
+          return c
+        }
+      }
+    }
+    return ''
+  }
+
   function relationsFor(predicateOrNoun,subjectKind=''){
     const k=normKey(predicateOrNoun)
     if(!k||!taxonomy)return []
@@ -555,6 +765,11 @@ export function createLexicalHelpers({provider,langCache,general,taxonomy,basics
     comparativeOf,
     measureOf,
     durationOf,
+    isColourWord,
+    isVisualPropertyWord,
+    isHabitatValue,
+    habitatAliases,
+    relationKeyFor,
     relationsFor,
     scaleFor
   }

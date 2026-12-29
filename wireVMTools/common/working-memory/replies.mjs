@@ -25,26 +25,35 @@ function spanHit(wm,spanLabel){
   return wm.forSpan(spanLabel)??null
 }
 
-export function formatFactSentence(subject,relation,values){
+export function formatFactSentence(subject,relation,values,{polarity='pos',quantifier='all'}={}){
   const vals=values.filter(Boolean)
   if(!vals.length)return ''
   const s=capFirst(subject)
   const rel=normKey(relation).replaceAll(' ','_')
-  if(rel==='birthplace'||rel==='born_in')return s+' was born in '+vals.join(', ')+'.'
-  if(rel==='birth_year')return s+' was born in '+vals.join(', ')+'.'
-  if(rel==='capital')return 'The capital of '+s+' is '+vals.join(', ')+'.'
-  if(rel==='country')return s+' is in '+vals.join(', ')+'.'
-  if(rel==='continent')return s+' is in '+vals.join(', ')+'.'
+  const isNeg=polarity==='neg'
+  const qPrefix=quantifier&&quantifier!=='all'&&quantifier!=='no'?capFirst(quantifier)+' ':''
+  if(rel==='previous_label')return '“'+subject+'” was called “'+vals[0]+'” before.'
+  if(rel==='deleted')return 'You deleted '+vals.map(v=>'“'+v+'”').join(', ')+'.'
+  if(rel==='can'||rel==='capable_of'){
+    const verb=isNeg?'cannot':'can'
+    return qPrefix+(qPrefix?fold(subject):s)+' '+verb+' '+vals.join(', ')+'.'
+  }
+  if(rel==='birthplace'||rel==='born_in')return s+(isNeg?' was not born in ':' was born in ')+vals.join(', ')+'.'
+  if(rel==='birth_year')return s+(isNeg?' was not born in ':' was born in ')+vals.join(', ')+'.'
+  if(rel==='capital')return 'The capital of '+s+' is '+(isNeg?'not ':'')+vals.join(', ')+'.'
+  if(rel==='country')return s+(isNeg?' is not in ':' is in ')+vals.join(', ')+'.'
+  if(rel==='continent')return s+(isNeg?' is not in ':' is in ')+vals.join(', ')+'.'
   if(rel==='population')return 'The population of '+s+' is '+vals.join(', ')+'.'
   if(rel==='area')return 'The area of '+s+' is '+vals.join(', ')+'.'
-  if(rel==='occupation')return s+' works as '+vals.join(', ')+'.'
-  if(rel==='works_in'||rel==='workplace_loc')return s+' works in '+vals.join(', ')+'.'
-  if(rel==='lives_in'||rel==='residence')return s+' lives in '+vals.join(', ')+'.'
-  if(rel==='grew_up_in')return s+' grew up in '+vals.join(', ')+'.'
-  if(rel==='habitat')return s+' lives in '+vals.join(', ')+'.'
-  if(rel==='eats')return s+' eats '+vals.join(', ')+'.'
-  if(rel==='is_a'||rel==='role')return s+' is '+vals.join(', ')+'.'
-  return s+' ('+humanizeRelation(rel)+'): '+vals.join(', ')+'.'
+  if(rel==='occupation')return s+(isNeg?' does not work as ':' works as ')+vals.join(', ')+'.'
+  if(rel==='works_in'||rel==='workplace_loc')return s+(isNeg?' does not work in ':' works in ')+vals.join(', ')+'.'
+  if(rel==='lives_in'||rel==='residence')return s+(isNeg?' does not live in ':' lives in ')+vals.join(', ')+'.'
+  if(rel==='grew_up_in')return s+(isNeg?' did not grow up in ':' grew up in ')+vals.join(', ')+'.'
+  if(rel==='habitat')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' does not live in ':' lives in ')+vals.join(', ')+'.'
+  if(rel==='eats')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' does not eat ':' eats ')+vals.join(', ')+'.'
+  if(rel==='is_a'||rel==='role')return qPrefix+(qPrefix?fold(subject):s)+(isNeg?' is not ':' is ')+vals.join(', ')+'.'
+  const label=isNeg?'not '+humanizeRelation(rel):humanizeRelation(rel)
+  return s+' ('+label+'): '+vals.join(', ')+'.'
 }
 
 export function groundedReply(wm){
@@ -73,7 +82,143 @@ export function groundedReply(wm){
   return null
 }
 
+function joinNatural(items){
+  const list=items.filter(Boolean)
+  if(list.length<=1)return list[0]??''
+  if(list.length===2)return list[0]+' and '+list[1]
+  return list.slice(0,-1).join(', ')+' and '+list.at(-1)
+}
+
+function extractNumbers(raw){
+  const s=String(raw??'').replaceAll(',','')
+  const out=[]
+  let cur=''
+  for(let i=0;i<s.length;i++){
+    const ch=s[i]
+    const isDigit=ch>='0'&&ch<='9'
+    if(isDigit||(ch==='.'&&cur.length&&!cur.includes('.')))cur+=ch
+    else if(cur){const n=Number(cur);if(Number.isFinite(n))out.push(n);cur=''}
+  }
+  if(cur){const n=Number(cur);if(Number.isFinite(n))out.push(n)}
+  return out
+}
+
+// Opus Review #9 §4a: consult verified workingMemory conclusions/sets when an answering tool runs.
+// Preserves AGENTS.md integrity: the smallBrain already chose the answering tool; this resolves its
+// value from prepared workingMemory with full citation/provenance.
+export function matchWorkingMemoryAnswer(wm,{toolType='',call=null,calls=null,operandTexts=null,queryTerm='',fieldName='',verdict=null}={}){
+  if(!wm)return null
+  const concs=Array.isArray(wm.conclusions)?wm.conclusions:[]
+  const sets=Array.isArray(wm.sets)?wm.sets:[]
+  const nothings=Array.isArray(wm.nothings)?wm.nothings:[]
+  const activeCalls=Array.isArray(calls)?calls:(call?[call]:[])
+  const hasTool=t=>toolType===t||activeCalls.some(c=>c?.type===t)
+  const relKey=stripNs(fieldName).replaceAll(' ','_')
+
+  // 1. tool.reason-calc: prefer verified unit-aware/duration comparison conclusions matching operands.
+  if(hasTool('tool.reason-calc')){
+    const calcConc=concs.find(c=>
+      c&&(c.verdict==='value'||c.verdict==='tie')&&
+      (c.sources??[]).some(s=>s==='session.quantity'||s==='session.duration')
+    )
+    if(calcConc){
+      const body=String(calcConc.explanation||calcConc.answer||'').trim()
+      if(body){
+        const opNums=(operandTexts??[]).flatMap(extractNumbers)
+        const premText=[...(calcConc.premises??calcConc.steps??[]),body].join(' ')
+        const premNums=extractNumbers(premText)
+        const matchOk=!opNums.length||opNums.some(n=>premNums.includes(n))
+        if(matchOk){
+          return {
+            kind:'conclusion',
+            body,
+            citations:[...new Set((calcConc.sources??[]).filter(Boolean))],
+            item:calcConc
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Unmatched/inapplicable scope place in workingMemory (e.g. "seas of Switzerland") -> never ignore!
+  if(hasTool('tool.knowledge-find')||hasTool('tool.knowledge-get')||hasTool('tool.reason-query')||hasTool('tool.reason-render')||hasTool('tool.frame-lookup')){
+    const qLow=fold(queryTerm)
+    const scopedMiss=nothings.find(n=>
+      n&&(n.reason==='no-records'||n.reason==='scope-not-applicable')&&n.detail&&
+      (!qLow||fold(n.spanLabel).includes(qLow)||fold(n.detail).includes(qLow))
+    )
+    if(scopedMiss&&(hasTool('tool.knowledge-find')||hasTool('tool.knowledge-get'))){
+      return {
+        kind:'nothing',
+        body:scopedMiss.detail.trim(),
+        citations:scopedMiss.source?[scopedMiss.source]:[],
+        item:scopedMiss
+      }
+    }
+
+    // 3. History conclusions (previous_label / deleted) always answer rename/deletion questions.
+    const histConc=concs.find(c=>
+      c&&c.verdict!=='unknown'&&(c.rel==='previous_label'||c.rel==='deleted')&&
+      (c.explanation||c.answer)
+    )
+    if(histConc){
+      return {
+        kind:'conclusion',
+        body:String(histConc.explanation||histConc.answer).trim(),
+        citations:[...new Set((histConc.sources??[]).filter(Boolean))],
+        item:histConc
+      }
+    }
+
+    // 4. Ranked/counted public sets (e.g. "two biggest islands of Greece", "three longest rivers in Africa").
+    const rankedSet=sets.find(s=>s&&(s.op==='rank'||s.op==='count')&&s.origin==='public'&&Array.isArray(s.items)&&s.items.length>0)
+    if(rankedSet){
+      const names=rankedSet.items
+      const matchScope=!qLow||fold(rankedSet.spanLabel).includes(qLow)||names.some(n=>fold(n)===qLow)
+      if(matchScope){
+        const body=rankedSet.op==='count'
+          ?'There are '+names.length+' '+rankedSet.kind+(names.length===1?'':'s')+'.'
+          :joinNatural(names)+'.'
+        return {
+          kind:'set',
+          body,
+          citations:rankedSet.source?[rankedSet.source]:[],
+          item:rankedSet
+        }
+      }
+    }
+
+    // 5. Verified board keep/question conclusions (e.g. "Which of these are birds?", "Which one is not a musical instrument?").
+    const boardConc=concs.find(c=>
+      c&&c.verdict!=='unknown'&&(c.explanation||c.answer)&&
+      ((c.steps??[]).length>0&&sets.some(s=>s.kind==='board.node'))
+    )
+    if(boardConc&&(verdict?.verdict==='unknown'||!relKey||relKey==='other'||relKey===stripNs(boardConc.rel))){
+      return {
+        kind:'conclusion',
+        body:String(boardConc.explanation||boardConc.answer).trim(),
+        citations:[...new Set((boardConc.sources??[]).filter(Boolean))],
+        item:boardConc
+      }
+    }
+
+    // 6. Verified birthplace / birth_year / country / biography / duration / quantity conclusions
+    // when the tool returned unknown or answered a broad/different field.
+    const verifiedConc=concs.find(c=>c&&c.verdict!=='unknown'&&(c.explanation||c.answer))
+    if(verifiedConc&&(verdict?.verdict==='unknown'||relKey==='other'||(relKey&&stripNs(verifiedConc.rel)===relKey))){
+      return {
+        kind:'conclusion',
+        body:String(verifiedConc.explanation||verifiedConc.answer).trim(),
+        citations:[...new Set((verifiedConc.sources??[]).filter(Boolean))],
+        item:verifiedConc
+      }
+    }
+  }
+  return null
+}
+
 // Astra Review #8: filter graphic board properties out of kb.other and group values by relation.
+// Astra Review #9: separate negative polarity from positive facts and preserve quantifiers.
 // Opus Review #8 §4.3: answer ONLY the queried relation in full sentence form.
 export function lookupInferredKnowledge(wm,term,fieldName){
   if(!wm||typeof term!=='string'||!term.trim())return null
@@ -82,7 +227,7 @@ export function lookupInferredKnowledge(wm,term,fieldName){
   const isBroad=!relKey||relKey==='other'
   if(isBroad){
     const conc=(Array.isArray(wm.conclusions)?wm.conclusions:[]).find(c=>
-      c&&c.verdict!=='unknown'&&fold(c?.subject)===key&&(c.explanation||c.answer))
+      c&&c.verdict!=='unknown'&&(fold(c?.subject)===key||c.rel==='previous_label'||c.rel==='deleted')&&(c.explanation||c.answer))
     if(conc){
       const body=String(conc.explanation||conc.answer||'').trim()
       if(body){
@@ -108,32 +253,59 @@ export function lookupInferredKnowledge(wm,term,fieldName){
   if(facts.length){
     const citations=[...new Set(facts.map(f=>String(f.source??f.origin??'').trim()).filter(Boolean))]
     if(!isBroad){
-      const values=[...new Set(facts.map(f=>String(f.value??'').trim()).filter(Boolean))]
-      if(values.length){
-        const sentence=formatFactSentence(facts[0].subject||term,relKey,values)
-          ||(stripTrailingDots(capFirst(values.join(', ')))+'.')
+      const posFacts=facts.filter(f=>f?.polarity!=='neg')
+      const negFacts=facts.filter(f=>f?.polarity==='neg')
+      const sentences=[]
+      const allValues=[]
+      if(posFacts.length){
+        const vals=[...new Set(posFacts.map(f=>String(f.value??'').trim()).filter(Boolean))]
+        allValues.push(...vals)
+        const quant=posFacts.every(f=>f?.quantifier&&f.quantifier!=='all')?posFacts[0].quantifier:'all'
+        const s=formatFactSentence(posFacts[0].subject||term,relKey,vals,{polarity:'pos',quantifier:quant})
+          ||(stripTrailingDots(capFirst(vals.join(', ')))+'.')
+        if(s)sentences.push(s)
+      }
+      if(negFacts.length){
+        const vals=[...new Set(negFacts.map(f=>String(f.value??'').trim()).filter(Boolean))]
+        allValues.push(...vals)
+        const quant=negFacts.every(f=>f?.quantifier&&f.quantifier!=='all')?negFacts[0].quantifier:'all'
+        const s=formatFactSentence(negFacts[0].subject||term,relKey,vals,{polarity:'neg',quantifier:quant})
+          ||('Cannot '+vals.join(', ')+'.')
+        if(s)sentences.push(s)
+      }
+      if(sentences.length){
         return {
           kind:'facts',
           matched:facts[0].subject||term,
-          values,
+          values:[...new Set(allValues)],
           citations,
-          body:sentence,
+          body:sentences.join(' '),
           facts
         }
       }
     }else{
-      const byRel=new Map()
+      const byRelPol=new Map()
       for(const f of facts){
         const rel=stripNs(f?.relation).replaceAll(' ','_')
+        const pol=f?.polarity==='neg'?'neg':'pos'
+        const quant=f?.quantifier&&f.quantifier!=='all'?String(f.quantifier):'all'
         const val=String(f?.value??'').trim()
         if(!rel||!val)continue
-        if(!byRel.has(rel))byRel.set(rel,[])
-        const list=byRel.get(rel)
+        const gKey=rel+'|'+pol+'|'+quant
+        if(!byRelPol.has(gKey))byRelPol.set(gKey,{rel,pol,quant,vals:[]})
+        const list=byRelPol.get(gKey).vals
         if(!list.includes(val))list.push(val)
       }
-      if(byRel.size){
-        const allValues=[...new Set([...byRel.values()].flat())]
-        const parts=[...byRel.entries()].map(([rel,vals])=>humanizeRelation(rel)+': '+vals.join(', '))
+      if(byRelPol.size){
+        const allValues=[...new Set([...byRelPol.values()].flatMap(g=>g.vals))]
+        const parts=[...byRelPol.values()].map(({rel,pol,quant,vals})=>{
+          const qTag=quant!=='all'?' ('+quant+')':''
+          if(rel==='can'||rel==='capable_of'){
+            return (pol==='neg'?'cannot':'can')+': '+vals.join(', ')+qTag
+          }
+          const prefix=pol==='neg'?'not '+humanizeRelation(rel):humanizeRelation(rel)
+          return prefix+': '+vals.join(', ')+qTag
+        })
         return {
           kind:'facts',
           matched:facts[0].subject||term,

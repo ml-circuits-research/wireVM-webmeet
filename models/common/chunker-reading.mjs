@@ -23,12 +23,44 @@ const QUANT_WORDS=Object.freeze({
 const COMPARATIVE_KNOWN=new Set(['more','less','better','worse','further','farther','greater','fewer'])
 const SUPERLATIVE_KNOWN=new Set(['most','least','best','worst','furthest','farthest','greatest','fewest','largest','smallest','biggest','longest','shortest','tallest','highest','lowest','oldest','youngest','earliest','latest','fastest','slowest','heaviest','lightest','widest','narrowest','deepest','richest','poorest','strongest','weakest','hottest','coldest','warmest','coolest'])
 
+import {
+  FIRST_PERSON_PRONOUNS,
+  SECOND_PERSON,
+  FEMALE_PRONOUNS,
+  MALE_PRONOUNS,
+  PLURAL_PRONOUNS
+} from '../../wireVMTools/common/knowledge-base/grammar.mjs'
+
+const PERSONAL_OBJ_PRONOUNS=new Set([
+  ...FIRST_PERSON_PRONOUNS,
+  ...SECOND_PERSON,
+  ...FEMALE_PRONOUNS,
+  ...MALE_PRONOUNS,
+  ...PLURAL_PRONOUNS
+])
+const isPersonalPronounWord=w=>PERSONAL_OBJ_PRONOUNS.has(w)||w==='it'||w==='itself'
+
+function breakChunkCycles(chunks){
+  const byId=new Map(chunks.map(c=>[c.id,c]))
+  for(const c of chunks){
+    for(let g=byId.get(c.verb),n=chunks.length;g&&n--;g=byId.get(g.verb)){
+      if(g===c){delete c.verb;break}
+    }
+  }
+}
+
 // Repair nominal PP attachment when a preposition like "of" introduces a nominal or
 // nominalised clause ("capitals of Europe", "rivers of Malta", "timeline of when ... were born")
 // and the chunker either left .verb unset or fell back to an earlier verb ("Draw").
 // Never changes chunk array order so x0..xN wire order stays 100% invariant.
-function repairNominalPP(chunks){
+function repairNominalPP(chunks,parts=null){
   const byId=new Map(chunks.map(c=>[c.id,c]))
+  const isAncestor=(anc,node)=>{
+    for(let g=byId.get(node?.verb),n=chunks.length;g&&n--;g=byId.get(g.verb)){
+      if(g===anc)return true
+    }
+    return false
+  }
   for(let i=0;i<chunks.length;i++){
     const c=chunks[i]
     if(!c.marker||c.role)continue
@@ -38,19 +70,40 @@ function repairNominalPP(chunks){
     if(c.kind!=='nominal'&&c.kind!=='verb')continue
     const above=c.verb?byId.get(c.verb):undefined
     if(above?.kind==='nominal')continue
+    // Locate the marker chunk introducing `c` (if present) so we never attach `c` to a
+    // pre-nominal modifier/possessor INSIDE `c`'s own PP (e.g. "of [Milan's old name]").
+    let startJ=i-1
+    for(let k=i-1;k>=0;k--){
+      const prev=chunks[k]
+      if(prev.request!==c.request)break
+      if(prev.kind==='marker'){
+        const mkText=parts
+          ?prev.parts.map(idx=>String(parts[idx]?.value??'').toLowerCase()).join(' ')
+          :String(prev.text??'').trim().toLowerCase()
+        if(mkText===mLow||mkText.split(/\s+/).includes(mLow)){startJ=k-1;break}
+      }
+      if(prev.kind==='verb')break
+    }
     // Walk back across marker/modifier/conjunction/auxiliary chunks to find the immediately preceding nominal head.
-    let j=i-1
+    let j=startJ
     while(j>=0){
       const prev=chunks[j]
       if(prev.request!==c.request)break
       if(prev.kind==='nominal'){
-        c.verb=prev.id
+        const prevWords=parts
+          ?prev.parts.map(idx=>String(parts[idx]?.value??'').toLowerCase())
+          :String(prev.text??'').trim().toLowerCase().split(/\s+/)
+        const isPersonalPron=prevWords.length===1&&isPersonalPronounWord(prevWords[0])
+        if(!isAncestor(c,prev)&&!isPersonalPron){
+          c.verb=prev.id
+        }
         break
       }
       if(prev.kind==='verb')break
       j--
     }
   }
+  breakChunkCycles(chunks)
 }
 
 // Attach structured chunk.meta on rows.chunks without modifying x0..xN wire slots.
@@ -173,7 +226,7 @@ function buildSourceOrder(text,words,spans){
 // matches training; appends syntax.coordination (lN), verb complement refs and syntax.relation (rN) so tools such as
 // acknowledgement/reflected() keep full clause structure and continuous sourceOrder wire coverage.
 function anchorWires(chunks,parts){
-  repairNominalPP(chunks)
+  repairNominalPP(chunks,parts)
   const byId=new Map(chunks.map(c=>[c.id,c]))
   const attached=new Map()
   for(const c of chunks){
@@ -360,9 +413,8 @@ export function chunkReading(text,chunked){
       }
     }
     // Break any cycle in local verb pointers.
-    const byId=new Map(localChunks.map(c=>[c.id,c]))
-    for(const c of localChunks)for(let g=byId.get(c.verb),n=localChunks.length;g&&n--;g=byId.get(g.verb))if(g===c)delete c.verb
-    repairNominalPP(localChunks)
+    breakChunkCycles(localChunks)
+    repairNominalPP(localChunks,localParts)
     annotateChunkMeta(localChunks,localParts)
     const {wires:rows,wireId}=anchorWires(localChunks,localParts)
     for(const c of localChunks){
@@ -422,7 +474,8 @@ export function sentenceReadings(reading){
       for(const c of localChunks){
         if(c.verb&&!localIds.has(c.verb))delete c.verb
       }
-      repairNominalPP(localChunks)
+      breakChunkCycles(localChunks)
+      repairNominalPP(localChunks,localParts)
       annotateChunkMeta(localChunks,localParts)
       const {wires:subRows,wireId}=anchorWires(localChunks,localParts)
       for(const c of localChunks){
@@ -580,10 +633,15 @@ function isAnaphoricContinuation(left,right,words,gap,rightIsQuestion){
     const isLocalOver=prevChunk&&words[prevChunk.last]?.toLowerCase()==='over'&&sawNoun
     return !isExistential&&!isLocalOver
   }))return true
-  // Lexical entity repetition across a plain period: keep declarative premises attached to a following
-  // question that shares entities (Opus Type D), while keeping imperative drawing commands separate.
+  // Lexical entity repetition across a plain period: keep 3rd-person declarative premises attached to a following
+  // question that shares entities (Opus Type D), while keeping imperative drawing commands,
+  // discourse-opened corrections ("Sorry, my name is Clara."), and 1st-person statement -> question pairs separate
+  // so sessionState updates commit before the question runs (Astra #9 §3).
   const leftHasImperative=left.some(x=>x.kind==='verb'&&x.form==='imperative')
-  if(!hasStrongBoundary(gap)&&hasLexicalOverlap(left,right,words)&&(!rightIsQuestion||!leftHasImperative))return true
+  const rightOpensDiscourse=right[0]?.kind==='discourse'
+  const isFirstPersonTok=w=>w==='i'||w==='me'||w==='my'||w==='mine'||w==='myself'||w==='we'||w==='us'||w==='our'||w==='ours'||w==='ourselves'
+  const firstPersonStmtToQ=rightIsQuestion&&rWords.some(isFirstPersonTok)&&wordsOfSlice(left,words).some(isFirstPersonTok)
+  if(!hasStrongBoundary(gap)&&!rightOpensDiscourse&&!firstPersonStmtToQ&&hasLexicalOverlap(left,right,words)&&(!rightIsQuestion||!leftHasImperative))return true
   return false
 }
 export function messageReading(text,chunked){

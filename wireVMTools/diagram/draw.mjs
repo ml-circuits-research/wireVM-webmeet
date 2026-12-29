@@ -174,6 +174,26 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     }
     answer(off?'I will not draw from what you tell me. Say “draw what I say” to switch it back on.':'I will draw what you tell me.')
   }else if(op==='inspect'||op==='inventory'){
+    // Consult verified board & board-history workingMemory conclusions first when this answering tool runs
+    // (Opus #9 §2a & §4a: e.g. "Which node did I delete?", "What was Lyon called before?", "Which thing on the board is no tool?").
+    if(c.groundedContext===true&&scope?.inferred){
+      const wm=scope.inferred
+      const concs=Array.isArray(wm.conclusions)?wm.conclusions:[]
+      const hasBoardSet=Array.isArray(wm.sets)&&wm.sets.some(st=>st?.kind==='board.node')
+      const targetObj=op==='inspect'?item(a.target):null
+      const boardConc=concs.find(cc=>cc&&cc.verdict!=='unknown'&&(cc.explanation||cc.answer)&&(
+        cc.rel==='deleted'||
+        (cc.rel==='previous_label'&&(!targetObj||String(cc.subject??'').toLowerCase()===String(targetObj.label??'').toLowerCase()))||
+        hasBoardSet
+      ))
+      if(boardConc){
+        const body=String(boardConc.explanation||boardConc.answer).trim()
+        if(body){
+          answer(body,'answer',targetObj?[targetObj.id]:[])
+          return {scene,focus,pending,revision,matches,history,response,svg,story}
+        }
+      }
+    }
     const list=op==='inspect'?[item(a.target)]:scene.objects
     const lines=list.map(o=>{
       let line=describe(o)

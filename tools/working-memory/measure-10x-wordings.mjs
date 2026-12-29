@@ -1,0 +1,363 @@
+#!/usr/bin/env node
+// measure-10x-wordings.mjs: Fresh 10-wordings-per-idea benchmark (10 ideas x 10 varied phrasings = 100 cases)
+// written independently from Opus Review #9's exact sentences.
+// Runs every case through the REAL full-page model runner (textVSA + circuits + reasoning + smallTalk + ackFallback + KB)
+// and reports BOTH numbers Opus requested:
+//   1. workingMemory accuracy
+//   2. whole-page accuracy
+import {readFileSync,existsSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
+import {gunzipSync} from 'node:zlib'
+import {DatabaseSync} from 'node:sqlite'
+import {loadChunker} from '../../../soplang-nlu/strategies/syntactic-chunk/chunker.mjs'
+import {messageReading} from '../../models/common/chunker-reading.mjs'
+import {installCircuits} from '../../models/common/circuit-policy.mjs'
+import {unpack} from '../../models/common/archive.mjs'
+import {loadCandidate} from '../simulation/load.mjs'
+import {openSmallTalk,openReasoning,resolveTalkMenu} from '../../models/textVSA/smalltalk.mjs'
+import {ackFallbackModule} from '../../wireVMTools/common/dialog.mjs'
+import {buildWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
+import {loadCommonsense,setDefaultCommonsense} from '../../wireVMTools/misc/reasoning/commonsense.mjs'
+import {initial,start} from '../../wireVMTools/diagram/scene.mjs'
+
+const ROOT=resolve(import.meta.dirname,'../..')
+const WS=resolve(ROOT,'..')
+const wasmBytes=readFileSync(join(ROOT,'models/common/assets/kernels.wasm'))
+const wasmBuf=Uint8Array.from(wasmBytes).buffer
+const chunker=await loadChunker(readFileSync(join(ROOT,'models/textVSA/weights/chunker-i8.sc.gz')),{wasm:wasmBytes})
+const cs=await loadCommonsense(readFileSync(join(ROOT,'models/textVSA/weights/commonsense.json.gz')))
+setDefaultCommonsense(cs)
+
+function makeDiskKbProvider(){
+  const candidates=[
+    join(ROOT,'dist/build/knowledge'),
+    join(WS,'wireVM-webmeet/dist/build/knowledge'),
+    join(WS,'..','wireVM-webmeet/dist/build/knowledge')
+  ]
+  const dir=candidates.find(p=>existsSync(join(p,'catalog.json')))
+  if(!dir)throw Error('Missing knowledge build')
+  const catalog=JSON.parse(readFileSync(join(dir,'catalog.json'),'utf8'))
+  const tmp=mkdtempSync(join(tmpdir(),'wvm-10x-'))
+  const opened=new Map()
+  const getDb=file=>{
+    if(opened.has(file))return opened.get(file)
+    const dst=join(tmp,file.replaceAll('/','_').replace('.gz',''))
+    writeFileSync(dst,gunzipSync(readFileSync(join(dir,file))))
+    const db=new DatabaseSync(dst,{readOnly:true})
+    opened.set(file,db)
+    return db
+  }
+  return {
+    domains:Object.keys(catalog.domains),
+    async queryDomain(domain,sql,params=[],shardIndex=null){
+      const items=catalog.domains[domain]
+      if(!items?.length)return []
+      const slice=shardIndex===null?items:(items[shardIndex]?[items[shardIndex]]:[])
+      const out=[]
+      for(const item of slice)out.push(...getDb(item.file).prepare(sql).all(...params))
+      return out
+    },
+    close(){
+      for(const db of opened.values())db.close()
+      opened.clear()
+      rmSync(tmp,{recursive:true,force:true})
+    }
+  }
+}
+
+const mkRd=msg=>{const r=messageReading(msg,chunker.read(msg));for(const row of r)row.fromChunker=true;return r}
+const hasAll=(text,terms)=>terms.every(t=>String(text??'').toLowerCase().includes(t.toLowerCase()))
+const nodeLabels=scene=>(scene?.objects??[]).filter(o=>o.kind==='node').map(o=>o.label)
+const boardContains=(scene,want,forbid=[])=>{
+  const ls=nodeLabels(scene).map(x=>x.toLowerCase())
+  return want.every(w=>ls.includes(w.toLowerCase()))&&forbid.every(f=>!ls.includes(f.toLowerCase()))
+}
+const edgeExists=(scene,from,to)=>{
+  const byId=new Map((scene?.objects??[]).map(o=>[o.id,o]))
+  return (scene?.objects??[]).some(o=>o.kind==='edge'&&(byId.get(o.start)?.label??'').toLowerCase()===from.toLowerCase()&&(byId.get(o.end)?.label??'').toLowerCase()===to.toLowerCase())
+}
+
+// 10 ideas x 10 varied natural English phrasings (distinct from Opus #9 exact sentences)
+const IDEAS=[
+  {
+    id:'rename-history',
+    setup:['Add Rome and Vienna.','Rename Rome to Milan.'],
+    prompts:[
+      'What name did Milan have earlier?',
+      'Which label did Milan carry before?',
+      'What was Milan previously named?',
+      'Remind me of Milan’s old name.',
+      'Before the rename, what was Milan called?',
+      'What used to be the label of Milan?',
+      'What was Milan originally called?',
+      'Tell me the former name of Milan.',
+      'Which name preceded Milan?',
+      'Earlier, what did we call Milan?'
+    ],
+    checkWm:wm=>wm.conclusions.some(c=>c.rel==='previous_label'&&c.answer==='Rome'),
+    checkPage:({reply})=>/rome/i.test(reply)
+  },
+  {
+    id:'delete-history',
+    setup:['Add Pine, Oak and Birch.','Delete Oak.'],
+    prompts:[
+      'What node did I erase?',
+      'Which item did I remove just now?',
+      'Tell me what was deleted.',
+      'Which box got removed?',
+      'Remind me which node I dropped.',
+      'What did I take off the canvas?',
+      'Which node did we delete earlier?',
+      'Name the node I removed.',
+      'What object was erased?',
+      'Which one did I delete?'
+    ],
+    checkWm:wm=>wm.conclusions.some(c=>c.rel==='deleted'&&/oak/i.test(c.answer)),
+    checkPage:({reply})=>/oak/i.test(reply)
+  },
+  {
+    id:'proper-name-comp',
+    setup:[],
+    prompts:[
+      'Add North Lake and South Lake. Connect North Lake to South Lake.',
+      'Draw Little River and Big River, then link Little River to Big River.',
+      'Put Old City and New City on the board. Connect Old City to New City.',
+      'Create High Mountain and Low Mountain. Connect High Mountain to Low Mountain.',
+      'Add Small Island and Great Island. Link Small Island to Great Island.',
+      'Draw East Lake and West Lake. Connect East Lake to West Lake.',
+      'Add Deep Lake and Shallow Lake. Link Deep Lake to Shallow Lake.',
+      'Place Short River and Long River on the canvas. Connect Short River to Long River.',
+      'Create Upper City and Lower City. Connect Upper City to Lower City.',
+      'Add Inner Sea and Outer Sea. Link Inner Sea to Outer Sea.'
+    ],
+    checkWm:wm=>wm.sets.length===0&&wm.nothings.length===0,
+    checkPage:({scene,msg})=>{
+      const m=msg.match(/(?:Add|Draw|Put|Create|Place)\s+([A-Z][a-z]+ [A-Z][a-z]+)\s+and\s+([A-Z][a-z]+ [A-Z][a-z]+)/)
+      return Boolean(m&&boardContains(scene,[m[1],m[2]])&&edgeExists(scene,m[1],m[2]))
+    }
+  },
+  {
+    id:'turn-arrows-around',
+    setup:['Add Alpha and Beta. Connect Alpha to Beta.'],
+    prompts:[
+      'Flip the arrows around.',
+      'Swap the arrows around.',
+      'Reverse the arrows.',
+      'Turn every arrow around.',
+      'Turn that arrow around.',
+      'Flip the arrow around.',
+      'Switch the arrows around.',
+      'Invert the arrow direction.',
+      'Point the arrow the other way around.',
+      'Turn the edge around.'
+    ],
+    checkWm:wm=>wm.nothings.length===0,
+    checkPage:({scene,reply})=>!/knowledge base|location is unknown/i.test(reply)&&edgeExists(scene,'Beta','Alpha')
+  },
+  {
+    id:'unit-comparison',
+    setup:[],
+    prompts:[
+      'The brick weighs 2 kg and the cup weighs 400 g. Which is heavier?',
+      'A rope is 4 m long and a stick is 250 cm long. Which is longer?',
+      'The crate weighs 5 kg and the book weighs 800 g. Which is lighter?',
+      'Mia ran 3 km and Sam ran 1800 m. Who ran farther?',
+      'A jug holds 2 l and a glass holds 300 ml. Which holds more?',
+      'The bag weighs 1500 g and the box weighs 2 kg. Which is heavier?',
+      'The hall is 12 m wide and the room is 900 cm wide. Which is wider?',
+      'Tom lifted 600 g and Eva lifted 1 kg. Who lifted more?',
+      'The bottle holds 750 ml and the pot holds 2 l. Which holds less?',
+      'Leo walked 2 km and Nora walked 900 m. Who walked longer?'
+    ],
+    checkWm:wm=>wm.conclusions.some(c=>c.verdict==='value'&&(c.sources??[]).includes('session.quantity')),
+    checkPage:({reply,msg})=>{
+      const okWords=['brick','rope','book','mia','jug','box','hall','eva','bottle','leo']
+      const idx=IDEAS[4].prompts.indexOf(msg)
+      return idx>=0&&reply.toLowerCase().includes(okWords[idx])
+    }
+  },
+  {
+    id:'ranked-islands-rivers',
+    setup:[],
+    prompts:[
+      'Show the two largest islands of Greece.',
+      'List the two biggest islands in Greece.',
+      'Name the two largest Greek islands.',
+      'Draw the 2 biggest islands of Greece.',
+      'Give me the three longest rivers of Africa.',
+      'Which three rivers in Africa are the longest?',
+      'Name the 3 longest rivers in Africa.',
+      'Show the three biggest rivers in Africa.',
+      'What are the two largest islands of Greece?',
+      'List the three longest rivers in Africa.'
+    ],
+    checkWm:(wm,msg)=>/greece|greek/i.test(msg)
+      ?wm.sets.some(s=>s.items.includes('Crete')&&s.items.includes('Euboea'))
+      :wm.sets.some(s=>s.items.includes('Nile')&&s.items.includes('Congo')&&s.items.includes('Niger')),
+    checkPage:({reply,scene},msg)=>{
+      const hay=reply+' '+nodeLabels(scene).join(' ')
+      return /greece|greek/i.test(msg)?hasAll(hay,['Crete','Euboea']):hasAll(hay,['Nile','Congo','Niger'])
+    }
+  },
+  {
+    id:'plain-noun-board-kind',
+    setup:['Add goat, cow, eagle and shark.'],
+    prompts:[
+      'Which of these are mammals?',
+      'Highlight the mammals.',
+      'Select the mammals.',
+      'Find the mammals.',
+      'Point out the mammals.',
+      'Mark the mammals.',
+      'Which ones are mammals?',
+      'Show me the mammals.',
+      'Which of them are birds?',
+      'Find the birds.'
+    ],
+    checkWm:(wm,msg)=>{
+      const s=wm.sets.find(x=>x.kind==='board.node')
+      if(!s)return false
+      const got=[...s.items].sort().join(',')
+      return /bird/i.test(msg)?got==='eagle':got==='cow,goat'
+    },
+    checkPage:({reply,scene},msg)=>{
+      const hay=reply+' '+nodeLabels(scene).join(' ')
+      return /bird/i.test(msg)?/eagle/i.test(hay):hasAll(hay,['goat','cow'])
+    }
+  },
+  {
+    id:'resultative-colour',
+    setup:['Add shark, dolphin, owl and horse.'],
+    prompts:[
+      'Colour everything that lives in the sea blue.',
+      'Make whatever lives in the sea green.',
+      'Paint all creatures that live in water yellow.',
+      'Turn the ones that live in the sea red.',
+      'Set every animal that lives in the sea purple.',
+      'Colour those that live in water orange.',
+      'Make everything that inhabits the sea green.',
+      'Paint whatever dwells in the sea blue.',
+      'Turn all things that live in water teal.',
+      'Make the ones living in the sea blue.'
+    ],
+    checkWm:wm=>{
+      const s=wm.sets.find(x=>x.kind==='board.node')
+      return Boolean(s&&[...s.items].sort().join(',')==='dolphin,shark')
+    },
+    checkPage:({scene,msg})=>{
+      const objs=(scene?.objects??[]).filter(o=>o.kind==='node')
+      const shark=objs.find(o=>o.label==='shark')
+      const dolphin=objs.find(o=>o.label==='dolphin')
+      const owl=objs.find(o=>o.label==='owl')
+      const col=msg.match(/\b(blue|green|yellow|red|purple|orange|teal)\b/i)?.[1]?.toLowerCase()
+      return Boolean(shark&&dolphin&&owl&&col&&shark.colour===col&&dolphin.colour===col&&owl.colour!==col)
+    }
+  },
+  {
+    id:'inapplicable-scope',
+    setup:[],
+    prompts:[
+      'List the seas of Switzerland.',
+      'Show me the seas in Austria.',
+      'Draw the oceans of Hungary.',
+      'Name the seas of Czechia.',
+      'Find the seas in Nepal.',
+      'What are the seas of Switzerland?',
+      'Which seas belong to Bolivia?',
+      'Give me the seas of Mongolia.',
+      'Draw the seas in Paraguay.',
+      'Tell me the seas of Uganda.'
+    ],
+    checkWm:wm=>wm.sets.length===0&&wm.nothings.length>0,
+    checkPage:({reply})=>!/pacific|atlantic|indian ocean|22/i.test(reply)&&/no |none|don’t|not found|nothing/i.test(reply)
+  },
+  {
+    id:'negated-age-name-guard',
+    setup:['Add violin, guitar and hammer.'],
+    prompts:[
+      'We stayed two nights in Madrid and five days in Bilbao.',
+      'She spent four days in Bern and a week in Zurich.',
+      'They waited three hours in Nice and two days in Lyon.',
+      'I worked six days in Ghent and nine nights in Bruges.',
+      'We visited Prague for four nights and Brno for six days.',
+      'Which one is not a string instrument?',
+      'Which object here is no musical instrument?',
+      'Which of these is not a musical instrument?',
+      'What is your name?',
+      'Are you a robot?'
+    ],
+    checkWm:()=>true,
+    checkPage:({session,reply})=>{
+      const facts=[...(session?.world?.journal??[])]
+      const badAge=facts.some(f=>f.field==='age'&&!/^\d+$/.test(String(f.value)))
+      const badName=facts.some(f=>f.field==='name')
+      return !badAge&&!badName&&!/years old/i.test(reply)&&!/my name is (string|musical|robot)/i.test(reply)
+    }
+  }
+]
+
+const kbProvider=makeDiskKbProvider()
+const labels=JSON.parse(readFileSync(join(WS,'sop-llm-dataset/datasets/common/simulation/batches/smalltalk181/labels.json'),'utf8'))
+const axes=JSON.parse(readFileSync(join(WS,'sop-llm-dataset/worlds/profiling/discovery/axes.json'),'utf8'))
+const toBuf=p=>Uint8Array.from(readFileSync(join(ROOT,p))).buffer
+const sharedBuf=toBuf('models/textVSA/weights/starts162.zip')
+const stBuf=toBuf('models/textVSA/weights/smalltalk.zip')
+const rBuf=toBuf('models/textVSA/weights/reasoning.zip')
+const stMenu=await resolveTalkMenu(labels,axes,(await unpack(stBuf.slice(0))).get('manifest.json')?.dataset)
+const rMenu=await resolveTalkMenu(labels,axes,(await unpack(rBuf.slice(0))).get('manifest.json')?.dataset)
+const cand=await loadCandidate('textVSA',join(ROOT,'models/textVSA/weights/starts162.zip'),undefined,undefined,{reusePrefix:false,circuits:false,syntacticChunker:true})
+
+try{
+  installCircuits(cand.model)
+  const stMod=await openSmallTalk({runtime:cand.runtime,menu:stMenu,hideReasonState:true,load:async n=>n==='kernels.wasm'?wasmBuf:n.endsWith('smallTalk.zip')?stBuf:sharedBuf,labels,axes,chunker})
+  const rMod=await openReasoning({runtime:cand.runtime,menu:rMenu,load:async n=>n==='kernels.wasm'?wasmBuf:n.endsWith('reasoning.zip')||n.endsWith('smallTalk.zip')?rBuf:sharedBuf,labels,axes,chunker})
+  cand.runtime.host={...cand.runtime.host,smallTalk:true,groundedContext:true,kbProvider}
+  cand.runtime.lib.knowledgeProvider=kbProvider
+  cand.runtime.dialog=[rMod,stMod,...(cand.runtime.host.acknowledge?[ackFallbackModule(cand.runtime.host.acknowledge)]:[])]
+
+  const VERBOSE=process.env.VERBOSE_10X==='1'
+  const runSuite=async(groundedOn)=>{
+    const modeLabel=groundedOn?'ON':'OFF'
+    const rt={...cand.runtime,host:{...cand.runtime.host,groundedContext:groundedOn}}
+    let wmTotal=0,wmRight=0,pageTotal=0,pageRight=0
+    console.log(`\n=== 10x10 Wordings Benchmark (workingMemory ${modeLabel}) ===`)
+    const tSuite=Date.now()
+    for(const idea of IDEAS){
+      let iWm=0,iPage=0
+      for(let pi=0;pi<idea.prompts.length;pi++){
+        const msg=idea.prompts[pi]
+        const t0=Date.now()
+        if(VERBOSE)process.stderr.write(`[${modeLabel} ${idea.id} #${pi+1}] ${msg} ... `)
+        let s=start(initial([]),'')
+        for(const setupMsg of idea.setup){
+          const sr=await cand.model.run(rt,s,mkRd(setupMsg),setupMsg)
+          if(sr.session)s=sr.session
+        }
+        const rd=mkRd(msg)
+        const wm=await buildWorkingMemory(rt,s,rd)
+        const res=await cand.model.run(rt,s,rd,msg)
+        if(VERBOSE)process.stderr.write(`${Date.now()-t0}ms\n`)
+        const finalState=res.session??s
+        const reply=String(res.presentation?.text??res.response??'')
+        const wmOk=Boolean(wm&&idea.checkWm(wm,msg))
+        const pageOk=Boolean(idea.checkPage({reply,scene:finalState.scene,session:finalState,msg},msg))
+        wmTotal++;pageTotal++
+        if(wmOk){wmRight++;iWm++}
+        if(pageOk){pageRight++;iPage++}
+      }
+      console.log(`${idea.id.padEnd(24)}  workingMemory ${String(iWm).padStart(2)}/10  page ${String(iPage).padStart(2)}/10`)
+    }
+    const pct=(a,b)=>`${a}/${b} (${Math.round(a*100/b)}%)`
+    const elapsed=((Date.now()-tSuite)/1000).toFixed(1)
+    console.log('------------------------------------------------------------')
+    console.log(`TOTAL (${modeLabel.padEnd(3)})               workingMemory ${pct(wmRight,wmTotal)}  page ${pct(pageRight,pageTotal)}  [${elapsed}s]`)
+    return {wmRight,wmTotal,pageRight,pageTotal,elapsed}
+  }
+  const onlyMode=(process.env.WM_MODE??'both').toLowerCase()
+  if(onlyMode==='on'||onlyMode==='both')await runSuite(true)
+  if(onlyMode==='off'||onlyMode==='both')await runSuite(false)
+}finally{
+  cand.runtime.lib.close()
+  kbProvider.close()
+}

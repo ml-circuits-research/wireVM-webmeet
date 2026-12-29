@@ -14,6 +14,7 @@ const PLACE_COLLECTION_SINGULAR=Object.freeze({
   mountain:'mountain',
   lake:'lake',
   sea:'sea',
+  ocean:'sea',
   desert:'desert',
   region:'region'
 })
@@ -94,6 +95,27 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
     return {status:'unknown',source:''}
   }
 
+  function isCollectionKind(raw){
+    const k=normKey(raw)
+    if(!k)return false
+    const kindKey=normalizeKindKey(k,lexical.singularOf)
+    if(!kindKey)return false
+    if(places&&Object.hasOwn(PLACE_COLLECTION_SINGULAR,kindKey))return true
+    return false
+  }
+
+  function countryProperty(country,propKey){
+    if(!country)return null
+    const rel=lexical.relationKeyFor(propKey,'country')||normalizeKindKey(propKey,lexical.singularOf)
+    if(rel==='capital'&&country.capital)return {label:country.capital,rel:'capital',kind:'city',id:'city:'+normKey(country.capital)}
+    if(rel==='continent'&&country.continent)return {label:country.continent,rel:'continent',kind:'continent',id:'continent:'+normKey(country.continent)}
+    if(rel==='currency'&&(country.currencyName||country.currencyCode)){
+      const v=country.currencyName||country.currencyCode
+      return {label:v,rel:'currency',kind:'currency',id:'currency:'+normKey(v)}
+    }
+    return null
+  }
+
   function habitatsOf(name){
     const animal=lookupAnimal(name)
     if(!animal)return []
@@ -113,15 +135,22 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
     const animal=lookupAnimal(nk)
     if(!animal||!animal.habitat.length)return {status:'unknown',source:''}
     const habs=habitatsOf(nk)
-    if(habs.includes(hk))return {status:'yes',source:'general-0'}
+    const targetAliases=typeof lexical.habitatAliases==='function'?lexical.habitatAliases(hk):[hk]
+    for(const alias of targetAliases){
+      if(habs.includes(alias))return {status:'yes',source:'general-0'}
+    }
     // Astra #1: a missing entry in a habitat list does NOT establish "no" unless explicitly negated
     // or declared disjoint; return 'unknown' so uncertain nodes are never deleted on missing data.
     if(commonsense?.lookup){
       const rows=commonsense.lookup(name,'at_loc')
-      if(rows.some(r=>r.polarity<0&&normKey(r.object)===hk))return {status:'no',source:'commonsense'}
+      for(const alias of targetAliases){
+        if(rows.some(r=>r.polarity<0&&normKey(r.object)===alias))return {status:'no',source:'commonsense'}
+      }
       if(typeof commonsense.areDisjoint==='function'){
         for(const h of habs){
-          if(commonsense.areDisjoint(h,hk))return {status:'no',source:'commonsense'}
+          for(const alias of targetAliases){
+            if(commonsense.areDisjoint(h,alias))return {status:'no',source:'commonsense'}
+          }
         }
       }
     }
@@ -215,6 +244,23 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
         rawItems=places.lakes.filter(inScope).map(l=>({label:l.name,measure:l.area,source:'places-2'}))
         axis='area_about';unit='km²';scale='size'
       }else if(kindKey==='sea'){
+        // Sea records carry no country/continent membership in places-2:
+        // NEVER ignore an explicit scopeName and return the unfiltered global list (Opus #9 §4b Gap 3).
+        if(sk){
+          return {
+            status:'no-records',
+            reason:'scope-not-applicable',
+            kind:kindKey,
+            knownKind:true,
+            items:[],
+            measures:[],
+            axis:'area_about',
+            scale:'size',
+            unit:'km²',
+            way:way||'up',
+            source:'places-2'
+          }
+        }
         rawItems=places.seas.map(s=>({label:s.name,measure:s.area,source:'places-2'}))
         axis='area_about';unit='km²';scale='size'
       }else if(kindKey==='desert'){
@@ -437,6 +483,7 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
 
   return {
     ancestorSet,isA,isAStatus,canDo,hasHabitat,habitatsOf,checkPredicate,
+    isCollectionKind,countryProperty,
     queryEntities,oddOneOut,synonymsAmong,diagramAdvice,knownTerm
   }
 }

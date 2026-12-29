@@ -11,6 +11,53 @@ import {constantFeatures} from '../../models/common/encoder.mjs'
 import reportBook from './report-book.mjs'
 import {lookupInferredKnowledge} from '../common/working-memory/replies.mjs'
 import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
+import {WH_WORDS,CLOSED_CLASS_WORDS} from '../common/knowledge-base/grammar.mjs'
+
+const isQuestionOrModifierName=(sentences,value)=>{
+  const valLow=String(value??'').trim().toLowerCase()
+  if(!valLow||!Array.isArray(sentences)||!sentences.length)return null
+  for(const rows of sentences){
+    const order=rows?.sourceOrder??[]
+    const lowAll=order.map(p=>String(p?.value??'').trim().toLowerCase())
+    const isQ=order.some(p=>p?.ask||p?.value==='?')||
+      (Array.isArray(rows?.chunks)&&rows.chunks.some(c=>c?.kind==='verb'&&c.form==='interrogative'))
+    const hasExplicitNamingInQ=lowAll.some((w,i)=>
+      (w==='call'||w==='name'||w==='nickname')&&
+      (lowAll[i+1]==='you'||lowAll[i+1]==='me')&&
+      lowAll[i+2]===valLow
+    )
+    if(isQ&&!hasExplicitNamingInQ)return 'Question cannot set name'
+    // Reject adjective modifiers standing before a common noun in a noun chunk ("musical" in "musical instrument").
+    if(Array.isArray(rows)){
+      for(const nw of rows){
+        if(nw?.type!=='syntax.nominal')continue
+        const head=String(get(nw,'head')??'').trim().toLowerCase()
+        const deps=all(nw,'dependent').map(d=>String(d??'').trim().toLowerCase())
+        if(head&&head!==valLow&&deps.includes(valLow))return 'Modifier cannot set name'
+      }
+    }
+    const valParts=valLow.split(' ').filter(Boolean)
+    if(valParts.length===1){
+      for(let i=0;i+1<lowAll.length;i++){
+        if(lowAll[i]!==valLow)continue
+        const nextTok=order[i+1]
+        const nextPos=String(nextTok?.pos??'').toLowerCase()
+        const nextVal=String(nextTok?.value??'').trim()
+        // If followed immediately by a lowercase content noun in the same chunk (e.g. "musical instrument"), reject.
+        if(Array.isArray(rows?.chunks)){
+          const sameChunk=rows.chunks.find(c=>c?.kind==='nominal'&&(c.parts??[]).includes(i)&&(c.parts??[]).includes(i+1))
+          if(sameChunk&&sameChunk.parts.at(-1)>i&&nextVal&&nextVal[0]===nextVal[0].toLowerCase()&&!CLOSED_CLASS_WORDS.has(nextVal.toLowerCase())){
+            return 'Modifier cannot set name'
+          }
+        }
+        if((nextPos==='noun'||nextPos==='n')&&!WH_WORDS.has(nextVal.toLowerCase())){
+          return 'Modifier cannot set name'
+        }
+      }
+    }
+  }
+  return null
+}
 
 const need=(ok,why)=>{if(!ok)throw Error(why)}
 const callWire=({type,args},id)=>wire(id,type,...Object.entries(args).map(([k,v])=>ref(k,v)))
@@ -101,6 +148,7 @@ export function modelInputs(lib,s,text,transaction){
 const fold=text=>text.trim().toLowerCase()
 export function open(c,lib,parse,s,sentences){
   const tx=bindEditor(c,lib,s,begin(c,parse,s,sentences))
+  if(Array.isArray(sentences))tx.sentences=sentences
   const inside=lib?.config?.nominalWords
   if(Array.isArray(sentences)){
     const quotedPos=[],seenQuoted=new Set(),seenUnquoted=new Set()
@@ -149,6 +197,7 @@ export function bindEditor(c,lib,s,vm){
     mem.set(m.id,m)
   }
   const published=[],allowed=new Set(menu(c,lib))
+  let txRef=null
   const evidence=new Set(vm.inputs.filter(w=>w.type==='vm.value').map(w=>w.id))
   let aborted=false,n=0,terminal,busy=false
   const snapshots=new Map()
@@ -314,6 +363,11 @@ export function bindEditor(c,lib,s,vm){
       if(args.act)need(['write','correct','deny'].includes(act),'Unsupported mutation')
       if(key!=='*'&&key!=='?')supports(target(subject),act)
       if(args.value)literal(args.value)
+      if(p.name==='name'&&(act==='write'||act==='correct')&&args.value&&txRef?.sentences){
+        const valText=get(mem.get(args.value),'text')
+        const nameErr=isQuestionOrModifierName(txRef.sentences,valText)
+        need(!nameErr,nameErr)
+      }
       const before=vm.circuit
       step(act==='value'?'read':act,{address,...(args.value?{value:args.value}:{})})
       if(act==='value'&&key!=='*'){
@@ -383,7 +437,7 @@ export function bindEditor(c,lib,s,vm){
       aborted=false
     }
   }
-  return {inputs:vm.inputs,state:vm.state,markers,published,mem,parameterLog:vm.parameterLog,...c.partialResults?{savepoint}:{},
+  txRef={inputs:vm.inputs,state:vm.state,markers,published,mem,parameterLog:vm.parameterLog,...c.partialResults?{savepoint}:{},
     snapshot:id=>snapshots.get(id),
     step(item){try{return execute(item)}catch(e){aborted=true;throw e}},
     finish(){
@@ -394,4 +448,5 @@ export function bindEditor(c,lib,s,vm){
       if(compose&&snapshots.size)return finishLibrary()
       return vm.finish()
     }}
+  return txRef
 }

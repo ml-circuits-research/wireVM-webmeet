@@ -9,9 +9,9 @@ import {clock} from './state.mjs'
 import {emptyWorld,view as worldView} from '../profiling/facts.mjs'
 import reportBook from '../profiling/report-book.mjs'
 import {loadDefaultCommonsense,emptyCommonsense} from '../misc/reasoning/commonsense.mjs'
-import {getCachedWorkingMemory} from './working-memory/index.mjs'
+import {buildWorkingMemory,getCachedWorkingMemory} from './working-memory/index.mjs'
 import {FIRST_PERSON} from './knowledge-base/grammar.mjs'
-import {groundedReply,lookupInferredKnowledge,lookupInferredFrame} from './working-memory/replies.mjs'
+import {groundedReply,lookupInferredKnowledge,lookupInferredFrame,matchWorkingMemoryAnswer} from './working-memory/replies.mjs'
 
 function partMentionsBoardNode(reading,scene){
   const objs=scene?.objects??[]
@@ -413,10 +413,16 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               turn:baseIndex
             }
           }else if(inferred&&lastFindQuery){
-            const unifiedFind=lookupInferredKnowledge(inferred,lastFindQuery,'other')
-            if(unifiedFind&&unifiedFind.kind!=='nothing'){
-              customKbReply=unifiedFind.body
-              citations=[...new Set([...citations,...unifiedFind.citations])]
+            const wmFind=matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:lastFindQuery})
+            if(wmFind&&wmFind.body){
+              customKbReply=wmFind.body
+              citations=[...new Set([...citations,...(wmFind.citations??[])])]
+            }else{
+              const unifiedFind=lookupInferredKnowledge(inferred,lastFindQuery,'other')
+              if(unifiedFind&&unifiedFind.kind!=='nothing'){
+                customKbReply=unifiedFind.body
+                citations=[...new Set([...citations,...unifiedFind.citations])]
+              }
             }
           }
         }else if(raw.type==='tool.knowledge-get'){
@@ -434,6 +440,15 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
               const matched=get(batchWire,'matched')||''
               const total=Number(get(batchWire,'total')??0)
               const qTerm=get(batchWire,'term')||lastFindQuery||'that'
+              const wmOther=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',call:mapped,queryTerm:matched||qTerm,fieldName:field}):null
+              if(wmOther&&wmOther.body){
+                lastGet=mapped;getCalls.push(mapped);getCount++
+                customKbReply=wmOther.body
+                citations=[...new Set([...citations,...(wmOther.citations??[])])]
+                calls.push({...mapped,origin})
+                receipts.push({position:calls.length,type:mapped.type,status:wmOther.kind==='nothing'?'missing':'done',field,direction:dir,batch:batchWire.id,proofCount:(wmOther.citations??[]).length,citations:wmOther.citations??[],origin})
+                continue
+              }
               const unified=inferred?lookupInferredKnowledge(inferred,matched||qTerm,field):null
               lastGet=mapped
               getCalls.push(mapped)
@@ -492,6 +507,17 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           }
           mapped={type:'tool.knowledge-get',args:{batch:batchId,field,direction:dir}}
           const kbTerm=(lastBatch?(get(lastBatch,'matched')||get(lastBatch,'term')):'')||lastFindQuery
+          if(inferred){
+            const wmAns=matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',call:mapped,queryTerm:kbTerm,fieldName:field})
+            if(wmAns&&wmAns.body){
+              customKbReply=wmAns.body
+              citations=[...new Set([...citations,...(wmAns.citations??[])])]
+              lastGet=mapped;getCalls.push(mapped);getCount++
+              calls.push({...mapped,origin})
+              receipts.push({position:calls.length,type:mapped.type,status:wmAns.kind==='nothing'?'missing':'done',field,direction:dir,batch:lastBatch?.id??batchId,proofCount:(wmAns.citations??[]).length,citations:wmAns.citations??[],origin})
+              continue
+            }
+          }
           if(inferred&&Array.isArray(inferred.nothings)&&inferred.nothings.length){
             const miss=inferred.nothings.find(n=>n&&n.reason==='no-records'&&n.detail&&lower(n.spanLabel).includes(lower(kbTerm)))
             if(miss){
@@ -545,8 +571,12 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
           const total=Number(get(lastBatch,'total')??0)
           const matched=get(lastBatch,'matched')||''
           const qDisplay=lastFindQuery||matched||get(lastBatch,'term')||'that'
-          const unifiedErr=inferred?lookupInferredKnowledge(inferred,matched||qDisplay,'other'):null
-          if(unifiedErr&&unifiedErr.kind!=='nothing'){
+          const wmErr=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-get',queryTerm:matched||qDisplay}):null
+          const unifiedErr=!wmErr?.body&&inferred?lookupInferredKnowledge(inferred,matched||qDisplay,'other'):null
+          if(wmErr&&wmErr.body){
+            toolResponse=wmErr.body
+            citations=[...new Set([...citations,...(wmErr.citations??[])])]
+          }else if(unifiedErr&&unifiedErr.kind!=='nothing'){
             toolResponse=unifiedErr.body
             citations=[...new Set([...citations,...unifiedErr.citations])]
           }else{
@@ -560,6 +590,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     }
     const res=tx.finish()
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    else if(res.error)receipts.push({issue:res.error,origin})
     const allObs=tx.observations?.length?tx.observations:(res.observations??[])
     if(allObs.length)observations.push(...allObs)
     if(!res.error&&res.session){
@@ -579,8 +610,12 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
         toolResponse=formatted.body||res.response
         citations=formatted.citations
       }else if(lastBatch){
-        if(Number(get(lastBatch,'total')??0)===0||batchFacts.length===0){
-          const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
+        const term=get(lastBatch,'term')||get(lastBatch,'matched')||'that'
+        const wmBatch=inferred?matchWorkingMemoryAnswer(inferred,{toolType:'tool.knowledge-find',queryTerm:get(lastBatch,'matched')||term}):null
+        if(wmBatch&&wmBatch.body){
+          toolResponse=wmBatch.body
+          citations=[...new Set([...citations,...(wmBatch.citations??[])])]
+        }else if(Number(get(lastBatch,'total')??0)===0||batchFacts.length===0){
           toolResponse=`I don’t know — I have nothing on record about “${term}”.`
         }else{
           const matched=lower(get(lastBatch,'matched')||get(lastBatch,'term')||'')
@@ -622,6 +657,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       res={error:e.message,observations:tx.observations,receipts:[]}
     }
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    else if(res.error)receipts.push({issue:res.error,origin})
     if(res.observations?.length)observations.push(...res.observations)
     if(!res.error&&res.session){
       const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
@@ -679,6 +715,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       const taggedCall={...mapped,origin}
       calls.push(taggedCall)
       if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    else if(res.error)receipts.push({issue:res.error,origin})
       if(res.observations?.length)observations.push(...res.observations)
       if(!res.error&&res.session){
         const targetIndex=stage==='close'?baseIndex+2:(session?.index??res.session.index)
@@ -692,9 +729,14 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
       }
       if(inferred&&mapped.type==='tool.frame-lookup'&&status==='unknown'){
         const subjKey=String(mapped.args?.subject??'').startsWith('party.')?mapped.args.subject.slice(6):mapped.args?.subject
-        const unifiedFrame=lookupInferredFrame(inferred,subjKey,mapped.args?.field)
-        if(unifiedFrame&&unifiedFrame.status==='known'&&unifiedFrame.value){
-          toolResponse=unifiedFrame.value+(unifiedFrame.source?' ['+unifiedFrame.source+']':'')
+        const wmHist=matchWorkingMemoryAnswer(inferred,{toolType:'tool.frame-lookup',call:mapped,fieldName:mapped.args?.field})
+        if(wmHist&&wmHist.body&&(wmHist.item?.rel==='previous_label'||wmHist.item?.rel==='deleted')){
+          toolResponse=wmHist.body
+        }else{
+          const unifiedFrame=lookupInferredFrame(inferred,subjKey,mapped.args?.field)
+          if(unifiedFrame&&unifiedFrame.status==='known'&&unifiedFrame.value){
+            toolResponse=unifiedFrame.value+(unifiedFrame.source?' ['+unifiedFrame.source+']':'')
+          }
         }
       }
       if(mapped.type==='tool.frame-confirm')confirmStatuses.push(status)
@@ -722,6 +764,7 @@ async function runCalls(runtime,session,reading,proposed,origin,{allowSketch=fal
     const taggedCall={...mapped,origin}
     calls.push(taggedCall)
     if(res.receipts?.length)receipts.push(...res.receipts.map(r=>({...r,origin})))
+    else if(res.error)receipts.push({issue:res.error,origin})
     if(res.observations?.length)observations.push(...res.observations)
     if(!res.error&&!res.cancelled&&res.session){
       if(stage==='prepare'){
@@ -903,12 +946,12 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const unhandledParts=hasCircuits
     ?result.circuits.flatMap((c,i)=>{
       const ps=classifyOutcome(c,c.calls)
-      const pReading=partReadings?.[i]??(Array.isArray(result.partReadings)?result.partReadings[i]:null)??(result.circuits.length===reading.length?[reading[i]]:reading)
+      const pReading=partReadings?.[i]??c.partReading??(Array.isArray(result.partReadings)?result.partReadings[i]:null)??(result.circuits.length===reading.length?[reading[i]]:reading)
       const pChunks=Array.isArray(pReading)&&pReading.every(Array.isArray)?pReading.map(rows=>groupsOf(rows)):chunks
-      return ps.nothing&&!ps.protectedReply?[{index:i+1,circuitIndex:i,reading:pReading,chunks:pChunks,calls:c.calls??[]}]:[]
+      return ps.nothing&&!ps.protectedReply?[{index:i+1,circuitIndex:i,reading:pReading,chunks:pChunks,calls:c.calls??[],workingMemory:c.workingMemory??c.inferred??null}]:[]
     })
     :status.nothing&&!status.protectedReply
-      ?[{index:1,circuitIndex:0,reading,chunks,calls:policyCalls}]
+      ?[{index:1,circuitIndex:0,reading,chunks,calls:policyCalls,workingMemory:result.workingMemory??result.inferred??null}]
       :[]
   let current=preserveDialogueFields(before,result.error?before:(result.session??before))
   const extraCalls=[],extraReceipts=[],extraObs=[]
@@ -922,17 +965,49 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const updatedCircuits=hasCircuits?result.circuits.map(c=>({...c})):null
   const handledPartIndices=new Set()
 
+  // Extract operand text values for tool.reason-calc workingMemory verification (Opus #9 §4a).
+  const calcOperandsOf=decision=>{
+    const wires=Array.isArray(decision?.inputWires)?decision.inputWires:[]
+    const calcCall=(decision?.calls??[]).find(c=>c?.type==='tool.reason-calc')
+    if(!calcCall)return []
+    return [calcCall.args?.a,calcCall.args?.b]
+      .map(id=>wires.find(w=>w?.id===id&&w?.type==='vm.value'))
+      .filter(Boolean)
+      .map(w=>String(get(w,'text')??''))
+  }
+  const wmOverrideForDecision=(wm,decision)=>{
+    if(!wm||!decision||decision.action!=='reply'||decision.useToolReply)return null
+    const dCalls=Array.isArray(decision.calls)?decision.calls:[]
+    if(!dCalls.some(isReasonCall))return null
+    const matched=matchWorkingMemoryAnswer(wm,{
+      calls:dCalls,
+      operandTexts:calcOperandsOf(decision),
+      verdict:decision.verdict??null
+    })
+    if(!matched||!matched.body)return null
+    return matched
+  }
+  const sameStateRef=(a,b)=>a.world===b.world&&a.scene===b.scene&&a.story===b.story&&a.knowledgeFocus===b.knowledgeFocus&&a.history===b.history
+  const stateSnap=s=>({world:s?.world,scene:s?.scene,story:s?.story,knowledgeFocus:s?.knowledgeFocus,history:s?.history})
+
   // Sequential per-part delegation: for every part that textVSA delegated (nothing && !protectedReply),
   // run dialogue modules in order, advancing world (journal + world.reason), talk, knowledgeFocus, and scene.
+  // Astra #9 §3: keep each part's own workingMemory; rebuild it against updated `current` if an earlier
+  // delegated part mutated sessionState; NEVER fall back to whole-message result.workingMemory!
   if(unhandledParts.length>0&&hasCircuits&&result.circuits.length>1){
+    let prevSnap=stateSnap(current)
+    let stateMutated=false
     for(const part of unhandledParts){
+      const curSnap=stateSnap(current)
+      if(!sameStateRef(prevSnap,curSnap)){stateMutated=true;prevSnap=curSnap}
+      let pInferred=part.workingMemory??getCachedWorkingMemory(current,part.reading)??null
+      if(stateMutated&&runtime?.host?.groundedContext===true){
+        pInferred=await buildWorkingMemory(runtime,current,part.reading)
+        part.workingMemory=pInferred
+      }
       let partReasonPrepared=false
       for(const mod of modules){
         if(typeof mod.reply!=='function')continue
-        // Per-part workingMemory (cognitive architecture §1 & Astra): use THAT part's
-        // workingMemory built against the latest committed sessionState; never overwrite
-        // with whole-message context!
-        const pInferred=getCachedWorkingMemory(current,part.reading)??part.workingMemory??result.workingMemory??result.inferred??runtime?.workingMemory??runtime?.grounded??runtime?.inferred??current?.workingMemory??current?.inferred??null
         const pCtx=buildContext(current,part.reading,part.chunks,{
           mentionsBoardNode:partMentionsBoardNode(part.reading,current?.scene??before?.scene??null),
           sceneEmpty:!((current?.scene?.objects??before?.scene?.objects??[]).length),
@@ -988,7 +1063,9 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         extraCalls.push(...pCalls)
         extraReceipts.push(...ran.receipts)
         extraObs.push(...ran.observations)
-        const wording=decision.useToolReply&&ran.toolResponse?ran.toolResponse:
+        const wmHit=wmOverrideForDecision(pInferred,decision)
+        const wording=wmHit?.body?wmHit.body:
+          decision.useToolReply&&ran.toolResponse?ran.toolResponse:
           (decision.action==='reply'&&typeof decision.reply==='string'?decision.reply.trim():'')
         const finalPartText=ran.sketchResponse&&wording?joinLines([ran.sketchResponse,wording]):(ran.sketchResponse||wording)
         if(finalPartText&&decision.replace){
@@ -998,7 +1075,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
             closedBy:mod.name,
             calls:[...part.calls,...pCalls],
             response:finalPartText,
-            presentation:{text:finalPartText,sources:[mod.name],citations:ran.citations??[],knowledge:Boolean(ran.knowledgeFocus)}
+            presentation:{text:finalPartText,sources:[mod.name],citations:wmHit?.citations??ran.citations??[],knowledge:Boolean(ran.knowledgeFocus)}
           }
           handledPartIndices.add(part.circuitIndex)
           replaced=true
@@ -1007,7 +1084,8 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
         const entry={
           module:mod.name,origin:mod.name,stage:'reply',part:part.index,action:decision.action,
           calls:pCalls,receipts:ran.receipts,replaced:Boolean(finalPartText&&decision.replace),reply:finalPartText,
-          ...(decision.say?{say:decision.say}:{}),...(decision.verdict?{verdict:decision.verdict}:{}),...(decision.doubt?{doubt:decision.doubt}:{})
+          ...(decision.say?{say:decision.say}:{}),...(decision.verdict?{verdict:decision.verdict}:{}),...(decision.doubt?{doubt:decision.doubt}:{}),
+          ...(wmHit?.citations?.length?{citations:wmHit.citations}:{})
         }
         events.push(entry)
         if(mod.name==='smallTalk')smallTalkEntry=entry
@@ -1093,7 +1171,9 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
     extraCalls.push(...modCalls)
     extraReceipts.push(...ran.receipts)
     extraObs.push(...ran.observations)
-    const wording=decision.useToolReply&&ran.toolResponse?ran.toolResponse:
+    const wmHit=wmOverrideForDecision(turnInferred,decision)
+    const wording=wmHit?.body?wmHit.body:
+      decision.useToolReply&&ran.toolResponse?ran.toolResponse:
       (decision.action==='reply'&&typeof decision.reply==='string'?decision.reply.trim():'')
     let didReplace=false
     if(wording){
@@ -1131,7 +1211,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
       ...(decision.say?{say:decision.say}:{}),
       ...(decision.verdict?{verdict:decision.verdict}:{}),
       ...(decision.doubt?{doubt:decision.doubt}:{}),
-      ...(ran.citations?.length?{citations:ran.citations}:{})
+      ...(wmHit?.citations?.length?{citations:wmHit.citations}:(ran.citations?.length?{citations:ran.citations}:{}))
     }
     events.push(entry)
     if(mod.name==='smallTalk')smallTalkEntry=entry

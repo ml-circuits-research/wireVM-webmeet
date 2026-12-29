@@ -5,7 +5,7 @@ import {syntaxCircuits} from './circuits.mjs'
 import {chunkProjector} from '../../wireVMTools/common/chunker-input.mjs'
 import {untouchedNodes} from '../../wireVMTools/diagram/untouched.mjs'
 import {activeModules,dialogStart,dialogStartPart,dialogReply} from '../../wireVMTools/common/dialog.mjs'
-import {changeState} from '../../wireVMTools/common/state.mjs'
+import {changeState,recordExchange} from '../../wireVMTools/common/state.mjs'
 import {buildWorkingMemory} from '../../wireVMTools/common/working-memory/index.mjs'
 
 const lines=items=>items.filter(Boolean).join('\n')
@@ -77,10 +77,13 @@ export function assembleCircuits(before,steps,links){
   // There may be several exchanges in the transcript. Never append an
   // artificial exchange or an inferred visitor reply after composition.
   const circuits=steps.map(({calls,decisions,observations,receipts,response,error,partial,interrupted,
-      replySyntax,interviewQuestion,session,presentation,origin,closedBy},i)=>({
+      replySyntax,interviewQuestion,session,presentation,origin,closedBy,workingMemory,inferred,partReading},i)=>({
     index:i+1,calls,decisions,observations,receipts,response,error,partial,interrupted,
     replySyntax,interviewQuestion,turn:session.index/2,presentation,
-    ...(origin?{origin}:{}),...(closedBy?{closedBy}:{})}))
+    ...(origin?{origin}:{}),...(closedBy?{closedBy}:{}),
+    ...(workingMemory!==undefined?{workingMemory}:{}),
+    ...(inferred!==undefined?{inferred}:{}),
+    ...(partReading!==undefined?{partReading}:{})}))
   return {...trace,session,circuits,links,changed,presentation,reply:spoken?.reply,
     ...(ok?{}:{error:text||'All circuits failed'}),
     ...(consent.length?{consent:{type:consent.every(r=>r.consent.type==='bulk-delete')?'bulk-delete':'unknown',targets}}:{}),
@@ -145,28 +148,112 @@ function withHistoryReading(runtime,state,reading,result){
   return {...result,session:{...result.session,talk}}
 }
 
+// Cognitive architecture §3 (Opus #9 §2a + Astra #9 §3):
+// Record every real page exchange (including refusals/errors, excluding cancellations)
+// into session.history with a monotonic exchangeSeq and scene diff (renames, additions, deletions).
+// Leaves pure legacy module-less runs with groundedContext !== true byte-for-byte untouched.
+function diffSceneObjects(beforeScene,afterScene){
+  const beforeObjs=Array.isArray(beforeScene?.objects)?beforeScene.objects:[]
+  const afterObjs=Array.isArray(afterScene?.objects)?afterScene.objects:[]
+  const beforeById=new Map(beforeObjs.filter(o=>o?.id).map(o=>[o.id,o]))
+  const afterById=new Map(afterObjs.filter(o=>o?.id).map(o=>[o.id,o]))
+  const renames=[]
+  const outcomes=[]
+  for(const [id,oldObj] of beforeById.entries()){
+    const newObj=afterById.get(id)
+    if(!newObj){
+      outcomes.push({op:'delete',id,kind:oldObj.kind??'node',label:String(oldObj.label??id)})
+    }else if(String(oldObj.label??'')!==String(newObj.label??'')){
+      renames.push({id,kind:newObj.kind??oldObj.kind??'node',from:String(oldObj.label??''),to:String(newObj.label??'')})
+    }
+  }
+  for(const [id,newObj] of afterById.entries()){
+    if(!beforeById.has(id)){
+      outcomes.push({op:'add',id,kind:newObj.kind??'node',label:String(newObj.label??id)})
+    }
+  }
+  return {renames,outcomes}
+}
+
+function collectOffered(result){
+  const offered=[]
+  if(Array.isArray(result?.consent?.targets)){
+    for(const t of result.consent.targets){
+      if(t&&typeof t==='object')offered.push({id:t.id??'',label:String(t.label??t.name??'')})
+      else if(t)offered.push({id:String(t),label:String(t)})
+    }
+  }
+  for(const r of (Array.isArray(result?.receipts)?result.receipts:[])){
+    if(r?.resolution?.decision==='ask'&&Array.isArray(r?.resolution?.candidates)){
+      for(const c of r.resolution.candidates){
+        if(c&&typeof c==='object')offered.push({id:c.id??'',label:String(c.label??c.name??'')})
+        else if(c)offered.push({id:String(c),label:String(c)})
+      }
+    }
+  }
+  return offered
+}
+
+function withExchangeHistory(runtime,state,reading,result){
+  const active=runtime?.host?.groundedContext===true||activeModules(runtime).length>0
+  if(!active||!result||result.cancelled)return result
+  const finalSession=result.session??state
+  const prevSeq=Number.isInteger(state?.exchangeSeq)
+    ?state.exchangeSeq
+    :(Array.isArray(state?.history)?state.history.length:0)
+  const nextSeq=prevSeq+1
+  const {renames,outcomes:diffOutcomes}=diffSceneObjects(state?.scene,finalSession?.scene)
+  const receiptOutcomes=(Array.isArray(result.receipts)?result.receipts:[]).map(r=>({
+    type:r?.type??'',
+    status:r?.status??(r?.issue?'refused':'done'),
+    issue:r?.issue??'',
+    decision:r?.resolution?.decision??''
+  }))
+  const outcomes=[...diffOutcomes,...receiptOutcomes]
+  const reply=String(result.presentation?.text??result.response??'')
+  const question=result.interviewQuestion??null
+  const offered=collectOffered(result)
+  const origin=result.origin??result.dialog?.findLast(d=>d?.replaced||d?.action==='reply')?.origin??''
+  const history=recordExchange(state?.history,{
+    seq:nextSeq,
+    turn:finalSession?.index??((state?.index??0)+2),
+    reading:Array.isArray(reading)?reading:null,
+    question,
+    offered,
+    answered:Boolean(!result.error&&(result.changed||result.reply||reply)),
+    outcomes,
+    renames,
+    reply,
+    origin
+  },prevSeq)
+  const nextSession={...finalSession,history,exchangeSeq:nextSeq}
+  return {...result,session:nextSession}
+}
+
 export function installCircuits(model,project=syntaxCircuits){
   if(model.circuitPolicy)throw Error('Circuits already installed')
   const run=model.run.bind(model)
   model.circuitPolicy=true
   model.run=async(runtime,state,reading,text)=>{
     if(!activeModules(runtime).length){
-      return withHistoryReading(runtime,state,reading,withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text))))
+      const out=withNoted(withUntouched(runtime,state,reading,await parted(runtime,state,reading,text)))
+      return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out))
     }
     const {parts}=runtime.host?.syntacticChunker&&reading?.fromChunker?chunkProjector(reading):project(reading)
     if(parts.length<=1){
-      return withHistoryReading(runtime,state,reading,await withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text))))))
+      const out=await withDialog(runtime,state,reading,async(current,rt=runtime)=>withNoted(withUntouched(rt,current,reading,plain(await run(rt,current,reading,text)))))
+      return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,out))
     }
     const wmWhole=runtime?.host?.groundedContext===true?await buildWorkingMemory(runtime,state,reading):null
     const rtWhole=wmWhole?{...runtime,workingMemory:wmWhole,grounded:wmWhole}:runtime
     const whole=withNoted(withUntouched(rtWhole,state,reading,await parted(rtWhole,state,reading,text,{useDialogParts:false})))
     const prior=whole?.presentation?.text??whole?.response
     const out=await dialogReply(rtWhole,state,reading,whole,{calls:[],receipts:[],observations:[],events:[]},prior)
-    if(out===whole)return withHistoryReading(runtime,state,reading,whole)
-    return withHistoryReading(runtime,state,reading,{
+    const finalOut=out===whole?whole:{
       ...out,
       ...(whole?.presentation&&out.dialogSpoke?{presentation:{...basePresentation(whole),text:out.response}}:{})
-    })
+    }
+    return withExchangeHistory(runtime,state,reading,withHistoryReading(runtime,state,reading,finalOut))
   }
   function basePresentation(whole){return whole.presentation}
   async function parted(runtime,state,reading,text,{useDialogParts=false}={}){
@@ -191,7 +278,7 @@ export function installCircuits(model,project=syntaxCircuits){
       if(useDialogParts){
         const ps=await dialogStartPart(rtPart,current,input,{partIndex:pi,partCount:parts.length,scene:current.scene??state.scene,workingMemory:wmPart})
         if(ps.closed){
-          steps.push({...ps.result,...(wmPart?{workingMemory:wmPart,inferred:wmPart}:{})})
+          steps.push({...ps.result,partReading:input,...(wmPart?{workingMemory:wmPart,inferred:wmPart}:{})})
           rtPart.progress?.({part:steps.length,of:parts.length,result:ps.result})
           current=ps.session
           continue
@@ -201,7 +288,7 @@ export function installCircuits(model,project=syntaxCircuits){
       // The later parts know where the message began: the interview takes one turn a message.
       const result=await run(rtPart,steps.length?{...current,messageIndex:state.index}:current,input)
       if(!result.decisions&&!result.error)throw Error('Missing policy decision')
-      steps.push(wmPart?{...result,workingMemory:wmPart,inferred:wmPart}:result)
+      steps.push(wmPart?{...result,partReading:input,workingMemory:wmPart,inferred:wmPart}:{...result,partReading:input})
       // A page may show each part when it is ready. The hook is told, never asked: nothing it does reaches the
       // policy, the tools or the session, which is adopted once for the whole message.
       runtime.progress?.({part:steps.length,of:parts.length,result})

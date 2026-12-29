@@ -258,6 +258,11 @@ function buildKb({provider,indexes,commonsense,lemmaFn}){
     measureOf:(...args)=>view.lexical.measureOf(...args),
     durationOf:(...args)=>view.lexical.durationOf(...args),
     relationsFor:(...args)=>view.lexical.relationsFor(...args),
+    relationKeyFor:(...args)=>view.lexical.relationKeyFor(...args),
+    isColourWord:(...args)=>view.lexical.isColourWord(...args),
+    isVisualPropertyWord:(...args)=>view.lexical.isVisualPropertyWord(...args),
+    isHabitatValue:(...args)=>view.lexical.isHabitatValue(...args),
+    habitatAliases:(...args)=>view.lexical.habitatAliases(...args),
     scaleFor:(...args)=>view.lexical.scaleFor(...args),
     // Entity APIs
     resolveEntity:mention=>view.entities.resolveEntity(mention,{singularFn:view.lexical.singularOf}),
@@ -269,6 +274,8 @@ function buildKb({provider,indexes,commonsense,lemmaFn}){
     factsOf:entityOrName=>view.entities.factsOf(entityOrName,{singularFn:view.lexical.singularOf}),
     // High-level query APIs
     queryEntities:(...args)=>view.queries.queryEntities(...args),
+    isCollectionKind:(...args)=>view.queries.isCollectionKind(...args),
+    countryProperty:(...args)=>view.queries.countryProperty(...args),
     ancestorSet:(...args)=>view.queries.ancestorSet(...args),
     isA:(...args)=>view.queries.isA(...args),
     isAStatus:(...args)=>view.queries.isAStatus(...args),
@@ -297,6 +304,8 @@ export async function openKnowledgeBase(runtime,options={}){
     if(Array.isArray(options.tokens)&&options.tokens.length){
       const needed=await detectDomainsForTokens(provider,options.tokens)
       if(needed.length)await ensureProviderDomains(provider,needed)
+    }else{
+      await ensureProviderDomains(provider,['basics'])
     }
   }else if(Array.isArray(options.tokens)&&options.tokens.length){
     const needed=await detectDomainsForTokens(provider,options.tokens)
