@@ -413,9 +413,11 @@ function runBoardKeep(boardNodes,{relation,value,polarity,spanLabel},kb,addSet,a
 // Strips trailing resultative visual property values (e.g. "green" in "lives in the sea green").
 function parseConditionFromClause(chunks,relVerb,order,kb,hasOuterEditVerb=false){
   const rvWords=chunkWords(relVerb,order).map(normKey)
+  const auxChunks=chunks.filter(x=>x.kind==='auxiliary'&&x.verb===relVerb.id)
+  const auxWords=auxChunks.flatMap(x=>chunkWords(x,order).map(normKey))
   const negChunks=chunks.filter(x=>x.kind==='negation'&&x.verb===relVerb.id)
   const negWords=negChunks.flatMap(x=>chunkWords(x,order).map(normKey))
-  const allVerbWords=[...negWords,...rvWords]
+  const allVerbWords=[...auxWords,...negWords,...rvWords]
   const pp=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===relVerb.id)
   const comp=chunks.find(x=>x.kind==='nominal'&&x.role==='complement'&&x.verb===relVerb.id)
   const rawTargetWords=pp?chunkWords(pp,order):comp?chunkWords(comp,order):[]
@@ -439,11 +441,24 @@ function parseConditionFromClause(chunks,relVerb,order,kb,hasOuterEditVerb=false
   const hasUnable=allVerbWords.some(w=>NEG_ADJECTIVES.has(w))||
     (comp&&chunkWords(comp,order).some(w=>NEG_ADJECTIVES.has(normKey(w))))
   const hasModal=allVerbWords.some(w=>MODAL_CAN_CUES.has(w)||w==='cannot'||w==="can't")||hasUnable
-  if(hasModal){
-    const nextV=chunks.find(v=>v.kind==='verb'&&v.id!==relVerb.id&&(v.verb===relVerb.id||(v.parts?.[0]??0)>(relVerb.parts?.at(-1)??-1)))
-    const ability=rvWords.find(w=>!MODAL_CAN_CUES.has(w)&&!NEG_MODIFIERS.has(w)&&!NEG_ADJECTIVES.has(w)&&!COPULA_VERBS.has(w)&&!['do','does','did','to'].includes(w))
-      ??(nextV?chunkWords(nextV,order).map(normKey).find(w=>w&&w!=='to'):'')
-      ??''
+  let bareCap=''
+  if(!hasModal&&!targetKey&&kb?.general?.animals){
+    for(const w of rvWords){
+      if(!w||COPULA_VERBS.has(w)||NEG_MODIFIERS.has(w))continue
+      const stem=typeof kb.singularOf==='function'?normKey(kb.singularOf(w)):singularizeSimple(w)
+      for(const anim of kb.general.animals.values()){
+        if(anim.can.includes(w)||anim.cannot.includes(w)){bareCap=w;break}
+        if(stem&&(anim.can.includes(stem)||anim.cannot.includes(stem))){bareCap=stem;break}
+      }
+      if(bareCap)break
+    }
+  }
+  if(hasModal||bareCap){
+    const nextV=bareCap?null:chunks.find(v=>v.kind==='verb'&&v.id!==relVerb.id&&(v.verb===relVerb.id||(v.parts?.[0]??0)>(relVerb.parts?.at(-1)??-1)))
+    const ability=bareCap
+      ||rvWords.find(w=>!MODAL_CAN_CUES.has(w)&&!NEG_MODIFIERS.has(w)&&!NEG_ADJECTIVES.has(w)&&!COPULA_VERBS.has(w)&&!['do','does','did','to'].includes(w))
+      ||(nextV?chunkWords(nextV,order).map(normKey).find(w=>w&&w!=='to'):'')
+      ||''
     if(ability){
       return {relation:'can',value:ability,polarity:hasUnable?'neg':polarity,extraChunk:nextV??null}
     }
@@ -849,8 +864,9 @@ export function retrieveFacts(sessionCtx,kb,reading){
       const headRaw=low.at(-1)??''
       const headSing=typeof kb.singularOf==='function'?kb.singularOf(headRaw):singularizeSimple(headRaw)
       if(isCollectionKind(headSing,kb)){
-        const directPP=chunks.find(x=>x.kind==='nominal'&&x.marker&&x.verb===c.id)
-          ??(chunks[i+1]?.kind==='marker'&&chunks[i+2]?.kind==='nominal'?chunks[i+2]:null)
+        const isScopePrep=m=>m==='in'||m==='of'||m==='within'||m==='across'||m==='inside'||m==='throughout'
+        const directPP=chunks.find(x=>x.kind==='nominal'&&isScopePrep(normKey(x.marker))&&x.verb===c.id)
+          ??(chunks[i+1]?.kind==='marker'&&isScopePrep(normKey(chunkWords(chunks[i+1],order).join(' ')))&&chunks[i+2]?.kind==='nominal'?chunks[i+2]:null)
         // Also support clause-level scope PP when `c` is the subject of a stative verb ("Which seas belong to Bolivia?", "What seas are in Austria?").
         const hostVerb=c.role==='subject'&&c.verb?chunks.find(v=>v.kind==='verb'&&v.id===c.verb):null
         const verbPP=!directPP&&hostVerb?chunks.find(x=>{
@@ -873,19 +889,23 @@ export function retrieveFacts(sessionCtx,kb,reading){
         if(!hasSetConstraint({scopeName,comp,limit,words:ws,hasRelClause,hasNear,kb})){
           continue
         }
+        const nearNoScope=Boolean(hasNear&&!scopeName)
+        if(!nearNoScope&&!scopeName&&!comp&&limit===null){
+          continue
+        }
         const fullSpan=pp?ws.join(' ')+' '+(pp.marker||chunkWords(chunks[i+1],order).join(' '))+' '+chunkWords(pp,order).join(' '):ws.join(' ')
         // Astra #4: pass comparative scale so country "largest" uses area (size) vs "most populous" (amount).
-        const qRes=typeof kb.queryEntities==='function'
+        const qRes=!nearNoScope&&typeof kb.queryEntities==='function'
           ?kb.queryEntities({kind:headSing,scopeName,orderByScale:comp?.scale||'',way:comp?.way||'',limit})
           :{status:'no-records',items:[],measures:[],axis:'',unit:'',scale:'',way:'up',source:''}
         // Opus #9 §4b Gap 3: whenever an explicit scope place is present and yields 0 records
         // (or the scope cannot apply to that kind, e.g. "seas of Switzerland"), ALWAYS emit `nothing`
         // and NEVER fall back to an unfiltered global list!
-        if(qRes.status==='no-records'&&scopeName){
+        if((qRes.status==='no-records'&&scopeName)||nearNoScope){
           addNothing({
             spanLabel:fullSpan,normSpan:normKey(fullSpan),
-            reason:qRes.reason||'no-records',knownKind:headSing,
-            detail:'No '+headSing+' records found for '+scopeName+'.',
+            reason:nearNoScope?'unknown-location':(qRes.reason||'no-records'),knownKind:headSing,
+            detail:nearNoScope?('No '+headSing+' records near you (location is unknown).'):('No '+headSing+' records found for '+scopeName+'.'),
             source:qRes.source||'places-2'
           })
           continue
@@ -1018,7 +1038,12 @@ export function retrieveFacts(sessionCtx,kb,reading){
             const cond=parseConditionFromClause(chunks,relVerb,order,kb,hasOuterEditVerb)
             if(cond){
               const targetSpan=cond.cleanTargetWords??(cond.extraChunk?chunkWords(cond.extraChunk,order):[])
-              const spanParts=[...ws,...(relVerb.marker?[relVerb.marker]:[]),...chunks.filter(x=>x.kind==='negation'&&x.verb===relVerb.id).flatMap(x=>chunkWords(x,order)),...chunkWords(relVerb,order)]
+              const verbModTokens=[...chunks.filter(x=>(x.kind==='auxiliary'||x.kind==='negation')&&x.verb===relVerb.id),relVerb]
+                .flatMap(x=>x.parts??[])
+                .sort((a,b)=>a-b)
+                .map(idx=>String(order[idx]?.value??''))
+                .filter(Boolean)
+              const spanParts=[...ws,...(relVerb.marker?[relVerb.marker]:[]),...verbModTokens]
               if(cond.extraChunk)spanParts.push(...(cond.extraChunk.marker?[cond.extraChunk.marker]:[]),...targetSpan)
               runBoardKeep(sessionCtx.boardNodes,{relation:cond.relation,value:cond.value,polarity:cond.polarity,spanLabel:spanParts.join(' ')},kb,addSet,addNothing,addConclusion,isBoardQuestion,hasOuterEditVerb)
               handledKeep=true

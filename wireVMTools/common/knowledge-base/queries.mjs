@@ -199,7 +199,14 @@ export function createQueryHelpers({places,bio,general,taxonomy,design,commonsen
 
     const inScope=rec=>{
       if(!sk)return true
-      if(continent)return normKey(rec.continent)===normKey(continent)
+      if(continent){
+        if(rec.continent)return normKey(rec.continent)===normKey(continent)
+        if(rec.country){
+          const rc=lookupCountry(rec.country)
+          if(rc?.continent)return normKey(rc.continent)===normKey(continent)
+        }
+        return false
+      }
       if(groupMembers)return groupMembers.has(normKey(rec.country??rec.name))
       if(country){
         const ck=normKey(country.name)

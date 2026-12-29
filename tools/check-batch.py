@@ -55,10 +55,18 @@ if authored.exists():
             if r.get('id') in out: continue
             if 'turns' in r:
                 turns = [turn_texts(t) for t in r['turns']]
+            elif 'say' in r or any(isinstance(r.get(k), dict) and r[k].get('say') for k in ('t1', 't2', 't3')):
+                turns = [r['say']] if isinstance(r.get('say'), str) else []
+                for k in ('t1', 't2', 't3'):
+                    if isinstance(r.get(k), dict) and isinstance(r[k].get('say'), str):
+                        turns.append(r[k]['say'])
             elif 'text' in r and not (set(r.keys()) & {'part', 'template', 'sentences', 'reply'}):
                 turns = [r['text']]
             else:
                 continue
+            for t in turns:
+                if t and not re.search(r'\{[A-H]\}', t):
+                    taught.add(clean(t))
             wording |= {clean(re.sub(r'\{[A-H]\}', '_', t)) for t in turns if t}
 skip_dirs = {'sol', 'opus'}
 for p in sorted(cases.rglob('*.jsonl*')):
