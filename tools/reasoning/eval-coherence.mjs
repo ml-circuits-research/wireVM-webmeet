@@ -52,8 +52,13 @@ const mkRd = (chunker, msg) => {
 }
 
 function makeDiskKbProvider() {
-  const dir = join(ROOT, 'dist/build/knowledge')
-  if (!existsSync(join(dir, 'catalog.json'))) return null
+  const candidates = [
+    join(ROOT, 'dist/build/knowledge'),
+    join(WS, 'wireVM-webmeet/dist/build/knowledge'),
+    join(WS, 'sop-llm-dataset/worlds/common/catalog')
+  ]
+  const dir = candidates.find(p => existsSync(join(p, 'catalog.json')))
+  if (!dir) return null
   const catalog = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'))
   const tmp = mkdtempSync(join(tmpdir(), 'wvm-coh-kb-'))
   const openDbs = new Map()
@@ -165,6 +170,15 @@ async function main() {
     }
   }
 
+  const NON_MUTATING_DRAW_OPS = new Set([
+    'tool.draw-find', 'tool.draw-inspect', 'tool.draw-inventory', 'tool.draw-count',
+    'tool.draw-help', 'tool.draw-examples', 'tool.draw-explain', 'tool.draw-cancel',
+    'tool.draw-render', 'tool.draw-check', 'tool.draw-export',
+    'tool.draw-all', 'tool.draw-pair', 'tool.draw-include', 'tool.draw-select',
+    'tool.draw-ask', 'tool.draw-ask-link'
+  ])
+  const isBoardMutatingOp = t => typeof t === 'string' && t.startsWith('tool.draw-') && !NON_MUTATING_DRAW_OPS.has(t)
+
   try {
     const cases = readFileSync(casesPath, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse)
     const preds = []
@@ -181,24 +195,72 @@ async function main() {
         const nextSession = (!lastRes.error && !lastRes.cancelled && lastRes.session) ? lastRes.session : state
         const afterObjs = JSON.stringify((nextSession?.scene?.objects ?? []))
         const afterBars = JSON.stringify((nextSession?.scene?.bars ?? []))
-        mutatedLast = beforeObjs !== afterObjs || beforeBars !== afterBars
+        const objectsChanged = beforeObjs !== afterObjs
+        const barsChanged = beforeBars !== afterBars
+        mutatedLast = objectsChanged || barsChanged
+        const rawCalls = Array.isArray(lastRes?.calls) ? lastRes.calls : []
+        const rawReceipts = Array.isArray(lastRes?.receipts) ? lastRes.receipts : []
+        const turnFailed = Boolean(lastRes?.error || lastRes?.cancelled || lastRes?.consent)
+        const loggedCalls = rawCalls.map((x, idx) => {
+          const rec = rawReceipts.find(r => r?.position === idx + 1) ?? rawReceipts[idx] ?? null
+          const refused = Boolean(rec?.issue || rec?.status === 'failed' || rec?.status === 'skipped' || rec?.status === 'incomplete' || (turnFailed && !rec))
+          return {
+            type: x.type,
+            origin: x.origin ?? 'policy',
+            status: rec?.status ?? (refused ? 'failed' : 'done'),
+            refused,
+            boardMutating: isBoardMutatingOp(x.type)
+          }
+        })
+        const proposedMutCalls = loggedCalls.filter(x => x.boardMutating)
+        const refusedBoardCalls = loggedCalls.filter(x => x.type?.startsWith('tool.draw-') && x.refused)
+        const refusedMutCalls = proposedMutCalls.filter(x => x.refused)
         turnLog.push({
           origin: lastRes?.dialog?.findLast(d => d.replaced || d.action === 'reply')?.origin ?? lastRes?.origin ?? 'none',
           mutated: mutatedLast,
-          calls: (lastRes?.calls ?? []).map(x => ({type: x.type, origin: x.origin ?? 'policy'}))
+          objectsChanged,
+          barsChanged,
+          proposedBoardMutating: proposedMutCalls.length,
+          refusedBoardMutating: refusedMutCalls.length,
+          refusedBoardCalls: refusedBoardCalls.length,
+          calls: loggedCalls
         })
         if (!lastRes.error && !lastRes.cancelled && lastRes.session) state = lastRes.session
       }
+      const finalTurn = turnLog.at(-1) ?? {mutated: false, objectsChanged: false, barsChanged: false, proposedBoardMutating: 0, refusedBoardMutating: 0, refusedBoardCalls: 0}
       preds.push({
         id: c.id,
         reply: String(lastRes?.presentation?.text ?? lastRes?.response ?? ''),
         toolCalls: (lastRes?.calls ?? []).map(x => x.type),
         mutated: mutatedLast,
+        boardMutation: {
+          proposed: finalTurn.proposedBoardMutating > 0,
+          proposedCount: finalTurn.proposedBoardMutating,
+          refused: finalTurn.refusedBoardMutating > 0,
+          refusedCount: finalTurn.refusedBoardMutating,
+          refusedAnyDrawCount: finalTurn.refusedBoardCalls,
+          effective: Boolean(finalTurn.mutated),
+          objectsChanged: Boolean(finalTurn.objectsChanged),
+          barsChanged: Boolean(finalTurn.barsChanged),
+          anyTurnEffective: turnLog.some(t => t.mutated)
+        },
         turnLog
       })
     }
     writeFileSync(outPath, preds.map(p => JSON.stringify(p)).join('\n') + '\n')
+    const lastTurns = preds.map(p => ({id: p.id, bm: p.boardMutation}))
+    const proposedCases = lastTurns.filter(x => x.bm.proposed).length
+    const refusedOnlyCases = lastTurns.filter(x => x.bm.proposed && !x.bm.effective && x.bm.refused).length
+    const refusedAnyCases = lastTurns.filter(x => x.bm.refusedAnyDrawCount > 0).length
+    const effectiveCases = lastTurns.filter(x => x.bm.effective)
+    const effectiveObjs = effectiveCases.filter(x => x.bm.objectsChanged).length
+    const effectiveBars = effectiveCases.filter(x => x.bm.barsChanged).length
+    const anyTurnEffective = lastTurns.filter(x => x.bm.anyTurnEffective).length
     console.log(`Wrote ${preds.length} predictions (${mode}, grounded=${grounded}, reasonSure=${reasonSure}) to ${outPath}`)
+    console.log(`Board mutation summary (final turn, N=${preds.length}): proposed=${proposedCases} | refusedNoMutation=${refusedOnlyCases} (anyRefusedDraw=${refusedAnyCases}) | effective=${effectiveCases.length} (objects=${effectiveObjs}, bars=${effectiveBars}) | anyTurnEffective=${anyTurnEffective}`)
+    if (effectiveCases.length) {
+      console.log(`Effective final-turn board mutation IDs: ${effectiveCases.map(x => x.id).join(', ')}`)
+    }
   } finally {
     await closeFn()
   }

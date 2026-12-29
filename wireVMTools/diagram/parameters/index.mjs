@@ -108,6 +108,74 @@ export function parameters(c,scene,op,a,context,ofRow){
   if(!context)return a
   const inferred=context.inferred??null
   void inferred
+  const cleared=context.refusals?.find(n=>n.clearedRefused)
+  if(cleared){
+    const partWords=(context.parts??[]).filter(p=>!p.literal&&!p.symbol)
+    if(cleared.asked){
+      throw Object.assign(Error(cleared.issue),{resolution:{
+        rule:'delete',
+        decision:'ask',
+        confidence:'strong',
+        overrode:false,
+        hint:{...a},
+        reason:'refused destructive fallback after a refused clear',
+        segment:null,consumed:[],used:[],skipped:[]
+      }})
+    }
+    if(op==='clear-chart'&&!partWords.some(p=>p.key==='bar'||p.key==='bars'||p.key==='chart')){
+      throw Object.assign(Error(cleared.issue??'The message does not ask to clear the drawing, so nothing was removed.'),{resolution:{
+        rule:'delete',
+        decision:'refuse',
+        confidence:'strong',
+        overrode:false,
+        hint:{...a},
+        reason:'refused destructive fallback after a refused clear',
+        segment:null,consumed:[],used:[],skipped:[]
+      }})
+    }
+    if(op==='delete'||op==='remove'||op==='ungroup'){
+      const hasNonClearDeleteVerb=partWords.some(p=>!(p.kind==='verb'&&p.chunk?.negated)&&(
+        (op==='ungroup'&&formAmong(p.key,['ungroup']))||
+        (formAmong(p.key,book.removeWord)&&!formAmong(p.key,['clear'])&&!formAmong(p.key,['wipe'])&&
+          !formAmong(p.key,['empty'])&&!formAmong(p.key,['blank'])&&!formAmong(p.key,['reset'])&&
+          !formAmong(p.key,['restart'])&&!formAmong(p.key,['clean']))
+      ))
+      const item=scene.objects.find(o=>o.id===a.target)
+      const explicitlyNamed=Boolean(item?.label&&occurrences(context.parts??[],item.label).length>0)
+      if(!(hasNonClearDeleteVerb&&explicitlyNamed)){
+        const msg=cleared.issue??('Nothing in the message asks to delete “'+(item?.label||'that')+'”, so it stays.')
+        throw Object.assign(Error(msg),{resolution:{
+          rule:'delete',
+          decision:'refuse',
+          confidence:'strong',
+          overrode:false,
+          hint:{...a},
+          reason:'refused destructive fallback after a refused clear',
+          segment:null,consumed:[],used:[],skipped:[]
+        }})
+      }
+    }else if(changing.includes(op)){
+      const hasMention=objectMentions(context.parts??[],scene).length>0
+      const hasPropCue=partWords.some(p=>
+        Object.hasOwn(c.ink??{},p.key)||Object.hasOwn(lookup.colour,p.key)||
+        Object.hasOwn(c.book?.shape??{},p.key)||Object.hasOwn(lookup.shape,p.key)||
+        Object.hasOwn(c.book?.scale??{},p.key)||Object.hasOwn(lookup.size,p.key)||
+        ((op==='move'||op==='shift'||op==='place')&&Object.hasOwn(c.book?.direction??{},p.key))||
+        p.key==='colour'||p.key==='colours'||p.key==='color'||p.key==='colors'||
+        p.key==='auto')
+      if(!hasMention&&!hasPropCue){
+        throw Object.assign(Error(cleared.issue??'The message does not ask to clear the drawing, so nothing was removed.'),{resolution:{
+          rule:'delete',
+          decision:'refuse',
+          confidence:'strong',
+          overrode:false,
+          hint:{...a},
+          reason:'refused destructive fallback after a refused clear',
+          segment:null,consumed:[],used:[],skipped:[]
+        }})
+      }
+    }
+  }
   if(c.parameterRules?.negation&&op!=='arrow')guard(c,scene,op,a,context)
   const settled=resolved(c,scene,op,a,context,ofRow)
   if(changing.includes(op))context.changes=[...new Set([...(context.changes??[]),changeOf(op,a)])]
@@ -196,16 +264,107 @@ function resolved(c,scene,op,a,context,ofRow){
   // two of them for a layout, in a call that clears everything (review of 24 December, 16:25). The 584 taught
   // messages that clear the drawing all hold one of these words: "clear", "wipe", "empty", "blank". "Off" and "over"
   // are none: they stand in requests to remove one node (review of 26 December, 03:45). Any form of the word counts: "Could the page be wiped?", "Clearing everything would be lovely."
-  if(rules.clear&&op==='clear'){
+  if(rules.clear&&(op==='clear'||op==='reset')){
     const said=context.completeReading?requestScope(context.completeReading).parts:context.parts
     const words=said.filter(p=>!p.literal&&!p.symbol)
-    const isClearTarget=k=>book.thing.includes(k)||book.discussionWord.includes(k)&&k==='drawing'||
-      book.nodeWord.includes(k)||book.universal.includes(k)||Object.hasOwn(lookup.kind,k)||
-      lookup.ignore.includes(k)&&(k==='items'||k==='objects'||k==='elements')||
-      k==='slate'||k==='lot'||k==='screen'||k==='sheet'||k==='workspace'||k==='chart'||k==='graph'
+    const hasNodes=scene.objects.some(o=>o.kind==='node')
+    const hasBars=(scene.bars?.length??0)>0
+    const isWholeClearNoun=(k,prevKey)=>
+      k==='board'||k==='page'||k==='canvas'||k==='diagram'||k==='diagrams'||
+      k==='drawing'||k==='drawings'||k==='picture'||k==='pictures'||
+      k==='slate'||k==='lot'||k==='screen'||k==='sheet'||k==='workspace'||
+      k==='graph'||k==='everything'||k==='scratch'||
+      (k==='chart'&&!(hasNodes&&(prevKey==='bar'||prevKey==='bars')))||
+      (!hasNodes&&(k==='bar'||k==='bars'))
+    const isPluralGenericItem=k=>
+      k==='nodes'||k==='boxes'||k==='items'||k==='objects'||k==='elements'||
+      k==='vertices'||k==='blocks'||k==='tiles'||k==='cards'||k==='steps'
+    const isPartialClearNoun=k=>
+      lookup.kind[k]==='edge'||lookup.kind[k]==='group'||
+      (book.nodeWord.includes(k)&&!book.nodeNoun.includes(k))||
+      k==='colour'||k==='colours'||k==='color'||k==='colors'||
+      k==='layout'||k==='layouts'||k==='labels'||k==='names'||
+      k==='position'||k==='positions'||k==='copy'||k==='copies'||
+      k==='shape'||k==='shapes'||k==='size'||k==='sizes'||
+      k==='style'||k==='styles'||k==='font'||k==='route'||k==='bend'||k==='bends'||
+      Object.hasOwn(book.inkRole,k)||book.nameNoun.includes(k)||book.measure.includes(k)||
+      (hasNodes&&(k==='bar'||k==='bars'))||
+      (hasBars&&isPluralGenericItem(k))||
+      ((book.nodeNoun.includes(k)||lookup.kind[k]==='node'||k==='item'||k==='object'||k==='element')&&!isPluralGenericItem(k))
+    const hasRestrictingAttr=k=>
+      Object.hasOwn(c.ink??{},k)||Object.hasOwn(lookup.colour,k)||
+      Object.hasOwn(c.book?.shape??{},k)||Object.hasOwn(lookup.shape,k)||
+      Object.hasOwn(lookup.side,k)||Object.hasOwn(lookup.rank,k)||Object.hasOwn(lookup.extremum,k)
+    const prevKeyOf=(list,q)=>{const i=list.indexOf(q);return i>0?list[i-1].key:''}
+    const listHasWhole=list=>{
+      if(list.some(q=>isWholeClearNoun(q.key,prevKeyOf(list,q))))return true
+      if(!hasBars&&list.some(q=>isPluralGenericItem(q.key))&&list.some(q=>q.key==='all'||q.key==='every'||q.key==='each')&&!list.some(q=>hasRestrictingAttr(q.key)))return true
+      if(!hasBars&&list.some(q=>q.key==='every'||q.key==='each')&&list.some(q=>book.nodeNoun.includes(q.key)||lookup.kind[q.key]==='node')&&!list.some(q=>hasRestrictingAttr(q.key)))return true
+      return false
+    }
+    const listHasUniversalAll=list=>
+      list.some(q=>q.key==='all')&&!list.some(q=>isPartialClearNoun(q.key)||hasRestrictingAttr(q.key))
+    const listHasPartial=list=>{
+      if(list.some(q=>isPartialClearNoun(q.key)))
+        return !(!hasBars&&list.some(q=>q.key==='every'||q.key==='each')&&list.some(q=>book.nodeNoun.includes(q.key)||lookup.kind[q.key]==='node')&&!list.some(q=>hasRestrictingAttr(q.key)&&lookup.kind[q.key]!=='edge'&&lookup.kind[q.key]!=='group'))
+      if(hasNodes&&list.some((q,i)=>q.key==='chart'&&i>0&&(list[i-1].key==='bar'||list[i-1].key==='bars')))return true
+      if(list.some(q=>isPluralGenericItem(q.key))&&(hasBars||list.some(q=>hasRestrictingAttr(q.key))||!list.some(q=>q.key==='all'||q.key==='every'||q.key==='each')))return true
+      return false
+    }
+    const governedTargetWords=(p,sent,sIdx,seg)=>{
+      if(p.key==='scratch')return []
+      const direct=sent.filter(q=>q!==p&&q.chunk.verb===p.chunk&&q.chunk.role==='complement'&&!q.chunk.marker)
+      const out=[...direct]
+      if(direct.length){
+        const maxDirectIdx=Math.max(...direct.map(q=>q.index))
+        const afterVerb=sent.slice(sIdx+1)
+        let allowCoord=false
+        for(const q of afterVerb){
+          if(q.index<=maxDirectIdx)continue
+          if(q.kind==='conjunction'||q.boundary){allowCoord=true;continue}
+          if(q.kind==='marker'||q.chunk.marker){allowCoord=false;continue}
+          if(q.kind==='verb'&&q.chunk!==p.chunk){allowCoord=false;break}
+          if(allowCoord&&q.kind==='nominal'&&(!q.chunk.verb||q.chunk.verb===p.chunk)&&!out.includes(q))out.push(q)
+        }
+        return out
+      }
+      if(sent.slice(0,sIdx).some(q=>book.copula.includes(q.key))){
+        const passSubj=sent.filter(q=>q!==p&&q.chunk.verb===p.chunk&&q.chunk.role==='subject'&&!q.chunk.marker)
+        if(passSubj.length)return passSubj
+      }
+      const unattached=[]
+      for(const q of seg.slice(seg.indexOf(p)+1)){
+        if(q.kind==='marker'||q.chunk.marker||q.kind==='verb')break
+        if(q.kind==='nominal')unattached.push(q)
+      }
+      return unattached
+    }
+    if(op==='reset'){
+      const restrictedReset=words.some(p=>{
+        if(!formAmong(p.key,['reset'])&&!formAmong(p.key,['restart']))return false
+        const sent=words.filter(q=>q.sentence===p.sentence)
+        const sIdx=sent.indexOf(p)
+        const seg=p.segment!==undefined?sent.filter(q=>q.segment===p.segment):sent
+        const gov=governedTargetWords(p,sent,sIdx,seg)
+        const sentMentions=objectMentions(said.filter(q=>q.sentence===p.sentence),scene)
+        const mentionsGov=sentMentions.some(m=>m.span.some(t=>gov.includes(t)))
+        return (listHasPartial(gov)||mentionsGov)&&!listHasWhole(gov)
+      })
+      if(restrictedReset){
+        const msg='The message does not ask to reset the whole drawing, so nothing was removed.'
+        context.refusals?.push({clearedRefused:true,issue:msg,removes:[]})
+        throw Object.assign(Error(msg),
+          {resolution:{rule:'clear',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
+            reason:'no word of clearing in the request',segment:null,consumed:[],used:[],skipped:[]}})
+      }
+      return a
+    }
     const isEpistemicComp=k=>WH_WORDS.has(k)||k==='whether'||k==='if'
-    const validClear=words.some((p,idx)=>{
-      if(!formAmong(p.key,book.clearWord))return false
+    let matchedExplicit=false
+    let matchedPronounOnly=false
+    for(const p of words){
+      const isCleanForm=formAmong(p.key,['clean'])
+      if(!isCleanForm&&!formAmong(p.key,book.clearWord))continue
       const sent=words.filter(q=>q.sentence===p.sentence)
       const sIdx=sent.indexOf(p)
       const prev=sIdx>0?sent[sIdx-1]:null
@@ -213,33 +372,108 @@ function resolved(c,scene,op,a,context,ofRow){
       const next2=sIdx+2<sent.length?sent[sIdx+2]:null
       const after=sent.slice(sIdx+1)
       const seg=p.segment!==undefined?sent.filter(q=>q.segment===p.segment):sent
+      const sentRaw=said.filter(q=>q.sentence===p.sentence)
+      const sentMentions=objectMentions(sentRaw,scene)
       const isClearForm=formAmong(p.key,['clear'])
       const isClearUp=isClearForm&&(next?.key==='up'||next2?.key==='up')
+      const gov=governedTargetWords(p,sent,sIdx,seg)
+      const mentionsGov=sentMentions.some(m=>m.span.some(t=>gov.includes(t)))
+      if((listHasPartial(gov)||mentionsGov)&&!listHasWhole(gov))continue
+      if(p.key==='scratch'){
+        if(listHasPartial(sent)&&!listHasWhole(sent.filter(q=>q!==p)))continue
+        matchedExplicit=true
+        break
+      }
+      if(isCleanForm){
+        // "Clean" clears ONLY when an explicit whole-drawing target noun ("Clean the board.", "Clean the canvas.", "Clean slate.") is named.
+        if((listHasWhole(gov)||(!gov.length&&listHasWhole(seg)))&&!listHasPartial(seg)&&!after.some(q=>isEpistemicComp(q.key))){
+          matchedExplicit=true
+          break
+        }
+        continue
+      }
       if(isClearUp){
         // Phrasal "clear up" / "clear ... up" governing a question/wh-clause ("Clear up which one is a bird.")
         // or abstract pronoun/topic ("Clear this up for me please.") never clears the drawing.
-        if(after.some(q=>isEpistemicComp(q.key)))return false
-        return seg.some(q=>q!==p&&isClearTarget(q.key))
+        if(after.some(q=>isEpistemicComp(q.key)))continue
+        if((listHasWhole(gov)||(!gov.length&&listHasWhole(seg)))&&!listHasPartial(seg)){
+          matchedExplicit=true
+          break
+        }
+        continue
       }
       if(isClearForm){
         // Adjectival/copular/cognitive "clear" ("Let me be clear", "Is that clear?", "Make it clear which...")
-        if(after.some(q=>isEpistemicComp(q.key)))return false
-        if(prev&&book.copula.includes(prev.key)&&p.key!=='cleared')return false
-        if(prev&&(prev.key==='it'||prev.key==='this'||prev.key==='that')&&sIdx>=2&&formAmong(sent[sIdx-2].key,['make']))return false
+        if(after.some(q=>isEpistemicComp(q.key)))continue
+        if(prev&&book.copula.includes(prev.key)&&p.key!=='cleared')continue
+        if(p.key==='clear'&&seg.slice(0,seg.indexOf(p)).some(q=>q.kind==='verb'&&book.copula.includes(q.key)))continue
+        if(prev&&(prev.key==='it'||prev.key==='this'||prev.key==='that')&&sIdx>=2&&formAmong(sent[sIdx-2].key,['make']))continue
       }
-      if(p.key==='blank'&&prev&&(prev.key==='a'||prev.key==='completely')&&sent.slice(0,sIdx).some(q=>formAmong(q.key,['draw']))&&!sent.some(q=>q!==p&&isClearTarget(q.key))){
-        return false
+      if(p.key==='blank'&&prev&&(prev.key==='a'||prev.key==='completely')&&sent.slice(0,sIdx).some(q=>formAmong(q.key,['draw']))&&!listHasWhole(sent.filter(q=>q!==p))){
+        continue
       }
-      if(p.key==='scratch'||formAmong(p.key,['reset'])||formAmong(p.key,['restart']))return true
-      if(seg.some(q=>q!==p&&isClearTarget(q.key)))return true
-      if(sent.some(q=>q!==p&&isClearTarget(q.key))&&!after.some(q=>isEpistemicComp(q.key)))return true
-      // Standalone imperative ("Clear.", "Please clear.", "Wipe.") with no non-drawing nominal complement.
+      // Explicit whole-board target in the verb's governed arguments or un-marked clause ("Clear the board.", "Wipe everything.", "Clear all.", "Could the page be wiped?").
+      if(listHasWhole(gov)||listHasUniversalAll(gov)){
+        matchedExplicit=true
+        break
+      }
+      const unMarkedSeg=seg.filter(q=>q!==p&&!q.chunk.marker)
+      if(!gov.length&&(listHasWhole(unMarkedSeg)||listHasUniversalAll(unMarkedSeg))&&!listHasPartial(seg)){
+        matchedExplicit=true
+        break
+      }
+      // Prepositional whole-board phrase with no competing partial object ("Start with a blank slate.", "Wipe from the board everything").
+      if(!gov.length&&listHasWhole(seg)&&!listHasPartial(seg)&&!after.some(q=>isEpistemicComp(q.key))){
+        matchedExplicit=true
+        break
+      }
+      if(!gov.length&&listHasWhole(sent.filter(q=>q!==p&&!q.chunk.marker))&&!listHasPartial(sent)&&!after.some(q=>isEpistemicComp(q.key))){
+        matchedExplicit=true
+        break
+      }
+      // Opus §2.1: immediate pronoun ("it", "this", "that") right after the clearing verb when the sentence names no other non-drawing thing.
+      if(p.kind==='verb'&&next&&(next.key==='it'||next.key==='this'||next.key==='that')&&!after.some(q=>isEpistemicComp(q.key))){
+        const selfSubjectDecl=sent.some(q=>(q.key==='i'||q.key==='we')&&q.chunk.verb===p.chunk&&q.chunk.role==='subject'&&p.chunk.form!=='interrogative')
+        if(!selfSubjectDecl){
+          const otherNoms=sent.filter(q=>{
+            if(q===p||q===next||q.kind!=='nominal')return false
+            if(q.key==='please'||q.key==='thanks'||q.key==='now'||q.key==='all')return false
+            if(isWholeClearNoun(q.key,prevKeyOf(sent,q)))return false
+            if(q.key==='you'&&q.chunk.role==='subject')return false
+            if((q.key==='i'||q.key==='we')&&p.chunk.form==='nonfinite')return false
+            if((q.key==='me'||q.key==='us')&&q.chunk.marker==='for')return false
+            return true
+          })
+          if(otherNoms.length===0&&sentMentions.length===0&&!listHasPartial(sent)){
+            if(sent.some(q=>q.key==='all'||isWholeClearNoun(q.key,prevKeyOf(sent,q))))matchedExplicit=true
+            else matchedPronounOnly=true
+            if(matchedExplicit)break
+            continue
+          }
+        }
+      }
+      // Standalone imperative ("Clear.", "Please clear.", "Wipe.", "Reset.", "Restart.") with no non-drawing nominal complement.
       const nonTargetNoms=sent.filter(q=>q!==p&&q.kind==='nominal'&&!book.speaker.includes(q.key)&&q.key!=='please'&&q.key!=='thanks'&&q.key!=='now')
-      return nonTargetNoms.length===0&&(p.kind==='verb'||sent.length<=3)
-    })
+      if(nonTargetNoms.length===0&&!listHasPartial(sent)&&sentMentions.length===0&&(p.kind==='verb'||sent.length<=3)){
+        matchedExplicit=true
+        break
+      }
+    }
+    if(!matchedExplicit&&matchedPronounOnly&&context.singleFocusNode){
+      const focused=context.singleFocusNode
+      const askMsg='Did you want to clear the whole drawing, or delete “'+focused.label+'”? Say “clear the board” or “delete '+focused.label+'”.'
+      context.refusals?.push({clearedRefused:true,asked:true,issue:askMsg,removes:[]})
+      throw Object.assign(Error(askMsg),
+        {resolution:{rule:'clear',decision:'ask',confidence:'strong',overrode:false,hint:{...a},
+          candidates:[{id:focused.id,label:focused.label}],
+          reason:'pronoun after a single-node turn could mean that node or the whole drawing',
+          segment:null,consumed:[],used:[],skipped:[]}})
+    }
+    const validClear=matchedExplicit||matchedPronounOnly
     if(!validClear){
-      context.refusals?.push({clearedRefused:true,removes:[]})
-      throw Object.assign(Error('The message does not ask to clear the drawing, so nothing was removed.'),
+      const msg='The message does not ask to clear the drawing, so nothing was removed.'
+      context.refusals?.push({clearedRefused:true,issue:msg,removes:[]})
+      throw Object.assign(Error(msg),
         {resolution:{rule:'clear',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},reason:'no word of clearing in the request',
           segment:null,consumed:[],used:[],skipped:[]}})
     }

@@ -12,7 +12,7 @@ import reportBook from './report-book.mjs'
 import {isNumericNameValue} from './facts.mjs'
 import {lookupInferredKnowledge,surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
 import {isFunctionWordQuery,PLURAL_KNOWLEDGE_REFS} from '../misc/reasoning/explain.mjs'
-import {WH_WORDS,CLOSED_CLASS_WORDS,FIRST_PERSON,FIRST_PERSON_PRONOUNS,SECOND_PERSON,THIRD_PERSON_ANAPHORS,ALL_POSSESSIVES,COORD_CONJUNCTIONS,SUBORDINATORS,REL_MARKERS,REL_ADVERB_MARKERS,COPULA_VERBS} from '../common/knowledge-base/grammar.mjs'
+import {WH_WORDS,CLOSED_CLASS_WORDS,FIRST_PERSON,FIRST_PERSON_PRONOUNS,FIRST_PERSON_POSSESSIVES,SECOND_PERSON,THIRD_PERSON_ANAPHORS,ALL_POSSESSIVES,COORD_CONJUNCTIONS,SUBORDINATORS,REL_MARKERS,REL_ADVERB_MARKERS,COPULA_VERBS} from '../common/knowledge-base/grammar.mjs'
 
 const normTok=v=>String(v??'').replaceAll('’',"'").trim().toLowerCase()
 
@@ -169,6 +169,39 @@ export function valueInSameClauseAsSubject(sentences,{subjectKey='user',roleName
     if(FIRST_PERSON.has(cl.subjHead))return true
     if(cl.tokens.some(t=>FIRST_PERSON_PRONOUNS.has(t)))return true
     if(clauses.length===1&&cl.subjHead===valLow&&cl.subjTokens.some(t=>FIRST_PERSON.has(t)))return true
+    if(clauses.length===1&&cl.subjHead===valLow&&cl.tokens.some(t=>COPULA_VERBS.has(t))&&cl.tokens.some(t=>FIRST_PERSON_POSSESSIVES.has(t))){
+      // Handle 1-clause rVSS copular subject-inversion ("My name is Alex." where syntax.clause.subject = "Alex"
+      // and "My name" is complement) while keeping "My sister Ioana..." / "My dad is Alex." 100% blocked.
+      const ownedHeads=[]
+      for(const rows of sentences){
+        if(Array.isArray(rows)){
+          for(const nw of rows){
+            if(nw?.type!=='syntax.nominal')continue
+            const deps=all(nw,'dependent').map(normTok)
+            if(!deps.some(d=>FIRST_PERSON_POSSESSIVES.has(d)))continue
+            const h=normTok(get(nw,'head'))
+            const nonPossDeps=deps.filter(d=>!FIRST_PERSON_POSSESSIVES.has(d))
+            ownedHeads.push(h===valLow&&nonPossDeps.length?nonPossDeps.at(-1):h)
+          }
+        }
+        if(!ownedHeads.length&&Array.isArray(rows?.chunks)&&Array.isArray(rows?.sourceOrder)){
+          for(const ch of rows.chunks){
+            if(ch?.kind!=='nominal')continue
+            const toks=(ch.parts??[]).map(i=>normTok(rows.sourceOrder[i]?.value)).filter(Boolean)
+            if(!toks.some(t=>FIRST_PERSON_POSSESSIVES.has(t)))continue
+            const rest=toks.filter(t=>!FIRST_PERSON_POSSESSIVES.has(t))
+            const h=rest.at(-1)??''
+            ownedHeads.push(h===valLow&&rest.length>1?rest.at(-2):h)
+          }
+        }
+      }
+      if(!ownedHeads.length){
+        for(let i=0;i+1<cl.tokens.length;i++){
+          if(FIRST_PERSON_POSSESSIVES.has(cl.tokens[i]))ownedHeads.push(cl.tokens[i+1])
+        }
+      }
+      if(ownedHeads.length>0&&ownedHeads.every(h=>isAttrHead(h)))return true
+    }
     if(isAttrHead(cl.subjHead)&&(!cl.subjTokens.length||cl.subjTokens.some(t=>FIRST_PERSON.has(t))||!cl.subjTokens.some(t=>SECOND_PERSON.has(t))))return true
   }
   return false

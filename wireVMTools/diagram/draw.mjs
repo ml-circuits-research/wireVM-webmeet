@@ -16,6 +16,7 @@ import {groundedNode,appendProvenance} from './grounded-step1.mjs'
 import {materializeDiscussion,enrichSketch,groundedBars,formatBarReply,groundedArrows,isNumericAmount} from './grounded-step2.mjs'
 import {surfaceWorkingMemoryCover} from '../common/working-memory/replies.mjs'
 import {WH_WORDS,REPORT_VERBS} from '../common/knowledge-base/grammar.mjs'
+import {formAmong} from '../common/words/index.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
 import {bound} from '../common/register.mjs'
@@ -275,6 +276,23 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // What the drawing says already, where the call asks for nothing new.
     let already
     if(['undo','redo','reset'].includes(op)){
+      if(scope?.refusals?.some(n=>n.clearedRefused)){
+        const cleared=scope.refusals.find(n=>n.clearedRefused)
+        const explicitControl=(scope.parts??[]).some(p=>!p.literal&&!p.symbol&&formAmong(p.key,[op]))
+        if(!explicitControl){
+          const msg=cleared?.issue??'The message does not ask to clear the drawing, so nothing was removed.'
+          throw Object.assign(Error(msg),{resolution:{
+            rule:'clear',
+            decision:cleared?.asked?'ask':'refuse',
+            confidence:'strong',
+            overrode:false,
+            hint:{...a},
+            reason:'no word of clearing in the request',
+            segment:null,consumed:[],used:[],skipped:[]
+          }})
+        }
+      }
+      if(op==='reset'&&scope)parameters(c,scene,'reset',a,scope)
       check(revision==='rev','History must be first')
       history=op
       ;[scene,focus]=direction(s,op)

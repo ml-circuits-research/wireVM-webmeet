@@ -212,18 +212,76 @@ function withExchangeHistory(runtime,state,reading,result){
   }))
   const outcomes=[...diffOutcomes,...receiptOutcomes]
   const reply=String(result.presentation?.text??result.response??'')
+  const calls=Array.isArray(result.calls)?result.calls:[]
   const obs=Array.isArray(result.observations)?result.observations:[]
   const recs=Array.isArray(result.receipts)?result.receipts:[]
-  const askedStatus=Boolean(!state?.pending&&finalSession?.pending)||
-    Boolean(!(state?.world?.waiting?.length)&&finalSession?.world?.waiting?.length)||
-    obs.some(w=>(w?.type==='draw.result'||w?.type==='vm.result')&&get(w,'status')==='question')||
-    recs.some(r=>r?.status==='question'||r?.resolution?.decision==='ask')||
-    Boolean(result.smallTalk?.say?.move==='ask'||(finalSession?.talk?.askedQuestion&&
-      finalSession?.talk?.askedTurn!==state?.talk?.askedTurn&&
-      (finalSession?.talk?.askedTurn===(state?.index??0)||finalSession?.talk?.askedTurn===finalSession?.index)))
+  const askedDiagram=Boolean(!state?.pending&&finalSession?.pending)||
+    obs.some(w=>w?.type==='draw.result'&&get(w,'status')==='question')||
+    recs.some(r=>String(r?.type??'').startsWith('tool.draw-')&&(r?.status==='question'||r?.resolution?.decision==='ask'))
+  const askedMemory=Boolean(!(state?.world?.waiting?.length)&&finalSession?.world?.waiting?.length)||
+    Boolean(!(state?.world?.clarification?.length)&&finalSession?.world?.clarification?.length)||
+    obs.some(w=>w?.type==='vm.result'&&get(w,'status')==='question')
+  const askedTalk=Boolean(result.smallTalk?.say?.move==='ask'||(finalSession?.talk?.askedQuestion&&
+    finalSession?.talk?.askedTurn!==state?.talk?.askedTurn&&
+    (finalSession?.talk?.askedTurn===(state?.index??0)||finalSession?.talk?.askedTurn===finalSession?.index)))
+  const askedStatus=askedDiagram||askedMemory||askedTalk||
+    recs.some(r=>r?.status==='question'||r?.resolution?.decision==='ask')
   const question=result.interviewQuestion??(askedStatus?(finalSession?.talk?.lastQuestion||reply||'question'):null)
-  const hadOpenQuestion=Array.isArray(state?.history)&&state.history.some(ex=>ex?.question&&!ex?.answered)
-  const answersOpenExchange=Boolean(hadOpenQuestion&&!result.error)
+  const questionKind=result.interviewQuestion?'interview':askedDiagram?'diagram':askedMemory?'memory':askedTalk?'talk':(question?'other':null)
+  const questionField=askedMemory?(finalSession?.world?.waiting?.[2]??finalSession?.world?.clarification?.[0]??null):
+    askedTalk?(finalSession?.talk?.lastField??result.smallTalk?.say?.field??null):null
+
+  const openExchanges=Array.isArray(state?.history)?state.history.filter(ex=>ex?.question&&!ex?.answered&&!ex?.cancelled):[]
+  const answeredExchangeIds=[]
+  const cancelledExchangeIds=[]
+  if(openExchanges.length&&!result.error){
+    const okCall=(pred)=>calls.some((c,i)=>pred(c)&&!recs[i]?.issue)
+    const drawCancelled=okCall(c=>c?.type==='tool.draw-cancel')||
+      Boolean(state?.pending&&!finalSession?.pending&&okCall(c=>c?.type==='tool.draw-undo'||c?.type==='tool.draw-reset'))
+    const pendingResolved=Boolean(state?.pending&&!finalSession?.pending&&!drawCancelled)
+    const isReadDraw=t=>t==='tool.draw-find'||t==='tool.draw-inspect'||t==='tool.draw-inventory'||
+      t==='tool.draw-count'||t==='tool.draw-help'||t==='tool.draw-examples'||t==='tool.draw-explain'||
+      t==='tool.draw-cancel'||t==='tool.draw-ask'||t==='tool.draw-ask-link'
+    const resolvedDrawAction=Boolean(result.changed)||okCall(c=>String(c?.type??'').startsWith('tool.draw-')&&!isReadDraw(c.type))
+    const waitingResolved=Boolean(state?.world?.waiting?.length&&!finalSession?.world?.waiting?.length)||
+      Boolean(state?.world?.clarification?.length&&!finalSession?.world?.clarification?.length)
+    const wroteFrameField=field=>okCall(c=>{
+      if(c?.type!=='tool.frame-set'&&c?.type!=='tool.dialog-write'&&c?.type!=='tool.dialog-correct'&&
+        c?.type!=='tool.dialog-resolve'&&c?.type!=='tool.dialog-pick')return false
+      if(!field)return true
+      const cf=String(c?.args?.field??'')
+      return !cf||cf===field||cf==='field.'+field
+    })
+    const isVisitorQuestion=Array.isArray(reading)&&reading.some(rows=>
+      (rows?.sourceOrder??[]).some(p=>p?.ask||p?.value==='?')||
+      (Array.isArray(rows?.chunks)&&rows.chunks.some(ch=>ch?.kind==='verb'&&ch.form==='interrogative')))
+    const ranUnrelatedQuery=calls.some(c=>String(c?.type??'').startsWith('tool.knowledge-')||
+      String(c?.type??'').startsWith('tool.reason-')||c?.type==='tool.frame-lookup'||c?.type==='tool.frame-confirm')
+
+    for(const ex of openExchanges){
+      const kind=ex.questionKind||(Array.isArray(ex.offered)&&ex.offered.length?'diagram':null)
+      if(kind==='diagram'){
+        if(drawCancelled)cancelledExchangeIds.push(ex.id)
+        else if(pendingResolved||(resolvedDrawAction&&!askedDiagram))answeredExchangeIds.push(ex.id)
+      }else if(kind==='memory'){
+        if(waitingResolved||wroteFrameField(ex.questionField))answeredExchangeIds.push(ex.id)
+      }else if(kind==='interview'){
+        const closedAnswered=okCall(c=>c?.type==='tool.profile-close'&&(!c.args?.status||c.args.status==='status.answered'))||
+          (!isVisitorQuestion&&okCall(c=>c?.type==='tool.profile-observe'||c?.type==='tool.profile-infer'))
+        const closedCancelled=okCall(c=>c?.type==='tool.profile-close'&&c.args?.status&&c.args.status!=='status.answered')
+        if(closedCancelled)cancelledExchangeIds.push(ex.id)
+        else if(closedAnswered)answeredExchangeIds.push(ex.id)
+      }else if(kind==='talk'){
+        const wroteTalkTopic=wroteFrameField(ex.questionField)||(!ex.questionField&&okCall(c=>c?.type==='tool.profile-infer'))
+        const talkConsumed=Boolean(state?.talk?.askedQuestion&&!finalSession?.talk?.askedQuestion&&!isVisitorQuestion&&!ranUnrelatedQuery)
+        if(!ranUnrelatedQuery&&(wroteTalkTopic||talkConsumed))answeredExchangeIds.push(ex.id)
+      }else if(!isVisitorQuestion&&!ranUnrelatedQuery&&(pendingResolved||waitingResolved||resolvedDrawAction)){
+        answeredExchangeIds.push(ex.id)
+      }
+    }
+  }
+  const answersOpenExchange=answeredExchangeIds.length>0
+  const cancelsOpenExchange=cancelledExchangeIds.length>0
   const offered=collectOffered(result)
   const origin=result.origin??result.dialog?.findLast(d=>d?.replaced||d?.action==='reply')?.origin??''
   const history=recordExchange(state?.history,{
@@ -231,8 +289,13 @@ function withExchangeHistory(runtime,state,reading,result){
     turn:finalSession?.index??((state?.index??0)+2),
     reading:Array.isArray(reading)?reading:null,
     question,
+    questionKind,
+    questionField,
     offered,
     answersOpenExchange,
+    answeredExchangeIds,
+    cancelsOpenExchange,
+    cancelledExchangeIds,
     answered:question?false:Boolean(!result.error&&(result.changed||result.reply||reply)),
     outcomes,
     renames,

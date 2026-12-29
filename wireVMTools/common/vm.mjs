@@ -117,6 +117,11 @@ export function begin(c,parse,s,sentences,provided=[]){
   if(scope&&s.namedGroups)scope.spoken=s.namedGroups.slice(1).flat()
   if(scope&&c.conversationRegister&&s.lastSet)scope.lastSet=s.lastSet
   if(scope&&c.conversationRegister&&s.lastEdit)scope.lastEdit=s.lastEdit
+  if(scope&&c.conversationRegister&&s.focus&&Array.isArray(s.mentions)&&s.mentions.length===1&&s.mentions[0]===s.focus){
+    const focused=s.scene.objects.find(o=>o.id===s.focus&&o.kind==='node')
+    const nodeCount=s.scene.objects.filter(o=>o.kind==='node').length
+    if(focused&&(nodeCount>=2||(nodeCount>=1&&(s.scene.bars?.length??0)>=1)))scope.singleFocusNode=focused
+  }
   const parameterLog=scope?.notes
   let {scene,focus,pending,names}=s
   let lastSet=c.conversationRegister?s.lastSet:undefined

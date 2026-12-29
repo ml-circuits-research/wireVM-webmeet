@@ -165,7 +165,7 @@ function buildContext(state,reading,chunks,extra,workingMemory=null){
   }
 }
 
-export function classifyOutcome(result,policyCalls){
+export function classifyOutcome(result,policyCalls,before){
   const calls=policyCalls??result?.calls??[]
   const receipts=result?.receipts??[]
   const obs=result?.observations??[]
@@ -174,8 +174,9 @@ export function classifyOutcome(result,policyCalls){
   const unchanged=Boolean(result?.untouched?.length)||
     obs.some(w=>w.type==='draw.result'&&get(w,'status')==='unchanged')||
     receipts.some(r=>r?.status==='unchanged')
-  const question=Boolean(result?.interviewQuestion)||Boolean(result?.session?.pending)||
-    Boolean(result?.session?.world?.waiting?.length)||
+  const openedPending=before!==undefined?(!before?.pending&&Boolean(result?.session?.pending)):Boolean(result?.session?.pending)
+  const openedWaiting=before!==undefined?(!(before?.world?.waiting?.length)&&Boolean(result?.session?.world?.waiting?.length)):Boolean(result?.session?.world?.waiting?.length)
+  const question=Boolean(result?.interviewQuestion)||openedPending||openedWaiting||
     obs.some(w=>(w.type==='draw.result'||w.type==='vm.result')&&get(w,'status')==='question')||
     receipts.some(r=>r?.status==='question'||r?.resolution?.decision==='ask')
   const changed=Boolean(result?.changed)||
@@ -279,11 +280,13 @@ function findRoleWire(tx,roleRef,valueRef,reading,book,roleAdditions,fieldRef,is
       if(!Array.isArray(rows))continue
       for(const nw of rows){
         if(nw.type!=='syntax.nominal')continue
-        const head=lower(get(nw,'head'))
+        const rawHead=lower(get(nw,'head'))
+        const deps=all(nw,'dependent').map(lower)
+        const apposRole=!roleKindOf(rawHead)?deps.find(d=>!firstPersonPos.includes(d)&&Boolean(roleKindOf(d))):null
+        const head=apposRole??rawHead
         const rKind=roleKindOf(head)
         if(!head||!rKind||(valLow&&head===valLow))continue
         if(valLow&&!valueInSameClauseAsSubject(reading,{subjectKey:'user',roleName:head,valueText:valLow}))continue
-        const deps=all(nw,'dependent').map(lower)
         if(deps.some(d=>firstPersonPos.includes(d))||hasPossessiveBefore(head)){
           const hw=byText(head)
           if(hw)return {roleWireId:hw.id,roleName:head,roleKind:rKind,blocked:false}
@@ -1053,7 +1056,7 @@ export async function dialogReply(runtime,before,reading,result,started,priorRep
   const startReceipts=started?.receipts??[]
   const startObs=started?.observations??[]
   const events=[...(started?.events??[])]
-  const status=classifyOutcome(result,policyCalls)
+  const status=classifyOutcome(result,policyCalls,before)
   const partReadings=Array.isArray(result.partReadings)&&result.partReadings.length===reading.length?result.partReadings:null
   const hasCircuits=Array.isArray(result.circuits)&&result.circuits.length>0
   const unhandledParts=hasCircuits

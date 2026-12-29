@@ -245,7 +245,7 @@ export function sessionStateView(s){
   const world=s?.world??emptyWorld()
   const activeFacts=conversationView(world).facts
   const history=Array.isArray(s?.history)?s.history:[]
-  const lastUnanswered=history.findLast(ex=>ex?.question&&!ex?.answered)??null
+  const lastUnanswered=history.findLast(ex=>ex?.question&&!ex?.answered&&!ex?.cancelled)??null
   const maxHistSeq=history.reduce((m,ex)=>{
     if(Number.isInteger(ex?.seq))return Math.max(m,ex.seq)
     const match=typeof ex?.id==='string'&&ex.id.startsWith('ex.')?Number(ex.id.slice(3)):NaN
@@ -277,8 +277,17 @@ export function recordExchange(history,exchange,prevSeq=null){
   },0)
   const baseSeq=Number.isInteger(prevSeq)?Math.max(prevSeq,maxHistSeq):Math.max(maxHistSeq,rawPrev.length)
   const seq=Number.isInteger(exchange?.seq)?exchange.seq:(baseSeq+1)
-  const prev=exchange?.answersOpenExchange
-    ?rawPrev.map(ex=>(ex?.question&&!ex?.answered)?Object.freeze({...ex,answered:true,answeredAtSeq:seq}):ex)
+  const answeredSet=Array.isArray(exchange?.answeredExchangeIds)?new Set(exchange.answeredExchangeIds):null
+  const cancelledSet=Array.isArray(exchange?.cancelledExchangeIds)?new Set(exchange.cancelledExchangeIds):null
+  const prev=(exchange?.answersOpenExchange||exchange?.cancelsOpenExchange||answeredSet?.size||cancelledSet?.size)
+    ?rawPrev.map(ex=>{
+      if(!ex?.question||ex?.answered||ex?.cancelled)return ex
+      if(cancelledSet?cancelledSet.has(ex.id):(exchange?.cancelsOpenExchange&&!answeredSet))
+        return Object.freeze({...ex,cancelled:true,cancelledAtSeq:seq})
+      if(answeredSet?answeredSet.has(ex.id):(exchange?.answersOpenExchange&&!cancelledSet))
+        return Object.freeze({...ex,answered:true,answeredAtSeq:seq})
+      return ex
+    })
     :rawPrev
   const id=exchange?.id??('ex.'+seq)
   const outcomes=Object.freeze(Array.isArray(exchange?.outcomes)?exchange.outcomes.map(o=>Object.freeze({...o})):[])
@@ -294,10 +303,13 @@ export function recordExchange(history,exchange,prevSeq=null){
     turn:exchange?.turn??seq,
     reading:exchange?.reading??null,
     question:exchange?.question??null,
+    questionKind:exchange?.questionKind??null,
+    questionField:exchange?.questionField??null,
     offered:Object.freeze(Array.isArray(exchange?.offered)?exchange.offered.map(o=>Object.freeze({...o})):[]),
     // Never mark an exchange answered on the turn the assistant itself asks the question;
-    // open questions close only when a subsequent user turn replies.
+    // open questions close only when a subsequent user turn replies, keeping explicit cancellation separate.
     answered:hasQuestion?Boolean(exchange?.questionAnswered):Boolean(exchange?.answered),
+    cancelled:Boolean(exchange?.cancelled),
     outcomes,
     deleted,
     renames:Object.freeze(Array.isArray(exchange?.renames)?exchange.renames.map(r=>Object.freeze({...r})):[]),
