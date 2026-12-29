@@ -60,12 +60,13 @@ function agrees(words,count){
 // One expression of the current request against the register. named: the nodes the current request names itself.
 // Returns the nodes and why, or nothing when the expression is not of this kind or the register cannot settle it.
 export function bound(book,register,expression,named=[]){
-  const text=fold(expression),{mentions=[],focus='',groups=[],made=[]}=register
+  const text=fold(expression),{mentions=[],recent=[],focus='',groups=[],made=[]}=register
   if(Object.hasOwn(book.group??{},text)){
     const count=book.group[text]
     // "Add Oven, Fridge and Sink, then link them": the nodes just made, and not every node of the drawing.
     if(made.length>=2&&(!count||count===made.length))return {objects:made.slice(),basis:'made by this request'}
     if(mentions.length>=2&&(!count||count===mentions.length))return {objects:mentions.slice(),basis:'mentioned before'}
+    if(count===2&&mentions.length<2&&recent.length>=2)return {objects:recent.slice(0,2),basis:'recently mentioned'}
     return
   }
   if((book.rest??[]).includes(text)){

@@ -672,6 +672,7 @@ wireVMTools/diagram/reference-book.mjs,protocol,"[""bigger=largest"",""largest i
 wireVMTools/diagram/reference-book.mjs,protocol,"[""small sized=small"",""regular sized=medium"",""regular-sized=medium"",""normal sized=medium"",""normal-sized=medium"",""average sized=medium"",""large sized=large"",""big sized=large"",""big-sized=large"",""oversized=huge"",""extra small=tiny"",""extra-small=tiny""]",Typed draw-find descriptions and reverse positions from worlds/diagram/editor/references.json. No access to the message.
 wireVMTools/diagram/parameters/scope.mjs,protocol,"[""decision=ask"",""overrode"",""confidence=strong""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/label.mjs,protocol,"[""verb"",""auxiliary"",""discourse"",""marker""]",SOP slot roles that cannot extend a proposed name.
+wireVMTools/diagram/parameters/label.mjs,protocol,"[""finally"",""lastly"",""firstly"",""secondly"",""thirdly"",""afterward"",""afterwards"",""initially"",""eventually"",""meanwhile""]",Closed-class ordinal/sequence discourse adverbs excluded from leading capitalized node names (pending move into grammar.mjs).
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=colour"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=shape"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
 wireVMTools/diagram/parameters/property.mjs,protocol,"[""property=size"",""value""]","Closed diagram parameter vocabulary and field names, scoped to a selected operation. See review 80."
@@ -689,6 +690,7 @@ wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=mentioned before"
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=the rest of what was mentioned""]",Field names of the register of the conversation.
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=order of mention""]",Field names of the register of the conversation.
 wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=made by this request""]",Field names of the register of the conversation.
+wireVMTools/common/register.mjs,protocol,"[""objects"",""basis=recently mentioned""]",Field names of the register of the conversation.
 wireVMTools/diagram/parameters/whole-name.mjs,protocol,"[""verb"",""auxiliary"",""marker"",""discourse"",""conjunction""]",Kinds of a syntactic chunk that cannot extend a proposed name.
 wireVMTools/diagram/parameters/whole-name.mjs,protocol,"[""auxiliary"",""marker"",""conjunction""]",Kinds of a syntactic chunk that are grammar and no name.
 wireVMTools/profiling/scores.mjs,protocol,"[""(?:ing|ed|s)$"",""pattern""]",Fields of the terms of a profile dimension that the tool reads to score more dimensions of an answer.

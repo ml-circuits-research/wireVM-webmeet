@@ -72,7 +72,21 @@ export function arrowParameters(scene,a,context,foreign){
     // One group: of a list, "to Kiln, Glaze and Oven", each member may be the end of another arrow.
     const [end,...list]=relation?p.chunk.ties:p.chunk.under.filter(c=>c.role==='subject')
     if(relation||subject){
-      if(!list.length)for(const {id,span} of anchors)if(span.some(q=>unit(q)===end))orient(p,id,relation||subject)
+      if(!list.length)for(const {id,span} of anchors)if(span.some(q=>unit(q)===end)){
+        // A unary relation marker ("move to B") in another segment, or separated from a later
+        // anchor by sequential "then" ("move to B, then C"), is not strong evidence against [B, C].
+        if(relation){
+          const otherId=pair.find(k=>k!==id)
+          const verb=p.chunk.ties[0]?.verb
+          const linked=anchors.filter(m=>m.id===otherId&&m.span.some(q=>q.segment===p.segment||
+            verb&&(q.chunk.verb===verb||unit(q)===verb)))
+          const thenAfter=m=>m.span[0].index>span.at(-1).index&&parts.some(q=>
+            q.sentence===p.sentence&&q.index>span.at(-1).index&&q.index<m.span[0].index&&
+            !q.literal&&!labels.has(q)&&q.key==='then')
+          if(!linked.some(m=>!thenAfter(m)))continue
+        }
+        orient(p,id,relation||subject)
+      }
     }else if(end&&!list.length){
       // "Have Hub feed both of them": Hub is the unique subject of the directed verb, and its complement is a group
       // pronoun ("both"/"them") or the other anchor — never an unrelated verb like "Reservoir needs somewhere to go".

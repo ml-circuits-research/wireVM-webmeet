@@ -378,7 +378,9 @@ function apply(config,scene,op,a){
       return change(item,{size:metric.size,width:0,height:0})
     }
     if(metric.direction!==undefined){
-      const delta=Number(book.delta[metric.direction])
+      const steps=metric.steps??1
+      require(Number.isInteger(steps)&&steps>=1,'Invalid step count')
+      const delta=Number(book.delta[metric.direction])*steps
       require(delta,'Invalid direction')
       const sizes=Object.keys(book.scale),size=sizes[sizes.indexOf(item.size)+delta]
       if(!item.width&&size)return change(item,{size})

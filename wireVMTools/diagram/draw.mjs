@@ -94,7 +94,9 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     // An expression that points at what the conversation named before is resolved by the virtual machine from
     // its register. Everything else is looked up on the drawing.
     const meant=c.conversationRegister&&register?
-      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),focus,groups:register.groups,
+      bound(registerBook,{mentions:register.mentions.filter(k=>scene.objects.some(o=>o.id===k)),
+        recent:register.recent?.filter(k=>scene.objects.some(o=>o.id===k)),
+        focus,groups:register.groups,
         made:scene.objects.filter(o=>o.kind==='node'&&!s.scene.objects.some(q=>q.id===o.id)).map(o=>o.id)},a.query,register.named):undefined
     // Without those that the message leaves out: "Pink for all of them but Kiln".
     const left=meant?.objects.length>1&&c.parameterRules?.negation&&scope?outOfReach(scope,scene,true):undefined

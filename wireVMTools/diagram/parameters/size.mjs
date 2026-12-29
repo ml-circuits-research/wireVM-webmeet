@@ -53,6 +53,10 @@ function candidates(c,scope){
       const other=group[i+1]
       const pair=other&&other.index===p.index+1?field(lookup.size,key+' '+other.key):undefined
       if(pair){insert({size:pair},[p,other]);i++;continue}
+      const times=numberOf(key)?.kind==='times'?numberOf(key).value:undefined
+      // "Enlarge X twice", "Reduce X thrice": a repetition count paired with a step direction scales by that
+      // many steps instead of conflicting as a bare multiplicative factor. Leave "twice as large" as a factor.
+      if(times&&other?.key!=='as'&&group.some(q=>field(book.steps,q.key)))continue
       const factor=field(book.magnitude,key)
       const inc=field(book.increment,key),dec=field(book.decrement,key)
       const direction=field(book.steps,key)
@@ -71,7 +75,9 @@ function candidates(c,scope){
         }else if(inc||dec){
           insert({factor:1.25**delta,axis},[p])
         }else if(!numbers.length||amount===1&&marked(book.measure)){
-          insert({direction},[p])
+          const rep=group.find((q,k)=>numberOf(q.key)?.kind==='times'&&group[k+1]?.key!=='as')
+          const steps=rep?numberOf(rep.key).value:undefined
+          insert(steps&&steps!==1?{direction,steps}:{direction},rep?[p,rep]:[p])
         }else insert({unclear:true},[p,...numbers])
       }else{
         // "Twice as large": the factor is the measure, and the word after "as" says what is compared.
@@ -121,7 +127,8 @@ export function sizeParameters(c,scene,op,a,context){
   // from an explicitly named preset, even though both words can be identical.
   const comparative=hint?.size==='larger'&&value.direction==='grow'&&chosen.parts.some(p=>p.key==='larger')
   const relative=hint?.direction&&((value.factor!==undefined&&(value.factor-1)*c.book.delta[hint.direction]>0)||
-    (value.offset!==undefined&&value.offset*c.book.delta[hint.direction]>0))
+    (value.offset!==undefined&&value.offset*c.book.delta[hint.direction]>0)||
+    (value.direction===hint.direction&&value.steps>1))
   // A direction hint and one named size: the size the node already has describes it and the hint stands; a size
   // that lies in the direction of the hint is where the text says to stop; a size the other way is a contradiction.
   const along=hint?.direction&&value.size?from(value.size)*c.book.delta[hint.direction]:undefined
