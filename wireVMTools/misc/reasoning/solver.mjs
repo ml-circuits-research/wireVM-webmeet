@@ -342,7 +342,9 @@ function collectFacts(reasonState,knowledgeFacts,cs){
     ...rs.kb.flatMap(k=>(k.triples??[]).map(t=>({...t,origin:'knowledge',scope:{mode:'world',agent:null,anchor:null}})))
   ]
   const csFacts=(subject,rel)=>{
-    const canon=canonicalTerm(subject,cs?.terms)
+    const rawLow=normalizeTerm(subject)
+    const exactGeo=rawLow&&(cs?.bySubject?.get(rawLow)??[]).some(e=>e.rel==='is_a'&&(e.object==='city'||e.object==='country'))
+    const canon=exactGeo?rawLow:canonicalTerm(subject,cs?.terms)
     const forms=(canon&&(cs?.hasTerm?.(canon)||cs?.bySubject?.has(canon)))?[canon]:termForms(subject)
     const out=[],seen=new Set()
     for(const f of forms){
@@ -427,6 +429,12 @@ function isSubkind(sub,sup,cs,maxHops=4){
   return false
 }
 
+const GEO_KINDS=new Set([
+  'city','town','capital','country','nation','state','province','island',
+  'mountain','river','lake','sea','ocean','continent','village','county',
+  'region','peninsula','valley','desert'
+])
+
 function sameLeafPlaceKind(a,b,cs){
   if(sameTerm(a,b,cs))return false
   const ca=canonicalTerm(a,cs?.terms),cb=canonicalTerm(b,cs?.terms)
@@ -459,7 +467,9 @@ const isExistentialEdge=e=>e.weightLabel==='some'||(!isUniversalEdge(e)&&(e.weig
 // - Some A are B + Some B are C => BLOCKED
 function getAncestors(subject,facts,cs,maxDepth=6){
   const best=new Map() // term -> {term, dist, tier, universal, path:[]}
-  const start=canonicalTerm(subject,cs?.terms)
+  const rawSubjLow=normalizeTerm(subject)
+  const exactGeo=rawSubjLow&&(cs?.bySubject?.get(rawSubjLow)??[]).some(e=>e.rel==='is_a'&&(e.object==='city'||e.object==='country'))
+  const start=exactGeo?rawSubjLow:canonicalTerm(subject,cs?.terms)
   const queue=[{term:start,dist:0,tier:TIER_RANK.session,universal:true,path:[]}]
   best.set(start,queue[0])
   // Seed equivalent aliases from termForms ONLY when the exact word is not already in commonsense,
@@ -602,9 +612,14 @@ function chooseWinner(candidates){
 }
 
 function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existentialQuery=false){
-  const s=canonicalTerm(subject,cs?.terms)
-  const o=canonicalTerm(object,cs?.terms)
+  const rawSubjLow=normalizeTerm(subject)
+  const rawObjLow=normalizeTerm(object)
+  const isExactGeo=term=>Boolean(term)&&(cs?.bySubject?.get(term)??[]).some(e=>e.rel==='is_a'&&(e.object==='city'||e.object==='country'))
+  const s=isExactGeo(rawSubjLow)?rawSubjLow:canonicalTerm(subject,cs?.terms)
+  const o=isExactGeo(rawObjLow)?rawObjLow:canonicalTerm(object,cs?.terms)
   const ancestors=getAncestors(s,facts,cs,6)
+  const sessionNamedOnly=facts.sessionFacts.some(f=>sameTerm(f.subject,s,cs))&&!cs.hasTerm(s)
+  const isGeoPlace=ancestors.some(a=>a.term==='city'||a.term==='country'||(a.dist>0&&GEO_KINDS.has(a.term)))
 
   // Check if entity is known at all in session, knowledge, or commonsense.
   const knownEntity=
@@ -613,6 +628,11 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
     facts.kbFacts.some(f=>sameTerm(f.subject,s,cs)||sameTerm(f.object,s,cs))||
     cs.hasTerm(s)
 
+  // 000) City-states (e.g. Hong Kong, Singapore) queried for their own country name return yes.
+  if(rel==='at_loc'&&!isWhQuestion&&isGeoPlace&&s&&o&&s===o){
+    return {verdict:'yes',polarity:1,confidence:1.0,op:'check',rel,subject:s,object:o,
+      steps:[`${s} is in ${o} [commonsense-core]`],sources:['commonsense']}
+  }
   // 00) When rel==='at_loc' and the session tracks movement (moves_to) for s, resolve current location
   // from the latest chronological fluent (same ordering as solveTemporal).
   if(rel==='at_loc'&&facts.sessionFacts.some(f=>f.rel==='moves_to'&&f.polarity>0&&sameTerm(f.subject,s,cs))){
@@ -631,8 +651,6 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
   const openObj=!o||sameTerm(s,o,cs)||(Boolean(isWhQuestion)&&!hasRelObject(o))
   const allowOpenRel=rel==='is_a'?(Boolean(isWhQuestion)&&(!o||sameTerm(s,o,cs))):['used_for','at_loc','made_of','capable_of','has_part','has_prop'].includes(rel)
   if(openObj&&allowOpenRel){
-    const sessionNamedOnly=facts.sessionFacts.some(f=>sameTerm(f.subject,s,cs))&&!cs.hasTerm(s)
-    const isGeoPlace=ancestors.some(a=>a.term==='city'||a.term==='country')
     // Collect direct session negatives for (s, rel) so negated or contested facts are not reported as certain positives.
     const negSession=new Map()
     for(const e of getAllEdgesFor(s,rel,facts,cs)){
@@ -764,6 +782,8 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
       if(cur.dist>=5)continue
       for(const e of getAllEdgesFor(cur.term,'at_loc',facts,cs)){
         if(e.polarity<=0)continue
+        // For geographic entities, do not traverse noisy ConceptNet at_loc chains (e.g. castle -> germany).
+        if(isGeoPlace&&e.origin==='commonsense'&&e.source!=='commonsense-core')continue
         const next=canonicalTerm(e.object,cs?.terms)
         if(!next)continue
         const path=[...cur.path,e]
@@ -819,8 +839,13 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
       ((rel==='made_of'||rel==='has_prop')&&isSubkind(canonicalTerm(e.object,cs?.terms),o,cs,4))
     )
   )
+  const hasDirectPosAny=Boolean(o)&&getAllEdgesFor(s,rel,facts,cs).some(e=>
+    e.polarity>0&&sameTerm(canonicalTerm(e.object,cs?.terms),o,cs)
+  )
   for(const anc of ancestors){
     for(const e of getAllEdgesFor(anc.term,rel,facts,cs)){
+      // Never inherit generic commonsense locations of a kind onto a named/visitor-specific place (Opus 2a).
+      if(rel==='at_loc'&&anc.dist>0&&e.origin==='commonsense'&&(sessionNamedOnly||isGeoPlace))continue
       // When the visitor gave a direct session made_of/at_loc fact for this specific object,
       // do not answer a different material/location using generic commonsense ancestor defaults.
       if(directKnown.length&&e.origin!=='session')continue
@@ -864,12 +889,15 @@ function solveDeductive(subject,rel,object,facts,cs,isWhQuestion=false,existenti
         }
         if(isPartial)partialCandidates.push(cand)
         else candidates.push(cand)
-      }else if(e.polarity>0&&e.origin==='session'&&anc.dist===0&&rel==='at_loc'&&o&&!hasDirectPosSession&&sameLeafPlaceKind(eObj,o,cs)){
+      }else if(e.polarity>0&&anc.dist===0&&rel==='at_loc'&&o&&(
+        (e.origin==='session'&&!hasDirectPosSession)||
+        (isGeoPlace&&e.origin==='commonsense'&&!hasDirectPosAny)
+      )&&sameLeafPlaceKind(eObj,o,cs)){
         // Two distinct leaf places of the same kind (room vs room, city vs city, country vs country) exclude each other.
         candidates.push({
           polarity:-1,
           weight:e.weight??1.0,
-          tier:TIER_RANK.session,
+          tier:TIER_RANK[e.origin]??TIER_RANK.session,
           dist:0,
           isDefault:false,
           excludedBy:eObj,
